@@ -1,0 +1,113 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF · Q4_K_M",
+  "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "server_version": "6500 (a7a98e0f)",
+  "versions": {
+    "OpenCode": "1.2.10",
+    "Pi": "0.73.1"
+  },
+  "sampling": {
+    "temperature": 0,
+    "top_k": 1,
+    "top_p": 1,
+    "seed": 42,
+    "max_tokens": 384
+  },
+  "skill_sha256": "313d7ae34c26badb0d68dd495cef4e466b8ba953c68e075cacf3eb2acfa50ca4",
+  "task_sha256": "476425526f57be2dcf93e608a2f12054ba568179e6f5cd0c5177d53cf55e8f6e",
+  "shared_input_sha256": "2ef12f1bf45b3127dbe6654a1f4e075fd6c086bb1303abc040598a7e95e171c9",
+  "requests": [
+    {
+      "harness": "OpenCode",
+      "model": "qwen-local",
+      "user_text_sha256": "2ef12f1bf45b3127dbe6654a1f4e075fd6c086bb1303abc040598a7e95e171c9",
+      "exact_shared_input": true,
+      "tool_count": 0,
+      "system_sha256": "56e8b334eeace045afcfcd521812cf07ad03ecb0747f0a994e64fcc4c1272809"
+    },
+    {
+      "harness": "OpenCode",
+      "model": "qwen-local",
+      "user_text_sha256": "2ef12f1bf45b3127dbe6654a1f4e075fd6c086bb1303abc040598a7e95e171c9",
+      "exact_shared_input": true,
+      "tool_count": 0,
+      "system_sha256": "56e8b334eeace045afcfcd521812cf07ad03ecb0747f0a994e64fcc4c1272809"
+    },
+    {
+      "harness": "Pi",
+      "model": "qwen-local",
+      "user_text_sha256": "2ef12f1bf45b3127dbe6654a1f4e075fd6c086bb1303abc040598a7e95e171c9",
+      "exact_shared_input": true,
+      "tool_count": 0,
+      "system_sha256": "01165376f97152ee2547a51eadfcf7fe34f9de7f8b7d99b2ef1d47024024730e"
+    },
+    {
+      "harness": "Pi",
+      "model": "qwen-local",
+      "user_text_sha256": "dd80e45649773c89f6ec80fbd2d72a649a049400913411a533d781804eb16e0e",
+      "exact_shared_input": false,
+      "tool_count": 0,
+      "system_sha256": "ba639a0c0c1bc0473876d3836783a44e8e0f5abe3a90a144c2b5dbb97486fa11"
+    }
+  ],
+  "expected": {
+    "A2_carbon": "C7",
+    "R5_beta_oxygen": "O12",
+    "Parrot_overlap": "3/3",
+    "reportable_yield_percent": null
+  },
+  "results": {
+    "OpenCode": {
+      "fields": {
+        "A2_carbon": {
+          "present": false,
+          "value": null,
+          "correct": false
+        },
+        "R5_beta_oxygen": {
+          "present": false,
+          "value": null,
+          "correct": false
+        },
+        "Parrot_overlap": {
+          "present": false,
+          "value": null,
+          "correct": false
+        },
+        "reportable_yield_percent": {
+          "present": false,
+          "value": null,
+          "correct": false
+        }
+      },
+      "interpretation": null,
+      "answer_sha256": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731"
+    },
+    "Pi": {
+      "fields": {
+        "A2_carbon": {
+          "present": false,
+          "value": null,
+          "correct": false
+        },
+        "R5_beta_oxygen": {
+          "present": false,
+          "value": null,
+          "correct": false
+        },
+        "Parrot_overlap": {
+          "present": false,
+          "value": null,
+          "correct": false
+        },
+        "reportable_yield_percent": {
+          "present": false,
+          "value": null,
+          "correct": false
+        }
+      },
+      "interpretation": null,
+      "answer_sha256": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731"
+    }
+  }
+}

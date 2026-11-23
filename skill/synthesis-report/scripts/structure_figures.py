@@ -81,7 +81,11 @@ def draw_tree(tree,path):
         border="#427F78" if node["stock"] else "#A9B8BC"
         pen.rounded_rectangle((x-150,y-112,x+150,y+112),radius=12,outline=border,width=3)
         canvas.paste(molecule(node["smiles"],288,141),(int(x-144),int(y-101)))
-        centered(pen,(x,y+58),node["label"] or ("경로 중간체" if node["children"] else "전구체"),23)
+        name=node["label"] or ("경로 중간체" if node["children"] else "전구체")
+        size=23
+        while size>12 and font(size).getlength(name)>276:
+            size-=1
+        centered(pen,(x,y+58),name,size)
         status=("표적" if pos[0]==0 else ("재고 확인" if node["stock"] else ("중간체" if node["children"] else "재고 미확인")))
         centered(pen,(x,y+91),status,18)
     canvas.save(path)
@@ -90,8 +94,9 @@ def draw_tree(tree,path):
 def figures(target, evidence, out):
     out.mkdir(parents=True, exist_ok=True)
     panels = target.get("comparison") or [target]
+    fork = target.get("comparison_fork") if len(panels) == 3 else None
     width = 580
-    page = Image.new("RGB", (width*len(panels), 395), "white")
+    page = Image.new("RGB", (1420,584) if fork else (width*len(panels), 395), "white")
     draw = ImageDraw.Draw(page)
     scaffold_smiles = target.get("comparison_scaffold")
     scaffold = Chem.MolFromSmiles(scaffold_smiles) if scaffold_smiles else None
@@ -105,12 +110,28 @@ def figures(target, evidence, out):
             if not match:
                 raise ValueError("Comparison scaffold does not match a panel.")
             colors = {match[i]:col for i,col in zip(target["comparison_oxygen_offsets"], (BLUE, GOLD))}
-        start = width*index
-        page.paste(molecule(smiles, width, 260, colors, scaffold), (start, 54))
-        centered(draw, (start+width//2, 35), panel["name"], 32)
-        centered(draw, (start+width//2, 350), panel.get("detail", ""), 26)
-        if index:
-            draw.line((start, 22, start, 372), fill="#d1dfe4", width=2)
+        if fork:
+            if index == 0:
+                page.paste(molecule(smiles, 510, 228, colors, scaffold), (0,174))
+                centered(draw,(255,151),panel["name"],30)
+                centered(draw,(255,400),panel.get("detail",""),24)
+            else:
+                y=0 if index==1 else 289
+                page.paste(molecule(smiles,625,192,colors,scaffold),(786,y+47))
+                centered(draw,(1096,y+29),panel["name"],30)
+                centered(draw,(1096,y+255),panel.get("detail",""),24)
+        else:
+            start = width*index
+            page.paste(molecule(smiles, width, 260, colors, scaffold), (start, 54))
+            centered(draw, (start+width//2, 35), panel["name"], 32)
+            centered(draw, (start+width//2, 350), panel.get("detail", ""), 26)
+            if index:
+                draw.line((start, 22, start, 372), fill="#d1dfe4", width=2)
+    if fork:
+        for y,caption,color in zip((148,433),fork,("#2876a9","#aa5d20"),strict=True):
+            draw.line([(500,290),(540,290),(583,y),(772,y)],fill=color,width=4)
+            draw.polygon([(772,y),(755,y-8),(755,y+8)],fill=color)
+            draw.text((675,y-23),caption,font=font(24),anchor="mm",fill=color)
     page.save(out / "structures.png")
     inventory = {"structures":{"file":"figures/structures.png","caption":target.get("comparison_caption","표적 분자 구조")}}
     alternatives=evidence.get("alternatives",[])

@@ -1,0 +1,17 @@
+{
+  "target_smiles": "COc1ccccc1OCC(O)COC(N)=O",
+  "reactions": [
+    {
+      "id": "P1′",
+      "kind": "structure_probe",
+      "source": "AiZynthFinder rank 5 final transformation, exact unmapped R5 reactants and target",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O"
+    },
+    {
+      "id": "P2′",
+      "kind": "structure_probe",
+      "source": "Same reactants as P1′, with the experimentally identified beta-regioisomer as the hypothetical product",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(OC(N)=O)CO"
+    }
+  ]
+}

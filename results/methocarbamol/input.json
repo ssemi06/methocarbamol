@@ -3,7 +3,9 @@
   "english_name": "Methocarbamol",
   "smiles": "COc1ccccc1OCC(O)COC(N)=O",
   "stereochemistry": "라세미체. 입력 SMILES에서 절대배치를 지정하지 않았다.",
-  "question": "AI가 제안한 경로에서 카바메이트 위치는 어느 단계에 정해지며, 추천 조건으로 선택성을 어디까지 설명할 수 있는가?",
+  "review_title": "같은 분자량, 다른 결합 위치 — 메토카르바몰의 위치선택성은 AI 경로마다 어느 단계에서 정해지는가",
+  "review_lead": "1순위 경로에서는 에폭사이드의 탄소가, 구아이페네신을 거치는 5순위 경로에서는 알코올의 산소가 갈림길이다. 두 경로의 원자 연결과 각 자리에 맞는 계산을 대조했다.",
+  "question": "AI가 제안한 경로에서 카바메이트의 위치는 어느 단계에 정해지는가? 그 단계가 달라지면 선택성을 설명하는 데 필요한 근거도 달라지는가?",
   "source": "https://doi.usp.org/USPNF/USPNF_M51200_04_01.html",
   "comparison": [
     {"name":"구아이페네신","smiles":"COc1ccccc1OCC(O)CO","detail":"두 수산기가 있는 출발물질"},
@@ -11,6 +13,7 @@
     {"name":"β-위치이성질체","smiles":"COc1ccccc1OCC(OC(N)=O)CO","detail":"가운데 산소에 카바메이트"}
   ],
   "comparison_scaffold": "COc1ccccc1OCC(O)CO",
+  "comparison_fork": ["말단 O14 반응", "가운데 O12 반응"],
   "comparison_oxygen_offsets": [13,11],
   "comparison_caption": "구아이페네신 골격의 말단 산소(파랑)와 가운데 산소(주황). 두 생성물은 카바메이트가 붙은 위치가 다르다.",
   "references": [

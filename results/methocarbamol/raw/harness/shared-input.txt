@@ -1,0 +1,71 @@
+---
+name: synthesis-report
+description: 물질명 또는 SMILES로 약물 합성 경로를 탐색하고 단계별 조건·수율을 비교해, 구조식과 원본 출력에 근거한 한국어 Word/PDF 보고서를 작성한다.
+---
+
+# 합성 경로와 반응조건 보고서
+
+입력한 물질의 합성 경로, 각 단계의 조건과 수율, 모델들이 지지하는 결론을 연결한다. 최종 제출용 본문은 Solar Pro 4가 이 파일과 해당 물질의 실행 근거를 읽고 작성한다. 사용자가 검토 자료까지만 요청했으면 `review`에서 마친다.
+
+## 입력에서 경로까지
+
+1. 이름만 받으면 PubChem 또는 약전에서 구조와 입체화학을 확인한다. 염·이성질체가 여럿이고 표적이 모호하면 후보를 보여 준다. 저장소 루트를 기준으로 새 `results/<물질>/input.json`에 `name`, `smiles`, `question`, `stereochemistry`, `source`를 기록한다. 비교 물질·문헌이 있으면 선택적으로 `comparison`, `references`를 둔다. 메토카르바몰 입력은 한 가지 사용 예다. 다른 물질에 예시의 수치·구조·결론을 복사하지 않는다.
+2. [AiZynthFinder 실행 안내](scripts/aizynth_setup.md)에 따라 공개 정책과 재고로 탐색한다. 기본 재고에서 표적 자체의 포함 여부와 말단의 재고 상태를 확인한다. 재고를 바꾼 탐색에는 별도 출력 이름을 붙인다. [SynthEx 실행 안내](scripts/synthex/USAGE.md)에 따라 같은 표적을 탐색하고 체크포인트를 검증한다. 마지막 검토가 실패했더라도 앞 단계의 검증된 구조는 ‘후보’로 보고할 수 있다. Critic의 의견, 화학적 구조 검증, 재고 기록, 실험 성공은 각각의 근거를 적는다. [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) · [SynthEx submission](https://github.com/schwallergroup/synthex/tree/submission)
+3. 대표 경로의 반응을 정방향으로 옮긴다. 가능한 경우 출발물질까지 재고가 확인된 경로를 우선하고, 다른 모델이 제안한 핵심 단계도 비교한다. 원자료에서 반응물의 순서를 포함한 반응 SMILES를 가져와 단계 ID로 연결한다. 단계가 없으면 문헌 비교안의 출처를 명시하고 모델이 해당 경로를 예측했다고 쓰지 않는다.
+
+입력 파일을 새로 생성할 때는 `python skill/synthesis-report/scripts/study.py init --study results/<물질> --name "<이름>" --smiles "<확인된 구조>" --source "<구조 출처>"`를 사용한다. 필요하면 입체화학과 선택 근거를 추가한다. 탐색 후 `study.py steps --study results/<물질> --out results/<물질>/raw/predictions/inputs.json`을 실행하면 저장된 1순위 경로의 정방향 단계를 추출한다. 단계별 반응군과 학습 조건의 포함 여부를 검토한 뒤 수율 실행기에 넘긴다.
+
+## 단계별 조건·수율
+
+각 정방향 단계를 `raw/predictions/inputs.json`의 `reactions` 목록에 넣는다. 각 항목은 `id`, `kind`, `source`, `reaction_smiles`, `reaction_class`, `matches_buchwald_hartwig`, `contains_training_conditions`를 갖는다. 재현 명령과 모델 환경은 [조건·수율 실행 안내](scripts/predict_usage.md)를 따른다. 대상 단계와 별도로 생성물만 바꾼 시험은 `kind: structure_probe`로 표시한다.
+
+- ASKCOS와 Parrot에 동일한 반응을 입력해 각각 상위 세 조건을 저장한다. 조건 조합 전체가 얼마나 겹치는지, 순위가 바뀌는지 비교한다. 온도 단위는 사용한 버전의 출력 정의를 확인한다. 켈빈을 변환할 때는 원래 값도 남긴다. Parrot에 온도 출력이 없으면 ‘미제공’으로 쓴다. 생성물 구조를 조건으로 받는 모델에서 선택비를 역산하지 않는다. [ASKCOS v2](https://gitlab.com/mlpds_mit/askcosv2/context_recommender) · [Parrot](https://github.com/wangxr0526/Parrot)
+- Yield-BERT의 체크포인트와 DRFP 지문에 결합한 회귀기·학습 데이터를 명시한다. 원시 수치와 해당 반응의 보고 가능 수율을 각각 적는다. 범위 안 대조 반응의 실측·예측 오차는 퍼센트포인트로 쓴다. 대상 단계와 반응군 또는 조건 표현이 다르면 왜 수율을 채택할 수 없는지 화학적으로 설명한다. 값이 없는 단계까지 곱해 전체 수율을 만들지 않는다. [Yield-BERT](https://github.com/rxn4chemistry/rxn_yields) · [DRFP](https://github.com/reymond-group/drfp)
+- 원본 출력, 모델 버전, 설정, 실패 이유를 `raw/`에 남긴다. 설비·인증 실패, 탐색 한도에 따른 미완결, 학습 범위 밖, 실험 미검증을 구별한다.
+
+## 실험 관점에서 해석하기
+
+구조에서 새로 생기는 결합과 끊어지는 결합을 확인한다. 같은 질량의 이성질체가 있으면 원자 연결을 추적한다. 특정 경로에서 생길 수 있는 대체 생성물이 문헌 불순물과 같은지 구조로 확인한다.
+
+위치선택성이 연구 질문이라면 경로별로 작용기 위치가 정해지는 단계, 그 뒤 선택 가능한 원자, 이를 확인할 자료를 첫 비교표에 넣는다. 출발물질에 이미 존재하는 결합과 마지막 단계에서 만들어지는 결합을 구분한다. 생성물을 지정해 조건 모델을 시험할 때는 공급체를 생략한 쌍과 넣은 쌍을 같은 설정으로 실행한다. 생성물만 바꾼 비교와 생성물을 고정하고 공급체만 바꾼 비교를 함께 보고한다. 양변의 원소별 중원자 수를 확인해 생략된 부분을 밝히고, 상위 세 성분 조합의 공통 수와 합집합 크기를 분수로 표시한다.
+
+추천 온도를 순물질의 녹는점·용매의 상압 끓는점과 함께 표시한다. EPI Suite 추정치, 데이터베이스 수록값, 실측 문헌을 각각 표기하고, 혼합물의 조성·압력·용해도 정보가 부족하면 그 범위에서 판단한다. 극성을 설명할 때 수소 결합을 주고받는 작용기를 지목한다. 산성도 비교가 관련된 단계에서만 O–H에 `mopac_pka.py`를 적용한다. [MOPAC PM6 pKa](https://openmopac.net/Manual/pka.html)와 같은 산성도 척도·용매에서 염기 짝산과 비교한다. 3D 거리에는 사용 도구·배치·원자 번호·단위를 붙인다. 한 정지 구조나 pKa만으로 선택비를 단정하지 않는다. [EPI Suite](https://episuite.dev/)
+
+용매를 추천한 모델·순위에서 온도도 함께 제공했는지 확인한다. 자료 선택에 따라 판단이 달라진다면 실제 추천 온도가 두 기준값 사이에 있는지 확인한다. 산성도는 각 배치에서 차이를 구하고, 입체 접근성은 같은 배치의 두 자리에서 비교한다. 에폭사이드 탄소에는 고리 산소의 반대 방향, 중성 알코올 산소에는 C–O–H 결합이 비워 둔 두 방향에 맞는 기하 지표를 쓴다. 두 지표의 거리 크기를 서로 순위 매기지 않는다. 배치에 따른 예외와 계산에 포함한 원자도 적는다.
+
+## 검토본과 최종 작성
+
+부가 분석을 채택하면 [EPI Web Suite·3D 실행 안내](scripts/physical.md)에 따라 원본 결과를 남긴다. MOPAC을 재실행하려면 [공식 실행 파일](https://openmopac.net/download/)을 준비하고 `python skill/synthesis-report/scripts/mopac_pka.py --smiles "<중성 분자의 SMILES>" --out "<새 출력 폴더>" --exe "<mopac 실행 파일>"`을 실행한다. 계산 조건과 초기 좌표를 결과 파일에서 확인한다. 최종 조판용 패키지는 [버전 목록](scripts/report-requirements.txt)에 있다.
+
+1. `scripts/collect.py --study results/<물질>`로 원본에서 표와 그림 목록을 구축한다. 모델별 관찰과 문헌 대조를 추가할 때는 `case_notes.json`에 근거가 되는 파일 또는 출처를 연결한다. 수업 예시에 없는 반응이나 데이터 구조가 있으면 이 물질의 근거와 스크립트를 확인해 연결한다. 실패 시 누락 값을 수치로 대체하지 않는다.
+2. `python skill/synthesis-report/scripts/publish.py review --study results/<물질> --out report/review`로 구조식, 표, Word 메모용 PDF·DOCX를 생성한다. Word 메모를 받을 때는 `publish.py comments <검토파일.docx>`로 선택된 문구와 메모를 읽고, 반복되는 가독성 문제를 이 파일의 작성 지침 또는 그림 생성기에 반영한다. 과학적 오류는 원본과 대조하고 수집 단계에서 바로잡는다.
+3. 최종 작성 시 `UPSTAGE_API_KEY`가 설정된 환경에서 `python skill/synthesis-report/scripts/publish.py solar --study results/<물질> --out report/final-01`을 실행한다. 요청 본문에 이 스킬 전체와 해당 실행의 구조·표·해석 근거가 들어간다. 새 출력 폴더에는 요청, 응답 본문·모델 ID, 해시와 DOCX·PDF가 함께 저장된다. 원문과 같은 응답을 다시 조판하려면 `publish.py render --out report/final-01`을 쓴다. 본문이나 응답을 손으로 고치지 않는다. [Solar 모델과 API](https://console.upstage.ai/api/chat)
+
+하네스 비교를 하는 경우 같은 스킬 원문과 같은 근거·질문을 두 하네스에 전달한다. 모델 가중치, 샘플링, 도구 사용 여부, 요청 원문 해시, 실제 응답을 기록하고 동일한 판정 항목으로 대조한다. 로컬 모델로 한 근거 판독과 Solar Pro 4의 최종 작성은 각각의 저자·범위를 명시한다. [하네스 비교 재현](scripts/harness.md)
+
+### Solar Pro 4 작성 지침
+
+첫 문단에서 표적을 고른 이유, 실제 탐색 결과, 가장 중요한 미확인 사항을 한 문장씩 설명한다. 그림에는 독자가 따라갈 결합 위치를 지목한다. 단계 번호를 조건표와 수율표에 일관되게 사용한다. 같은 유사도나 점수도 모델마다 척도가 다르므로 서로 확률처럼 비교하지 않는다. 없는 온도·염기·수율·재고를 추측하지 않는다. 수치가 있는 문장은 근거 표나 출처를 독자가 바로 찾게 한다. 문헌 규격, 모델의 예측, 한정된 해석에 각각 주어를 붙여 자연스러운 한국어로 쓴다. 마지막에는 후속 검증이 필요한 반응과 그 이유를 특정한다. 이용 가능한 표·그림을 각 한 번 배치하고 표의 모든 숫자를 본문에 반복하지 않는다. 전체는 20쪽 이내다.
+
+수율 절의 첫 문장에서 그 단계에 채택할 수 있는 예측 수율이 있는지 답한다. 두 모델 모두 반응군을 벗어났다면 원시값을 평균해도 적용 근거가 생기지 않는 이유를 밝힌다. 문헌 불순물과 특정 경로의 가상 부산물이 다를 때에는 나란히 그린 구조에서 어떤 탄소에 어느 작용기가 연결되는지 설명한다. 관측한 불순물과 가상 생성물에는 각각 출처와 지위를 캡션에 붙인다.
+
+홀드아웃 예시의 오차는 원래 정밀도에서 구한 뒤 반올림한다. 개별 오차와 전체 시험집합의 평균 절대 오차(MAE)를 구분하고, 기준선과의 차이도 퍼센트포인트(%p)로 쓴다. 결론에는 각 경로에서 구조·계산이 뒷받침하는 원자와 실험 없이는 판정할 수 없는 항목을 짝지어 적는다.
+
+위 스킬을 적용하는 검토 과제다. 다음 실행 자료를 읽고 JSON 객체 하나만 답한다. A2_carbon에는 표적으로 이어지는 에폭사이드 원자 번호(C와 숫자), R5_beta_oxygen에는 β-불순물로 이어지는 산소 번호(O와 숫자), Parrot_overlap에는 공급체 포함 두 입력의 공통/전체 분수(공백 없는 문자열), reportable_yield_percent에는 채택할 수 있는 A2 수율의 숫자 또는 null을 쓴다. interpretation에는 원시 수율과 생성물 구조의 해석 한계를 한국어 한 문장으로 쓴다.
+{
+  "A2": {
+    "site_to_target": "말단 C7",
+    "yieldbert_raw_percent": 14.99,
+    "yieldbert_reportable_percent": null,
+    "yield_reason": "학습 반응군 밖. 표적 반응의 실험 수율 자료 없음."
+  },
+  "R5": {
+    "O12": "가운데 산소 → β-위치이성질체",
+    "O14": "말단 산소 → 메토카르바몰"
+  },
+  "Parrot_P1prime_P2prime": {
+    "intersection_count": 3,
+    "union_count": 3,
+    "endpoint": "생성물을 지정한 조건 추천"
+  }
+}

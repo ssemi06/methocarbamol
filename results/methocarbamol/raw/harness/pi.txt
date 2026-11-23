@@ -1,0 +1,19 @@
+```json
+{
+  "A2": {
+    "site_to_target": "말단 C7",
+    "yieldbert_raw_percent": 14.99,
+    "yieldbert_reportable_percent": null,
+    "yield_reason": "학습 반응군 밖. 표적 반응의 실험 수율 자료 없음."
+  },
+  "R5": {
+    "O12": "가운데 산소 → β-위치이성질체",
+    "O14": "말단 산소 → 메토카르바몰"
+  },
+  "Parrot_P1prime_P2prime": {
+    "intersection_count": 3,
+    "union_count": 3,
+    "endpoint": "생성물을 지정한 조건 추천"
+  }
+}
+```

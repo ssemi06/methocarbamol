@@ -1,0 +1,392 @@
+{
+  "pair_order": [
+    [
+      "P1",
+      "P2"
+    ],
+    [
+      "P1′",
+      "P2′"
+    ],
+    [
+      "P1",
+      "P1′"
+    ],
+    [
+      "P2",
+      "P2′"
+    ]
+  ],
+  "heavy_atom_inventory": {
+    "P1": {
+      "product_only_excess": {
+        "C": 1,
+        "O": 1,
+        "N": 1
+      },
+      "reactant_only_excess": {}
+    },
+    "P2": {
+      "product_only_excess": {
+        "C": 1,
+        "O": 1,
+        "N": 1
+      },
+      "reactant_only_excess": {}
+    },
+    "P1′": {
+      "product_only_excess": {},
+      "reactant_only_excess": {
+        "C": 2,
+        "O": 1,
+        "Cl": 3
+      }
+    },
+    "P2′": {
+      "product_only_excess": {},
+      "reactant_only_excess": {
+        "C": 2,
+        "O": 1,
+        "Cl": 3
+      }
+    }
+  },
+  "replay_reference": "R5",
+  "models": {
+    "askcos": {
+      "comparisons": [
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 2,
+          "union_count": 4,
+          "jaccard": 0.5,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        },
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 1,
+          "union_count": 5,
+          "jaccard": 0.2,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        },
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 0,
+          "union_count": 6,
+          "jaccard": 0.0,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        },
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 0,
+          "union_count": 6,
+          "jaccard": 0.0,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        }
+      ],
+      "signatures_by_rank": {
+        "P1": [
+          "O=S(=O)(O)O",
+          "O.O=S(=O)(O)O",
+          "Cl.ClCCl.c1ccncc1"
+        ],
+        "P2": [
+          "O=C(O)C(F)(F)F",
+          "O=S(=O)(O)O",
+          "O.O=S(=O)(O)O"
+        ],
+        "R5": [
+          "ClCCl",
+          "CCN(CC)CC.ClCCl",
+          "ClCCl.c1ccncc1"
+        ],
+        "P1′": [
+          "ClCCl",
+          "CCN(CC)CC.ClCCl",
+          "ClCCl.c1ccncc1"
+        ],
+        "P2′": [
+          "C1CCOC1",
+          "ClCCl",
+          "C1CCOC1.O"
+        ]
+      },
+      "top1": {
+        "P1": {
+          "components": [
+            "O=S(=O)(O)O"
+          ],
+          "temperature_C": 50.03749864697454
+        },
+        "P2": {
+          "components": [
+            "O=C(O)C(F)(F)F"
+          ],
+          "temperature_C": 42.01978565454482
+        },
+        "R5": {
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_C": 7.981666839122795
+        },
+        "P1′": {
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_C": 7.981666839122795
+        },
+        "P2′": {
+          "components": [
+            "C1CCOC1"
+          ],
+          "temperature_C": 7.0218362510204315
+        }
+      },
+      "repeat_same_ranked_components_and_temperature": true
+    },
+    "askcos_quarc": {
+      "comparisons": [
+        {
+          "unique_counts": [
+            2,
+            2
+          ],
+          "intersection_count": 1,
+          "union_count": 3,
+          "jaccard": 0.3333333333333333,
+          "identical_top1": true,
+          "matching_rank_count": 2
+        },
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 2,
+          "union_count": 4,
+          "jaccard": 0.5,
+          "identical_top1": true,
+          "matching_rank_count": 2
+        },
+        {
+          "unique_counts": [
+            2,
+            3
+          ],
+          "intersection_count": 0,
+          "union_count": 5,
+          "jaccard": 0.0,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        },
+        {
+          "unique_counts": [
+            2,
+            3
+          ],
+          "intersection_count": 0,
+          "union_count": 5,
+          "jaccard": 0.0,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        }
+      ],
+      "signatures_by_rank": {
+        "P1": [
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1.CCOC(C)=O.O.O=C(O)[O][Na]"
+        ],
+        "P2": [
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1"
+        ],
+        "R5": [
+          "ClCCl",
+          "ClCCl.c1ccncc1",
+          "CCN(CC)CC.ClCCl"
+        ],
+        "P1′": [
+          "ClCCl",
+          "ClCCl.c1ccncc1",
+          "CCN(CC)CC.ClCCl"
+        ],
+        "P2′": [
+          "ClCCl",
+          "c1ccncc1",
+          "CCN(CC)CC.ClCCl"
+        ]
+      },
+      "top1": {
+        "P1": {
+          "components": [
+            "O",
+            "C1CCOC1",
+            "CCOC(C)=O"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)"
+        },
+        "P2": {
+          "components": [
+            "O",
+            "C1CCOC1",
+            "CCOC(C)=O"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)"
+        },
+        "R5": {
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)"
+        },
+        "P1′": {
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)"
+        },
+        "P2′": {
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)"
+        }
+      },
+      "repeat_same_ranked_components_and_temperature": true
+    },
+    "parrot": {
+      "comparisons": [
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 0,
+          "union_count": 6,
+          "jaccard": 0.0,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        },
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 3,
+          "union_count": 3,
+          "jaccard": 1.0,
+          "identical_top1": true,
+          "matching_rank_count": 3
+        },
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 0,
+          "union_count": 6,
+          "jaccard": 0.0,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        },
+        {
+          "unique_counts": [
+            3,
+            3
+          ],
+          "intersection_count": 0,
+          "union_count": 6,
+          "jaccard": 0.0,
+          "identical_top1": false,
+          "matching_rank_count": 0
+        }
+      ],
+      "signatures_by_rank": {
+        "P1": [
+          "O",
+          "Cl.O",
+          "[Ni]"
+        ],
+        "P2": [
+          "ClCCl.[O]=[Mn]=[O]",
+          "O.O=O",
+          "O.O=S(=O)(O)O"
+        ],
+        "R5": [
+          "C1CCOC1",
+          "CO",
+          "ClCCl"
+        ],
+        "P1′": [
+          "C1CCOC1",
+          "CO",
+          "ClCCl"
+        ],
+        "P2′": [
+          "C1CCOC1",
+          "CO",
+          "ClCCl"
+        ]
+      },
+      "top1": {
+        "P1": {
+          "components": [
+            "O"
+          ]
+        },
+        "P2": {
+          "components": [
+            "O=[Mn]=O",
+            "ClCCl"
+          ]
+        },
+        "R5": {
+          "components": [
+            "C1CCOC1"
+          ]
+        },
+        "P1′": {
+          "components": [
+            "C1CCOC1"
+          ]
+        },
+        "P2′": {
+          "components": [
+            "C1CCOC1"
+          ]
+        }
+      },
+      "repeat_same_ranked_components_and_temperature": true
+    }
+  },
+  "definition": "Intersection/union of unique whole component sets in the first three ranks. Roles, temperature and scores excluded. Atom inventory excludes H.",
+  "input_sha256": {
+    "original/inputs.json": "f5acb291539f84352606c5b87cab6671b8d5068f1f10bfce9ae2c7915bf64f48",
+    "added/inputs.json": "9fc1e83bec500eda79f8b85f6546d0f605b2e1ec9bfaf92f80cb35e523573225",
+    "original/askcos.json": "ab36bc4e6623e703f662cfd553ceb5cc0cf156d5474cf1b21a13be3da684c3b8",
+    "added/askcos.json": "fbb7ac8ca76f14306c8eb7064e0e61220cbb33d3bfb48eb28a9d44eeb474427f",
+    "original/askcos_quarc.json": "c1d3883e0e297f123835b6e67b7dec6e1ae144466d462c4b819e22d42dfd5e5c",
+    "added/askcos_quarc.json": "bf31dc405ff59ce8d7be410e65c83e179993a9288b2bc126883e9c850b697889",
+    "original/parrot.json": "dfae278d8c9fac53ec21376bfb61e4018b199d4f7c18af97e004ab63066813aa",
+    "added/parrot.json": "0753ce6f8b80243aef66cec9cbf760301aa65f15915162862322846ce8b4a500"
+  }
+}

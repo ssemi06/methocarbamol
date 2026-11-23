@@ -70,8 +70,9 @@ def review(bundle,out):
             assets=obs.get("figure_keys",[])
         sections.append({"heading":obs["heading"], "paragraphs":obs["findings"], "figures":assets,
                          "tables":obs.get("tables",[])})
-    content = {"title":bundle["target"]["name"]+" 합성 예측 실행자료",
-               "lead":"Word 메모용 검토본 · 원본 출력에서 정리한 구조와 수치. 최종 보고서 작성은 별도 단계로 남아 있다.",
+    target = bundle["target"]
+    content = {"title":target.get("review_title", target["name"]+" 합성 예측 실행자료"),
+               "lead":"Word 메모용 검토본 · "+target.get("review_lead", "원본 출력에서 정리한 구조와 수치."),
                "sections":sections}
     return render(content,bundle,out,"실행자료 자동 조판","review")
 

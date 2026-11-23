@@ -18,6 +18,19 @@ def signature(candidate):
     return Chem.MolToSmiles(molecule)
 
 
+def overlap(first, second):
+    left, right = set(first), set(second)
+    shared, total = left & right, left | right
+    return {
+        "unique_counts": [len(left), len(right)],
+        "intersection_count": len(shared),
+        "union_count": len(total),
+        "jaccard": len(shared) / len(total) if total else None,
+        "identical_top1": bool(first and second and first[0] == second[0]),
+        "matching_rank_count": sum(x == y for x, y in zip(first, second)),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -48,18 +61,11 @@ def main():
             continue
         by_id = {r["id"]: r for r in data["results"]}
         ordered = [[signature(c) for c in by_id[r]["top3"][:3]] for r in args.pair]
-        left, right = map(set, ordered)
-        shared = left & right
         report["models"].append(
             {
                 "model": data["model"],
                 "signature_by_rank": dict(zip(args.pair, ordered)),
-                "unique_counts": [len(left), len(right)],
-                "intersection_count": len(shared),
-                "union_count": len(left | right),
-                "jaccard": len(shared) / len(left | right) if left | right else None,
-                "identical_top1": ordered[0][:1] == ordered[1][:1],
-                "matching_rank_count": sum(x == y for x, y in zip(*ordered)),
+                **overlap(*ordered),
             }
         )
     args.out.write_text(

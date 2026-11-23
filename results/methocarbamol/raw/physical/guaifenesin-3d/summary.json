@@ -1,0 +1,40 @@
+{
+  "program": "RDKit",
+  "version": "2025.09.6",
+  "smiles": "COc1ccccc1OC[C@H](O)CO",
+  "chiral_centers_1_based": [
+    [
+      11,
+      "R"
+    ]
+  ],
+  "embedding": "ETKDGv3",
+  "seed": 20261123,
+  "embedded": 80,
+  "converged": 80,
+  "retained": 23,
+  "energy_window_kcal_mol": 5.0,
+  "heavy_atom_RMSD_threshold_A": 0.35,
+  "force_field": "MMFF94s",
+  "oxygens_1_based": [
+    12,
+    14
+  ],
+  "probe_distance_A": 2.8,
+  "geometry": "Two rays on the open side of the C-O-H angle. The site score is the larger distance from a probe to the nearest other heavy nucleus (excluding O and its bonded C).",
+  "sites": {
+    "12": {
+      "min_A": 3.41373,
+      "median_A": 3.82494,
+      "max_A": 4.05618,
+      "larger_in_paired_conformers": 7
+    },
+    "14": {
+      "min_A": 3.62229,
+      "median_A": 4.96388,
+      "max_A": 4.997,
+      "larger_in_paired_conformers": 16
+    }
+  },
+  "paired_ties": 0
+}

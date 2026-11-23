@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from rdkit import Chem, rdBase
-from rdkit.Chem import AllChem, rdMolAlign
+from physical_conformers import low_energy_ensemble
 
 
 def draw_figure(mol, conf, rows, carbons, output):
@@ -85,38 +85,21 @@ def main():
     carbons = sorted(i for i in rings[0] if i != oxygen)
     heavy = list(range(mol.GetNumAtoms()))
     mol = Chem.AddHs(mol)
-    settings = AllChem.ETKDGv3()
-    settings.randomSeed = 20261123
-    settings.numThreads = 1
-    conformers = list(AllChem.EmbedMultipleConfs(mol, numConfs=80, params=settings))
-    optimized = AllChem.MMFFOptimizeMoleculeConfs(mol, numThreads=1, maxIters=1000, mmffVariant='MMFF94s')
-    candidates = sorted((energy, conf) for conf, (flag, energy) in zip(conformers, optimized) if flag == 0)
-    if not candidates:
-        raise RuntimeError('No converged MMFF94s conformers')
-    # Deduplicate by fitted heavy-atom RMSD, retaining the lower-energy member.
-    # GetAlignmentTransform computes a transform without changing the saved coordinates.
-    retained = []
-    for energy, conf in candidates:
-        if energy - candidates[0][0] > 5.0:
-            continue
-        rmsd = [rdMolAlign.GetAlignmentTransform(mol, mol, prbCid=conf, refCid=prev, atomMap=[(i, i) for i in heavy])[0]
-                for _, prev in retained]
-        if not rmsd or min(rmsd) >= 0.35:
-            retained.append((energy, conf))
+    retained, metadata = low_energy_ensemble(mol)
     args.output.mkdir(parents=True, exist_ok=True)
     rows = []
     with Chem.SDWriter(str(args.output / 'epoxide-conformers.sdf')) as writer:
         for rank, (energy, conf) in enumerate(retained, start=1):
             coords = mol.GetConformer(conf).GetPositions()
             mol.SetProp('_Name', f'Epoxide conformer {rank}')
-            mol.SetProp('MMFF94s_relative_kcal_mol', f'{energy - candidates[0][0]:.4f}')
+            mol.SetProp('MMFF94s_relative_kcal_mol', f'{energy - retained[0][0]:.4f}')
             for carbon in carbons:
                 axis = coords[carbon] - coords[oxygen]
                 probe = coords[carbon] + args.probe_distance * axis / np.linalg.norm(axis)
                 others = [i for i in heavy if i not in (carbon, oxygen)]
                 closest = min(others, key=lambda i: np.linalg.norm(coords[i] - probe))
                 separation = np.linalg.norm(coords[closest] - probe)
-                row = {'conformer': rank, 'relative_kcal_mol': round(energy - candidates[0][0], 6),
+                row = {'conformer': rank, 'relative_kcal_mol': round(energy - retained[0][0], 6),
                        'carbon': carbon + 1, 'leaving_oxygen': oxygen + 1, 'probe_distance_A': args.probe_distance,
                        'nearest_other_heavy_atom': closest + 1, 'nearest_element': mol.GetAtomWithIdx(closest).GetSymbol(),
                        'nearest_distance_A': round(float(separation), 4),
@@ -128,10 +111,8 @@ def main():
         csv_writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
         csv_writer.writeheader()
         csv_writer.writerows(rows)
-    summary = {'program': 'RDKit', 'version': rdBase.rdkitVersion, 'smiles': args.smiles, 'embedding': 'ETKDGv3',
-               'seed': settings.randomSeed, 'embedded': len(conformers), 'converged': len(candidates),
-               'retained': len(retained), 'energy_window_kcal_mol': 5.0, 'heavy_atom_RMSD_threshold_A': 0.35,
-               'force_field': 'MMFF94s', 'probe_distance_A': args.probe_distance, 'departing_O': oxygen + 1,
+    summary = {'program': 'RDKit', 'version': rdBase.rdkitVersion, 'smiles': args.smiles, **metadata,
+               'probe_distance_A': args.probe_distance, 'departing_O': oxygen + 1,
                'geometry': 'Probe opposite the epoxide ring oxygen along the O-C bond; nearest heavy-atom nucleus excluding C and ring O.',
                'distance_by_carbon': {}}
     for carbon in carbons:

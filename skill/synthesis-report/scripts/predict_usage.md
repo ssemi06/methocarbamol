@@ -28,3 +28,14 @@ Yield-BERT는 FullCV_01 훈련 행의 평균과 표준편차로 출력을 역변
 ```text
 python skill/synthesis-report/scripts/predict_compare.py --inputs <predictions/askcos.json> <predictions/parrot.json> --pair P1 P2 --out <predictions/probe_overlap.json>
 ```
+
+## 공급체 유무와 생성물 위치를 따로 바꾸는 시험
+
+예제의 기본 입력은 `raw/predictions/inputs.json`, 공급체 포함 입력은 `raw/predictions/donor/inputs.json`이다. 두 폴더의 입력을 각각 동일한 v2 FP·QUARC·Parrot 실행기에 넘기고 결과 폴더도 구분한다. QUARC를 새로 호출할 때는 `--reuse`를 생략한다. 다음 명령은 저장된 상위 세 조합을 비교한다. `--replay R5`는 같은 반응식의 기존 R5와 새 P1′의 순위·온도 재현도 대조한다.
+
+```powershell
+$p = "results/methocarbamol/raw/predictions"
+python -X utf8 skill/synthesis-report/scripts/predict_donor_compare.py --original $p --added "$p/donor" --old-ids P1 P2 --new-ids 'P1′' 'P2′' --replay R5 --out "$p/donor/comparison.json"
+```
+
+모델의 점수나 온도 구간과 별개로, 완전한 성분 조합을 RDKit로 정규화해 교집합과 합집합을 센다. 같은 조합이 여러 순위에 있어도 한 번만 센다. 공급체를 넣기 전후 두 생성물이 각각 그대로인지, 비교 쌍의 반응물이 같은지, 실제 추가된 반응물이 하나인지도 확인한다. 결과에는 반응 양변의 중원자 원소별 차이와 입력 파일 해시가 남는다.

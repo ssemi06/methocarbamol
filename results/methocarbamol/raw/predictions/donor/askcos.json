@@ -1,0 +1,214 @@
+{
+  "model": "askcos",
+  "inputs": [
+    {
+      "id": "P1′",
+      "kind": "structure_probe",
+      "source": "AiZynthFinder rank 5 final transformation, exact unmapped R5 reactants and target",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O"
+    },
+    {
+      "id": "P2′",
+      "kind": "structure_probe",
+      "source": "Same reactants as P1′, with the experimentally identified beta-regioisomer as the hypothetical product",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(OC(N)=O)CO"
+    }
+  ],
+  "python": "3.11.16",
+  "versions": {
+    "tensorflow": "2.15.1",
+    "rdkit": "2024.9.6",
+    "numpy": "1.26.4"
+  },
+  "settings": {
+    "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+    "configuration": "ASKCOS v2 FP 2048-bit, radius 3, native recommend(), empty supplied reagents; top 3",
+    "data_revision": "30c4bf7de1deb81b942dd06fc3ed12fbfb6f8dcc",
+    "reference_reaction": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+    "reference_control": [
+      {
+        "reagents_score": 0.012031757975626571,
+        "temperature": 290.5508165001869,
+        "reagents": {
+          "CN(C)C=O": 25.229337692260742,
+          "O": 64.13433074951172,
+          "[NaH]": 1.6269018650054932
+        },
+        "reactants": {
+          "ClCC1CO1": 2.101391315460205,
+          "Oc1cccc2ccccc12": 1.0
+        }
+      },
+      {
+        "reagents_score": 0.011616658662806168,
+        "temperature": 291.28740189671515,
+        "reagents": {
+          "CN(C)C=O": 27.67029571533203,
+          "[NaH]": 1.7493398189544678
+        },
+        "reactants": {
+          "ClCC1CO1": 2.3040428161621094,
+          "Oc1cccc2ccccc12": 1.0
+        }
+      },
+      {
+        "reagents_score": 0.009301135533533742,
+        "temperature": 312.06512753963466,
+        "reagents": {
+          "O": 20.591354370117188,
+          "O[Na]": 1.7861835956573486
+        },
+        "reactants": {
+          "ClCC1CO1": 3.229182481765747,
+          "Oc1cccc2ccccc12": 1.0
+        }
+      }
+    ],
+    "reference_max_error_K": 0.009573233127639469,
+    "reference_max_score_difference": 2.6396558570895845e-08
+  },
+  "results": [
+    {
+      "id": "P1′",
+      "raw": [
+        {
+          "reagents_score": 0.06041059790223802,
+          "temperature": 281.1316668391228,
+          "reagents": {
+            "ClCCl": 31.29241180419922
+          },
+          "reactants": {
+            "O=C=NC(=O)C(Cl)(Cl)Cl": 1.0795599222183228,
+            "COc1ccccc1OCC(O)CO": 1.0
+          }
+        },
+        {
+          "reagents_score": 0.029317553612627514,
+          "temperature": 273.4258654117584,
+          "reagents": {
+            "ClCCl": 34.76637649536133,
+            "CCN(CC)CC": 0.9695862531661987
+          },
+          "reactants": {
+            "O=C=NC(=O)C(Cl)(Cl)Cl": 1.0573327541351318,
+            "COc1ccccc1OCC(O)CO": 1.0
+          }
+        },
+        {
+          "reagents_score": 0.019966325898988488,
+          "temperature": 282.79529287219043,
+          "reagents": {
+            "ClCCl": 31.627477645874023,
+            "c1ccncc1": 3.198460340499878
+          },
+          "reactants": {
+            "O=C=NC(=O)C(Cl)(Cl)Cl": 1.0488920211791992,
+            "COc1ccccc1OCC(O)CO": 1.0
+          }
+        }
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_K": 281.1316668391228,
+          "temperature_C": 7.981666839122795,
+          "score": 0.06041059790223802
+        },
+        {
+          "rank": 2,
+          "components": [
+            "ClCCl",
+            "CCN(CC)CC"
+          ],
+          "temperature_K": 273.4258654117584,
+          "temperature_C": 0.2758654117584456,
+          "score": 0.029317553612627514
+        },
+        {
+          "rank": 3,
+          "components": [
+            "ClCCl",
+            "c1ccncc1"
+          ],
+          "temperature_K": 282.79529287219043,
+          "temperature_C": 9.645292872190453,
+          "score": 0.019966325898988488
+        }
+      ]
+    },
+    {
+      "id": "P2′",
+      "raw": [
+        {
+          "reagents_score": 0.03210952500174047,
+          "temperature": 280.1718362510204,
+          "reagents": {
+            "C1CCOC1": 42.92031478881836
+          },
+          "reactants": {
+            "O=C=NC(=O)C(Cl)(Cl)Cl": 1.3057125806808472,
+            "COc1ccccc1OCC(O)CO": 1.0
+          }
+        },
+        {
+          "reagents_score": 0.02675251524137412,
+          "temperature": 282.9768586814403,
+          "reagents": {
+            "ClCCl": 30.653968811035156
+          },
+          "reactants": {
+            "O=C=NC(=O)C(Cl)(Cl)Cl": 1.2460254430770874,
+            "COc1ccccc1OCC(O)CO": 1.0
+          }
+        },
+        {
+          "reagents_score": 0.011120546198512889,
+          "temperature": 270.86253455579276,
+          "reagents": {
+            "O": 74.8870849609375,
+            "C1CCOC1": 38.783329010009766
+          },
+          "reactants": {
+            "O=C=NC(=O)C(Cl)(Cl)Cl": 1.288255214691162,
+            "COc1ccccc1OCC(O)CO": 1.0
+          }
+        }
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "C1CCOC1"
+          ],
+          "temperature_K": 280.1718362510204,
+          "temperature_C": 7.0218362510204315,
+          "score": 0.03210952500174047
+        },
+        {
+          "rank": 2,
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_K": 282.9768586814403,
+          "temperature_C": 9.826858681440342,
+          "score": 0.02675251524137412
+        },
+        {
+          "rank": 3,
+          "components": [
+            "O",
+            "C1CCOC1"
+          ],
+          "temperature_K": 270.86253455579276,
+          "temperature_C": -2.287465444207214,
+          "score": 0.011120546198512889
+        }
+      ]
+    }
+  ],
+  "status": "completed"
+}

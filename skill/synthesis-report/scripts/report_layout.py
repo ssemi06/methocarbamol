@@ -4,6 +4,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -32,12 +33,17 @@ def render(content, bundle, out, author, stem):
     section.page_width, section.page_height = Cm(21), Cm(29.7)
     section.left_margin = section.right_margin = Cm(2)
     section.top_margin = section.bottom_margin = Cm(1.8)
-    definitions = {"body":(10,16,"263C45"),"title":(20,30,"153745"),
+    footer_line = section.footer.paragraphs[0]
+    footer_line.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    page_field = OxmlElement("w:fldSimple")
+    page_field.set(qn("w:instr"), "PAGE")
+    footer_line._p.append(page_field)
+    definitions = {"body":(10,16,"263C45"),"title":(19,28,"153745"),
                    "heading":(14,23,"12625F"),"caption":(9,14,"405A65")}
     pdf_styles = {}
     for key,(size,leading,color) in definitions.items():
         pdf_styles[key] = ParagraphStyle(key, fontName="BodyKR", fontSize=size, leading=leading,
-                                         textColor=colors.HexColor("#"+color), wordWrap="CJK",
+                                         textColor=colors.HexColor("#"+color), wordWrap="LTR" if key in ("title","caption") else "CJK",
                                          keepWithNext=key in ("heading","title"))
     for name,key in (("Normal","body"),("Title","title"),("Heading 1","heading"),("Caption","caption")):
         style = word.styles[name]

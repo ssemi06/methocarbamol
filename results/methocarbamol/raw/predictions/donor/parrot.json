@@ -1,0 +1,175 @@
+{
+  "model": "parrot",
+  "inputs": [
+    {
+      "id": "P1′",
+      "kind": "structure_probe",
+      "source": "AiZynthFinder rank 5 final transformation, exact unmapped R5 reactants and target",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O"
+    },
+    {
+      "id": "P2′",
+      "kind": "structure_probe",
+      "source": "Same reactants as P1′, with the experimentally identified beta-regioisomer as the hypothetical product",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(OC(N)=O)CO"
+    }
+  ],
+  "python": "3.14.6",
+  "versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "rdkit": "2026.3.6"
+  },
+  "settings": {
+    "repository": "https://github.com/wangxr0526/Parrot",
+    "revision": "0fb2325567e21011589641544e32427c8244e2a9",
+    "checkpoint": "Parrot_train_in_USPTO_Condition_enhance",
+    "weights_sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+    "config_sha256": "8c5bf2b88086ae435cfb6fe276eaf1802bdd46fe97da18310abcd85f94101091",
+    "use_temperature": false,
+    "inference": "Batch-one CPU port of USPTO inference, slotwise branching [2,3,1,3,1]",
+    "course_reference_check": {
+      "canonical_model_input": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "top3": [
+        {
+          "rank": 1,
+          "catalyst1": "",
+          "solvent1": "O",
+          "solvent2": "",
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": "",
+          "components": [
+            "O",
+            "[Na+].[OH-]"
+          ],
+          "score": -1.5777877282816917
+        },
+        {
+          "rank": 2,
+          "catalyst1": "",
+          "solvent1": "CC(C)=O",
+          "solvent2": "",
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": "",
+          "components": [
+            "CC(C)=O",
+            "O=C([O-])[O-].[K+].[K+]"
+          ],
+          "score": -2.1181051117455354
+        },
+        {
+          "rank": 3,
+          "catalyst1": "",
+          "solvent1": "CCC(C)=O",
+          "solvent2": "",
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": "",
+          "components": [
+            "CCC(C)=O",
+            "O=C([O-])[O-].[K+].[K+]"
+          ],
+          "score": -2.4582427724890294
+        }
+      ],
+      "reference_reaction": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "expected_top3_scores": [
+        -1.586,
+        -2.1142,
+        -2.4628
+      ],
+      "expected_solvents": [
+        "O",
+        "CC(C)=O",
+        "CCC(C)=O"
+      ],
+      "max_abs_score_difference": 0.008212271718308406
+    }
+  },
+  "results": [
+    {
+      "id": "P1′",
+      "canonical_model_input": "COc1ccccc1OCC(O)CO.O=C=NC(=O)C(Cl)(Cl)Cl>>COc1ccccc1OCC(O)COC(N)=O",
+      "top3": [
+        {
+          "rank": 1,
+          "catalyst1": "",
+          "solvent1": "C1CCOC1",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "C1CCOC1"
+          ],
+          "score": -0.9054504627893039
+        },
+        {
+          "rank": 2,
+          "catalyst1": "",
+          "solvent1": "CO",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "CO"
+          ],
+          "score": -2.3886789516436693
+        },
+        {
+          "rank": 3,
+          "catalyst1": "",
+          "solvent1": "ClCCl",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "ClCCl"
+          ],
+          "score": -2.996236509799928
+        }
+      ]
+    },
+    {
+      "id": "P2′",
+      "canonical_model_input": "COc1ccccc1OCC(O)CO.O=C=NC(=O)C(Cl)(Cl)Cl>>COc1ccccc1OCC(CO)OC(N)=O",
+      "top3": [
+        {
+          "rank": 1,
+          "catalyst1": "",
+          "solvent1": "C1CCOC1",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "C1CCOC1"
+          ],
+          "score": -0.8658581742129172
+        },
+        {
+          "rank": 2,
+          "catalyst1": "",
+          "solvent1": "CO",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "CO"
+          ],
+          "score": -2.5299482853988593
+        },
+        {
+          "rank": 3,
+          "catalyst1": "",
+          "solvent1": "ClCCl",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "ClCCl"
+          ],
+          "score": -3.455304740688007
+        }
+      ]
+    }
+  ],
+  "status": "completed"
+}

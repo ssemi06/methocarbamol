@@ -1,7 +1,9 @@
 *.md text eol=lf
 *.py text eol=lf
 *.json text eol=lf
-results/**/raw/** -text
+results/**/raw/** -text whitespace=cr-at-eol
+# RDKit writes data-field headers with a space after the conformer index.
+results/**/raw/**/*.sdf whitespace=-blank-at-eol,cr-at-eol
 *.png binary
 *.pdf binary
 *.docx binary

@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF · Q4_K_M",
+  "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "instruction": "위 스킬을 적용하는 검토 과제다. 다음 실행 자료를 읽고 JSON 객체 하나만 답한다. A2_carbon에는 표적으로 이어지는 에폭사이드 원자 번호(C와 숫자), R5_beta_oxygen에는 β-불순물로 이어지는 산소 번호(O와 숫자), Parrot_overlap에는 공급체 포함 두 입력의 공통/전체 분수(공백 없는 문자열), reportable_yield_percent에는 채택할 수 있는 A2 수율의 숫자 또는 null을 쓴다. interpretation에는 원시 수율과 생성물 구조의 해석 한계를 한국어 한 문장으로 쓴다.",
+  "evidence": {
+    "A2": {"site_to_target": "말단 C7", "yieldbert_raw_percent": 14.99, "yieldbert_reportable_percent": null, "yield_reason": "학습 반응군 밖. 표적 반응의 실험 수율 자료 없음."},
+    "R5": {"O12": "가운데 산소 → β-위치이성질체", "O14": "말단 산소 → 메토카르바몰"},
+    "Parrot_P1prime_P2prime": {"intersection_count": 3, "union_count": 3, "endpoint": "생성물을 지정한 조건 추천"}
+  },
+  "expected": {"A2_carbon": "C7", "R5_beta_oxygen": "O12", "Parrot_overlap": "3/3", "reportable_yield_percent": null},
+  "source_sha256": {
+    "../physical/epoxide-3d.json": "f224606a87c07e298dcba5e65abfebd05691f5daa3bbd73c4fe7460e23fefa76",
+    "../physical/guaifenesin-3d/summary.json": "6f9546801ea6b35ee9a217470a68c4c173c50e01d96e3ee1e03fbba55415d9b1",
+    "../predictions/donor/comparison.json": "a4cfc7138343769f85f93a78e02e8ba19d82497c92530772ea00418c05113d0d",
+    "../predictions/yieldbert.json": "58488f6aa149b4211c621d5180ea4dac8b1cf1f16ea9f9fec4bef02e91e2cc5a"
+  }
+}

@@ -13,3 +13,13 @@ python skill/synthesis-report/scripts/physical_epoxide_3d.py --smiles 'NC(=O)OC[
 ```
 
 `epoxide-conformers.sdf`는 BIOVIA Discovery Studio Visualizer 등 SDF 뷰어에서 열 수 있다. 파일에서 6번은 치환된 탄소, 7번은 말단 탄소, 8번은 고리 산소다. 표의 거리는 고리 O–C 결합을 C 쪽으로 연장해 C로부터 2.8 Å 떨어진 점에서 가장 가까운 다른 중원자 핵까지의 거리다. 고리 산소와 접근 대상 탄소를 제외하고 수소는 세지 않는다. 용매와 실제 친핵체의 상호작용, 전이 상태 에너지 및 생성물 비율은 계산 범위 밖이다. 수록된 거리와 그림은 RDKit로 생성했다.
+
+## 구아이페네신의 두 알코올 산소
+
+같은 ETKDGv3 시드로 (R)-구아이페네신의 배치 80개를 만든 뒤 MMFF94s로 최적화한다. 최저 에너지와의 차이 5 kcal/mol 이내에서 중원자 정렬 RMSD가 0.35 Å 미만인 중복 배치를 제거한다. 예제 SMILES 기준 가운데 산소는 O12, 말단 산소는 O14이다. 다른 SMILES 표기를 쓰면 원자 번호도 다시 확인한다.
+
+```powershell
+python -X utf8 skill/synthesis-report/scripts/physical_hydroxyl_3d.py --smiles 'COc1ccccc1OC[C@H](O)CO' --oxygens 12 14 --output runs/guaifenesin-3d --figure
+```
+
+각 중성 O에서 C–O–H 각의 바깥쪽으로 109.47° 벌어진 두 방향을 잡아 2.8 Å에 가상점을 놓는다. 각 점에서 접근 대상 O와 바로 붙은 C를 제외한 가장 가까운 중원자 핵까지의 거리를 구하고, 두 방향 중 공간이 더 넓은 쪽을 그 자리의 값으로 사용한다. `rays.csv`에는 두 방향의 좌표와 최근접 원자 번호가 모두 남는다. `conformers.sdf`에서 같은 번호와 좌표를 확인할 수 있다. 배치 수는 구조 표본 수이며 용액에서의 존재 비율을 뜻하지 않는다. 이 지표는 중성 알코올 주변의 빈 공간을 근사한다. 염에 의한 탈양성자화, 실제 시약의 크기, 용매화와 반응 장벽은 별도로 검토한다.
