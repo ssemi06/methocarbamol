@@ -1,0 +1,97 @@
+{
+  "model": "drfp",
+  "inputs": [
+    {
+      "id": "S1",
+      "kind": "synthex_route",
+      "source": "../synthex/routes.tree.json, first proposed tree, root reaction_smiles",
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "mapped_reaction_smiles": "[CH2:10]1[CH:11]([CH2:13][O:14][C:15]([NH2:16])=[O:17])[O:12]1.[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[OH:9]>>[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[O:9][CH2:10][CH:11]([OH:12])[CH2:13][O:14][C:15]([NH2:16])=[O:17]"
+    },
+    {
+      "id": "A1",
+      "kind": "aizynth_route",
+      "source": "../aizynth/baseline.json, top ranked solved tree, forward_steps[0]",
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    },
+    {
+      "id": "A2",
+      "kind": "aizynth_route",
+      "source": "../aizynth/baseline.json, top ranked solved tree, forward_steps[1]",
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "mapped_reaction_smiles": "[CH2:10]1[CH:11]([CH2:13][O:14][C:15]([NH2:16])=[O:17])[O:12]1.[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[OH:9]>>[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[O:9][CH2:10][CH:11]([OH:12])[CH2:13][O:14][C:15]([NH2:16])=[O:17]"
+    },
+    {
+      "id": "R5",
+      "kind": "aizynth_comparator",
+      "source": "../aizynth/baseline.json, solved rank 5, final forward step",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    }
+  ],
+  "python": "3.14.6",
+  "versions": {
+    "drfp": "0.3.7",
+    "scikit-learn": "1.9.0",
+    "rdkit": "2025.9.6",
+    "numpy": "2.4.6"
+  },
+  "settings": {
+    "repository": "https://github.com/reymond-group/drfp",
+    "revision": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+    "data_sha256": "885a4b9e880ca5f88880d2ba43d4b81d468af8040ff2f20136dbc4539414b551",
+    "split_sha256": "0252f5d8abc1eeceb86293bcc790ee4592eca5491c3c1977be51b72244196319",
+    "training": "AstraZeneca ELN C–N coupling",
+    "training_input": "reactants, solvent, base >> product",
+    "split": 1,
+    "training_rows": 525,
+    "test_rows": 225,
+    "test_mae_percentage_points": 20.671932844797556,
+    "test_r2": 0.2409560738859805,
+    "constant_mean_baseline_mae": 26.28126095238095,
+    "regressor": "RandomForestRegressor(n_estimators=1000,random_state=42), unique train indices",
+    "encoder": "DRFP, 2048 bits, radius 3, rings and explicit hydrogens enabled"
+  },
+  "results": [
+    {
+      "id": "S1",
+      "raw_output_percent": 40.55243358730151,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.59183770182663
+    },
+    {
+      "id": "A1",
+      "raw_output_percent": 25.730288940476168,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 29.945296353240863
+    },
+    {
+      "id": "A2",
+      "raw_output_percent": 40.55243358730151,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.59183770182663
+    },
+    {
+      "id": "R5",
+      "raw_output_percent": 52.144125464507546,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 31.901482887956657
+    }
+  ],
+  "status": "completed"
+}

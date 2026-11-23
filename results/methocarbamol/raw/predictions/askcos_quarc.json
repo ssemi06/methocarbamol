@@ -1,0 +1,869 @@
+{
+  "model": "ASKCOS hosted QUARC",
+  "endpoint": "https://askcos.mit.edu/api/context/quarc/call-sync",
+  "openapi": "https://askcos.mit.edu/openapi.json",
+  "timestamp_utc": "2026-11-23T09:52:07.327536+00:00",
+  "parameters": {
+    "top_k": 3
+  },
+  "interpretation": "Hosted version, distinct from the local FP checkpoint. Temperature bins are in °C; agent roles unspecified.",
+  "inputs": [
+    {
+      "id": "S1",
+      "kind": "synthex_route",
+      "source": "../synthex/routes.tree.json, first proposed tree, root reaction_smiles",
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "mapped_reaction_smiles": "[CH2:10]1[CH:11]([CH2:13][O:14][C:15]([NH2:16])=[O:17])[O:12]1.[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[OH:9]>>[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[O:9][CH2:10][CH:11]([OH:12])[CH2:13][O:14][C:15]([NH2:16])=[O:17]"
+    },
+    {
+      "id": "A1",
+      "kind": "aizynth_route",
+      "source": "../aizynth/baseline.json, top ranked solved tree, forward_steps[0]",
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    },
+    {
+      "id": "A2",
+      "kind": "aizynth_route",
+      "source": "../aizynth/baseline.json, top ranked solved tree, forward_steps[1]",
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "mapped_reaction_smiles": "[CH2:10]1[CH:11]([CH2:13][O:14][C:15]([NH2:16])=[O:17])[O:12]1.[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[OH:9]>>[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[O:9][CH2:10][CH:11]([OH:12])[CH2:13][O:14][C:15]([NH2:16])=[O:17]"
+    },
+    {
+      "id": "R5",
+      "kind": "aizynth_comparator",
+      "source": "../aizynth/baseline.json, solved rank 5, final forward step",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    },
+    {
+      "id": "P1",
+      "kind": "structure_probe",
+      "source": "README, terminal OH probe; carbamoyl donor unspecified",
+      "reaction_smiles": "COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O"
+    },
+    {
+      "id": "P2",
+      "kind": "structure_probe",
+      "source": "README, secondary OH probe; carbamoyl donor unspecified",
+      "reaction_smiles": "COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(OC(N)=O)CO"
+    }
+  ],
+  "results": [
+    {
+      "id": "S1",
+      "request": {
+        "smiles": [
+          "[CH2:10]1[CH:11]([CH2:13][O:14][C:15]([NH2:16])=[O:17])[O:12]1.[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[OH:9]>>[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[O:9][CH2:10][CH:11]([OH:12])[CH2:13][O:14][C:15]([NH2:16])=[O:17]"
+        ],
+        "top_k": 3
+      },
+      "http_status": 200,
+      "raw": {
+        "status_code": 200,
+        "message": "",
+        "result": [
+          {
+            "predictions": [
+              {
+                "rank": 1,
+                "agents": [
+                  "CCN(CC)CC",
+                  "CCO"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "NC(=O)OCC1CO1",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1O",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCN(CC)CC",
+                    "amount_range": "[0.00, 0.07)"
+                  },
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[55.50, 65.50)"
+                  }
+                ],
+                "score": 0.5327359609914679
+              },
+              {
+                "rank": 2,
+                "agents": [
+                  "CCO",
+                  "O=C(O[K])O[K]"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "NC(=O)OCC1CO1",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1O",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[55.50, 65.50)"
+                  },
+                  {
+                    "agent": "O=C(O[K])O[K]",
+                    "amount_range": "[0.95, 1.25)"
+                  }
+                ],
+                "score": 0.5255447956654585
+              },
+              {
+                "rank": 3,
+                "agents": [
+                  "CCO"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "NC(=O)OCC1CO1",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1O",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[55.50, 65.50)"
+                  }
+                ],
+                "score": 0.5235055016644523
+              }
+            ]
+          }
+        ]
+      },
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "CCN(CC)CC",
+            "CCO"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5327359609914679
+        },
+        {
+          "rank": 2,
+          "components": [
+            "CCO",
+            "O=C(O[K])O[K]"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5255447956654585
+        },
+        {
+          "rank": 3,
+          "components": [
+            "CCO"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5235055016644523
+        }
+      ],
+      "status": "completed",
+      "request_time_utc": "2026-11-23T09:34:41.630462+00:00"
+    },
+    {
+      "id": "A1",
+      "request": {
+        "smiles": [
+          "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1"
+        ],
+        "top_k": 3
+      },
+      "request_time_utc": "2026-11-23T09:52:07.329548+00:00",
+      "http_status": 200,
+      "raw": {
+        "status_code": 200,
+        "message": "",
+        "result": [
+          {
+            "predictions": [
+              {
+                "rank": 1,
+                "agents": [
+                  "CCO"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "C=CCOC(N)=O",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "O=C(OO)c1cccc(Cl)c1",
+                    "amount_range": "[1.75, 2.25)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[15.50, 25.50)"
+                  }
+                ],
+                "score": 0.4790948595753499
+              },
+              {
+                "rank": 2,
+                "agents": [
+                  "ClCCl",
+                  "CCN(CC)CC"
+                ],
+                "temperature": "[0.00, 10.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "C=CCOC(N)=O",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "O=C(OO)c1cccc(Cl)c1",
+                    "amount_range": "[1.75, 2.25)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "ClCCl",
+                    "amount_range": "[65.50, 75.50)"
+                  },
+                  {
+                    "agent": "CCN(CC)CC",
+                    "amount_range": "[0.95, 1.25)"
+                  }
+                ],
+                "score": 0.46854450326145136
+              },
+              {
+                "rank": 3,
+                "agents": [
+                  "CCO"
+                ],
+                "temperature": "[0.00, 10.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "C=CCOC(N)=O",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "O=C(OO)c1cccc(Cl)c1",
+                    "amount_range": "[1.75, 2.25)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[15.50, 25.50)"
+                  }
+                ],
+                "score": 0.468368978863124
+              }
+            ]
+          }
+        ]
+      },
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "CCO"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.4790948595753499
+        },
+        {
+          "rank": 2,
+          "components": [
+            "ClCCl",
+            "CCN(CC)CC"
+          ],
+          "temperature_bin_C": "[0.00, 10.00)",
+          "score": 0.46854450326145136
+        },
+        {
+          "rank": 3,
+          "components": [
+            "CCO"
+          ],
+          "temperature_bin_C": "[0.00, 10.00)",
+          "score": 0.468368978863124
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "A2",
+      "request": {
+        "smiles": [
+          "[CH2:10]1[CH:11]([CH2:13][O:14][C:15]([NH2:16])=[O:17])[O:12]1.[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[OH:9]>>[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[O:9][CH2:10][CH:11]([OH:12])[CH2:13][O:14][C:15]([NH2:16])=[O:17]"
+        ],
+        "top_k": 3
+      },
+      "http_status": 200,
+      "raw": {
+        "status_code": 200,
+        "message": "",
+        "result": [
+          {
+            "predictions": [
+              {
+                "rank": 1,
+                "agents": [
+                  "CCN(CC)CC",
+                  "CCO"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "NC(=O)OCC1CO1",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1O",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCN(CC)CC",
+                    "amount_range": "[0.00, 0.07)"
+                  },
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[55.50, 65.50)"
+                  }
+                ],
+                "score": 0.5327359609914679
+              },
+              {
+                "rank": 2,
+                "agents": [
+                  "CCO",
+                  "O=C(O[K])O[K]"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "NC(=O)OCC1CO1",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1O",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[55.50, 65.50)"
+                  },
+                  {
+                    "agent": "O=C(O[K])O[K]",
+                    "amount_range": "[0.95, 1.25)"
+                  }
+                ],
+                "score": 0.5255447956654585
+              },
+              {
+                "rank": 3,
+                "agents": [
+                  "CCO"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "NC(=O)OCC1CO1",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1O",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "CCO",
+                    "amount_range": "[55.50, 65.50)"
+                  }
+                ],
+                "score": 0.5235055016644523
+              }
+            ]
+          }
+        ]
+      },
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "CCN(CC)CC",
+            "CCO"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5327359609914679
+        },
+        {
+          "rank": 2,
+          "components": [
+            "CCO",
+            "O=C(O[K])O[K]"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5255447956654585
+        },
+        {
+          "rank": 3,
+          "components": [
+            "CCO"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5235055016644523
+        }
+      ],
+      "status": "completed",
+      "request_time_utc": "2026-11-23T09:34:41.630462+00:00"
+    },
+    {
+      "id": "R5",
+      "request": {
+        "smiles": [
+          "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O"
+        ],
+        "top_k": 3
+      },
+      "request_time_utc": "2026-11-23T09:52:09.257800+00:00",
+      "http_status": 200,
+      "raw": {
+        "status_code": 200,
+        "message": "",
+        "result": [
+          {
+            "predictions": [
+              {
+                "rank": 1,
+                "agents": [
+                  "ClCCl"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "O=C=NC(=O)C(Cl)(Cl)Cl",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "ClCCl",
+                    "amount_range": "[15.50, 25.50)"
+                  }
+                ],
+                "score": 0.7220510589774815
+              },
+              {
+                "rank": 2,
+                "agents": [
+                  "ClCCl",
+                  "c1ccncc1"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "O=C=NC(=O)C(Cl)(Cl)Cl",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "ClCCl",
+                    "amount_range": "[15.50, 25.50)"
+                  },
+                  {
+                    "agent": "c1ccncc1",
+                    "amount_range": "[0.95, 1.25)"
+                  }
+                ],
+                "score": 0.6440147311187838
+              },
+              {
+                "rank": 3,
+                "agents": [
+                  "ClCCl",
+                  "CCN(CC)CC"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "O=C=NC(=O)C(Cl)(Cl)Cl",
+                    "amount_range": "[0.95, 1.05)"
+                  },
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "ClCCl",
+                    "amount_range": "[15.50, 25.50)"
+                  },
+                  {
+                    "agent": "CCN(CC)CC",
+                    "amount_range": "[0.95, 1.25)"
+                  }
+                ],
+                "score": 0.6326501410456496
+              }
+            ]
+          }
+        ]
+      },
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "ClCCl"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.7220510589774815
+        },
+        {
+          "rank": 2,
+          "components": [
+            "ClCCl",
+            "c1ccncc1"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.6440147311187838
+        },
+        {
+          "rank": 3,
+          "components": [
+            "ClCCl",
+            "CCN(CC)CC"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.6326501410456496
+        }
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "P1",
+      "request": {
+        "smiles": [
+          "COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O"
+        ],
+        "top_k": 3
+      },
+      "http_status": 200,
+      "raw": {
+        "status_code": 200,
+        "message": "",
+        "result": [
+          {
+            "predictions": [
+              {
+                "rank": 1,
+                "agents": [
+                  "O",
+                  "C1CCOC1",
+                  "CCOC(C)=O"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "O",
+                    "amount_range": "[55.50, 65.50)"
+                  },
+                  {
+                    "agent": "C1CCOC1",
+                    "amount_range": "[9.50, 15.50)"
+                  },
+                  {
+                    "agent": "CCOC(C)=O",
+                    "amount_range": "[25.50, 35.50)"
+                  }
+                ],
+                "score": 0.5750948851861328
+              },
+              {
+                "rank": 2,
+                "agents": [
+                  "O",
+                  "C1CCOC1",
+                  "CCOC(C)=O"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "O",
+                    "amount_range": "[55.50, 65.50)"
+                  },
+                  {
+                    "agent": "C1CCOC1",
+                    "amount_range": "[9.50, 15.50)"
+                  },
+                  {
+                    "agent": "CCOC(C)=O",
+                    "amount_range": "[35.50, 45.50)"
+                  }
+                ],
+                "score": 0.5258822125350782
+              },
+              {
+                "rank": 3,
+                "agents": [
+                  "O",
+                  "C1CCOC1",
+                  "CCOC(C)=O",
+                  "O=C(O)O[Na]"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "O",
+                    "amount_range": "[55.50, 65.50)"
+                  },
+                  {
+                    "agent": "C1CCOC1",
+                    "amount_range": "[9.50, 15.50)"
+                  },
+                  {
+                    "agent": "CCOC(C)=O",
+                    "amount_range": "[35.50, 45.50)"
+                  },
+                  {
+                    "agent": "O=C(O)O[Na]",
+                    "amount_range": "[1.25, 1.75)"
+                  }
+                ],
+                "score": 0.43550763096678613
+              }
+            ]
+          }
+        ]
+      },
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "O",
+            "C1CCOC1",
+            "CCOC(C)=O"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5750948851861328
+        },
+        {
+          "rank": 2,
+          "components": [
+            "O",
+            "C1CCOC1",
+            "CCOC(C)=O"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5258822125350782
+        },
+        {
+          "rank": 3,
+          "components": [
+            "O",
+            "C1CCOC1",
+            "CCOC(C)=O",
+            "O=C(O)O[Na]"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.43550763096678613
+        }
+      ],
+      "status": "completed",
+      "request_time_utc": "2026-11-23T09:34:41.630462+00:00"
+    },
+    {
+      "id": "P2",
+      "request": {
+        "smiles": [
+          "COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(OC(N)=O)CO"
+        ],
+        "top_k": 3
+      },
+      "http_status": 200,
+      "raw": {
+        "status_code": 200,
+        "message": "",
+        "result": [
+          {
+            "predictions": [
+              {
+                "rank": 1,
+                "agents": [
+                  "O",
+                  "C1CCOC1",
+                  "CCOC(C)=O"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "O",
+                    "amount_range": "[45.50, 55.50)"
+                  },
+                  {
+                    "agent": "C1CCOC1",
+                    "amount_range": "[25.50, 35.50)"
+                  },
+                  {
+                    "agent": "CCOC(C)=O",
+                    "amount_range": "[25.50, 35.50)"
+                  }
+                ],
+                "score": 0.5604613785908139
+              },
+              {
+                "rank": 2,
+                "agents": [
+                  "O",
+                  "C1CCOC1",
+                  "CCOC(C)=O"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "O",
+                    "amount_range": "[45.50, 55.50)"
+                  },
+                  {
+                    "agent": "C1CCOC1",
+                    "amount_range": "[25.50, 35.50)"
+                  },
+                  {
+                    "agent": "CCOC(C)=O",
+                    "amount_range": "[35.50, 45.50)"
+                  }
+                ],
+                "score": 0.49848693056495025
+              },
+              {
+                "rank": 3,
+                "agents": [
+                  "C1CCOC1"
+                ],
+                "temperature": "[20.00, 30.00)",
+                "reactant_amounts": [
+                  {
+                    "reactant": "COc1ccccc1OCC(O)CO",
+                    "amount_range": "[0.95, 1.05)"
+                  }
+                ],
+                "agent_amounts": [
+                  {
+                    "agent": "C1CCOC1",
+                    "amount_range": "[25.50, 35.50)"
+                  }
+                ],
+                "score": 0.4622271573246925
+              }
+            ]
+          }
+        ]
+      },
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "O",
+            "C1CCOC1",
+            "CCOC(C)=O"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.5604613785908139
+        },
+        {
+          "rank": 2,
+          "components": [
+            "O",
+            "C1CCOC1",
+            "CCOC(C)=O"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.49848693056495025
+        },
+        {
+          "rank": 3,
+          "components": [
+            "C1CCOC1"
+          ],
+          "temperature_bin_C": "[20.00, 30.00)",
+          "score": 0.4622271573246925
+        }
+      ],
+      "status": "completed",
+      "request_time_utc": "2026-11-23T09:34:41.630462+00:00"
+    }
+  ],
+  "status": "completed"
+}

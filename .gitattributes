@@ -1,0 +1,7 @@
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+results/**/raw/** -text
+*.png binary
+*.pdf binary
+*.docx binary

@@ -1,0 +1,81 @@
+{
+  "pair": [
+    "P1",
+    "P2"
+  ],
+  "comparison": "Exact normalized component sets; temperature, role and scores excluded; unique candidates in top three.",
+  "models": [
+    {
+      "model": "askcos",
+      "signature_by_rank": {
+        "P1": [
+          "O=S(=O)(O)O",
+          "O.O=S(=O)(O)O",
+          "Cl.ClCCl.c1ccncc1"
+        ],
+        "P2": [
+          "O=C(O)C(F)(F)F",
+          "O=S(=O)(O)O",
+          "O.O=S(=O)(O)O"
+        ]
+      },
+      "unique_counts": [
+        3,
+        3
+      ],
+      "intersection_count": 2,
+      "union_count": 4,
+      "jaccard": 0.5,
+      "identical_top1": false,
+      "matching_rank_count": 0
+    },
+    {
+      "model": "parrot",
+      "signature_by_rank": {
+        "P1": [
+          "O",
+          "Cl.O",
+          "[Ni]"
+        ],
+        "P2": [
+          "ClCCl.[O]=[Mn]=[O]",
+          "O.O=O",
+          "O.O=S(=O)(O)O"
+        ]
+      },
+      "unique_counts": [
+        3,
+        3
+      ],
+      "intersection_count": 0,
+      "union_count": 6,
+      "jaccard": 0.0,
+      "identical_top1": false,
+      "matching_rank_count": 0
+    },
+    {
+      "model": "ASKCOS hosted QUARC",
+      "signature_by_rank": {
+        "P1": [
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1.CCOC(C)=O.O.O=C(O)[O][Na]"
+        ],
+        "P2": [
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1.CCOC(C)=O.O",
+          "C1CCOC1"
+        ]
+      },
+      "unique_counts": [
+        2,
+        2
+      ],
+      "intersection_count": 1,
+      "union_count": 3,
+      "jaccard": 0.3333333333333333,
+      "identical_top1": true,
+      "matching_rank_count": 2
+    }
+  ]
+}

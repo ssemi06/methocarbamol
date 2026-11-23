@@ -1,0 +1,28 @@
+{
+  "program": "RDKit",
+  "version": "2025.09.6",
+  "smiles": "NC(=O)OC[C@H]1CO1",
+  "embedding": "ETKDGv3",
+  "seed": 20261123,
+  "embedded": 80,
+  "converged": 80,
+  "retained": 6,
+  "energy_window_kcal_mol": 5.0,
+  "heavy_atom_RMSD_threshold_A": 0.35,
+  "force_field": "MMFF94s",
+  "probe_distance_A": 2.8,
+  "departing_O": 8,
+  "geometry": "Probe opposite the epoxide ring oxygen along the O-C bond; nearest heavy-atom nucleus excluding C and ring O.",
+  "distance_by_carbon": {
+    "6": {
+      "min_A": 0.9562,
+      "median_A": 1.7389000000000001,
+      "max_A": 2.552
+    },
+    "7": {
+      "min_A": 3.1981,
+      "median_A": 3.8135000000000003,
+      "max_A": 3.8147
+    }
+  }
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [
+        {
+          "conditions": "Mildly basic conditions in an aprotic solvent at ambient temperature.",
+          "description": "Regioselective opening of racemic glycidyl carbamate by guaiacol-derived phenoxide at the less substituted epoxide carbon affords racemic methocarbamol.",
+          "id": "S1",
+          "kind": "key",
+          "metadata": {},
+          "operations": [
+            {
+              "map_a": 9,
+              "map_b": 10,
+              "op": "break_bond"
+            },
+            {
+              "map_idx": 12,
+              "n": 0,
+              "op": "set_explicit_h"
+            },
+            {
+              "map_a": 10,
+              "map_b": 12,
+              "op": "add_bond",
+              "order": 1
+            },
+            {
+              "map_idx": 9,
+              "n": 1,
+              "op": "set_explicit_h"
+            }
+          ],
+          "rationale": "Disconnects the aryl ether into guaiacol and racemic glycidyl carbamate, enabling direct scaffold construction without protecting groups while preserving the carbamate."
+        }
+      ],
+      "target": "[CH3:1][O:2][c:3]1[cH:4][cH:5][cH:6][cH:7][c:8]1[O:9][CH2:10][CH:11]([OH:12])[CH2:13][O:14][C:15]([NH2:16])=[O:17]"
+    },
+    "status": "ok",
+    "strategy": "Construct the aryloxy-β-hydroxypropyl carbamate scaffold by regioselective opening of racemic glycidyl carbamate with guaiacol-derived phenoxide at the less substituted epoxide carbon under mild conditions that preserve the carbamate, affording racemic methocarbamol in one step without protecting groups.",
+    "termination": "model_finished"
+  }
+]

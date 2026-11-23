@@ -1,0 +1,773 @@
+{
+  "documentation": "https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface",
+  "api_contract": "https://episuite.dev/api",
+  "summary_created_utc": "2026-11-23T09:56:58.922626+00:00",
+  "compounds": [
+    {
+      "id": "guaiacol",
+      "request_url": "https://episuite.dev/api/submit?cas=90-05-1&modules=physicalProperties",
+      "smiles": "COC1=C(C=CC=C1)O",
+      "raw_file": "guaiacol.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": 25.148101806640625,
+        "selected_value": {
+          "value": 32.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Phenols slope analogy:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 32.0,
+            "units": "celsius",
+            "author": "Phenols slope analogy",
+            "source": "experimental:EpiUnified:MeltingPoints:Phenols slope analogy:",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 211.43011474609375,
+        "selected_value": {
+          "value": 205.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 205.0,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "glycidyl-carbamate",
+      "request_url": "https://episuite.dev/api/submit?smiles=NC%28%3DO%29OCC1CO1&modules=physicalProperties",
+      "smiles": "NC(=O)OCC1CO1",
+      "raw_file": "glycidyl-carbamate.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": 9.273345947265625,
+        "selected_value": {
+          "value": 9.273345947265625,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      },
+      "boiling": {
+        "estimate_C": 171.99618530273438,
+        "selected_value": {
+          "value": 171.99618530273438,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      }
+    },
+    {
+      "id": "guaifenesin",
+      "request_url": "https://episuite.dev/api/submit?cas=93-14-1&modules=physicalProperties",
+      "smiles": "COC1=C(C=CC=C1)OCC(CO)O",
+      "raw_file": "guaifenesin.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": 99.95687866210938,
+        "selected_value": {
+          "value": 78.5,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 78.5,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:MeltingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 332.6522521972656,
+        "selected_value": {
+          "value": 332.6522521972656,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      }
+    },
+    {
+      "id": "methocarbamol",
+      "request_url": "https://episuite.dev/api/submit?cas=532-03-6&modules=physicalProperties",
+      "smiles": "COC1=C(C=CC=C1)OCC(COC(=O)N)O",
+      "raw_file": "methocarbamol.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": 120.4927978515625,
+        "selected_value": {
+          "value": 92.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 92.0,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:MeltingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 358.2673034667969,
+        "selected_value": {
+          "value": 358.2673034667969,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      }
+    },
+    {
+      "id": "ethanol",
+      "request_url": "https://episuite.dev/api/submit?cas=64-17-5&modules=physicalProperties",
+      "smiles": "CCO",
+      "raw_file": "ethanol.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -87.84295654296875,
+        "selected_value": {
+          "value": -114.1,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -114.1,
+            "units": "celsius",
+            "author": "Physprop calculated - based upon VP / Water Sol data",
+            "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 65.10699462890625,
+        "selected_value": {
+          "value": 78.2,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 78.2,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "water",
+      "request_url": "https://episuite.dev/api/submit?cas=7732-18-5&modules=physicalProperties",
+      "smiles": "O([H])[H]",
+      "raw_file": "water.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": 146.255615234375,
+        "selected_value": {
+          "value": 0.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Default General slope analogy:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 0.0,
+            "units": "celsius",
+            "author": "Default General slope analogy",
+            "source": "experimental:EpiUnified:MeltingPoints:Default General slope analogy:",
+            "method": null,
+            "pressureMmHg": null
+          },
+          {
+            "value": 3.81,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:MeltingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 439.8580627441406,
+        "selected_value": {
+          "value": 100.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 100.0,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          },
+          {
+            "value": 101.42,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "triethylamine",
+      "request_url": "https://episuite.dev/api/submit?cas=121-44-8&modules=physicalProperties",
+      "smiles": "CCN(CC)CC",
+      "raw_file": "triethylamine.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -70.61123657226562,
+        "selected_value": {
+          "value": -114.7,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Amine slope analogy:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -114.7,
+            "units": "celsius",
+            "author": "Amine slope analogy",
+            "source": "experimental:EpiUnified:MeltingPoints:Amine slope analogy:",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 95.4776611328125,
+        "selected_value": {
+          "value": 89.3,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 89.3,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "pyridine",
+      "request_url": "https://episuite.dev/api/submit?cas=110-86-1&modules=physicalProperties",
+      "smiles": "C1=CC=NC=C1",
+      "raw_file": "pyridine.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -44.54176330566406,
+        "selected_value": {
+          "value": -41.6,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -41.6,
+            "units": "celsius",
+            "author": "Physprop calculated - based upon VP / Water Sol data",
+            "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 113.35565185546875,
+        "selected_value": {
+          "value": 115.2,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 115.2,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "allyl-carbamate",
+      "request_url": "https://episuite.dev/api/submit?cas=2114-11-6&modules=physicalProperties",
+      "smiles": "C=CCOC(=O)N",
+      "raw_file": "allyl-carbamate.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -23.51593017578125,
+        "selected_value": {
+          "value": -23.51593017578125,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      },
+      "boiling": {
+        "estimate_C": 138.927978515625,
+        "selected_value": {
+          "value": 138.927978515625,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      }
+    },
+    {
+      "id": "mcpba",
+      "request_url": "https://episuite.dev/api/submit?cas=937-14-4&modules=physicalProperties",
+      "smiles": "C1=CC(=CC(=C1)C(=O)OO)Cl",
+      "raw_file": "mcpba.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": 64.67568969726562,
+        "selected_value": {
+          "value": 93.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 93.0,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:MeltingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 281.1275939941406,
+        "selected_value": {
+          "value": 281.1275939941406,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      }
+    },
+    {
+      "id": "dichloromethane",
+      "request_url": "https://episuite.dev/api/submit?cas=75-09-2&modules=physicalProperties",
+      "smiles": "C(Cl)Cl",
+      "raw_file": "dichloromethane.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -82.178466796875,
+        "selected_value": {
+          "value": -95.1,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:LEIGHTON,DTJR & CALO,JM:1981",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -95.1,
+            "units": "celsius",
+            "author": "LEIGHTON,DTJR & CALO,JM",
+            "source": "experimental:EpiUnified:MeltingPoints:LEIGHTON,DTJR & CALO,JM:1981",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 105.4888916015625,
+        "selected_value": {
+          "value": 40.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 40.0,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "trichloroacetyl-isocyanate",
+      "request_url": "https://episuite.dev/api/submit?cas=3019-71-4&modules=physicalProperties",
+      "smiles": "C(=NC(=O)C(Cl)(Cl)Cl)=O",
+      "raw_file": "trichloroacetyl-isocyanate.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": 62.35993957519531,
+        "selected_value": {
+          "value": 62.35993957519531,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      },
+      "boiling": {
+        "estimate_C": 240.99185180664062,
+        "selected_value": {
+          "value": 240.99185180664062,
+          "units": "celsius",
+          "source": "module:mpbpvp",
+          "valueType": "ESTIMATED"
+        },
+        "database_evidence": []
+      }
+    },
+    {
+      "id": "acetonitrile",
+      "request_url": "https://episuite.dev/api/submit?cas=75-05-8&modules=physicalProperties",
+      "smiles": "CC#N",
+      "raw_file": "acetonitrile.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -83.79083251953125,
+        "selected_value": {
+          "value": -43.8,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -43.8,
+            "units": "celsius",
+            "author": "Physprop calculated - based upon VP / Water Sol data",
+            "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+            "method": null,
+            "pressureMmHg": null
+          },
+          {
+            "value": -45.0,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:MeltingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 71.84487915039062,
+        "selected_value": {
+          "value": 59.6,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 59.6,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          },
+          {
+            "value": 81.6,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "dimethylformamide",
+      "request_url": "https://episuite.dev/api/submit?cas=68-12-2&modules=physicalProperties",
+      "smiles": "CN(C)C=O",
+      "raw_file": "dimethylformamide.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -31.980072021484375,
+        "selected_value": {
+          "value": -60.3,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -60.3,
+            "units": "celsius",
+            "author": "Physprop calculated - based upon VP / Water Sol data",
+            "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 117.42031860351562,
+        "selected_value": {
+          "value": 152.8,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 152.8,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "tetrahydrofuran",
+      "request_url": "https://episuite.dev/api/submit?cas=109-99-9&modules=physicalProperties",
+      "smiles": "C1CCOC1",
+      "raw_file": "tetrahydrofuran.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -84.88720703125,
+        "selected_value": {
+          "value": -108.44,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Ether slope analogy:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -108.44,
+            "units": "celsius",
+            "author": "Ether slope analogy",
+            "source": "experimental:EpiUnified:MeltingPoints:Ether slope analogy:",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 69.35687255859375,
+        "selected_value": {
+          "value": 65.0,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 65.0,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "methanol",
+      "request_url": "https://episuite.dev/api/submit?cas=67-56-1&modules=physicalProperties",
+      "smiles": "CO",
+      "raw_file": "methanol.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -100.9976806640625,
+        "selected_value": {
+          "value": -97.6,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -97.6,
+            "units": "celsius",
+            "author": "Physprop calculated - based upon VP / Water Sol data",
+            "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 39.35009765625,
+        "selected_value": {
+          "value": 64.7,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 64.7,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "chloroform",
+      "request_url": "https://episuite.dev/api/submit?cas=67-66-3&modules=physicalProperties",
+      "smiles": "C(Cl)(Cl)Cl",
+      "raw_file": "chloroform.json",
+      "model": "MPBPWIN v1.44 Results",
+      "melting": {
+        "estimate_C": -71.697509765625,
+        "selected_value": {
+          "value": -63.6,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:MeltingPoints:GOSSETT,JM:1987",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": -63.6,
+            "units": "celsius",
+            "author": "GOSSETT,JM",
+            "source": "experimental:EpiUnified:MeltingPoints:GOSSETT,JM:1987",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      },
+      "boiling": {
+        "estimate_C": 115.83639526367188,
+        "selected_value": {
+          "value": 61.1,
+          "units": "celsius",
+          "source": "experimental:EpiUnified:BoilingPoints",
+          "valueType": "EVIDENCE",
+          "method": null,
+          "evidenceType": "UNSPECIFIED"
+        },
+        "database_evidence": [
+          {
+            "value": 61.1,
+            "units": "celsius",
+            "author": null,
+            "source": "experimental:EpiUnified:BoilingPoints",
+            "method": null,
+            "pressureMmHg": null
+          }
+        ]
+      }
+    }
+  ]
+}

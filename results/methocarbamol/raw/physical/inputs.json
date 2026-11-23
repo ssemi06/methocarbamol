@@ -1,0 +1,19 @@
+[
+  {"id": "guaiacol", "cas": "90-05-1", "smiles": "COc1ccccc1O"},
+  {"id": "glycidyl-carbamate", "smiles": "NC(=O)OCC1CO1"},
+  {"id": "guaifenesin", "cas": "93-14-1", "smiles": "COc1ccccc1OCC(O)CO"},
+  {"id": "methocarbamol", "cas": "532-03-6", "smiles": "COc1ccccc1OCC(O)COC(N)=O"},
+  {"id": "ethanol", "cas": "64-17-5", "smiles": "CCO"},
+  {"id": "water", "cas": "7732-18-5", "smiles": "O"},
+  {"id": "triethylamine", "cas": "121-44-8", "smiles": "CCN(CC)CC"},
+  {"id": "pyridine", "cas": "110-86-1", "smiles": "n1ccccc1"},
+  {"id": "allyl-carbamate", "cas": "2114-11-6", "smiles": "C=CCOC(N)=O"},
+  {"id": "mcpba", "cas": "937-14-4", "smiles": "O=C(OO)c1cccc(Cl)c1"},
+  {"id": "dichloromethane", "cas": "75-09-2", "smiles": "ClCCl"},
+  {"id": "trichloroacetyl-isocyanate", "cas": "3019-71-4", "smiles": "O=C=NC(=O)C(Cl)(Cl)Cl"},
+  {"id": "acetonitrile", "cas": "75-05-8", "smiles": "CC#N"},
+  {"id": "dimethylformamide", "cas": "68-12-2", "smiles": "CN(C)C=O"},
+  {"id": "tetrahydrofuran", "cas": "109-99-9", "smiles": "C1CCOC1"},
+  {"id": "methanol", "cas": "67-56-1", "smiles": "CO"},
+  {"id": "chloroform", "cas": "67-66-3", "smiles": "ClC(Cl)Cl"}
+]

@@ -1,0 +1,38 @@
+{
+  "authentication": "chatgpt",
+  "model": "gpt-6.1-sol",
+  "request": {
+    "system": "You are an expert organic chemist professor working in natural product synthesis tasked with developing a retrosynthesis strategy for a target molecule. Your task is to determine one or several strategic reaction step(s) that would be the key steps we aim for in the retrosynthesis. The strategic reaction would be the one that's able to synthesize the main scaffold of the target.\n\nMake an analysis based on the following points:\n1. Analyze the structure of the target molecule and identify the key motif of the structure.\n2. Identify the key reaction(s) that could be used to synthesize the key motif.\nThis key reaction might not be able to be applied right away but rather requires some preparation steps.\n3. Pay attention to any conflicts between the strategic reaction and other functional groups in the target molecule. If such conflicts exist, also propose a protection strategy or functional group interconversion strategy to be applied to the functional groups before the strategic reaction.\n4. Pay attention to stereocenters of the target molecule and how to overcome them.\n\nHowever, you don't need to build a detailed synthesis route, but rather just give a sentence like \"Forming the 6-membered ring using a Diels-Alder reaction.\"\n\nEach strategy should describe a synthesis achievable in 1-2 reaction steps total. Keep routes short and direct.\n\nFor the following molecule, identify the main scaffold, then give exactly 1 one-sentence strategies as a list of python strings to synthesize that scaffold, following the instructions above. The strategies should be distinguishable from each other so that they can be used as seeds for subsequent diverse detailed planning. Present your final output in the following format:\nReturn ONLY valid JSON:\n{\n  \"strategies\": [\n    \"Strategy 1 text ...\"\n  ]\n}\n",
+    "messages": [
+      {
+        "role": "user",
+        "content": "TARGET MOLECULE SMILES: COc1ccccc1OCC(O)COC(N)=O",
+        "name": null,
+        "tool_call_id": null,
+        "tool_calls": []
+      }
+    ],
+    "temperature": 0.1,
+    "thinking_level": null,
+    "tools": [],
+    "response_schema": {
+      "additionalProperties": false,
+      "properties": {
+        "strategies": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Strategies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "strategies"
+      ],
+      "title": "StrategyResult",
+      "type": "object"
+    }
+  },
+  "transport": "codex_sdk"
+}

@@ -1,0 +1,9 @@
+과제 설명/
+__pycache__/
+.env
+.env.*
+.venv*/
+.work/
+aizynth-data/
+runs/
+~$*
