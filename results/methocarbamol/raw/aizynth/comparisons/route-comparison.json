@@ -1,0 +1,844 @@
+{
+  "source_sha256": [
+    "7c9fbd8069eab72f334d8d8631d96cc84324177658b5a33803bdefe654ec0a0c",
+    "edbeb40cb8b3130d497f4b22de78e8985ee7c58cce6d0c7157df938235b08e85"
+  ],
+  "search_settings": {
+    "algorithm": "mcts",
+    "expansion": "uspto",
+    "filter": "uspto",
+    "stock": "zinc",
+    "exclude_target_from_stock": true,
+    "return_first": false,
+    "iterations": 100,
+    "time_limit_seconds": 120,
+    "seed": 42,
+    "additional_stock_exclusions": []
+  },
+  "versions": {
+    "aizynthfinder": "4.4.1",
+    "rdkit": "2023.9.6",
+    "onnxruntime": "1.23.2",
+    "numpy": "1.26.4",
+    "tables": "3.10.1"
+  },
+  "comparison": "All stored routes listed; pairwise comparison restricted to stored stock-solved trees. Precursor identity uses canonical isomeric SMILES and template identity uses full hashes.",
+  "baseline": {
+    "target": "COc1ccccc1OCC(O)COC(N)=O",
+    "in_original_stock": false,
+    "found": 120,
+    "solved": 13,
+    "iterations": 100,
+    "seconds": 41.278878688812256,
+    "routes": [
+      {
+        "rank": 1,
+        "solved": true,
+        "score": {
+          "state score": 0.994039853898894
+        },
+        "steps": [
+          {
+            "product": "NC(=O)OCC1CO1",
+            "precursors": [
+              "C=CCOC(N)=O",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OCC1CO1"
+            ],
+            "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+            "template_code": 31849
+          }
+        ],
+        "starting_materials": [
+          "C=CCOC(N)=O",
+          "COc1ccccc1O",
+          "O=C(OO)c1cccc(Cl)c1"
+        ]
+      },
+      {
+        "rank": 2,
+        "solved": true,
+        "score": {
+          "state score": 0.994039853898894
+        },
+        "steps": [
+          {
+            "product": "NC(=O)OCC1CO1",
+            "precursors": [
+              "CC(C)=O",
+              "NC(=O)O"
+            ],
+            "template_hash": "9f9b26191f5c47d41912ada25d6d5711e4cdbca6383cec0098644939c2f28548",
+            "template_code": 26596
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OCC1CO1"
+            ],
+            "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+            "template_code": 31849
+          }
+        ],
+        "starting_materials": [
+          "CC(C)=O",
+          "COc1ccccc1O",
+          "NC(=O)O"
+        ]
+      },
+      {
+        "rank": 3,
+        "solved": true,
+        "score": {
+          "state score": 0.9865529289315002
+        },
+        "steps": [
+          {
+            "product": "OCC1CO1",
+            "precursors": [
+              "C=CCO",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "NC(=O)OCC1CO1",
+            "precursors": [
+              "O=C=NC(=O)C(Cl)(Cl)Cl",
+              "OCC1CO1"
+            ],
+            "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+            "template_code": 22404
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OCC1CO1"
+            ],
+            "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+            "template_code": 31849
+          }
+        ],
+        "starting_materials": [
+          "C=CCO",
+          "COc1ccccc1O",
+          "O=C(OO)c1cccc(Cl)c1",
+          "O=C=NC(=O)C(Cl)(Cl)Cl"
+        ]
+      },
+      {
+        "rank": 4,
+        "solved": true,
+        "score": {
+          "state score": 0.9865529289315002
+        },
+        "steps": [
+          {
+            "product": "ClCC1CO1",
+            "precursors": [
+              "C=CCCl",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "NC(=O)OCC1CO1",
+            "precursors": [
+              "ClCC1CO1",
+              "NC(=O)O"
+            ],
+            "template_hash": "48ec6b9810b54940e9f99fc1a4812bdee28473c8714c0ad281ddd49fcbf84850",
+            "template_code": 12240
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OCC1CO1"
+            ],
+            "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+            "template_code": 31849
+          }
+        ],
+        "starting_materials": [
+          "C=CCCl",
+          "COc1ccccc1O",
+          "NC(=O)O",
+          "O=C(OO)c1cccc(Cl)c1"
+        ]
+      },
+      {
+        "rank": 5,
+        "solved": true,
+        "score": {
+          "state score": 0.9865529289315002
+        },
+        "steps": [
+          {
+            "product": "OCC1CO1",
+            "precursors": [
+              "C=CCO",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "COc1ccccc1OCC(O)CO",
+            "precursors": [
+              "COc1ccccc1O",
+              "OCC1CO1"
+            ],
+            "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+            "template_code": 31849
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COC(N)=O",
+            "precursors": [
+              "COc1ccccc1OCC(O)CO",
+              "O=C=NC(=O)C(Cl)(Cl)Cl"
+            ],
+            "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+            "template_code": 22404
+          }
+        ],
+        "starting_materials": [
+          "C=CCO",
+          "COc1ccccc1O",
+          "O=C(OO)c1cccc(Cl)c1",
+          "O=C=NC(=O)C(Cl)(Cl)Cl"
+        ]
+      },
+      {
+        "rank": 6,
+        "solved": true,
+        "score": {
+          "state score": 0.9865529289315002
+        },
+        "steps": [
+          {
+            "product": "NC(=O)OCC(=O)CCl",
+            "precursors": [
+              "NC(=O)O",
+              "O=C(CCl)CCl"
+            ],
+            "template_hash": "663b0641343a16a859a32756f4cb11277258098dff91e20585e4992cd2de0bc6",
+            "template_code": 17049
+          },
+          {
+            "product": "COc1ccccc1OCC(=O)COC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OCC(=O)CCl"
+            ],
+            "template_hash": "7639f799702106d870bc4f80849ac1949630245cf87dc381e842e244be14412c",
+            "template_code": 19744
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COC(N)=O",
+            "precursors": [
+              "COc1ccccc1OCC(=O)COC(N)=O"
+            ],
+            "template_hash": "7076b4bb3101a93f37e4dc8a9e0ea7dec201b7eee76af3577acf2607f71547b7",
+            "template_code": 18756
+          }
+        ],
+        "starting_materials": [
+          "COc1ccccc1O",
+          "NC(=O)O",
+          "O=C(CCl)CCl"
+        ]
+      }
+    ]
+  },
+  "comparator": {
+    "target": "COc1ccccc1OCC(CO)OC(N)=O",
+    "in_original_stock": false,
+    "found": 141,
+    "solved": 2,
+    "iterations": 100,
+    "seconds": 34.33574962615967,
+    "routes": [
+      {
+        "rank": 1,
+        "solved": true,
+        "score": {
+          "state score": 0.9634470710684997
+        },
+        "steps": [
+          {
+            "product": "ClCC1CO1",
+            "precursors": [
+              "C=CCCl",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "c1ccc(COCC2CO2)cc1",
+            "precursors": [
+              "ClCC1CO1",
+              "OCc1ccccc1"
+            ],
+            "template_hash": "1fd4992364272ca57129ce6338937942caa93c32b70557e579e277b6ee1f78da",
+            "template_code": 5345
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COCc1ccccc1",
+            "precursors": [
+              "COc1ccccc1O",
+              "c1ccc(COCC2CO2)cc1"
+            ],
+            "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+            "template_code": 31849
+          },
+          {
+            "product": "COc1ccccc1OCC(COCc1ccccc1)OC(N)=O",
+            "precursors": [
+              "COc1ccccc1OCC(O)COCc1ccccc1",
+              "O=C=NC(=O)C(Cl)(Cl)Cl"
+            ],
+            "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+            "template_code": 22404
+          },
+          {
+            "product": "COc1ccccc1OCC(CO)OC(N)=O",
+            "precursors": [
+              "COc1ccccc1OCC(COCc1ccccc1)OC(N)=O"
+            ],
+            "template_hash": "81e5d479b07120952b3f1fc090d28c2998576f7437fc81cc6464bff14c12c10a",
+            "template_code": 21642
+          }
+        ],
+        "starting_materials": [
+          "C=CCCl",
+          "COc1ccccc1O",
+          "O=C(OO)c1cccc(Cl)c1",
+          "O=C=NC(=O)C(Cl)(Cl)Cl",
+          "OCc1ccccc1"
+        ]
+      },
+      {
+        "rank": 2,
+        "solved": true,
+        "score": {
+          "state score": 0.9634470710684997
+        },
+        "steps": [
+          {
+            "product": "ClCC1CO1",
+            "precursors": [
+              "C=CCCl",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "CC(=O)OCC(O)CCl",
+            "precursors": [
+              "CC(=O)O",
+              "ClCC1CO1"
+            ],
+            "template_hash": "5bcbbc7e82a0f5c1dd0f38fa1aaf969f74962dfce0bb5c68e344ff406b71d1f4",
+            "template_code": 15350
+          },
+          {
+            "product": "CC(=O)OCC(CCl)OC(N)=O",
+            "precursors": [
+              "CC(=O)OCC(O)CCl",
+              "O=C=NC(=O)C(Cl)(Cl)Cl"
+            ],
+            "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+            "template_code": 22404
+          },
+          {
+            "product": "NC(=O)OC(CO)CCl",
+            "precursors": [
+              "CC(=O)OCC(CCl)OC(N)=O"
+            ],
+            "template_hash": "13a53dfded53d8e3e9188e0a246098e61687a926572896c49176fbd03c843f33",
+            "template_code": 3300
+          },
+          {
+            "product": "COc1ccccc1OCC(CO)OC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OC(CO)CCl"
+            ],
+            "template_hash": "d36315c1871207ae6c3297ccbbc1a329b0e7e57965eae0ed92c1def4764fd433",
+            "template_code": 35172
+          }
+        ],
+        "starting_materials": [
+          "C=CCCl",
+          "CC(=O)O",
+          "COc1ccccc1O",
+          "O=C(OO)c1cccc(Cl)c1",
+          "O=C=NC(=O)C(Cl)(Cl)Cl"
+        ]
+      },
+      {
+        "rank": 3,
+        "solved": false,
+        "score": {
+          "state score": 0.7976268127677725
+        },
+        "steps": [
+          {
+            "product": "ClCC1CO1",
+            "precursors": [
+              "C=CCCl",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "COc1ccccc1OCC1CO1",
+            "precursors": [
+              "COc1ccccc1O",
+              "ClCC1CO1"
+            ],
+            "template_hash": "eb7af686b306bba61884e890b08fe3fd56e78f79ff59990397c85003436ccd71",
+            "template_code": 39137
+          },
+          {
+            "product": "COc1ccccc1OCC(O)CO",
+            "precursors": [
+              "COc1ccccc1OCC1CO1",
+              "O"
+            ],
+            "template_hash": "d42543b62fe1a880fcab70f49c8c197bd5e865eca4a5fc3f4686b60a026c5bc3",
+            "template_code": 35289
+          },
+          {
+            "product": "COc1ccccc1OCC(O)COC(C)=O",
+            "precursors": [
+              "CC(=O)OC(C)=O",
+              "COc1ccccc1OCC(O)CO"
+            ],
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "template_code": 40432
+          },
+          {
+            "product": "COc1ccccc1OCC(COC(C)=O)OC(N)=O",
+            "precursors": [
+              "COc1ccccc1OCC(O)COC(C)=O",
+              "O=C=NC(=O)C(Cl)(Cl)Cl"
+            ],
+            "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+            "template_code": 22404
+          },
+          {
+            "product": "COc1ccccc1OCC(CO)OC(N)=O",
+            "precursors": [
+              "COc1ccccc1OCC(COC(C)=O)OC(N)=O"
+            ],
+            "template_hash": "13a53dfded53d8e3e9188e0a246098e61687a926572896c49176fbd03c843f33",
+            "template_code": 3300
+          }
+        ],
+        "starting_materials": [
+          "C=CCCl",
+          "CC(=O)OC(C)=O",
+          "COc1ccccc1O",
+          "O",
+          "O=C(OO)c1cccc(Cl)c1",
+          "O=C=NC(=O)C(Cl)(Cl)Cl"
+        ]
+      },
+      {
+        "rank": 4,
+        "solved": false,
+        "score": {
+          "state score": 0.7976268127677725
+        },
+        "steps": [
+          {
+            "product": "OCC1CO1",
+            "precursors": [
+              "C=CCO",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "OCC(O)CBr",
+            "precursors": [
+              "Br",
+              "OCC1CO1"
+            ],
+            "template_hash": "087e98831d24f319b31deeda6469e92d726d6d396ed4fb50f4164bfa1499682b",
+            "template_code": 1409
+          },
+          {
+            "product": "CC(=O)OCC(O)CBr",
+            "precursors": [
+              "CC(=O)OC(C)=O",
+              "OCC(O)CBr"
+            ],
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "template_code": 40432
+          },
+          {
+            "product": "CC(=O)OCC(CBr)OC(N)=O",
+            "precursors": [
+              "CC(=O)OCC(O)CBr",
+              "O=C=NC(=O)C(Cl)(Cl)Cl"
+            ],
+            "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+            "template_code": 22404
+          },
+          {
+            "product": "NC(=O)OC(CO)CBr",
+            "precursors": [
+              "CC(=O)OCC(CBr)OC(N)=O"
+            ],
+            "template_hash": "13a53dfded53d8e3e9188e0a246098e61687a926572896c49176fbd03c843f33",
+            "template_code": 3300
+          },
+          {
+            "product": "COc1ccccc1OCC(CO)OC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OC(CO)CBr"
+            ],
+            "template_hash": "b3d367db42e51f22ae74675ba452857077fdd3ca3d2baf824802cf51393b91b1",
+            "template_code": 30030
+          }
+        ],
+        "starting_materials": [
+          "Br",
+          "C=CCO",
+          "CC(=O)OC(C)=O",
+          "COc1ccccc1O",
+          "O=C(OO)c1cccc(Cl)c1",
+          "O=C=NC(=O)C(Cl)(Cl)Cl"
+        ]
+      },
+      {
+        "rank": 5,
+        "solved": false,
+        "score": {
+          "state score": 0.7976268127677725
+        },
+        "steps": [
+          {
+            "product": "ICC1CO1",
+            "precursors": [
+              "C=CCI",
+              "O=C(OO)c1cccc(Cl)c1"
+            ],
+            "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+            "template_code": 39319
+          },
+          {
+            "product": "OCC(O)CI",
+            "precursors": [
+              "ICC1CO1",
+              "O"
+            ],
+            "template_hash": "d42543b62fe1a880fcab70f49c8c197bd5e865eca4a5fc3f4686b60a026c5bc3",
+            "template_code": 35289
+          },
+          {
+            "product": "CC(=O)OCC(O)CI",
+            "precursors": [
+              "CC(=O)OC(C)=O",
+              "OCC(O)CI"
+            ],
+            "template_hash": "f388b9ae68760cceebac1ffb451da0d99ece81faca55723aee198c8da8b813f3",
+            "template_code": 40432
+          },
+          {
+            "product": "CC(=O)OCC(CI)OC(N)=O",
+            "precursors": [
+              "CC(=O)OCC(O)CI",
+              "O=C=NC(=O)C(Cl)(Cl)Cl"
+            ],
+            "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+            "template_code": 22404
+          },
+          {
+            "product": "NC(=O)OC(CO)CI",
+            "precursors": [
+              "CC(=O)OCC(CI)OC(N)=O"
+            ],
+            "template_hash": "13a53dfded53d8e3e9188e0a246098e61687a926572896c49176fbd03c843f33",
+            "template_code": 3300
+          },
+          {
+            "product": "COc1ccccc1OCC(CO)OC(N)=O",
+            "precursors": [
+              "COc1ccccc1O",
+              "NC(=O)OC(CO)CI"
+            ],
+            "template_hash": "f327e7edf48d6812553280445298b777c242e4acc7e0e9e4afc347576e3a2deb",
+            "template_code": 40374
+          }
+        ],
+        "starting_materials": [
+          "C=CCI",
+          "CC(=O)OC(C)=O",
+          "COc1ccccc1O",
+          "O",
+          "O=C(OO)c1cccc(Cl)c1",
+          "O=C=NC(=O)C(Cl)(Cl)Cl"
+        ]
+      }
+    ]
+  },
+  "solved_pairs": [
+    {
+      "ranks": [
+        1,
+        1
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "shared_template_codes": [
+        31849,
+        39319
+      ],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        1,
+        2
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [
+        "COc1ccccc1O"
+      ],
+      "shared_starting_materials": [
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "shared_template_codes": [
+        39319
+      ],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        2,
+        1
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "COc1ccccc1O"
+      ],
+      "shared_template_codes": [
+        31849
+      ],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        2,
+        2
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [
+        "COc1ccccc1O"
+      ],
+      "shared_starting_materials": [
+        "COc1ccccc1O"
+      ],
+      "shared_template_codes": [],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        3,
+        1
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1",
+        "O=C=NC(=O)C(Cl)(Cl)Cl"
+      ],
+      "shared_template_codes": [
+        22404,
+        31849,
+        39319
+      ],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        3,
+        2
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [
+        "COc1ccccc1O"
+      ],
+      "shared_starting_materials": [
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1",
+        "O=C=NC(=O)C(Cl)(Cl)Cl"
+      ],
+      "shared_template_codes": [
+        22404,
+        39319
+      ],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        4,
+        1
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "C=CCCl",
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "shared_template_codes": [
+        31849,
+        39319
+      ],
+      "identical_steps": [
+        {
+          "product": "ClCC1CO1",
+          "precursors": [
+            "C=CCCl",
+            "O=C(OO)c1cccc(Cl)c1"
+          ],
+          "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+          "template_code": 39319
+        }
+      ]
+    },
+    {
+      "ranks": [
+        4,
+        2
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [
+        "COc1ccccc1O"
+      ],
+      "shared_starting_materials": [
+        "C=CCCl",
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "shared_template_codes": [
+        39319
+      ],
+      "identical_steps": [
+        {
+          "product": "ClCC1CO1",
+          "precursors": [
+            "C=CCCl",
+            "O=C(OO)c1cccc(Cl)c1"
+          ],
+          "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+          "template_code": 39319
+        }
+      ]
+    },
+    {
+      "ranks": [
+        5,
+        1
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1",
+        "O=C=NC(=O)C(Cl)(Cl)Cl"
+      ],
+      "shared_template_codes": [
+        22404,
+        31849,
+        39319
+      ],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        5,
+        2
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1",
+        "O=C=NC(=O)C(Cl)(Cl)Cl"
+      ],
+      "shared_template_codes": [
+        22404,
+        39319
+      ],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        6,
+        1
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "COc1ccccc1O"
+      ],
+      "shared_template_codes": [],
+      "identical_steps": []
+    },
+    {
+      "ranks": [
+        6,
+        2
+      ],
+      "same_root_template": false,
+      "same_root_precursors": false,
+      "shared_root_precursors": [],
+      "shared_starting_materials": [
+        "COc1ccccc1O"
+      ],
+      "shared_template_codes": [],
+      "identical_steps": []
+    }
+  ]
+}

@@ -14,6 +14,16 @@ python skill/synthesis-report/scripts/physical_epoxide_3d.py --smiles 'NC(=O)OC[
 
 `epoxide-conformers.sdf`는 BIOVIA Discovery Studio Visualizer 등 SDF 뷰어에서 열 수 있다. 파일에서 6번은 치환된 탄소, 7번은 말단 탄소, 8번은 고리 산소다. 표의 거리는 고리 O–C 결합을 C 쪽으로 연장해 C로부터 2.8 Å 떨어진 점에서 가장 가까운 다른 중원자 핵까지의 거리다. 고리 산소와 접근 대상 탄소를 제외하고 수소는 세지 않는다. 용매와 실제 친핵체의 상호작용, 전이 상태 에너지 및 생성물 비율은 계산 범위 밖이다. 수록된 거리와 그림은 RDKit로 생성했다.
 
+## 기체 구조와 COSMO 구조의 O–H 비교
+
+기존 PM6 PKA 실행에서 보존한 입력 좌표로 두 계산을 짝짓는다. MOPAC 23.2.5에서는 `PKA`와 `EPS=24.5`를 함께 입력하면 78.4가 적용된다. 예제 실행기는 첫 배치에서 이 동작을 검사한다. 실제 ε=24.5 구조 계산은 `PKA` 없이 수행하고, 그 좌표를 고정한 `1SCF PKA`에서 각 수소를 같은 식으로 평가한다. 기체상 최적화 좌표에 대한 단일점 대조도 포함한다. `--out`에 새 폴더를 지정한다.
+
+```powershell
+python skill/synthesis-report/scripts/mopac_solvent.py --baseline results/methocarbamol/raw/mopac/guaifenesin --epsilon 24.5 --exe mopac --out runs/ethanol-geometry
+```
+
+원본 `.out`의 유전율, 최적화 종료 사유와 기울기를 함께 확인한다. 이동 반경 제한을 완화하는 두 번째 계산도 같은 시작 좌표를 사용한다. 기체 구조에 대해 보정된 PKA 식을 다른 구조에 적용하는 비교는 배치 민감도를 나타낸다. 에탄올의 절대 pKa, 용액에서의 배치 점유율, 생성물비를 정하려면 별도 근거가 필요하다. [MOPAC PKA](https://openmopac.net/Manual/pka.html) · [EPS 키워드](https://openmopac.net/Manual/eps.html) · [23.2.5 유전율 설정](https://github.com/openmopac/mopac/blob/v23.2.5/src/input/wrtkey.F90#L1417-L1432)
+
 ## 구아이페네신의 두 알코올 산소
 
 같은 ETKDGv3 시드로 (R)-구아이페네신의 배치 80개를 만든 뒤 MMFF94s로 최적화한다. 최저 에너지와의 차이 5 kcal/mol 이내에서 중원자 정렬 RMSD가 0.35 Å 미만인 중복 배치를 제거한다. 예제 SMILES 기준 가운데 산소는 O12, 말단 산소는 O14이다. 다른 SMILES 표기를 쓰면 원자 번호도 다시 확인한다.

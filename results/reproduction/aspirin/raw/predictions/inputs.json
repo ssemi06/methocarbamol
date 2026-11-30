@@ -1,0 +1,14 @@
+{
+  "target_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "reactions": [
+    {
+      "id": "A1",
+      "kind": "aizynth_route",
+      "source": "raw/aizynth/baseline.json",
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    }
+  ]
+}

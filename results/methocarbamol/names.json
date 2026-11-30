@@ -1,0 +1,144 @@
+{
+  "compounds": {
+    "C=CCO": {
+      "ko": "알릴 알코올"
+    },
+    "OCC1CO1": {
+      "ko": "글리시돌"
+    },
+    "C=CCOC(N)=O": {
+      "ko": "알릴 카바메이트"
+    },
+    "O=C(OO)c1cccc(Cl)c1": {
+      "ko": "m-클로로과벤조산"
+    },
+    "O=C=NC(=O)C(Cl)(Cl)Cl": {
+      "ko": "트리클로로아세틸 이소시아네이트"
+    },
+    "CCN(CC)CC": {
+      "ko": "트리에틸아민"
+    },
+    "c1ccncc1": {
+      "ko": "피리딘"
+    },
+    "O=C(O[K])O[K]": {
+      "ko": "탄산칼륨"
+    },
+    "CCOC(C)=O": {
+      "ko": "아세트산에틸"
+    },
+    "O=C(O)O[Na]": {
+      "ko": "탄산수소나트륨"
+    },
+    "O=[Mn]=O": {
+      "ko": "이산화망가니즈"
+    },
+    "O=S(=O)(O)O": {
+      "ko": "황산"
+    },
+    "O=O": {
+      "ko": "산소"
+    },
+    "[Ni]": {
+      "ko": "니켈"
+    },
+    "Cl": {
+      "ko": "모델 SMILES ‘Cl’ (제형 미상)"
+    },
+    "COc1ccccc1OCC(O)COC(N)=O": {
+      "ko": "메토카르바몰"
+    },
+    "COc1ccccc1OCC(OC(N)=O)CO": {
+      "ko": "β-이성질체"
+    },
+    "C=CCCl": {
+      "ko": "알릴 클로라이드"
+    },
+    "ClCC1CO1": {
+      "ko": "에피클로로히드린"
+    },
+    "OCc1ccccc1": {
+      "ko": "벤질 알코올"
+    },
+    "c1ccc(COCC2CO2)cc1": {
+      "ko": "벤질 글리시딜 에터"
+    },
+    "COc1ccccc1OCC(O)COCc1ccccc1": {
+      "ko": "말단 O-벤질 구아이페네신"
+    },
+    "COc1ccccc1OCC(COCc1ccccc1)OC(N)=O": {
+      "ko": "말단 O-벤질 β-카바메이트"
+    },
+    "COc1ccccc1OCC(O)CO": {
+      "ko": "구아이페네신"
+    },
+    "COc1ccccc1O": {
+      "ko": "구아이아콜"
+    },
+    "NC(=O)OCC1CO1": {
+      "ko": "글리시딜 카바메이트"
+    },
+    "O": {
+      "ko": "물"
+    },
+    "CCO": {
+      "ko": "에탄올"
+    },
+    "CO": {
+      "ko": "메탄올"
+    },
+    "CC(C)=O": {
+      "ko": "아세톤"
+    },
+    "CC#N": {
+      "ko": "아세토나이트릴"
+    },
+    "ClCCl": {
+      "ko": "디클로로메탄"
+    },
+    "C1CCOC1": {
+      "ko": "테트라하이드로푸란"
+    },
+    "CN(C)C=O": {
+      "ko": "디메틸폼아마이드"
+    },
+    "CS(C)=O": {
+      "ko": "디메틸설폭사이드"
+    },
+    "Cc1ccccc1": {
+      "ko": "톨루엔"
+    },
+    "[Na+].[OH-]": {
+      "ko": "수산화나트륨"
+    },
+    "[K+].[K+].[O-]C([O-])=O": {
+      "ko": "탄산칼륨"
+    },
+    "ClC(Cl)Cl": {
+      "ko": "클로로포름",
+      "en": "chloroform",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/6212"
+    },
+    "O=C(O)C(F)(F)F": {
+      "ko": "트리플루오로아세트산",
+      "en": "trifluoroacetic acid",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/6422"
+    },
+    "[OH][Na]": {
+      "ko": "수산화나트륨",
+      "en": "sodium hydroxide",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/14798",
+      "note": "모델이 O–Na 결합형으로 저장한 수산화나트륨. 이온 분리형은 별도 키에 보존한다."
+    },
+    "O=C([O-])O.[Na+]": {
+      "ko": "탄산수소나트륨",
+      "en": "sodium bicarbonate",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/516892"
+    },
+    "NC(=O)O": {
+      "ko": "카바민산",
+      "en": "carbamic acid",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/277"
+    }
+  }
+}

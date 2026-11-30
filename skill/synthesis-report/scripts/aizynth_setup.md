@@ -23,3 +23,14 @@ python skill/synthesis-report/scripts/aizynth_run.py --data aizynth-data --smile
 입력, 시드, 탐색 한도, 파일별 SHA-256, 설치 버전을 출력에 기록한다. 동일한 입력에서도 시간 한도나 두 경로의 동점에 따라 결과 순서가 달라질 수 있으므로 비교할 때는 단계별 분자 구조도 대조한다.
 
 [모델 저장소](https://github.com/MolecularAI/aizynthfinder/tree/v4.4.1) · [공개 데이터 다운로드 코드](https://github.com/MolecularAI/aizynthfinder/blob/v4.4.1/aizynthfinder/tools/download_public_data.py) · [USPTO 모델](https://zenodo.org/records/7797465) · [반응 템플릿](https://zenodo.org/records/7341155) · [ZINC 재고](https://doi.org/10.6084/m9.figshare.12334577)
+
+## 이성질체를 표적으로 바꾼 탐색
+
+표적 SMILES만 바꾸고 기본 실행과 같은 모델·재고·시드·한도·재고 조회를 사용한다. 별도 폴더에 저장하면 비교 물질의 단계를 목표 약물의 조건·수율 입력과 구분할 수 있다. 메토카르바몰과 약전 β-이성질체의 예시는 다음과 같다.
+
+```powershell
+python skill/synthesis-report/scripts/aizynth_run.py --data aizynth-data --smiles "COc1ccccc1OCC(OC(N)=O)CO" --check-stock "COc1ccccc1OCC(O)CO" --seed 42 --iterations 100 --time-limit 120 --output runs/beta/beta.json
+python skill/synthesis-report/scripts/aizynth_compare.py --baseline results/methocarbamol/raw/aizynth/baseline.json --comparator runs/beta/beta.json --out runs/beta/route-comparison.json
+```
+
+비교기는 파일 해시와 검색 환경을 대조하고 저장된 완결 경로의 모든 쌍을 비교한다. 말단 출발물질, 표적을 만드는 마지막 단계의 직전 전구체 조합, 템플릿 해시, 동일한 기질·생성물을 쓰는 단계를 구분한다. 동점은 함께 기록한다. 보호기를 쓰는 경로는 어느 자리가 보호된 상태에서 어느 자리에 새 결합이 생기는지 기술한다. 보호기 없는 기질의 상대 반응성과 두 위치이성질체의 생성 비율은 별도의 실험 자료로 판단한다.

@@ -1,0 +1,316 @@
+{
+  "model": "drfp",
+  "inputs": [
+    {
+      "id": "A1/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A1/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1.ClCCl>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 26.830451130867004
+    },
+    {
+      "id": "A1/askcos_quarc",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "askcos_quarc",
+      "rank": 1,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [
+        "CCO"
+      ],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1.CCO>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": "[20.00, 30.00)"
+    },
+    {
+      "id": "A1/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1.ClCCl>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A2/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A2/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "CC#N",
+        "O=C(O[K])O[K]"
+      ],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O.CC#N.O=C(O[K])O[K]>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 63.822986912727345
+    },
+    {
+      "id": "A2/askcos_quarc",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "askcos_quarc",
+      "rank": 1,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "CCN(CC)CC",
+        "CCO"
+      ],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O.CCN(CC)CC.CCO>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": "[20.00, 30.00)"
+    },
+    {
+      "id": "A2/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "CCO",
+        "[Na+].[OH-]"
+      ],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O.CCO.[Na+].[OH-]>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "R5/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "R5/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO.ClCCl>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 7.981666839122795
+    },
+    {
+      "id": "R5/askcos_quarc",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "askcos_quarc",
+      "rank": 1,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO.ClCCl>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": "[20.00, 30.00)"
+    },
+    {
+      "id": "R5/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "C1CCOC1"
+      ],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO.C1CCOC1>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    }
+  ],
+  "python": "3.14.6",
+  "versions": {
+    "drfp": "0.3.7",
+    "scikit-learn": "1.9.0",
+    "rdkit": "2025.9.6",
+    "numpy": "2.4.6"
+  },
+  "settings": {
+    "repository": "https://github.com/reymond-group/drfp",
+    "revision": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+    "data_sha256": "885a4b9e880ca5f88880d2ba43d4b81d468af8040ff2f20136dbc4539414b551",
+    "split_sha256": "0252f5d8abc1eeceb86293bcc790ee4592eca5491c3c1977be51b72244196319",
+    "training": "AstraZeneca ELN C–N coupling",
+    "training_input": "reactants, solvent, base >> product",
+    "split": 1,
+    "training_rows": 525,
+    "test_rows": 225,
+    "test_mae_percentage_points": 20.671932844797556,
+    "test_r2": 0.24095607388598062,
+    "constant_mean_baseline_mae": 26.28126095238095,
+    "regressor": "RandomForestRegressor(n_estimators=1000,random_state=42), unique train indices",
+    "encoder": "DRFP, 2048 bits, radius 3, rings and explicit hydrogens enabled"
+  },
+  "results": [
+    {
+      "id": "A1/baseline",
+      "raw_output_percent": 25.73028894047617,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 29.945296353240863
+    },
+    {
+      "id": "A1/askcos",
+      "raw_output_percent": 24.94127144047616,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 29.344402301646536
+    },
+    {
+      "id": "A1/askcos_quarc",
+      "raw_output_percent": 25.894331694444407,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 30.22700869235115
+    },
+    {
+      "id": "A1/parrot",
+      "raw_output_percent": 24.94127144047616,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 29.344402301646536
+    },
+    {
+      "id": "A2/baseline",
+      "raw_output_percent": 40.5524335873015,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.59183770182663
+    },
+    {
+      "id": "A2/askcos",
+      "raw_output_percent": 39.726415507936444,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 31.862941965361184
+    },
+    {
+      "id": "A2/askcos_quarc",
+      "raw_output_percent": 40.39428963492058,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.29269056601799
+    },
+    {
+      "id": "A2/parrot",
+      "raw_output_percent": 41.20079413492058,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.19389369757752
+    },
+    {
+      "id": "R5/baseline",
+      "raw_output_percent": 52.144125464507546,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 31.901482887956657
+    },
+    {
+      "id": "R5/askcos",
+      "raw_output_percent": 50.99614696450758,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.17235488135036
+    },
+    {
+      "id": "R5/askcos_quarc",
+      "raw_output_percent": 50.99614696450758,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.17235488135036
+    },
+    {
+      "id": "R5/parrot",
+      "raw_output_percent": 55.58515440895194,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.97087317129329
+    }
+  ],
+  "status": "completed"
+}

@@ -1,5 +1,6 @@
 """Collect molecular route, condition, yield and physical-property runs from a study directory."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -7,6 +8,9 @@ import re
 
 from rdkit import Chem
 from rdkit.Chem import rdMolDescriptors
+from aizynth_compare import describe
+from report_tables import model_inventory, stage_decisions
+from condition_yields import report_rows
 
 
 def read(path):
@@ -30,6 +34,33 @@ def temperature_interval(value):
     return str(value)
 
 
+def reaction_key(rxn):
+    return tuple(canonical(part) if part else "" for part in rxn.split(">"))
+
+
+def tied_forward_routes(run):
+    routes = run.get("routes", [])
+    if not routes or not routes[0].get("scores"):
+        return []
+    tied = [route for route in routes if route.get("scores") == routes[0]["scores"]]
+    if len(tied) < 2:
+        return []
+    checks = []
+    for route in tied:
+        record = describe(route, require_templates=False)
+        for step in record["steps"]:
+            reactants = Chem.MolFromSmiles(".".join(step["precursors"]))
+            product = Chem.MolFromSmiles(step["product"])
+            left, right = (Counter(a.GetSymbol() for a in mol.GetAtoms() if a.GetAtomicNum() > 1)
+                           for mol in (reactants, product))
+            step["reactant_formula"] = rdMolDescriptors.CalcMolFormula(reactants)
+            step["product_formula"] = rdMolDescriptors.CalcMolFormula(product)
+            step["heavy_atom_excess_reactants"] = dict(left - right)
+            step["heavy_atom_excess_product"] = dict(right - left)
+        checks.append(record)
+    return checks
+
+
 def collect(study):
     raw = study/"raw"
     target = read(study/"input.json")
@@ -44,21 +75,31 @@ def collect(study):
             raise ValueError(f"Recheck case_notes.json against the changed source: {rel}")
         sources.append(rel)
     observations, steps, tables, plots, trees = [], [], {}, {}, {}
+    runs, first_conditions, reported_yields = {}, {}, {}
 
     def use(path):
         sources.append(path.relative_to(study).as_posix())
         return read(path)
 
-    def section(title, facts, keys=()):
+    name_path = study / "names.json"
+    if name_path.is_file():
+        names.update({canonical(smiles): entry["ko"] for smiles, entry in use(name_path)["compounds"].items()
+                      if entry.get("ko")})
+    tied_checks = {}
+    route_tables = []
+
+    def section(title, facts, keys=(), *, chapter, tool=None):
         if facts or keys:
-            observations.append({"heading":title,"findings":facts,"tables":list(keys)})
+            observations.append({"chapter":chapter,"heading":title,"findings":facts,"tables":list(keys)})
+            if tool:
+                observations[-1]["tool"] = tool
 
     def table(key,title,cols,rows):
         tables[key] = {"title":title,"columns":cols,"rows":rows}
 
     def label(smiles):
         key=canonical(smiles)
-        return names.get(key,key)
+        return names.get(key, f"모델 SMILES {smiles}")
 
     def add_step(rxn, title, mapped=None):
         lhs, _, rhs = rxn.split(">")
@@ -108,7 +149,7 @@ def collect(study):
         question_table = notes["route_questions"]
         table("route-questions",question_table["title"],question_table["columns"],question_table["rows"])
         tables["route-questions"]["widths"]=[0.16,0.30,0.25,0.29]
-        section("두 경로의 선택성이 정해지는 단계",[],["route-questions"])
+        section("두 경로의 선택성이 정해지는 단계",[],["route-questions"],chapter=2)
     identity_keys=[]
     if target.get("comparison"):
         rows=[]
@@ -119,7 +160,7 @@ def collect(study):
         table("identity","입력 구조에서 RDKit로 계산한 분자식과 단일동위원소 질량",
               ["물질","분자식","중성 분자의 질량 (Da)"],rows)
         identity_keys.append("identity")
-    section("표적과 문헌 근거",[target.get("question",target["name"]), *notes.get("selection",[])],identity_keys)
+    section("표적과 문헌 근거",[target.get("question",target["name"]), *notes.get("selection",[])],identity_keys,chapter=1)
     facts = []
     for path in sorted((raw/"aizynth").glob("*.json")):
         if path.stem.endswith("_replay"):
@@ -135,6 +176,8 @@ def collect(study):
             continue
         if canonical(run["input_smiles"]) != canonical(target["smiles"]):
             raise ValueError("AiZynthFinder target mismatch")
+        if path.stem == "baseline" or "aizynth" not in runs:
+            runs["aizynth"] = run
         tag = "기본 재고" if not run["search_settings"]["additional_stock_exclusions"] else "재고 변경"
         routes = run.get("routes",[])
         if routes:
@@ -144,8 +187,22 @@ def collect(study):
             stats=run["statistics"]
             state="말단 출발물질이 모두 재고에 포함됐다" if chosen["is_solved"] else "재고에 없는 말단 물질이 남았다"
             facts.append(f"AiZynthFinder({tag})는 경로 {stats['number_of_routes']}개를 찾았고 이 중 {stats['number_of_solved_routes']}개가 재고 기준을 충족했다. 저장된 상위 {len(routes)}개 중 1순위는 {len(chosen['forward_steps'])}단계이며 {state}.")
-            if len(routes)>1 and chosen.get("scores")==routes[1].get("scores"):
-                facts.append("저장 순서 1·2위의 경로 점수는 같다. 이 점수는 수율을 뜻하지 않는다.")
+            tied = tied_forward_routes(run)
+            if tied:
+                tied_checks[path.stem] = tied
+                facts.append(f"공동 최고점으로 저장된 경로는 {len(tied)}개다. 경로 점수는 수율을 뜻하지 않는다.")
+                first_steps = [(route, route["steps"][0]) for route in tied if route["steps"]]
+                if len({(tuple(s["precursors"]), s["product"]) for _, s in first_steps}) > 1:
+                    key = f"tie-{path.stem}"
+                    rows = [[str(route["rank"]), str(step["template_code"]) if step["template_code"] is not None else "미기록",
+                             " + ".join(label(s) for s in step["precursors"]) + " → " + label(step["product"]),
+                             step["reactant_formula"] + " → " + step["product_formula"]]
+                            for route, step in first_steps]
+                    table(key, f"AiZynthFinder {tag} 공동 최고점 경로의 첫 단계 · 기재된 성분의 분자식 합",
+                          ["저장 순위", "템플릿", "반응물 → 생성물", "반응물 합 → 생성물"], rows)
+                    tables[key]["widths"] = [.12, .12, .47, .29]
+                    tables[key]["keep_together"] = True
+                    route_tables.append(key)
             maps=mapped_steps(chosen["tree"])
             for i,step in enumerate(chosen["forward_steps"],1):
                 add_step(step["reaction_smiles"],f"A{i} · AiZynthFinder {tag} 1순위",
@@ -165,6 +222,7 @@ def collect(study):
     manifest = raw/"synthex"/"manifest.json"
     if manifest.exists():
         log = use(manifest)
+        runs["synthex"] = log
         if canonical(log["target"]) != canonical(target["smiles"]):
             raise ValueError("SynthEx target mismatch")
         stage_names={"strategies":"전략","routes":"경로 구성","reviewed_routes":"경로 검토","analysis":"분석"}
@@ -187,7 +245,36 @@ def collect(study):
                 walk(root)
                 trees["tree-synthex"]={"root":route_tree(root,"SynthEx"),
                                         "caption":f"SynthEx {disposition}. 말단 상자의 표시는 해당 체크포인트의 재고 기록을 따른다."}
-    section("어느 결합이 생기는가",facts+notes.get("route",[]))
+    section("어느 결합이 생기는가",facts+notes.get("route",[]),route_tables,chapter=2)
+
+    if "target_comparison" in notes:
+        cfg=notes["target_comparison"]
+        matched=use(study/cfg["comparison"])
+        reference,other=matched["baseline"],matched["comparator"]
+        paths=[raw/"aizynth"/"baseline.json",study/cfg["run"]]
+        if [hashlib.sha256(p.read_bytes()).hexdigest() for p in paths] != matched["source_sha256"]:
+            raise ValueError("Recompute the AiZynthFinder target comparison for these route files.")
+        if reference["target"] != canonical(target["smiles"]) or other["target"] != canonical(cfg["smiles"]):
+            raise ValueError("Target comparison structures do not match the study.")
+        other_raw=use(paths[1])
+        if other_ties := tied_forward_routes(other_raw):
+            tied_checks[cfg["run"]] = other_ties
+        rows=[]
+        for label_run,data in [(target["name"],reference),(cfg["name"],other)]:
+            solved=[r for r in data["routes"] if r["solved"]]
+            top=data["routes"][0] if data["routes"] else None
+            codes=dict.fromkeys(str(r["steps"][-1]["template_code"]) for r in solved if top and r["score"]==top["score"])
+            rows.append([label_run,f'{data["solved"]} / {data["found"]}',f'{len(solved)} / {len(data["routes"])}',
+                         str(len(top["steps"])) if top else "—",
+                         " · ".join(codes) or "—"])
+        table("retrotargets",f'USPTO 정책·ZINC 재고 · 표적별 MCTS 반복 횟수 {reference["iterations"]}회 / {other["iterations"]}회',
+              ["표적","완결 / 탐색 경로","완결 / 저장 경로","첫 경로 단계 수","공동 최고점의 마지막 템플릿"],rows)
+        section(cfg["heading"],cfg["findings"],["retrotargets"],chapter=2)
+        if other_raw.get("routes"):
+            key="comparison-route"
+            trees[key]={"root":route_tree(other_raw["routes"][0]["tree"],"AiZynthFinder"),
+                        "caption":cfg["caption"]}
+            observations[-1]["figure_keys"]=[key]
 
     condition_keys, condition_facts, model_ranks, probe_counts = [], [], {}, []
     thermal_inputs=[]
@@ -195,23 +282,24 @@ def collect(study):
     cond_names={"askcos":"ASKCOS v2 FP","askcos_quarc":"ASKCOS 공개 QUARC","parrot":"Parrot"}
     planned_path=raw/"predictions"/"inputs.json"
     planned={}
+    predictor_inputs=[]
     if planned_path.exists():
         inputs=use(planned_path)
         if inputs.get("target_smiles") and canonical(inputs["target_smiles"])!=canonical(target["smiles"]):
             raise ValueError("The condition-model inputs refer to a different target.")
-        entries=inputs["reactions"]
-        planned={r["id"]:r["reaction_smiles"] for r in entries}
-        if len(planned)!=len(entries):
+        predictor_inputs=inputs["reactions"]
+        planned={r["id"]:r["reaction_smiles"] for r in predictor_inputs}
+        if len(planned)!=len(predictor_inputs):
             raise ValueError("Duplicate reaction identifiers in inputs.json.")
     for model in [*cond_names,"yieldbert","drfp"]:
         path = raw/"predictions"/(model+".json")
         if not path.exists():
             continue
         run = use(path)
+        runs[model] = run
         actual={r["id"]:r["reaction_smiles"] for r in run.get("inputs",[])}
         for rid,rxn in actual.items():
-            if rid not in planned or [canonical(s) if s else "" for s in rxn.split(">")]!=[
-                canonical(s) if s else "" for s in planned[rid].split(">")]:
+            if rid not in planned or reaction_key(rxn) != reaction_key(planned[rid]):
                 raise ValueError(f"{model} {rid} does not match the current study's predictor inputs.")
         if any(r["id"] not in actual for r in run.get("results",[])):
             raise ValueError(f"{model} contains results without matching input reactions.")
@@ -221,18 +309,23 @@ def collect(study):
             continue
         if model in cond_names:
             ranks = {}
-            all_candidates=[]
-            identities={}
-            for entry in run["inputs"]:
-                identities.setdefault(entry["reaction_smiles"],[]).append(entry["id"])
-            alias={rid:" = ".join(group) for group in identities.values() for rid in group}
-            seen={}
+            candidate_groups={}
             for reaction in run["results"]:
                 rid = reaction["id"]
                 ranked = reaction.get("top3",[])
                 if not ranked:
                     facts_list.append(f"{cond_names[model]} · {rid} 조건 미생성. 원본에 기록된 상태 {reaction.get('status','알 수 없음')}.")
                     continue
+                first = next((c for c in ranked if c["rank"] == 1), None)
+                if first is not None:
+                    description = " + ".join(label(s) for s in first["components"]) or "성분 공란"
+                    if first.get("temperature_C") is not None:
+                        description += f" · {first['temperature_C']:.1f} °C"
+                    elif first.get("temperature_bin_C"):
+                        description += " · "+temperature_interval(first["temperature_bin_C"])+" °C"
+                    else:
+                        description += " · 온도 미제공"
+                    first_conditions[model, rid] = description
                 if rid in notes.get("phase_step_ids",[]):
                     top=ranked[0]
                     temperature=temperature_interval(top.get("temperature_bin_C","미제공"))
@@ -243,19 +336,39 @@ def collect(study):
                         if canonical(component) in solvents:
                             thermal_inputs.append([rid,cond_names[model],canonical(component),temperature])
                 ranks[rid] = [tuple(sorted(canonical(s) for s in c["components"])) for c in ranked]
-                displayed_id=alias.get(rid,rid)
-                if seen.get(displayed_id)==ranked:
-                    continue
-                seen[displayed_id]=ranked
-                rows = [[displayed_id,c["rank"]," + ".join(label(s) for s in c["components"]) or "공란",
-                         (f"{c['temperature_K']:.1f} K / {c['temperature_C']:.1f} °C"
-                          if c.get('temperature_K') is not None else
-                          temperature_interval(c['temperature_bin_C'])+" °C" if c.get('temperature_bin_C') else "미제공")] for c in ranked]
-                all_candidates.extend(rows)
-            if all_candidates:
+                group_key = (reaction_key(planned[rid]), json.dumps(ranked, sort_keys=True))
+                group = candidate_groups.setdefault(group_key, {"ids": [], "candidates": ranked})
+                group["ids"].append(rid)
+            if candidate_groups:
+                order = [step["label"].split(" · ",1)[0] for step in steps]
+                priority = {rid: i for i,rid in enumerate(order)}
+                groups = sorted(candidate_groups.values(),
+                                key=lambda g: min(priority.get(rid,len(order)) for rid in g["ids"]))
+                has_temps = any(c.get("temperature_C") is not None or c.get("temperature_bin_C")
+                                for group in groups for c in group["candidates"])
+                rows = []
+                for group in groups:
+                    ids = sorted(group["ids"],key=lambda rid: priority.get(rid,len(order)))
+                    heading = " / ".join(ids)
+                    detail = next((notes["stage_labels"][rid] for rid in ids if rid in notes.get("stage_labels",{})), "")
+                    cells = ["후보 없음"] * 3
+                    for c in group["candidates"]:
+                        rank = c["rank"]
+                        if rank not in (1,2,3):
+                            raise ValueError(f"Unexpected rank in {model} top three: {rank}")
+                        value = " + ".join(label(s) for s in c["components"]) or "성분 공란"
+                        if has_temps:
+                            temp = ("온도 미제공" if not c.get("temperature_bin_C") else
+                                    temperature_interval(c["temperature_bin_C"])+" °C")
+                            if c.get("temperature_C") is not None:
+                                temp = f"{c['temperature_C']:.1f} °C"
+                            value += "\n"+temp
+                        cells[rank-1] = value
+                    rows.append([heading+("\n"+detail if detail else ""),*cells])
                 key=f"ranked-{model}"
-                table(key,f"{cond_names[model]} · 단계별 상위 세 조건",["입력","순위","추천 성분 조합","예측 온도"],all_candidates)
-                tables[key]["widths"]=[0.14,0.09,0.46,0.31]
+                units = "추천 온도는 °C" if has_temps else "온도 미제공"
+                table(key,f"{cond_names[model]}의 단계별 조건 후보 · {units}",["반응","1순위","2순위","3순위"],rows)
+                tables[key]["widths"]=[0.16,0.28,0.28,0.28]
                 condition_keys.append(key)
             probes = [r["id"] for r in run["inputs"] if r["kind"]=="structure_probe"]
             model_ranks[model]=ranks
@@ -268,7 +381,9 @@ def collect(study):
         else:
             for row in run["results"]:
                 number = row.get("reportable_yield_percent")
-                yields.append([row["id"],model,f"{row['raw_output_percent']:.2f}%",
+                name = "Yield-BERT" if model == "yieldbert" else "DRFP"
+                reported_yields.setdefault(row["id"], {})[name] = number
+                yields.append([row["id"],name,f"{row['raw_output_percent']:.2f}%",
                                f"{number:.2f}%" if number is not None else "적용 범위 밖"])
             cfg = run["settings"]
             if "test_mae_percentage_points" in cfg:
@@ -292,7 +407,7 @@ def collect(study):
             key="agreement-"+other
             table(key,f"같은 입력에서 {cond_names[other]}와 Parrot의 상위 세 조건 비교",
                   ["반응","공통 조합 수","1위 성분 조합","공통 조합"],rows)
-            condition_keys.insert(0,key)
+            condition_keys.append(key)
     donor_file=raw/"predictions"/"donor"/"comparison.json"
     if donor_file.is_file():
         donor=use(donor_file)
@@ -314,24 +429,108 @@ def collect(study):
                     temperature_interval(top["temperature_bin_C"])+" °C" if "temperature_bin_C" in top else "온도 미제공")
                 entries.append(" + ".join(label(s) for s in top["components"])+" · "+temp)
             top_rows.append([cond_names[model],*entries])
+        pair_labels = notes.get("donor_pair_labels", {})
+        pair_headers = [" ↔ ".join(pair) for pair in pairs]
         table("donor-overlap","상위 세 추천 중 공통 성분 조합 수 / 전체 고유 조합 수",
-              ["모델", *[" ↔ ".join(pair) for pair in pairs]],rows)
+              ["모델", *[pair_labels.get(h,h) for h in pair_headers]],rows)
+        tables["donor-overlap"]["widths"] = [0.20] + [0.80/len(pairs)]*len(pairs)
         table("donor-top","공급체를 넣었을 때 각 모델의 1순위",["모델",*pairs[1]],top_rows)
-        section("공급체와 생성물을 바꾸면 조건 추천이 달라지는가",notes.get("donor",[]),["donor-overlap","donor-top"])
     elif probe_counts:
         table("probes","두 생성물 입력 비교 · 성분만 비교하고 온도·투입량은 제외",
               ["모델","각 입력의 고유 조합 수","공통 / 전체 고유 조합","같은 순위의 일치 수"],probe_counts)
         condition_keys.insert(0,"probes")
-    section("같은 단계에서 추천 조건은 얼마나 일치하는가",condition_facts+notes.get("conditions",[]),condition_keys)
+    appendix = []
+    paired_file = raw/"predictions"/"condition-yields"/"inputs.json"
+    if paired_file.is_file():
+        paired_manifest = read(paired_file)
+        providers = paired_manifest["models"]
+        rows = [[stage + (" · "+notes["stage_labels"][stage] if stage in notes.get("stage_labels",{}) else ""),
+                 *[first_conditions.get((m,stage),"미제공") for m in providers]] for stage in paired_manifest["stages"]]
+        table("condition-main","실제 경로 단계에 대한 모델별 1순위 추천",["단계",*[cond_names[m] for m in providers]],rows)
+        appendix.extend(condition_keys)
+        condition_keys = ["condition-main"]
+    section("같은 단계에서 추천 조건은 얼마나 일치하는가",condition_facts+notes.get("conditions",[]),condition_keys,chapter=3)
+    if donor_file.is_file():
+        main_donor = ["donor-overlap","donor-top"]
+        if paired_file.is_file():
+            appendix.append(main_donor.pop())
+        section("공급체와 생성물을 바꾸면 조건 추천이 달라지는가",notes.get("donor",[]),main_donor,chapter=3)
     yield_keys=[]
+    performance_keys=[]
     if yields:
-        table("yields","수율 회귀의 원시 출력과 적용 판정",["단계","모델","원시 출력","보고 가능 수율"],yields)
-        yield_keys.append("yields")
+        table("yields","조건 성분을 추가하기 전의 수율 회귀 출력과 적용 판정",["단계","모델","원시 출력","보고 가능 수율"],yields)
+        (appendix if paired_file.is_file() else yield_keys).append("yields")
+    if paired_file.is_file():
+        columns, rows, outcomes = report_rows(raw/"predictions", use, label)
+        focus = notes.get("yield_focus_stage")
+        if focus and not any(r[0] == focus for r in rows):
+            raise ValueError("Unknown focus stage in the condition-specific yield comparison.")
+        for extra, group in ((False,[r for r in rows if not focus or r[0]==focus]),
+                             (True,[r for r in rows if focus and r[0]!=focus])):
+            if group:
+                key = "condition-yields-other" if extra else "condition-yields"
+                caption = " · ".join(dict.fromkeys(r[0] for r in group))
+                table(key,caption+"의 조건별 수율 모델 원시 출력 · 온도는 모델 입력에서 제외",columns,group)
+                tables[key]["widths"] = ([.07,.19,.27,.15,.16,.16] if len(columns)==6 else [.09,.20,.31,.20,.20])
+                (appendix if extra else yield_keys).append(key)
+        for rid, result in outcomes.items():
+            reported_yields.setdefault(rid,{}).update(result)
+        if focus:
+            focused = [r for r in rows if r[0] == focus and "미제공" not in r[3:5]]
+            if focused:
+                plots["condition-yield-outputs"] = {
+                    "axis":"수율 모델의 원시 출력 (%)", "labels":["Yield-BERT","DRFP 회귀"],
+                    "rows":[[r[1],float(r[3]),float(r[4])] for r in focused],
+                    "percent_axis":True, "markers":["o","D"], "colors":["#176A8B","#A55515"],
+                    "caption":f"{focus}의 같은 반응식에 각 모델의 1순위 성분을 넣었다. 원은 Yield-BERT, 마름모는 DRFP 회귀의 출력이다. 각 행의 성분과 학습 반응과의 유사도는 표에서 읽을 수 있다. 온도는 수율 회귀에 입력하지 않았다."}
     if checks:
         table("controls","학습 반응군에서의 홀드아웃 오차 · 차이는 반올림 전 계산",
               ["모델","시험 대상","예측 또는 MAE","실측 또는 기준선","차이"],checks)
-        yield_keys.append("controls")
-    section("이 경로의 수율을 보고할 수 있는가",yield_facts+notes.get("yield",[]),yield_keys)
+        performance_keys.append("controls")
+    domain_path=raw/"predictions"/"drfp-domain.json"
+    if domain_path.is_file():
+        domain=use(domain_path)
+        if domain["regression_run_sha256"]!=hashlib.sha256((domain_path.parent/"drfp.json").read_bytes()).hexdigest():
+            raise ValueError("DRFP similarities and regression results are from different runs.")
+        groups = domain.get("test_yield_mae_by_fingerprint")
+        if groups:
+            rows = []
+            for key, label_text in (("identical_fingerprint", "같은 지문이 학습 세트에 있음"),
+                                    ("different_fingerprint", "같은 지문이 학습 세트에 없음"),
+                                    ("all", "시험 전체")):
+                group = groups[key]
+                mae = group["mae_percentage_points"]
+                rows.append([label_text, str(group["count"]), f"{mae:.2f}" if mae is not None else "—"])
+            table("drfp-test-mae", "학습 지문 일치 여부에 따른 DRFP 시험 수율 오차",
+                  ["시험 반응 구분", "반응 수 (건)", "평균 절대 오차 (%p)"], rows)
+            tables["drfp-test-mae"]["widths"] = [.49, .20, .31]
+            tables["drfp-test-mae"]["keep_together"] = True
+            performance_keys.append("drfp-test-mae")
+        by_reaction={}
+        for entry in domain["targets"]:
+            by_reaction.setdefault(entry["reaction_smiles"],[]).append(entry)
+        stage_order = {step["label"].split(" · ",1)[0]:i for i,step in enumerate(steps)}
+        groups = [sorted(group,key=lambda r: stage_order.get(r["id"],len(steps))) for group in by_reaction.values()]
+        groups.sort(key=lambda group: stage_order.get(group[0]["id"],len(steps)))
+        rows=[]
+        for group in groups:
+            item=group[0]
+            rows.append([" / ".join(x["id"] for x in group),f'{item["max_tanimoto"]:.4f}',
+                         f'{item["intersection_bits"]} / {item["union_bits"]}',
+                         f'{item["test_rows_at_or_below"]} / {domain["test_rows"]}'])
+        table("drfp-domain","조건 성분을 추가하기 전 대상 반응과 학습 반응 사이의 최대 DRFP Tanimoto 유사도",
+              ["경로 단계","최대 유사도","공통 / 합집합 비트","이 값 이하인 시험 반응"],rows)
+        performance_keys.append("drfp-domain")
+        plots["drfp-neighbours"]={"type":"neighbour_distances","reference":[r["max_tanimoto"] for r in domain["test_neighbours"]],
+                                  "targets":[[row[0],g[0]["max_tanimoto"]] for row,g in zip(rows,groups,strict=True)],
+                                  "median":domain["test_distribution"]["median"],
+                                  "caption":"각 반응에서 학습 사례와 가장 많이 겹친 구조 특징을 비교했다. 유사도 0은 공통 특징이 없음을, 1은 지문이 같음을 뜻한다. 윗줄의 짧은 선 하나가 시험 반응 하나이며, 아래 점은 합성 단계별 값이다."}
+    section("이 경로의 수율을 보고할 수 있는가",yield_facts+notes.get("yield",[]),yield_keys,chapter=4)
+    if "condition-yield-outputs" in plots:
+        observations[-1]["figure_keys"]=["condition-yield-outputs"]
+    section("모델의 성능과 한계",notes.get("performance",[]),performance_keys,chapter=6)
+    if "drfp-neighbours" in plots:
+        observations[-1]["figure_keys"]=["drfp-neighbours"]
 
     physical = raw/"physical"/"summary.json"
     if physical.exists():
@@ -350,7 +549,7 @@ def collect(study):
         table("states","순물질 물성 · 모든 온도는 °C",["물질","EPI 녹는점","EPI 끓는점","DB 녹는점 / 끓는점"],rows)
         keys=["states"]
         normal_bp={canonical(key):ref for key,ref in notes.get("normal_boiling_points",{}).items()}
-        compared=[]
+        compared,thermal_points=[],[]
         for rid,model,smi,temperature in thermal_inputs:
             if smi in matched:
                 bp=matched[smi][1]
@@ -358,11 +557,22 @@ def collect(study):
                     ref=normal_bp[smi]
                     bp+=f" (DB) / {ref['celsius']:g} ({ref['source']}, 상압)"
                 compared.append([rid+" · "+model,label(smi),temperature,bp])
+                if re.fullmatch(r"-?\d+(?:\.\d+)?",temperature):
+                    ref = normal_bp.get(smi)
+                    boiling = ref["celsius"] if ref else matched[smi][1]
+                    if boiling != "—":
+                        thermal_points.append({"stage":rid,"model":model,"solvent":label(smi),
+                                               "temperature":float(temperature),"boiling":float(boiling),
+                                               "source":ref["source"]+" 상압" if ref else "EPI DB"})
         if compared:
             table("temperatures","각 단계 1순위 조합의 용매 후보와 추천 온도 (°C)",
                   ["단계 · 모델","용매 후보","추천 온도","끓는점 (기본값은 DB)"],compared)
             keys.insert(0,"temperatures")
-        section("반응 온도에서의 물질 상태",notes.get("phase",[]),keys)
+        section("반응 온도에서의 물질 상태",notes.get("phase",[]),keys,chapter=8,tool="EPI Web Suite")
+        if thermal_points:
+            plots["temperature-boiling"]={"type":"temperature_boiling","rows":thermal_points,
+                "caption":"점은 조건 모델이 추천한 온도, 세로 막대는 같은 용매의 참고 끓는점이다. 온도가 단일 값으로 주어진 조합을 그렸다. 온도 구간과 온도 미제공 후보는 표에 함께 실었다. 순물질의 끓는점과 실제 반응액의 끓는점은 달라질 수 있다."}
+            observations[-1]["figure_keys"]=["temperature-boiling"]
     pka_rows=[]
     for path in sorted((raw/"mopac").glob("*/summary.json")):
         item=use(path)
@@ -380,7 +590,55 @@ def collect(study):
                                             "caption":options["caption"],"rows":data}
     if pka_rows:
         table("pka","MOPAC PM6 · 최적화 배치별 O–H 산성도",["물질","시작 배치","산소 번호와 pKa"],pka_rows)
-        section("어느 O–H에서 수소가 더 쉽게 떨어지는가",notes.get("pka",[]),["pka"])
+        pka_keys=["pka"]
+        if "pka_solvent" in notes:
+            cfg=notes["pka_solvent"]
+            path=study/cfg["comparison"]
+            data=use(path)
+            reference=path.parent.parent/"summary.json"
+            if data["baseline_sha256"]!=hashlib.sha256(reference.read_bytes()).hexdigest():
+                raise ValueError("MOPAC geometry comparison has a different baseline.")
+            middle,terminal=cfg["sites"]
+            rows,gaps=[],[]
+            jobs=[data["native_keyword_test"]["job"]]
+            for pair in data["conformers"]:
+                jobs.append(pair["gas_control"]["job"])
+                sources.extend((reference.parent/pair[k]).relative_to(study).as_posix()
+                               for k in ("baseline_input","baseline_output"))
+                for trial in pair["solvent_geometries"]:
+                    jobs.extend([trial["job"],trial["pka"]["job"]])
+                gas={s["oxygen"]:s["pKa"] for s in pair["baseline_sites"]}
+                solvent={r["protocol"]:{s["oxygen"]:s["pKa"] for s in r["pka"]["sites"]}
+                         for r in pair["solvent_geometries"]}
+                regular=solvent["standard"]
+                gas_gap=gas[terminal]-gas[middle]
+                regular_gap=regular[terminal]-regular[middle]
+                extra=solvent["extended"]
+                gaps.append([f'배치 {pair["conformer"]}',gas_gap,regular_gap])
+                rows.append([str(pair["conformer"]),f"{gas[middle]:.3f}",f"{regular[middle]:.3f}",
+                             f"{gas[terminal]:.3f}",f"{regular[terminal]:.3f}",
+                             f"{gas_gap:+.3f} → {regular_gap:+.3f}",f'{extra[terminal]-extra[middle]:+.3f}'])
+            sources.extend((path.parent/(job+suffix)).relative_to(study).as_posix()
+                           for job in jobs for suffix in (".mop",".out"))
+            table("pka-solvent",f'기체와 COSMO(ε={data["epsilon"]:g}) 구조의 PKA 지표 · Δ는 말단 값에서 가운데 값을 뺀 차이',
+                  ["배치",f"기체 O{middle}",f"COSMO O{middle}",f"기체 O{terminal}",f"COSMO O{terminal}",
+                   "Δ 기체 → COSMO","Δ 추가 최적화"],rows)
+            tables["pka-solvent"]["widths"]=[.07,.13,.14,.13,.14,.23,.16]
+            pka_keys.append("pka-solvent")
+            plots["pka-"+reference.parent.name]={
+                "axis":f"산성도 지표 차이 (말단 O{terminal} 값에서 가운데 O{middle} 값을 뺌)",
+                "labels":["기체에서 최적화한 구조",f'용매 유전율 {data["epsilon"]:g}에서 최적화한 구조'],
+                "rows":gaps,"zero":True,"colors":["#465A67","#765192"],"markers":["s","D"],
+                "caption":f"같은 분자 배치에서 두 O–H의 계산 지표를 뺐다. 0의 오른쪽이면 가운데 O{middle}의 지표가 더 낮아 수소를 더 쉽게 내놓는 방향이다. 지정한 용매 유전율은 구조 최적화에만 적용했다. 각 자리의 값은 표에 실었다."}
+        section("어느 O–H에서 수소가 더 쉽게 떨어지는가",notes.get("pka",[]),pka_keys,chapter=8,tool="MOPAC PM6")
+    if acid_base := notes.get("acid_base_evidence"):
+        sources_by_url = {ref["url"] for ref in target.get("references",[])}
+        if any(r["source"] not in sources_by_url for r in acid_base["measurements"]):
+            raise ValueError("Missing acid-base comparison reference.")
+        table("base-evidence","추천 염기와 기질의 수용액 문헌 pKa",["산","염기와의 관계","수용액 pKa","문헌"],
+              [[r["acid"],r["role"],r["value"],r["citation"]] for r in acid_base["measurements"]])
+        tables["base-evidence"]["row_source_urls"]=[r["source"] for r in acid_base["measurements"]]
+        section(acid_base["heading"],acid_base["findings"],["base-evidence"],chapter=8,tool="산·염기 평형")
     attachments={}
     for item in notes.get("supplements",[]):
         for rel in item["sources"]:
@@ -405,16 +663,76 @@ def collect(study):
                     value="지정 필드 없음" if not field["present"] else "미확정" if field["value"] is None else str(field["value"])
                     row.append(value)
                 rows.append(row)
-            table("harness","요청한 JSON 필드에 반환된 값 · 각 하네스 1회",["지정 항목","근거값",*headers],rows)
+            table("harness",f"출력 형식 준수 여부 · 요청한 JSON 필드 {len(run['expected'])}개",
+                  ["지정 항목","근거값",*headers],rows)
             keys.append("harness")
-        section(item["heading"],item["findings"],keys)
+        if "writing_run" in item:
+            run_path=study/item["writing_run"]
+            writing=use(run_path)
+            audit=use(study/item["writing_review"])
+            if audit["comparison_sha256"]!=hashlib.sha256(run_path.read_bytes()).hexdigest():
+                raise ValueError("The manuscript assessment belongs to another harness run.")
+            rows=[]
+            for record in writing["runs"]:
+                path=run_path.parent/record["manuscript"]
+                manuscript=path.read_text("utf-8").strip()
+                if (hashlib.sha256(manuscript.encode()).hexdigest()!=record["answer_sha256"]
+                        or record["user_sha256"]!=writing["shared_input_sha256"]):
+                    raise ValueError(f"Different manuscript or prompt for {path.name}")
+                sources.append(path.relative_to(study).as_posix())
+                review=audit["manuscripts"][path.name]
+                rows.append([record["harness"],str(record["repeat"]),str(record["characters"]),
+                             f"{sum(record['tests'].values())}/{len(writing['criteria'])}",review["formula"],review["pair_comparison"]])
+            table("harness-writing",f"Solar Pro 4 요약 원고 {len(rows)}편 · 사전 채점과 구조 대조",["하네스","회차","글자 수 (공백 제외)","항목 충족","분자식 비교 대상","경로 쌍의 비교 대상"],rows)
+            tables["harness-writing"]["widths"]=[.14,.07,.15,.12,.26,.26]
+            keys.insert(0,"harness-writing")
+        section(item["heading"],item["findings"],keys,chapter=item.get("chapter",8),tool=item.get("tool"))
         if "figure" in item:
             asset=item["figure"]
             attachments[asset["id"]]=asset
             observations[-1]["figure_keys"]=[asset["id"]]
             sources.append(asset["path"])
+    if steps:
+        tables["stage-decisions"] = stage_decisions(steps, predictor_inputs, reaction_key, first_conditions, reported_yields)
+        conclusion = next((obs for obs in observations if obs["chapter"] == 5), None)
+        if conclusion:
+            conclusion["tables"].append("stage-decisions")
+        else:
+            section("합성 실험에 대한 결론", [], ["stage-decisions"], chapter=5)
+    tables["model-settings"] = model_inventory(runs, notes.get("unrun_reasons", {}))
+    section("사용한 모델과 설정", [], ["model-settings"], chapter=7)
+    if appendix:
+        scope = "실제 경로 단계와 생성물 비교용 입력" if any(r["kind"]=="structure_probe" for r in predictor_inputs) else "실제 경로 단계"
+        section("부록 · 조건 후보와 수율 원본 대조",[scope+"의 상위 세 후보, 조건 성분별 수율 출력 및 원래 반응식의 대조값."],appendix,chapter=9)
+    missing_sections = {
+        2: ("합성 경로", "이 물질에 대해 기록된 합성 경로가 없다."),
+        3: ("합성 조건", "정방향 단계에 연결되는 조건 후보가 기록되지 않았다."),
+        4: ("산출율(수율)", "이 자료에서 채택할 수 있는 단계별 수율이 기록되지 않았다."),
+        5: ("합성 실험에 대한 결론", "반응 단계를 특정할 근거가 부족해 실험 조건과 수율은 미확정이다."),
+        6: ("모델의 성능과 한계", "이 실행에는 성능을 정량 비교할 대조 반응이나 시험 오차가 기록되지 않았다."),
+    }
+    present = {obs["chapter"] for obs in observations}
+    for chapter, (heading, reason) in missing_sections.items():
+        if chapter not in present:
+            section(heading, [reason], chapter=chapter)
+    summary = notes.get("summary")
+    if not summary:
+        summary = [facts[0] if facts else "이 물질의 경로 탐색 결과가 기록되지 않았다."]
+        decisions = tables.get("stage-decisions", {}).get("rows", [])
+        if decisions and any(x != "미제공" for x in decisions[0][2:4]):
+            rid, _, askcos, parrot, _ = decisions[0]
+            summary.append(f"{rid}의 1순위 후보는 ASKCOS v2에서 {askcos}, Parrot에서 {parrot}이다.")
+        else:
+            summary.append("첫 단계의 조건 후보를 비교할 실행 기록이 부족하다.")
+        if any(row[-1] not in ("미확정", "실행 기록 없음") for row in decisions):
+            summary.append("학습 범위 안에서 채택한 단계별 수율은 [표:stage-decisions]에 표시했다.")
+        else:
+            summary.append("이 실행에서 보고할 수 있는 단계별 수율은 미확정이다.")
+    section("요약", summary, chapter=0)
+    observations.sort(key=lambda item: item["chapter"])
     return {"sources":list(dict.fromkeys(sources)),"observations":observations,"steps":steps,"tables":tables,"plots":plots,
-            "trees":trees,"attachments":attachments,"alternatives":notes.get("alternatives",[]),
+            **({"reader_points":notes["reader_points"]} if notes.get("reader_points") else {}),
+            "trees":trees,"attachments":attachments,"tied_forward_routes":tied_checks,"alternatives":notes.get("alternatives",[]),
             "alternative_legend":notes.get("alternative_legend",{})}
 
 

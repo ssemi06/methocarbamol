@@ -1,0 +1,68 @@
+{
+  "source_sha256": {
+    "inputs.json": "378d269d8f93ed12d3764e7dfe4fad7873e593eee00d15ffe008a3ffca3d5aa8",
+    "askcos.json": "c42d565f39027e8a2a40d783f5ff9ec583bf46b887d34a50f1f65f08eddba207",
+    "parrot.json": "243c288528848379296f1cde5909493191ab6c9d03e4784b1ce0b6d044504a43"
+  },
+  "models": [
+    "askcos",
+    "parrot"
+  ],
+  "stages": [
+    "A1"
+  ],
+  "representation": "Original precursors, original agents and intact recommended component strings on the left; temperature is metadata only.",
+  "reactions": [
+    {
+      "id": "A1/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "components": [],
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A1/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "components": [
+        "O",
+        "O=S(=O)(O)O"
+      ],
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O.O.O=S(=O)(O)O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 41.063341516256344
+    },
+    {
+      "id": "A1/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "components": [
+        "O=S(=O)(O)O",
+        "O"
+      ],
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O.O=S(=O)(O)O.O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    }
+  ]
+}

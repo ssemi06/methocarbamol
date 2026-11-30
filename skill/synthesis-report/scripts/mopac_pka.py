@@ -12,6 +12,36 @@ from rdkit import Chem, rdBase
 from rdkit.Chem import AllChem
 
 
+def run_input(input_file, executable):
+    output_file = input_file.with_suffix(".out")
+    with tempfile.TemporaryDirectory() as work:
+        shutil.copyfile(input_file, Path(work) / "input.mop")
+        proc = subprocess.run([executable, "input.mop"], cwd=work, capture_output=True, timeout=180,
+                              env=dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1"))
+        raw = Path(work) / "input.out"
+        if not raw.exists():
+            raise RuntimeError(f"MOPAC exited {proc.returncode}: {proc.stderr.decode(errors='replace')}")
+        shutil.copyfile(raw, output_file)
+    output = output_file.read_text(errors="replace")
+    if proc.returncode or "JOB ENDED NORMALLY" not in output:
+        raise RuntimeError(f"See {output_file}")
+    return output
+
+
+def read_sites(output, sites):
+    values = []
+    label = "Atom      pKa       Atom      pKa"
+    for line in output.partition(label)[2].strip().splitlines():
+        row = re.fullmatch(r"\s*\d+\s+[-\d.]+\s+(\d+)\s+([-\d.]+)\s*", line)
+        if not row:
+            break
+        hydrogen = int(row[1])
+        values.append({"oxygen":sites[hydrogen], "hydrogen":hydrogen, "pKa":float(row[2])})
+    if {s["hydrogen"] for s in values} != set(sites) or len(values) != len(sites):
+        raise ValueError("Could not match all O-H sites in the retained MOPAC output.")
+    return values
+
+
 def run(smiles, out, executable, count):
     parsed=Chem.MolFromSmiles(smiles)
     if parsed is None:
@@ -42,28 +72,9 @@ def run(smiles, out, executable, count):
         name = f"conf-{cid+1}"
         input_file = out / f"{name}.mop"
         input_file.write_text("\n".join(lines) + "\n", encoding="ascii")
-        with tempfile.TemporaryDirectory() as work:
-            shutil.copy(input_file, Path(work) / "input.mop")
-            proc = subprocess.run([executable, "input.mop"], cwd=work, capture_output=True, timeout=180,
-                                  env=dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1"))
-            raw = Path(work) / "input.out"
-            if not raw.exists():
-                raise RuntimeError(f"MOPAC exited {proc.returncode}: {proc.stderr.decode(errors='replace')}")
-            shutil.copy(raw, out / f"{name}.out")
-        output = (out / f"{name}.out").read_text(errors="replace")
-        if proc.returncode or "JOB ENDED NORMALLY" not in output:
-            raise RuntimeError(f"See {name}.out")
+        output = run_input(input_file, executable)
         header = re.search(r"(?im)^.*?MOPAC v\S+.*$", output)
-        values = []
-        label = "Atom      pKa       Atom      pKa"
-        for line in output.partition(label)[2].strip().splitlines():
-            row = re.fullmatch(r"\s*\d+\s+[-\d.]+\s+(\d+)\s+([-\d.]+)\s*", line)
-            if not row:
-                break
-            hydrogen = int(row[1])
-            values.append({"oxygen":sites[hydrogen], "hydrogen":hydrogen, "pKa":float(row[2])})
-        if len(values) != len(sites):
-            raise RuntimeError(f"Could not match all O-H results in {name}.out; inspect the retained output.")
+        values = read_sites(output, sites)
         results.append({"input":input_file.name, "output":f"{name}.out", "sites":values})
     record = {"smiles":smiles, "method":"PM6 PKA PRECISE CHARGE=0, no COSMO in geometry optimization",
               "rdkit":rdBase.rdkitVersion, "seed":3261, "version":header.group().strip() if header else None,

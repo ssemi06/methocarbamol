@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import os
+import re
+from collections import Counter
 from pathlib import Path
 from shutil import copyfile
 from urllib.request import Request, urlopen
@@ -10,11 +12,18 @@ from zipfile import ZipFile
 from xml.etree import ElementTree
 
 from report_layout import render
-from structure_figures import figures
+from solar_edit import apply_selection, edit_request
+from structure_figures import figures, font
 
 SKILL = Path(__file__).resolve().parents[1] / "SKILL.md"
-ENDPOINT = "https://api.upstage.ai/v1/chat/completions"
+SOLAR_PROVIDERS = {
+    "aimy": ("https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completions/", "AIMY_API_KEY"),
+    "upstage": ("https://api.upstage.ai/v1/chat/completions", "UPSTAGE_API_KEY"),
+}
 MODEL = "solar-pro4"
+CHAPTER_TITLES = ("요약", "1. 선택한 물질과 이유", "2. 합성 경로", "3. 합성 조건", "4. 산출율(수율)",
+                  "5. 합성 실험에 대한 결론", "6. 모델의 성능과 한계", "7. 사용한 모델과 설정", "8. 추가 분석",
+                  "부록 · 조건 후보와 수율 원본 대조")
 
 
 def load(path):
@@ -39,28 +48,42 @@ def prepare(study, out):
             raise ValueError(f"Invalid evidence path: {rel}")
         sources[rel] = digest(source)
     out.mkdir(parents=True,exist_ok=True)
-    bundle = {"target":target,"observations":index["observations"],"steps":index["steps"],
+    bundle = {"report_schema_version":4,"target":target,"observations":index["observations"],"steps":index["steps"],
               "tables":index["tables"],"figures":figures(target,index,out/"figures"),
               "source_sha256":sources, "skill_sha256":digest(SKILL)}
     for key,asset in index.get("attachments",{}).items():
         if asset["path"] not in sources or not key.replace("-","").isalnum():
             raise ValueError("Invalid attachment reference")
         rel="figures/"+key+".png"
-        copyfile(study/asset["path"],out/rel)
+        if geometry := asset.get("epoxide_geometry"):
+            from physical_epoxide_3d import draw_saved_figure
+            coords, distances = geometry["coordinates"], geometry["distances"]
+            if coords not in sources or distances not in sources:
+                raise ValueError("Missing source geometry for the epoxide figure.")
+            draw_saved_figure(study/coords, study/distances, out/rel, font(14).path)
+        else:
+            copyfile(study/asset["path"],out/rel)
         bundle["figures"][key]={"file":rel,"caption":asset["caption"]}
     for asset in bundle["figures"].values():
         asset["sha256"]=digest(out/asset["file"])
+    if index.get("tied_forward_routes"):
+        bundle["tied_forward_routes"] = index["tied_forward_routes"]
+    if index.get("reader_points"):
+        bundle["reader_points"] = index["reader_points"]
+    bundle["section_layout"] = section_layout(bundle)
+    check_assets(bundle["section_layout"].values(), bundle)
     save(out/"evidence-bundle.json",bundle)
     return bundle
 
 
-def review(bundle,out):
+def section_layout(bundle):
     sections = []
+    first_sections = {}
     for obs in bundle["observations"]:
         heading=obs["heading"]
         if heading=="표적과 문헌 근거":
             assets=["structures"]
-        elif heading=="어느 결합이 생기는가":
+        elif heading in ("어느 결합이 생기는가", "합성 경로"):
             assets=[k for k in bundle["figures"] if k.startswith(("step-","tree-"))]
             if "alternatives" in bundle["figures"]:
                 assets.append("alternatives")
@@ -68,13 +91,61 @@ def review(bundle,out):
             assets=[k for k in bundle["figures"] if k.startswith("pka-")]
         else:
             assets=obs.get("figure_keys",[])
-        sections.append({"heading":obs["heading"], "paragraphs":obs["findings"], "figures":assets,
+        chapter = obs.get("chapter")
+        level = 1
+        chapter_heading = None
+        if chapter == 8:
+            if chapter not in first_sections:
+                chapter_heading = CHAPTER_TITLES[chapter]
+            level = 2
+            if obs.get("tool"):
+                heading = obs["tool"] + " · " + heading
+        elif chapter in first_sections:
+            level = 2
+        elif chapter is not None:
+            heading = CHAPTER_TITLES[chapter]
+        sections.append({"heading":heading, "level":level, "figures":list(assets),
                          "tables":obs.get("tables",[])})
+        if chapter_heading:
+            sections[-1]["chapter_heading"] = chapter_heading
+        if chapter is not None:
+            first_sections.setdefault(chapter, sections[-1])
+    if 2 in first_sections:
+        intro = first_sections[2]
+        primary = "tree-baseline" if "tree-baseline" in bundle["figures"] else next(
+            (key for key in bundle["figures"] if key.startswith("tree-")), None)
+        origin = next((part for part in sections if primary in part["figures"]), None)
+        if origin is not None:
+            origin["figures"].remove(primary)
+            intro["figures"].insert(0, primary)
+            intro["evidence_first"] = len(intro["figures"]) == 1
+    if 5 in first_sections:
+        first_sections[5]["evidence_first"] = True
+    if 1 in first_sections and "structures" in first_sections[1]["figures"]:
+        first_sections[1]["figure_first"] = True
+    return {f"s{number:02d}": section for number, section in enumerate(sections, 1)}
+
+
+def review(bundle,out):
+    layout = bundle.get("section_layout") or section_layout(bundle)
+    sections = [dict(slot, paragraphs=obs["findings"])
+                for slot, obs in zip(layout.values(), bundle["observations"], strict=True)]
     target = bundle["target"]
+    lead = "Word 메모용 검토본"
+    if not any(obs.get("chapter") == 0 for obs in bundle["observations"]):
+        lead += " · " + target.get("review_lead", "원본 출력에서 정리한 구조와 수치.")
     content = {"title":target.get("review_title", target["name"]+" 합성 예측 실행자료"),
-               "lead":"Word 메모용 검토본 · "+target.get("review_lead", "원본 출력에서 정리한 구조와 수치."),
-               "sections":sections}
+               "lead":lead, "sections":sections}
     return render(content,bundle,out,"실행자료 자동 조판","review")
+
+
+def check_assets(sections, bundle):
+    for key in ("figures", "tables"):
+        placed = Counter(item for section in sections for item in section[key])
+        expected = Counter(bundle[key].keys())
+        if placed != expected:
+            raise ValueError(f"{key}: missing {list((expected - placed).elements())}, "
+                             f"extra or repeated {list((placed - expected).elements())}")
 
 
 def check_report(content,bundle):
@@ -89,54 +160,163 @@ def check_report(content,bundle):
         for k in ["paragraphs","figures","tables"]:
             if not isinstance(part[k],list) or not all(isinstance(v,str) for v in part[k]):
                 raise ValueError(f"Invalid section {k}.")
-    for key in ["figures","tables"]:
-        referenced = [item for part in sections for item in part[key]]
-        if sorted(referenced) != sorted(bundle[key]):
-            raise ValueError(f"Use each available {key} ID once: {list(bundle[key])}")
+    check_assets(sections, bundle)
 
 
-def submit(study,out):
-    if out.exists() and any(out.iterdir()):
-        raise FileExistsError("Use a new output directory for each final report.")
-    token = os.environ.get("UPSTAGE_API_KEY")
+def solar_request(bundle, provider="upstage"):
+    layout = bundle["section_layout"]
+    target = bundle["target"]
+    highlights = bundle.get("reader_points", {})
+    evidence = {}
+    for (section_id, slot), obs in zip(layout.items(), bundle["observations"], strict=True):
+        reading = highlights.get(obs["heading"])
+        section = {"제목":slot["heading"], "관찰":reading["facts"] if reading else obs["findings"]}
+        if slot["figures"]:
+            section["그림"] = {"[그림:"+key+"]":bundle["figures"][key]["caption"] for key in slot["figures"]}
+        if slot["tables"]:
+            tables = {}
+            for key in slot["tables"]:
+                data = bundle["tables"][key]
+                rows = reading.get("rows", {}).get(key, []) if reading else "all"
+                selected = data["rows"] if rows == "all" else [data["rows"][i-1] for i in rows]
+                item = {"제목":data["title"]}
+                if selected:
+                    item.update({"열":data["columns"], "행":selected})
+                tables["[표:"+key+"]"] = item
+            section["표"] = tables
+        evidence[section_id] = section
+    material = {"표적":target["name"], "SMILES":target.get("smiles"), "연구 질문":target.get("question"),
+                "절별 자료":evidence}
+    if target.get("structural_reading"):
+        material["도입에서 풀어 쓸 결합 관계"] = target["structural_reading"]
+    shape = {"title":"...", "lead":"...", "paragraphs_by_section":{key:["..."] for key in layout}}
+    prompt = (
+        "대학 유기화학 수업의 독자를 위한 한국어 보고서를 집필하세요. 독자는 모델이나 원자 번호를 처음 봅니다. "
+        "제목은 물질명을 포함한 질문 하나, 도입은 구조에서 관찰되는 차이 한 문장입니다. "
+        "다음은 원자료에서 발췌한 구조·측정값과 조판되는 도표 목록입니다.\n"
+        + json.dumps(material, ensure_ascii=False) +
+        "\n각 절에서 독자가 가져갈 답을 먼저 쓰고, 가장 잘 보여 주는 수치나 구조에 그림·표 ID를 붙이세요. "
+        "표와 그림의 데이터는 본문 뒤에 그대로 인쇄됩니다. 각 절은 한두 개의 짧은 문단으로 집필하세요. "
+        "각 물질의 실행 자료에 있는 사실만 씁니다. 조건별 수율 표는 원래 입력과 성분을 더한 입력을 구별하고 두 모델 이름과 숫자를 정확하게 짝지으세요. "
+        "pKa 비교 자료가 있으면 추천 염기·기질을 지목하고 용매에 따른 해석 범위를 밝히세요. 보고서 제목과 도입을 포함해 작용기 전체와 결합 조각의 이름을 구별하세요. "
+        "조건 수율 표가 있으면 대표 단계에서 두 추천 조건 각각의 두 출력을 숫자로 짝지으세요. "
+        "학습 지문별 오차 자료가 있으면 일치·불일치·전체 시험의 건수와 MAE 숫자를 세 쌍 모두 본문에 넣으세요. "
+        "근거 표시는 반드시 [표:개별ID] [그림:개별ID] 형식입니다. 하네스별 집필 비교와 모델 실패는 자료가 있을 때만 쓰세요. "
+        "출판된 보고서 본문만 담은 아래 형식의 JSON 객체를 반환하세요.\n" + json.dumps(shape, ensure_ascii=False)
+    )
+    request = {"model":MODEL, "temperature":0,
+               "messages":[{"role":"system", "content":SKILL.read_text(encoding="utf-8")},
+                           {"role":"user", "content":prompt}]}
+    if not highlights:
+        request["messages"][1]["content"] += ("\n절 제목은 조판기가 붙입니다. 문단은 화학적 관찰로 시작하세요. "
+            "스킬에 든 다른 분자와 작용기 예시는 이 표적의 본문에 옮기지 마세요.")
+    if highlights and provider == "upstage":
+        request["reasoning_effort"] = "low"
+    return request
+
+
+def complete_request(out, provider, prefix, request, draft_digest=None):
+    endpoint, key_name = SOLAR_PROVIDERS[provider]
+    token = os.environ.get(key_name)
     if not token:
-        raise SystemExit("UPSTAGE_API_KEY is required for this explicitly requested Solar run.")
-    bundle = prepare(study,out)
-    instructions = SKILL.read_text(encoding="utf-8")
-    shape = {"title":"...","lead":"...","sections":[{"heading":"...","paragraphs":["..."],"figures":[],"tables":[]}]}
-    request = {"model":MODEL,"messages":[{"role":"system","content":instructions},
-                  {"role":"user","content":"아래 실행 근거로 최종 한국어 보고서를 작성하세요. JSON 객체 하나만 반환하세요. "
-                   "모든 표와 그림 ID를 각각 한 번 배치하세요. 표와 그림은 조판기가 원자료로 삽입합니다. "
-                   "서식 예시 " + json.dumps(shape,ensure_ascii=False) + "\n근거 " + json.dumps(bundle,ensure_ascii=False)}],
-               "temperature":0}
-    save(out/"solar-request.json",request)
-    http = Request(ENDPOINT,data=json.dumps(request).encode(),headers={
-        "Authorization":"Bearer "+token,"Content-Type":"application/json"})
-    with urlopen(http,timeout=300) as stream:
+        raise SystemExit(f"Set {key_name} to use Solar Pro 4 through {provider}.")
+    request_path = out / (prefix+"-request.json")
+    save(request_path, request)
+    http = Request(endpoint, data=json.dumps(request).encode(),
+                   headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+    with urlopen(http, timeout=300) as stream:
         response = json.load(stream)
     choice = response["choices"][0]
     # Store visible answer and provenance. Authentication and internal reasoning stay outside artifacts.
-    receipt = {"model":response["model"],"requested_model":MODEL,"id":response["id"],
-               "finish_reason":choice["finish_reason"],"usage":response.get("usage",{}),
-               "content":choice["message"]["content"],"request_sha256":digest(out/"solar-request.json"),
-               "evidence_sha256":digest(out/"evidence-bundle.json")}
-    save(out/"solar-response.json",receipt)
+    receipt = {
+        "provider": provider, "endpoint": endpoint, "model": response["model"], "requested_model": MODEL,
+        "id": response["id"], "finish_reason": choice["finish_reason"], "usage": response.get("usage", {}),
+        "content": choice["message"]["content"], "request_sha256": digest(request_path),
+        "evidence_sha256": digest(out / "evidence-bundle.json"),
+    }
+    if draft_digest:
+        receipt["draft_sha256"] = draft_digest
+    save(out / (prefix+"-response.json"), receipt)
+
+
+def submit(study, out, provider="upstage"):
+    if out.exists() and any(out.iterdir()):
+        raise FileExistsError("Use a new output directory for each final report.")
+    if not os.getenv(SOLAR_PROVIDERS[provider][1]):
+        raise SystemExit(f"Set {SOLAR_PROVIDERS[provider][1]} to use Solar Pro 4 through {provider}.")
+    bundle = prepare(study, out)
+    complete_request(out, provider, "solar", solar_request(bundle,provider))
+    if bundle.get("reader_points"):
+        return edit_saved(out)
+    return render_saved(out)
+
+
+def parse_solar_content(raw):
+    body = raw.strip()
+    if body.startswith("```") and body.endswith("```"):
+        body = body.split("\n", 1)[1].rsplit("```", 1)[0]
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError as error:
+        # Some complete replies close the last paragraph array with an object brace.
+        # Only a final delimiter can change. JSON strings and the stored reply stay intact.
+        suffix = body[error.pos:]
+        if (error.msg != "Expecting ',' delimiter" or not suffix.startswith("}")
+                or not re.fullmatch(r"[\s}\]]+", suffix)):
+            raise
+        content = json.loads(body[:error.pos] + "]" + suffix[1:])
+        print("Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.")
+        return content
+
+
+def verified_receipt(out, prefix):
+    receipt = load(out/(prefix+"-response.json"))
+    if not re.fullmatch(r"solar-pro-?4(?:-[0-9]{6}(?:[0-9]{2})?)?", receipt["model"]) or receipt["finish_reason"]!="stop":
+        raise ValueError("Response is incomplete or was produced by a different model.")
+    if receipt["request_sha256"] != digest(out/(prefix+"-request.json")):
+        raise ValueError("Request digest mismatch.")
+    if receipt["evidence_sha256"] != digest(out/"evidence-bundle.json"):
+        raise ValueError("Evidence bundle digest mismatch.")
+    return receipt
+
+
+def edit_saved(out):
+    if not (out/"solar-edit-response.json").exists():
+        receipt = verified_receipt(out, "solar")
+        bundle = load(out/"evidence-bundle.json")
+        if bundle["skill_sha256"] != digest(SKILL):
+            raise ValueError("The saved draft was written with a different SKILL.md.")
+        draft = parse_solar_content(receipt["content"])
+        request = edit_request(draft,bundle,SKILL.read_text(encoding="utf-8"),MODEL)
+        complete_request(out,receipt["provider"],"solar-edit",request,digest(out/"solar-response.json"))
     return render_saved(out)
 
 
 def render_saved(out):
-    receipt = load(out/"solar-response.json")
-    if (receipt["model"] != MODEL and not receipt["model"].startswith(MODEL+"-")) or receipt["finish_reason"]!="stop":
-        raise ValueError("Response is incomplete or was produced by a different model.")
-    if receipt["request_sha256"] != digest(out/"solar-request.json"):
-        raise ValueError("Request digest mismatch.")
-    if receipt["evidence_sha256"] != digest(out/"evidence-bundle.json"):
-        raise ValueError("Evidence bundle digest mismatch.")
-    body = receipt["content"].strip()
-    if body.startswith("```") and body.endswith("```"):
-        body = body.split("\n",1)[1].rsplit("```",1)[0]
-    content = json.loads(body)
+    receipt = verified_receipt(out,"solar")
+    content = parse_solar_content(receipt["content"])
     bundle = load(out/"evidence-bundle.json")
+    if (out/"solar-edit-response.json").is_file():
+        editor = verified_receipt(out,"solar-edit")
+        if editor.get("draft_sha256") != digest(out/"solar-response.json") or editor["provider"] != receipt["provider"]:
+            raise ValueError("Editorial response does not match the saved draft.")
+        edit_prompt = load(out/"solar-edit-request.json")["messages"][1]["content"]
+        plan = json.loads(edit_prompt.rsplit("\n",1)[-1])
+        content = apply_selection(content,parse_solar_content(editor["content"]),plan)
+    elif bundle.get("reader_points"):
+        raise ValueError("Complete the Solar editorial pass with publish.py edit --out <report folder>.")
+    if "section_layout" in bundle:
+        layout = bundle["section_layout"]
+        paragraphs = content.get("paragraphs_by_section")
+        if not isinstance(paragraphs, dict) or paragraphs.keys() != layout.keys():
+            raise ValueError("The Solar response must contain text for each planned section.")
+        sections = []
+        for key, slot in layout.items():
+            body_text = paragraphs[key]
+            if not isinstance(body_text, list) or not body_text or not all(isinstance(p, str) and p.strip() for p in body_text):
+                raise ValueError(f"Missing Solar paragraph in {key}.")
+            sections.append(dict(slot, paragraphs=body_text))
+        content = {"title": content.get("title"), "lead": content.get("lead"), "sections": sections}
     for asset in bundle["figures"].values():
         if asset["sha256"] != digest(out/asset["file"]):
             raise ValueError("Figure digest mismatch: "+asset["file"])
@@ -171,7 +351,11 @@ if __name__ == "__main__":
         cmd = sub.add_parser(mode)
         cmd.add_argument("--study",type=Path,required=True)
         cmd.add_argument("--out",type=Path,required=True)
+        if mode == "solar":
+            cmd.add_argument("--provider", choices=SOLAR_PROVIDERS, default="upstage",
+                             help="Service that issued the API key (default: upstage).")
     sub.add_parser("render").add_argument("--out",type=Path,required=True)
+    sub.add_parser("edit").add_argument("--out",type=Path,required=True)
     sub.add_parser("comments").add_argument("docx",type=Path)
     args = p.parse_args()
     if args.mode == "review":
@@ -180,8 +364,10 @@ if __name__ == "__main__":
             raise SystemExit("The existing review contains Word comments. Select a new --out directory.")
         print("Review PDF pages:",review(prepare(args.study,args.out),args.out))
     elif args.mode == "solar":
-        print("Final PDF pages:",submit(args.study,args.out))
+        print("Final PDF pages:",submit(args.study,args.out,args.provider))
     elif args.mode == "render":
         print("Final PDF pages:",render_saved(args.out))
+    elif args.mode == "edit":
+        print("Edited PDF pages:",edit_saved(args.out))
     else:
         print(json.dumps(comments(args.docx),ensure_ascii=False,indent=2))

@@ -1,0 +1,144 @@
+{
+  "model": "askcos",
+  "inputs": [
+    {
+      "id": "A1",
+      "kind": "aizynth_route",
+      "source": "raw/aizynth/baseline.json",
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    }
+  ],
+  "python": "3.11.16",
+  "versions": {
+    "tensorflow": "2.15.1",
+    "rdkit": "2024.9.6",
+    "numpy": "1.26.4"
+  },
+  "settings": {
+    "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+    "configuration": "ASKCOS v2 FP 2048-bit, radius 3, native recommend(), empty supplied reagents; top 3",
+    "data_revision": "30c4bf7de1deb81b942dd06fc3ed12fbfb6f8dcc",
+    "reference_reaction": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+    "reference_control": [
+      {
+        "reagents_score": 0.012031757975626571,
+        "temperature": 290.5508165001869,
+        "reagents": {
+          "CN(C)C=O": 25.229337692260742,
+          "O": 64.13433074951172,
+          "[NaH]": 1.6269018650054932
+        },
+        "reactants": {
+          "ClCC1CO1": 2.101391315460205,
+          "Oc1cccc2ccccc12": 1.0
+        }
+      },
+      {
+        "reagents_score": 0.011616658662806168,
+        "temperature": 291.28740189671515,
+        "reagents": {
+          "CN(C)C=O": 27.67029571533203,
+          "[NaH]": 1.7493398189544678
+        },
+        "reactants": {
+          "ClCC1CO1": 2.3040428161621094,
+          "Oc1cccc2ccccc12": 1.0
+        }
+      },
+      {
+        "reagents_score": 0.009301135533533742,
+        "temperature": 312.06512753963466,
+        "reagents": {
+          "O": 20.591354370117188,
+          "O[Na]": 1.7861835956573486
+        },
+        "reactants": {
+          "ClCC1CO1": 3.229182481765747,
+          "Oc1cccc2ccccc12": 1.0
+        }
+      }
+    ],
+    "reference_max_error_K": 0.009573233127639469,
+    "reference_max_score_difference": 2.6396558570895845e-08
+  },
+  "results": [
+    {
+      "id": "A1",
+      "raw": [
+        {
+          "reagents_score": 0.2019708161210278,
+          "temperature": 314.2133415162563,
+          "reagents": {
+            "O": 62.76769256591797,
+            "O=S(=O)(O)O": 0.07122170925140381
+          },
+          "reactants": {
+            "CC(=O)OC(C)=O": 4.551980018615723,
+            "O=C(O)c1ccccc1O": 1.0
+          }
+        },
+        {
+          "reagents_score": 0.06326222852444907,
+          "temperature": 316.7021867573261,
+          "reagents": {
+            "O=S(=O)(O)O": 0.05226953327655792
+          },
+          "reactants": {
+            "CC(=O)OC(C)=O": 4.69822883605957,
+            "O=C(O)c1ccccc1O": 1.0
+          }
+        },
+        {
+          "reagents_score": 0.031223829413943513,
+          "temperature": 306.02008668780326,
+          "reagents": {
+            "O": 48.036128997802734,
+            "O[Na]": 2.237539768218994,
+            "O=S(=O)(O)O": 0.06421767920255661
+          },
+          "reactants": {
+            "CC(=O)OC(C)=O": 3.8445065021514893,
+            "O=C(O)c1ccccc1O": 1.0
+          }
+        }
+      ],
+      "top3": [
+        {
+          "rank": 1,
+          "components": [
+            "O",
+            "O=S(=O)(O)O"
+          ],
+          "temperature_K": 314.2133415162563,
+          "temperature_C": 41.063341516256344,
+          "score": 0.2019708161210278
+        },
+        {
+          "rank": 2,
+          "components": [
+            "O=S(=O)(O)O"
+          ],
+          "temperature_K": 316.7021867573261,
+          "temperature_C": 43.552186757326126,
+          "score": 0.06326222852444907
+        },
+        {
+          "rank": 3,
+          "components": [
+            "O",
+            "O[Na]",
+            "O=S(=O)(O)O"
+          ],
+          "temperature_K": 306.02008668780326,
+          "temperature_C": 32.87008668780328,
+          "score": 0.031223829413943513
+        }
+      ]
+    }
+  ],
+  "status": "completed"
+}
