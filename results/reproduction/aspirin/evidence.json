@@ -1,0 +1,576 @@
+{
+  "sources": [
+    "input.json",
+    "case_notes.json",
+    "names.json",
+    "raw/aizynth/baseline.json",
+    "raw/predictions/inputs.json",
+    "raw/predictions/askcos.json",
+    "raw/predictions/parrot.json",
+    "raw/predictions/yieldbert.json",
+    "raw/predictions/drfp.json",
+    "raw/predictions/condition-yields/inputs.json",
+    "raw/predictions/condition-yields/yieldbert.json",
+    "raw/predictions/condition-yields/drfp.json"
+  ],
+  "observations": [
+    {
+      "chapter": 0,
+      "heading": "요약",
+      "findings": [
+        "AiZynthFinder(기본 재고)는 경로 33개를 찾았고 이 중 25개가 재고 기준을 충족했다. 저장된 상위 11개 중 1순위는 1단계이며 말단 출발물질이 모두 재고에 포함됐다.",
+        "A1의 1순위 후보는 ASKCOS v2에서 물 + 황산 · 41.1 °C, Parrot에서 황산 + 물 · 온도 미제공이다.",
+        "이 실행에서 보고할 수 있는 단계별 수율은 미확정이다."
+      ],
+      "tables": []
+    },
+    {
+      "chapter": 1,
+      "heading": "표적과 문헌 근거",
+      "findings": [
+        "살리실산에서 아스피린의 에스터 결합을 어떤 단계에서 만들 수 있으며 추천 조건의 수율을 판단할 근거가 있는가?",
+        "살리실산의 페놀성 수산기가 아세틸화되어 생긴 에스터에서 결합 변화를 구조로 확인할 수 있다."
+      ],
+      "tables": []
+    },
+    {
+      "chapter": 2,
+      "heading": "어느 결합이 생기는가",
+      "findings": [
+        "AiZynthFinder(기본 재고)는 경로 33개를 찾았고 이 중 25개가 재고 기준을 충족했다. 저장된 상위 11개 중 1순위는 1단계이며 말단 출발물질이 모두 재고에 포함됐다.",
+        "공동 최고점으로 저장된 경로는 4개다. 경로 점수는 수율을 뜻하지 않는다."
+      ],
+      "tables": [
+        "tie-baseline"
+      ]
+    },
+    {
+      "chapter": 3,
+      "heading": "같은 단계에서 추천 조건은 얼마나 일치하는가",
+      "findings": [],
+      "tables": [
+        "condition-main"
+      ]
+    },
+    {
+      "chapter": 4,
+      "heading": "이 경로의 수율을 보고할 수 있는가",
+      "findings": [
+        "대표 A1은 페놀성 O-아세틸화다. 사용한 두 수율 회귀기는 C–N 결합 형성 반응으로 학습했다. 실측 수율과 전체 경로의 채택 수율은 미확정이다."
+      ],
+      "tables": [
+        "condition-yields"
+      ]
+    },
+    {
+      "chapter": 5,
+      "heading": "합성 실험에 대한 결론",
+      "findings": [],
+      "tables": [
+        "stage-decisions"
+      ]
+    },
+    {
+      "chapter": 6,
+      "heading": "모델의 성능과 한계",
+      "findings": [],
+      "tables": [
+        "controls"
+      ]
+    },
+    {
+      "chapter": 7,
+      "heading": "사용한 모델과 설정",
+      "findings": [],
+      "tables": [
+        "model-settings"
+      ]
+    },
+    {
+      "chapter": 9,
+      "heading": "부록 · 조건 후보와 수율 원본 대조",
+      "findings": [
+        "실제 경로 단계의 상위 세 후보, 조건 성분별 수율 출력 및 원래 반응식의 대조값."
+      ],
+      "tables": [
+        "ranked-askcos",
+        "ranked-parrot",
+        "agreement-askcos",
+        "yields"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "mapped_reaction_smiles": "[CH3:1][C:2](=[O:3])[O:14][C:15]([CH3:16])=[O:17].[OH:4][c:5]1[cH:6][cH:7][cH:8][cH:9][c:10]1[C:11](=[O:12])[OH:13]>>[CH3:1][C:2](=[O:3])[O:4][c:5]1[cH:6][cH:7][cH:8][cH:9][c:10]1[C:11](=[O:12])[OH:13]",
+      "label": "A1 · AiZynthFinder 기본 재고 1순위",
+      "reactants": [
+        "아세트산 무수물",
+        "살리실산"
+      ],
+      "products": [
+        "아스피린"
+      ]
+    }
+  ],
+  "tables": {
+    "tie-baseline": {
+      "title": "AiZynthFinder 기본 재고 공동 최고점 경로의 첫 단계 · 기재된 성분의 분자식 합",
+      "columns": [
+        "저장 순위",
+        "템플릿",
+        "반응물 → 생성물",
+        "반응물 합 → 생성물"
+      ],
+      "rows": [
+        [
+          "1",
+          "40152",
+          "아세트산 무수물 + 살리실산 → 아스피린",
+          "C11H12O6 → C9H8O4"
+        ],
+        [
+          "2",
+          "248",
+          "모델 SMILES CC(=O)Cl + 살리실산 → 아스피린",
+          "C9H9ClO4 → C9H8O4"
+        ],
+        [
+          "3",
+          "1607",
+          "아세트산 + 살리실산 → 아스피린",
+          "C9H10O5 → C9H8O4"
+        ],
+        [
+          "4",
+          "39514",
+          "아세트산 + 모델 SMILES O=C(O)c1ccccc1F → 아스피린",
+          "C9H9FO4 → C9H8O4"
+        ]
+      ],
+      "widths": [
+        0.12,
+        0.12,
+        0.47,
+        0.29
+      ],
+      "keep_together": true
+    },
+    "ranked-askcos": {
+      "title": "ASKCOS v2 FP의 단계별 조건 후보 · 추천 온도는 °C",
+      "columns": [
+        "반응",
+        "1순위",
+        "2순위",
+        "3순위"
+      ],
+      "rows": [
+        [
+          "A1",
+          "물 + 황산\n41.1 °C",
+          "황산\n43.6 °C",
+          "물 + 수산화나트륨 + 황산\n32.9 °C"
+        ]
+      ],
+      "widths": [
+        0.16,
+        0.28,
+        0.28,
+        0.28
+      ]
+    },
+    "ranked-parrot": {
+      "title": "Parrot의 단계별 조건 후보 · 온도 미제공",
+      "columns": [
+        "반응",
+        "1순위",
+        "2순위",
+        "3순위"
+      ],
+      "rows": [
+        [
+          "A1",
+          "황산 + 물",
+          "황산",
+          "물 + 황산"
+        ]
+      ],
+      "widths": [
+        0.16,
+        0.28,
+        0.28,
+        0.28
+      ]
+    },
+    "agreement-askcos": {
+      "title": "같은 입력에서 ASKCOS v2 FP와 Parrot의 상위 세 조건 비교",
+      "columns": [
+        "반응",
+        "공통 조합 수",
+        "1위 성분 조합",
+        "공통 조합"
+      ],
+      "rows": [
+        [
+          "A1",
+          2,
+          "같음",
+          "물 + 황산 / 황산"
+        ]
+      ]
+    },
+    "condition-main": {
+      "title": "실제 경로 단계에 대한 모델별 1순위 추천",
+      "columns": [
+        "단계",
+        "ASKCOS v2 FP",
+        "Parrot"
+      ],
+      "rows": [
+        [
+          "A1",
+          "물 + 황산 · 41.1 °C",
+          "황산 + 물 · 온도 미제공"
+        ]
+      ]
+    },
+    "yields": {
+      "title": "조건 성분을 추가하기 전의 수율 회귀 출력과 적용 판정",
+      "columns": [
+        "단계",
+        "모델",
+        "원시 출력",
+        "보고 가능 수율"
+      ],
+      "rows": [
+        [
+          "A1",
+          "Yield-BERT",
+          "25.26%",
+          "적용 범위 밖"
+        ],
+        [
+          "A1",
+          "DRFP",
+          "35.75%",
+          "적용 범위 밖"
+        ]
+      ]
+    },
+    "condition-yields": {
+      "title": "A1의 조건별 수율 모델 원시 출력 · 온도는 모델 입력에서 제외",
+      "columns": [
+        "단계",
+        "조건 출처",
+        "추가한 성분",
+        "Yield-BERT (%)",
+        "DRFP 회귀 (%)"
+      ],
+      "rows": [
+        [
+          "A1",
+          "원래 반응식",
+          "추가 없음",
+          "25.26",
+          "35.75"
+        ],
+        [
+          "A1",
+          "ASKCOS v2 FP",
+          "물 + 황산",
+          "27.38",
+          "29.11"
+        ],
+        [
+          "A1",
+          "Parrot",
+          "황산 + 물",
+          "26.68",
+          "29.11"
+        ]
+      ],
+      "widths": [
+        0.09,
+        0.2,
+        0.31,
+        0.2,
+        0.2
+      ]
+    },
+    "controls": {
+      "title": "학습 반응군에서의 홀드아웃 오차 · 차이는 반올림 전 계산",
+      "columns": [
+        "모델",
+        "시험 대상",
+        "예측 또는 MAE",
+        "실측 또는 기준선",
+        "차이"
+      ],
+      "rows": [
+        [
+          "yieldbert",
+          "대조 반응 1",
+          "예측 83.52%",
+          "실측 73.14%",
+          "절대 오차 10.39 %p"
+        ],
+        [
+          "yieldbert",
+          "대조 반응 2",
+          "예측 52.44%",
+          "실측 57.55%",
+          "절대 오차 5.11 %p"
+        ],
+        [
+          "yieldbert",
+          "대조 반응 3",
+          "예측 56.70%",
+          "실측 27.05%",
+          "절대 오차 29.66 %p"
+        ],
+        [
+          "drfp",
+          "225개 시험",
+          "MAE 20.67 %p",
+          "평균 기준 26.28 %p",
+          "5.61 %p 개선"
+        ]
+      ]
+    },
+    "stage-decisions": {
+      "title": "정방향 단계별 1순위 조건 후보와 보고 가능한 수율",
+      "columns": [
+        "단계",
+        "반응물 → 생성물",
+        "ASKCOS v2 FP",
+        "Parrot",
+        "보고 수율"
+      ],
+      "rows": [
+        [
+          "A1",
+          "아세트산 무수물 + 살리실산 → 아스피린",
+          "물 + 황산 · 41.1 °C",
+          "황산 + 물 · 온도 미제공",
+          "미확정"
+        ]
+      ],
+      "widths": [
+        0.11,
+        0.31,
+        0.25,
+        0.21,
+        0.12
+      ],
+      "keep_together": true
+    },
+    "model-settings": {
+      "title": "모델별 역할, 버전·설정 및 실행 결과",
+      "columns": [
+        "모델 (원문 링크)",
+        "역할",
+        "버전·설정",
+        "실행 결과"
+      ],
+      "rows": [
+        [
+          "AiZynthFinder",
+          "경로",
+          "4.4.1 · uspto · zinc",
+          "재고 기준 완결"
+        ],
+        [
+          "SynthEx",
+          "경로",
+          "—",
+          "미실행 · 독립 재현 시험에서 경로 모델은 AiZynthFinder를 사용했다."
+        ],
+        [
+          "ASKCOS v2 FP",
+          "조건",
+          "d3422bf7 · ASKCOS v2 FP 2048-bit",
+          "완료"
+        ],
+        [
+          "Parrot",
+          "조건",
+          "0fb23255 · Parrot_train_in_USPTO_Condition_enhance",
+          "완료"
+        ],
+        [
+          "Yield-BERT",
+          "수율",
+          "d9e6b87c · FullCV_01_split_2768/checkpoint-1730-epoch-10",
+          "완료 · 입력 단계 수율 미채택"
+        ],
+        [
+          "DRFP 회귀",
+          "수율",
+          "f3b71344 · 0.3.7 · 학습 525건 · 시험 225건",
+          "완료 · 입력 단계 수율 미채택"
+        ]
+      ],
+      "widths": [
+        0.23,
+        0.09,
+        0.4,
+        0.28
+      ],
+      "row_source_urls": [
+        "https://github.com/MolecularAI/aizynthfinder",
+        "https://github.com/schwallergroup/synthex/tree/submission",
+        "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+        "https://github.com/wangxr0526/Parrot",
+        "https://github.com/rxn4chemistry/rxn_yields",
+        "https://github.com/reymond-group/drfp"
+      ],
+      "keep_together": true
+    }
+  },
+  "plots": {},
+  "trees": {
+    "tree-baseline": {
+      "root": {
+        "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+        "label": "아스피린",
+        "stock": false,
+        "children": [
+          {
+            "smiles": "CC(=O)OC(C)=O",
+            "label": "아세트산 무수물",
+            "stock": true,
+            "children": []
+          },
+          {
+            "smiles": "O=C(O)c1ccccc1O",
+            "label": "살리실산",
+            "stock": true,
+            "children": []
+          }
+        ]
+      },
+      "caption": "AiZynthFinder 기본 재고의 1순위 경로. 정방향은 왼쪽에서 오른쪽이다."
+    }
+  },
+  "attachments": {},
+  "tied_forward_routes": {
+    "baseline": [
+      {
+        "rank": 1,
+        "solved": true,
+        "score": {
+          "state score": 0.9976287063411217
+        },
+        "steps": [
+          {
+            "product": "CC(=O)Oc1ccccc1C(=O)O",
+            "precursors": [
+              "CC(=O)OC(C)=O",
+              "O=C(O)c1ccccc1O"
+            ],
+            "template_hash": "f1de1ec6a5a54eb1b0f6cf98f6f48dc9e84bdf43b1b8bd67a08370785b63b85c",
+            "template_code": 40152,
+            "reactant_formula": "C11H12O6",
+            "product_formula": "C9H8O4",
+            "heavy_atom_excess_reactants": {
+              "C": 2,
+              "O": 2
+            },
+            "heavy_atom_excess_product": {}
+          }
+        ],
+        "starting_materials": [
+          "CC(=O)OC(C)=O",
+          "O=C(O)c1ccccc1O"
+        ]
+      },
+      {
+        "rank": 2,
+        "solved": true,
+        "score": {
+          "state score": 0.9976287063411217
+        },
+        "steps": [
+          {
+            "product": "CC(=O)Oc1ccccc1C(=O)O",
+            "precursors": [
+              "CC(=O)Cl",
+              "O=C(O)c1ccccc1O"
+            ],
+            "template_hash": "01643639d6a55c16f7f30c6505aeea5e206f45f41edb94fb92d12bf48278cc26",
+            "template_code": 248,
+            "reactant_formula": "C9H9ClO4",
+            "product_formula": "C9H8O4",
+            "heavy_atom_excess_reactants": {
+              "Cl": 1
+            },
+            "heavy_atom_excess_product": {}
+          }
+        ],
+        "starting_materials": [
+          "CC(=O)Cl",
+          "O=C(O)c1ccccc1O"
+        ]
+      },
+      {
+        "rank": 3,
+        "solved": true,
+        "score": {
+          "state score": 0.9976287063411217
+        },
+        "steps": [
+          {
+            "product": "CC(=O)Oc1ccccc1C(=O)O",
+            "precursors": [
+              "CC(=O)O",
+              "O=C(O)c1ccccc1O"
+            ],
+            "template_hash": "09ae625dda4c90c7615b0ddd9b5e6aa71cd4c4261ba0d8d61d616b4bb8397ee3",
+            "template_code": 1607,
+            "reactant_formula": "C9H10O5",
+            "product_formula": "C9H8O4",
+            "heavy_atom_excess_reactants": {
+              "O": 1
+            },
+            "heavy_atom_excess_product": {}
+          }
+        ],
+        "starting_materials": [
+          "CC(=O)O",
+          "O=C(O)c1ccccc1O"
+        ]
+      },
+      {
+        "rank": 4,
+        "solved": true,
+        "score": {
+          "state score": 0.9976287063411217
+        },
+        "steps": [
+          {
+            "product": "CC(=O)Oc1ccccc1C(=O)O",
+            "precursors": [
+              "CC(=O)O",
+              "O=C(O)c1ccccc1F"
+            ],
+            "template_hash": "edd27c239389232ee20b0d376a0f75e14ce6525bbf3191ec783277609bfbd5ec",
+            "template_code": 39514,
+            "reactant_formula": "C9H9FO4",
+            "product_formula": "C9H8O4",
+            "heavy_atom_excess_reactants": {
+              "F": 1
+            },
+            "heavy_atom_excess_product": {}
+          }
+        ],
+        "starting_materials": [
+          "CC(=O)O",
+          "O=C(O)c1ccccc1F"
+        ]
+      }
+    ]
+  },
+  "alternatives": [],
+  "alternative_legend": {}
+}

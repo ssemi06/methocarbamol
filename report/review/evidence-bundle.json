@@ -1,4 +1,5 @@
 {
+  "report_schema_version": 2,
   "target": {
     "name": "메토카르바몰",
     "english_name": "Methocarbamol",
@@ -62,6 +63,18 @@
         "finding": "O–H 결합 길이와 수소의 모델 전하로 pKa를 추정한다. 분자 내 수소 결합에 가까운 배치는 계산값에 영향을 줄 수 있다."
       },
       {
+        "title": "OpenMOPAC 23.2.5 · PKA와 EPS를 함께 입력할 때의 유전율 설정",
+        "url": "https://github.com/openmopac/mopac/blob/v23.2.5/src/input/wrtkey.F90#L1417-L1432"
+      },
+      {
+        "title": "AiZynthFinder 4.4.1 · 탐색 코드와 공개 모델",
+        "url": "https://github.com/MolecularAI/aizynthfinder/tree/v4.4.1"
+      },
+      {
+        "title": "DRFP · AstraZeneca 수율 반응 데이터와 공식 분할",
+        "url": "https://github.com/reymond-group/drfp/tree/f3b713446a3c869d56d1f40ae4884e5ade796c83/data/az"
+      },
+      {
         "title": "Frontiers in Chemistry (2023) · 수용액 구아이아콜 pKa, 표 1",
         "url": "https://doi.org/10.3389/fchem.2023.1211061",
         "finding": "수용액의 구아이아콜 pKa 10.0과 수용액 스케일의 염기 짝산 pKa를 비교한다."
@@ -85,17 +98,21 @@
   },
   "observations": [
     {
-      "heading": "두 경로의 선택성이 정해지는 단계",
-      "findings": [],
-      "tables": [
-        "route-questions"
-      ]
+      "chapter": 0,
+      "heading": "요약",
+      "findings": [
+        "AiZynthFinder의 공동 최고점 중 처음 저장된 2단계 경로는 알릴 카바메이트를 에폭시화한 뒤 구아이아콜로 고리를 열어 메토카르바몰을 얻는 경로다. SynthEx도 같은 개환 단계를 제안했다.",
+        "에폭시화 단계에서 ASKCOS v2와 Parrot은 모두 디클로로메탄을 1순위로 추천했다. 개환 단계에서는 ASKCOS v2가 아세토나이트릴·탄산칼륨을, Parrot이 에탄올·수산화나트륨을 추천했다.",
+        "Yield-BERT와 DRFP 회귀가 학습한 C–N 커플링은 이 경로의 반응 유형과 다르다. 단계별 수율과 전체 수율은 미확정이다."
+      ],
+      "tables": []
     },
     {
+      "chapter": 1,
       "heading": "표적과 문헌 근거",
       "findings": [
         "AI가 제안한 경로에서 카바메이트의 위치는 어느 단계에 정해지는가? 그 단계가 달라지면 선택성을 설명하는 데 필요한 근거도 달라지는가?",
-        "목표물은 라세미 메토카르바몰이다. 구아이페네신 골격의 말단 산소에 카바메이트가 붙는다. 가운데 산소에 붙으면 분자식이 같은 β-위치이성질체가 된다.",
+        "메토카르바몰을 고른 이유는 약전 불순물과 분자식이 같아도 카바메이트의 결합 위치를 구조로 판별할 수 있기 때문이다. 라세미 메토카르바몰은 구아이페네신 골격의 말단 산소에, β-위치이성질체는 가운데 산소에 카바메이트가 붙는다.",
         "Nemala 등은 제조 공정의 β-이성질체를 분리하고 NMR로 결합 위치를 확인했다. USP 원료의약품 개정 자료의 0.05% 한도는 제품 규격이다. 투입물 대비 생성물의 몰수나 반응 직후 혼합물 조성을 나타내지 않는다."
       ],
       "tables": [
@@ -103,6 +120,15 @@
       ]
     },
     {
+      "chapter": 2,
+      "heading": "두 경로의 선택성이 정해지는 단계",
+      "findings": [],
+      "tables": [
+        "route-questions"
+      ]
+    },
+    {
+      "chapter": 2,
       "heading": "어느 결합이 생기는가",
       "findings": [
         "AiZynthFinder(기본 재고)는 경로 120개를 찾았고 이 중 13개가 재고 기준을 충족했다. 저장된 상위 6개 중 1순위는 2단계이며 말단 출발물질이 모두 재고에 포함됐다.",
@@ -119,18 +145,22 @@
       "tables": []
     },
     {
-      "heading": "공급체와 생성물을 바꾸면 조건 추천이 달라지는가",
+      "chapter": 2,
+      "heading": "β-이성질체를 표적으로 바꾸면 같은 경로가 나오는가",
       "findings": [
-        "P1은 메토카르바몰, P2는 약전 β-위치이성질체를 생성물로 지정했다. 두 입력은 공급체를 생략해 생성물 쪽에 C·N·O가 하나씩 더 있다. P1′·P2′에는 5순위 경로의 트리클로로아세틸 이소시아네이트를 더했다. 이제 표적의 모든 중원자에 공급원이 있지만 반응물 쪽에 C₂Cl₃O가 남는다. 모델의 한 화살표에는 제거 과정과 부산물이 담겨 있지 않다.",
-        "표의 첫 두 열은 공급체 유무에 따라 두 생성물의 조건이 얼마나 겹치는지 보여 준다. Parrot은 공급체를 생략하면 공통 조합이 0/6이었고 공급체를 넣으면 3/3으로 세 조합의 순서까지 같았다. 같은 비교에서 ASKCOS v2 FP는 2/4에서 1/5로, QUARC는 1/3에서 2/4로 달라졌다.",
-        "오른쪽 두 열은 각 생성물을 고정하고 공급체만 넣은 비교다. 세 모델 모두 상위 세 후보에 공통 조합이 없었다. P1′은 실제 R5와 같은 입력이며 세 모델에서 R5의 성분 순위와 제공된 온도가 재현됐다. 이 비교로 알 수 있는 것은 지정한 반응 표현에 대한 조건 추천의 변화까지다."
+        "표적의 카바메이트를 말단에서 가운데 산소로 옮기고 시드 42, USPTO 정책·필터와 ZINC 재고를 고정했다. 메토카르바몰은 120개 경로 중 13개, β-이성질체는 141개 중 2개가 재고 기준을 충족했다. 완결은 모든 말단 전구체가 재고에 있다는 뜻이다.",
+        "공동 최고점 중 처음 저장된 메토카르바몰 경로는 구아이아콜이 글리시딜 카바메이트를 개환하는 2단계 경로다. β-이성질체에 대해 모델은 말단 O14를 벤질기로 보호한 상태에서 가운데 O12에 카바메이트를 도입하는 경로를 제안했다([그림:comparison-route]). 공동 최고점 중 처음 저장된 이 5단계 경로의 마지막에 벤질기를 제거한다. 동점인 다른 5단계 경로는 가운데에 카바메이트가 이미 있는 염화물과 구아이아콜을 마지막에 연결한다.",
+        "첫 경로끼리는 구아이아콜과 m-클로로과벤조산을 출발물질로 공유한다. 개환(31849)과 에폭시화(39319) 템플릿도 양쪽에 있지만 적용 기질이 다르다. 저장된 완결 경로 6개와 2개를 교차한 12쌍 중 마지막 템플릿이 같은 쌍은 0쌍이고, 직전 전구체 조합이 같은 쌍도 0쌍이다. 모델은 표적의 결합 위치에 따라 설계를 바꿨다. 보호기 없는 구아이페네신에서 두 자리의 상대 반응성은 별도의 실험으로 확인해야 한다."
       ],
       "tables": [
-        "donor-overlap",
-        "donor-top"
+        "retrotargets"
+      ],
+      "figure_keys": [
+        "comparison-route"
       ]
     },
     {
+      "chapter": 3,
       "heading": "같은 단계에서 추천 조건은 얼마나 일치하는가",
       "findings": [
         "기본 경로 A1에서 수업용 ASKCOS v2 FP와 Parrot의 1순위는 모두 디클로로메탄이다. A2에서는 ASKCOS v2 FP가 아세토나이트릴·탄산칼륨과 63.8 °C를, Parrot은 에탄올·수산화나트륨을 추천했다. QUARC는 ASKCOS의 다른 버전이며 에탄올·트리에틸아민과 20 °C 이상 30 °C 미만을 추천했다. 세 출력을 평균해 단일 조건으로 만들 근거는 없다.",
@@ -146,18 +176,70 @@
       ]
     },
     {
-      "heading": "이 경로의 수율을 보고할 수 있는가",
+      "chapter": 3,
+      "heading": "공급체와 생성물을 바꾸면 조건 추천이 달라지는가",
       "findings": [
-        "단계별 수율과 전체 경로 수율은 미확정이다. A2의 원시 출력은 Yield-BERT 14.99%, DRFP 회귀 40.55%였다. A1의 알켄 에폭시화, A2의 에폭사이드 개환, R5의 카바메이트 형성 모두 이 회귀기들이 학습한 C–N 커플링과 다르다.",
-        "같은 학습 반응군에서 고른 홀드아웃 세 건 중 세 번째는 Yield-BERT가 56.70%를 예측했고 실측은 27.05%였다. 원래 정밀도로 구한 절대 오차는 29.66 %p다. DRFP 회귀의 별도 시험 225건에서 MAE는 20.67 %p로, 학습 평균만 예측하는 기준선보다 5.61 %p 작았다. 이 검증에서 얻은 오차를 메토카르바몰 단계의 오차 범위로 옮길 수는 없다.",
-        "A2에서 만들어지는 결합은 아릴 에터의 O–C 결합이며, 반응 SMILES에는 학습 때의 용매·염기 정보도 빠져 있다. 두 회귀기가 같은 적용 범위 문제를 공유하므로 원시값을 평균해도 A2의 실험 수율을 추정할 근거가 생기지 않는다."
+        "P1은 메토카르바몰, P2는 약전 β-위치이성질체를 생성물로 지정했다. 두 입력은 공급체를 생략해 생성물 쪽에 C·N·O가 하나씩 더 있다. P1′·P2′에는 5순위 경로의 트리클로로아세틸 이소시아네이트를 더했다. 이제 표적의 모든 중원자에 공급원이 있지만 반응물 쪽에 C₂Cl₃O가 남는다. 모델의 한 화살표에는 제거 과정과 부산물이 담겨 있지 않다.",
+        "표의 첫 두 열은 공급체 유무에 따라 두 생성물의 조건이 얼마나 겹치는지 보여 준다. Parrot은 공급체를 생략하면 공통 조합이 0/6이었고 공급체를 넣으면 3/3으로 세 조합의 순서까지 같았다. 같은 비교에서 ASKCOS v2 FP는 2/4에서 1/5로, QUARC는 1/3에서 2/4로 달라졌다.",
+        "오른쪽 두 열은 각 생성물을 고정하고 공급체만 넣은 비교다. 세 모델 모두 상위 세 후보에 공통 조합이 없었다. P1′은 실제 R5와 같은 입력이며 세 모델에서 R5의 성분 순위와 제공된 온도가 재현됐다. 이 비교로 알 수 있는 것은 지정한 반응 표현에 대한 조건 추천의 변화까지다."
       ],
       "tables": [
-        "yields",
-        "controls"
+        "donor-overlap",
+        "donor-top"
       ]
     },
     {
+      "chapter": 4,
+      "heading": "이 경로의 수율을 보고할 수 있는가",
+      "findings": [
+        "단계별 수율과 전체 경로 수율은 미확정이다. A2의 원시 출력은 Yield-BERT 14.99%, DRFP 회귀 40.55%였다. A1의 알켄 에폭시화, A2의 에폭사이드 개환, R5의 카바메이트 형성 모두 이 회귀기들이 학습한 C–N 커플링과 다르다."
+      ],
+      "tables": [
+        "yields"
+      ]
+    },
+    {
+      "chapter": 5,
+      "heading": "합성 가능성에 대한 판단",
+      "findings": [
+        "A1과 A2는 처음 저장된 공동 최고점 경로의 연속 단계다. R5는 같은 탐색에서 5순위로 저장된 다른 경로의 마지막 단계다([표:stage-decisions]). A1에서 ASKCOS v2와 Parrot은 같은 용매를 추천했고, A2에서는 용매와 염기가 모두 달랐다.",
+        "S1의 에폭사이드 말단 공격은 표적의 원자 연결을 만들고, 고립 분자의 3D 접근 거리도 이 방향과 일치한다. Parrot과 ASKCOS 공개 QUARC의 1순위는 모두 에탄올을 포함하지만 염기는 다르다. 따라서 에탄올은 서로 다른 추천이 겹치는 비교 조건이며, 최적 조건이나 예상 수율은 확정할 수 없다.",
+        "두 표적의 첫 경로는 일부 템플릿을 공유했지만 마지막 결합 조작과 단계 수가 달랐다. β의 첫 경로에서는 말단 O14를 벤질기로 보호한 채 가운데 O12에 카바메이트를 도입했다. 두 자리가 모두 노출된 구아이페네신의 상대 반응성을 판단하려면 같은 조건에서 위치이성질체별 초기 생성 속도를 비교해야 한다.",
+        "R5에서는 에탄올 유전율로 구조를 완화한 뒤에도 세 배치 모두 가운데 O12의 PKA 지표가 낮았다. 중성 분자의 접근 공간은 23개 배치 중 16개에서 말단 O14가 더 컸다. 두 지표 중 무엇이 실제 선택성을 지배하는지는 혼합물의 크로마토그램과 결합 위치를 확인하는 NMR로 검증할 수 있다. A2의 DRFP 최근접 유사도 역시 시험 225건의 최솟값보다 낮아 수율은 미확정으로 남겼다."
+      ],
+      "tables": [
+        "stage-decisions"
+      ]
+    },
+    {
+      "chapter": 6,
+      "heading": "모델의 성능과 한계",
+      "findings": [
+        "AiZynthFinder의 완결 판정은 말단 전구체의 재고 기록을 확인한다. SynthEx는 개환 경로를 만들었지만 편집기가 6턴 안에 수정안을 내지 않아 최종 검토가 끝나지 않았다. ASKCOS와 Parrot은 지정된 생성물에 대한 조건 후보를 반환하므로 실제 혼합물의 위치이성질체 비율은 실험으로 확인해야 한다.",
+        "같은 학습 반응군에서 고른 홀드아웃 세 건 중 세 번째는 Yield-BERT가 56.70%를 예측했고 실측은 27.05%였다. 반올림 전 수치로 구한 절대 오차는 29.66 %p다. DRFP 회귀의 시험 225건에서 평균 절대 오차(MAE)는 20.67 %p로, 학습 세트 평균 수율을 사용한 기준선보다 5.61 %p 작았다.",
+        "DRFP 시험 반응을 학습 세트에 같은 지문이 있는지에 따라 나눴다. 두 지문이 같으면 최대 Tanimoto 유사도가 1이다. 이 시험에서는 일치하는 학습 지문이 없는 그룹의 평균 절대 오차가 7.45 %p 더 컸다([표:drfp-test-mae]). A2 예측의 실제 오차를 계산하려면 A2의 실측 수율이 필요하다.",
+        "학습 525건 각각에 대한 DRFP Tanimoto 유사도 중 최댓값을 비교했다. A2와 S1은 동일한 반응으로, 가장 가까운 학습 행과도 114개 합집합 비트 중 6개만 겹쳤다(0.0526). 시험 225건의 중앙값은 0.8598, 최솟값은 0.2192였다. A1과 R5도 시험 최솟값 아래였다([그림:drfp-neighbours]).",
+        "일치하는 학습 지문이 없는 시험 145건의 최근접 유사도 중앙값은 0.6909였다. 학습 입력에는 용매와 염기가 포함되며 A2 입력에는 둘 다 빠져 있다. 유사도에는 반응군과 입력 성분의 차이가 함께 반영된다."
+      ],
+      "tables": [
+        "controls",
+        "drfp-test-mae",
+        "drfp-domain"
+      ],
+      "figure_keys": [
+        "drfp-neighbours"
+      ]
+    },
+    {
+      "chapter": 7,
+      "heading": "사용한 모델과 설정",
+      "findings": [],
+      "tables": [
+        "model-settings"
+      ]
+    },
+    {
+      "chapter": 8,
       "heading": "반응 온도에서의 물질 상태",
       "findings": [
         "A2의 수업용 ASKCOS 1순위 63.8 °C는 아세토나이트릴의 NIST 상압 끓는점 81.65 °C보다 약 18 °C 낮다. EPI DB는 압력이 표시되지 않은 여러 값 중 59.6 °C를 선택한다. 따라서 상압 기화 여부를 판단할 때에는 압력이 확인되는 NIST 값을 사용했다. 아세토나이트릴은 니트릴기의 결합 쌍극자가 크며 O–H나 N–H가 없는 극성 비양성자성 용매다.",
@@ -173,16 +255,21 @@
       ]
     },
     {
+      "chapter": 8,
       "heading": "어느 O–H에서 수소가 더 쉽게 떨어지는가",
       "findings": [
         "수용액에서 구아이아콜의 실험 pKa는 10.0이고 트리에틸암모늄의 문헌 pKa는 약 10.7이다. 이 척도에서 트리에틸아민에 의한 탈양성자화가 가능한 방향이지만, 에탄올에서의 페녹사이드 분율은 이 두 수치로 정해지지 않는다.",
-        "R5에서는 구아이페네신의 두 알코올이 경쟁한다. 세 시작 배치에서 pKa(O14)−pKa(O12)는 각각 0.226, 2.245, 0.186이었다. 가운데 O12의 계산값이 매번 더 낮았고, 이 자리에 붙으면 β-이성질체가 된다. PM6 산성도만으로 말단 카바메이트 형성을 설명하기 어렵다. 제조 문헌의 주생성물과 모델 R5의 실제 선택비는 서로 다른 근거를 필요로 한다."
+        "R5의 구아이페네신은 같은 세 시작 좌표로 비교했다. 기본법은 기체상에서 구조를 최적화하고 PKA 계산에서 COSMO 전하를 쓴다. MOPAC 23.2.5에서 PKA와 EPS=24.5를 동시에 입력하면 유전율이 78.4로 설정됐다. 그래서 PKA 없이 ε=24.5에서 먼저 구조를 최적화한 다음 좌표를 고정해 같은 PKA 식으로 두 O–H를 평가했다. 기체상 구조에서도 이 방법으로 기존 여섯 값을 소수 셋째 자리까지 재현했다.",
+        "에탄올 유전율을 적용한 구조에서 말단 O14와 가운데 O12의 지표 차이는 +0.052, +1.346, +1.257이었다. 기체 구조에 비해 배치 1·2에서는 차이가 줄고 배치 3에서는 커졌다. 기본 최적화는 세 번 모두 이동 반경 하한에서 멈췄다. 반경 제한을 완화하면 생성열이 정체돼 멈췄고 기울기 노름은 0.632–4.454였다. 두 설정에서 서열은 같았으나 특히 배치 1의 작은 차이는 불확실하다.",
+        "세 배치 모두 가운데 O12의 지표가 낮았다. 에탄올은 용매 민감도를 살피기 위해 택한 조건이다. R5의 1순위 용매는 수업용 ASKCOS에서 디클로로메탄, Parrot에서 테트라히드로푸란이었다. 이 계산으로 에탄올 용액의 절대 pKa나 어느 카바메이트가 더 많이 생길지는 정할 수 없다."
       ],
       "tables": [
-        "pka"
+        "pka",
+        "pka-solvent"
       ]
     },
     {
+      "chapter": 8,
       "heading": "에폭사이드의 어느 탄소에 접근하기 쉬운가",
       "findings": [
         "글리시딜 카바메이트의 한 거울상 이성질체로 얻은 여섯 3D 배치에서, 각 에폭사이드 C–O 결합 반대쪽 2.8 Å에 가상점을 두었다. 가상점에서 주변 중원자 핵까지의 최단거리는 말단 C7 쪽에서 중앙값 3.81 Å, 치환된 C6 쪽에서 1.74 Å였다. 이 구조적 지표는 S1의 말단 공격과 일치한다. 고립 분자의 RDKit 계산으로 얻은 거리이며 용액 반응의 활성화 장벽과 선택비는 측정하지 않았다."
@@ -193,6 +280,7 @@
       ]
     },
     {
+      "chapter": 8,
       "heading": "구아이페네신의 어느 산소 주변이 더 열려 있는가",
       "findings": [
         "(R)-구아이페네신의 중성 O–H마다 C–O–H 결합이 비워 둔 두 방향에 2.8 Å 가상점을 놓았다. 두 점 중 주변 중원자에서 더 멀리 떨어진 쪽을 택했다. 최저 에너지 배치에서 말단 O14 쪽의 최근접 원자는 C11(4.97 Å), 가운데 O12 쪽은 C13(3.41 Å)이었다. 전체 배치의 거리 중앙값은 각각 4.96 Å와 3.82 Å였다.",
@@ -206,24 +294,29 @@
       ]
     },
     {
+      "chapter": 8,
+      "heading": "공간채움 모형에서 본 두 알코올 산소의 주변",
+      "findings": [
+        "BIOVIA Discovery Studio Visualizer 2025에서 구아이페네신 배치 1과 10을 같은 시선과 배율로 표시했다. 그림에서 가운데 알코올 산소는 주황 O3(SDF의 O12), 말단 알코올 산소는 파랑 O4(SDF의 O14)다. 붉은색은 두 에터 산소다.",
+        "배치 1에서 가운데 O3의 3 Å 안에 있는 비결합 중원자는 다섯 개다. C10·C8·O4 외에 메톡시 산소 O1(2.897 Å)과 아릴에터 산소 O2(2.899 Å)가 가까이 있다. 배치 10에서는 O3–O1이 6.096 Å, O3–O2가 3.663 Å로 벌어진다. 말단 O4에서는 두 배치 모두 C9와 O3만 3 Å 안에 든다.",
+        "두 접근 방향 중 더 넓은 쪽에서 측정한 RDKit 가상점 거리는 배치 1에서 말단 4.97 Å, 가운데 3.41 Å였다. 배치 10에서는 가운데 3.93 Å, 말단 3.62 Å로 순서가 바뀌었다. DS에서 측정한 두 알코올 산소 사이 거리는 각각 2.766 Å와 2.736 Å로 비슷하다. 두 산소의 간격만으로는 접근 방향에 놓인 주변 원자의 배치를 알 수 없다."
+      ],
+      "tables": [],
+      "figure_keys": [
+        "ds-guaifenesin-comparison"
+      ]
+    },
+    {
+      "chapter": 8,
       "heading": "같은 스킬을 OpenCode와 Pi로 읽었을 때",
       "findings": [
-        "OpenCode 1.2.10과 Pi 0.73.1에 같은 스킬 원문·근거·질문을 전달했다. 두 하네스 모두 동일한 로컬 Qwen2.5-1.5B-Instruct 가중치와 생성 설정을 사용했고 도구를 끈 상태였다. 대상은 최종 작성 전 근거를 읽고 정리하는 과제였다.",
+        "OpenCode 1.2.10과 Pi 0.73.1에 작성 지침 개정 전의 같은 스킬 원문(커밋 89c715c)·근거·질문을 전달했다. 두 하네스 모두 동일한 로컬 Qwen2.5-1.5B-Instruct 가중치와 생성 설정을 사용했고 도구를 끈 상태였다. 대상은 최종 작성 전 근거를 읽고 정리하는 과제였다.",
         "두 응답은 바이트 단위로 같았다. 말단 C7, 가운데 O12, Parrot의 공통 3개와 전체 3개, 채택 수율 미확정이 원본 자료와 같은 구조로 들어 있었다. 그러나 두 응답 모두 자료를 그대로 되풀이해 요청한 네 JSON 필드 중 맞춘 항목은 0/4였고 별도 해석 문장도 빠졌다. 표의 ‘지정 필드 없음’은 응답 형식에 대한 판정이다.",
         "공통 질문의 해시는 같았고 하네스 자체의 시스템 지침은 달랐다. OpenCode는 첫 로컬 응답 대기 시간이 지나 같은 질문을 재전송했고 Pi도 공통 질문 외의 내부 요청을 한 번 보냈다. 로컬 모델·검토 과제 한 건에서 관찰한 결과다."
       ],
       "tables": [
         "harness"
       ]
-    },
-    {
-      "heading": "합성 가능성에 대한 판단",
-      "findings": [
-        "공동 최고점 중 처음 저장된 경로의 A1은 수업용 ASKCOS와 Parrot이 같은 용매를 추천해 비교 기준이 생겼다. A2는 두 모델이 용매와 염기에서 갈렸다. 정방향 구조는 재현되었지만 어느 조건에서 목표물이 더 많이 생기는지는 현재 모델 결과로 결정할 수 없다.",
-        "S1의 에폭사이드 말단 공격은 표적의 원자 연결을 만들고, 고립 분자의 3D 접근 거리도 이 방향과 일치한다. Parrot과 ASKCOS 공개 QUARC의 1순위는 모두 에탄올을 포함하지만 염기는 다르다. 따라서 에탄올은 서로 다른 추천이 겹치는 비교 조건이며, 최적 조건이나 예상 수율은 확정할 수 없다.",
-        "R5에서 사용한 두 지표는 서로 다른 방향을 가리켰다. PM6에서는 가운데 O12의 산성도가 높았고 중성 분자의 3D 접근 공간은 23개 배치 중 16개에서 말단 O14가 더 컸다. R5에서 어느 효과가 지배적인지와 생성물비를 결정하려면 실제 반응물의 조성과 조건, 위치이성질체를 분리한 크로마토그램, 결합 위치를 확인하는 NMR이 필요하다. 제조 문헌이 확인한 β-불순물과 A2의 가상 반대쪽 개환 생성물은 구조가 다르다."
-      ],
-      "tables": []
     }
   ],
   "steps": [
@@ -316,6 +409,32 @@
           "β-위치이성질체",
           "C11H15NO5",
           "241.09502"
+        ]
+      ]
+    },
+    "retrotargets": {
+      "title": "USPTO 정책·ZINC 재고 · 표적별 MCTS 반복 횟수 100회 / 100회",
+      "columns": [
+        "표적",
+        "완결 / 탐색 경로",
+        "완결 / 저장 경로",
+        "첫 경로 단계 수",
+        "공동 최고점의 마지막 템플릿"
+      ],
+      "rows": [
+        [
+          "메토카르바몰",
+          "13 / 120",
+          "6 / 6",
+          "2",
+          "31849"
+        ],
+        [
+          "약전 β-이성질체",
+          "2 / 141",
+          "2 / 5",
+          "5",
+          "21642 · 35172"
         ]
       ]
     },
@@ -891,6 +1010,66 @@
         ]
       ]
     },
+    "drfp-test-mae": {
+      "title": "학습 지문 일치 여부에 따른 DRFP 시험 수율 오차",
+      "columns": [
+        "시험 반응 구분",
+        "반응 수 (건)",
+        "평균 절대 오차 (%p)"
+      ],
+      "rows": [
+        [
+          "같은 지문이 학습 세트에 있음",
+          "80",
+          "15.87"
+        ],
+        [
+          "같은 지문이 학습 세트에 없음",
+          "145",
+          "23.32"
+        ],
+        [
+          "시험 전체",
+          "225",
+          "20.67"
+        ]
+      ],
+      "widths": [
+        0.49,
+        0.2,
+        0.31
+      ],
+      "keep_together": true
+    },
+    "drfp-domain": {
+      "title": "대상 반응과 학습 반응 사이의 최대 DRFP Tanimoto 유사도",
+      "columns": [
+        "경로 단계",
+        "최대 유사도",
+        "공통 / 합집합 비트",
+        "이 값 이하인 시험 반응"
+      ],
+      "rows": [
+        [
+          "S1 / A2",
+          "0.0526",
+          "6 / 114",
+          "0 / 225"
+        ],
+        [
+          "A1",
+          "0.1074",
+          "16 / 149",
+          "0 / 225"
+        ],
+        [
+          "R5",
+          "0.0903",
+          "13 / 144",
+          "0 / 225"
+        ]
+      ]
+    },
     "states": {
       "title": "순물질 물성 · 모든 온도는 °C",
       "columns": [
@@ -1109,6 +1288,56 @@
         ]
       ]
     },
+    "pka-solvent": {
+      "title": "기체와 COSMO(ε=24.5) 구조의 PKA 지표 · Δ = 말단 − 가운데",
+      "columns": [
+        "배치",
+        "기체 O12",
+        "COSMO O12",
+        "기체 O14",
+        "COSMO O14",
+        "Δ 기체 → COSMO",
+        "Δ 추가 최적화"
+      ],
+      "rows": [
+        [
+          "1",
+          "13.936",
+          "13.363",
+          "14.162",
+          "13.415",
+          "+0.226 → +0.052",
+          "+0.088"
+        ],
+        [
+          "2",
+          "12.637",
+          "12.356",
+          "14.882",
+          "13.702",
+          "+2.245 → +1.346",
+          "+1.407"
+        ],
+        [
+          "3",
+          "13.562",
+          "13.347",
+          "13.748",
+          "14.604",
+          "+0.186 → +1.257",
+          "+1.304"
+        ]
+      ],
+      "widths": [
+        0.07,
+        0.13,
+        0.14,
+        0.13,
+        0.14,
+        0.23,
+        0.16
+      ]
+    },
     "hydroxyl": {
       "title": "각 배치에서 두 접근 방향 중 더 넓은 쪽을 선택",
       "columns": [
@@ -1166,6 +1395,116 @@
           "지정 필드 없음"
         ]
       ]
+    },
+    "stage-decisions": {
+      "title": "정방향 단계별 1순위 조건 후보와 보고 가능한 수율",
+      "columns": [
+        "단계",
+        "반응물 → 생성물",
+        "ASKCOS v2 FP",
+        "Parrot",
+        "보고 수율"
+      ],
+      "rows": [
+        [
+          "A1",
+          "알릴 카바메이트 + m-클로로과벤조산 → 글리시딜 카바메이트",
+          "디클로로메탄 · 26.8 °C",
+          "디클로로메탄",
+          "미확정"
+        ],
+        [
+          "A2 / S1",
+          "글리시딜 카바메이트 + 구아이아콜 → 메토카르바몰",
+          "아세토나이트릴 + 탄산칼륨 · 63.8 °C",
+          "에탄올 + 수산화나트륨",
+          "미확정"
+        ],
+        [
+          "R5",
+          "트리클로로아세틸 이소시아네이트 + 구아이페네신 → 메토카르바몰",
+          "디클로로메탄 · 8.0 °C",
+          "테트라하이드로푸란",
+          "미확정"
+        ]
+      ],
+      "widths": [
+        0.11,
+        0.31,
+        0.25,
+        0.21,
+        0.12
+      ],
+      "keep_together": true
+    },
+    "model-settings": {
+      "title": "모델별 역할, 버전·설정 및 실행 결과",
+      "columns": [
+        "모델 (원문 링크)",
+        "역할",
+        "버전·설정",
+        "실행 결과"
+      ],
+      "rows": [
+        [
+          "AiZynthFinder",
+          "경로",
+          "4.4.1 · uspto · zinc",
+          "재고 기준 완결"
+        ],
+        [
+          "SynthEx",
+          "경로",
+          "e4ff392e · gpt-6.1-sol",
+          "후보 경로 생성 · 최종 검토 실패"
+        ],
+        [
+          "ASKCOS v2 FP",
+          "조건",
+          "d3422bf7 · ASKCOS v2 FP 2048-bit",
+          "완료"
+        ],
+        [
+          "Parrot",
+          "조건",
+          "0fb23255 · Parrot_train_in_USPTO_Condition_enhance",
+          "완료"
+        ],
+        [
+          "Yield-BERT",
+          "수율",
+          "d9e6b87c · FullCV_01_split_2768/checkpoint-1730-epoch-10",
+          "완료 · 입력 단계 수율 미채택"
+        ],
+        [
+          "DRFP 회귀",
+          "수율",
+          "f3b71344 · 0.3.7 · 학습 525건 · 시험 225건",
+          "완료 · 입력 단계 수율 미채택"
+        ],
+        [
+          "ASKCOS 공개 QUARC",
+          "조건",
+          "서비스 버전 미기록 · 상위 3개",
+          "완료"
+        ]
+      ],
+      "widths": [
+        0.23,
+        0.09,
+        0.4,
+        0.28
+      ],
+      "row_source_urls": [
+        "https://github.com/MolecularAI/aizynthfinder",
+        "https://github.com/schwallergroup/synthex/tree/submission",
+        "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+        "https://github.com/wangxr0526/Parrot",
+        "https://github.com/rxn4chemistry/rxn_yields",
+        "https://github.com/reymond-group/drfp",
+        "https://askcos.mit.edu/openapi.json"
+      ],
+      "keep_together": true
     }
   },
   "figures": {
@@ -1194,6 +1533,11 @@
       "caption": "SynthEx 후보 경로. 말단 상자의 표시는 해당 체크포인트의 재고 기록을 따른다.",
       "sha256": "6f83c150083970c702f4a7f6a48abedd2a7c461a7d559fe6400b6cf49375a029"
     },
+    "comparison-route": {
+      "file": "figures/comparison-route.png",
+      "caption": "β-이성질체의 공동 최고점 중 첫 경로. 왼쪽에서 오른쪽으로 따라가면 말단 O14를 벤질기로 보호한 중간체, 가운데 O12에 카바메이트가 결합한 중간체, O14에서 벤질기를 제거한 β-이성질체가 차례로 보인다. 일부 시약과 후처리는 모델 화살표에서 생략된다.",
+      "sha256": "6460326ff6885d741f752ab0c3952ec0969d077a5b52c527cc1d1bd186384b27"
+    },
     "step-1": {
       "file": "figures/step-1.png",
       "caption": "A1 · AiZynthFinder 기본 재고 1순위. 양쪽에 남는 원자의 결합을 비교했다. 파랑은 새 결합, 보라는 결합 차수 변화에 해당한다.",
@@ -1209,9 +1553,14 @@
       "caption": "R5 · AiZynthFinder 5순위 경로의 마지막 단계. 양쪽에 남는 원자의 결합을 비교했다. 파랑은 새 결합, 보라는 결합 차수 변화에 해당한다.",
       "sha256": "6c52709f0ec88195effbb0fdd2538fd5e5b4f7cf5c89a9c237ff36dfc08c4117"
     },
+    "drfp-neighbours": {
+      "file": "figures/drfp-neighbours.png",
+      "caption": "계단선은 가로축 값 이하인 시험 반응의 누적 비율이다. 삼각형은 각 합성 단계의 최근접 학습 유사도다. 같은 반응식은 한 번 표시했다.",
+      "sha256": "1c54ba9664c31a65d053175b1db8ee69b10aecc48019dd88667258d4b7c2aeaf"
+    },
     "pka-guaifenesin": {
       "file": "figures/pka-guaifenesin.png",
-      "caption": "동일한 시작 배치에서 비교한 구아이페네신 두 O–H의 PM6 pKa. 각 선이 한 배치이며, 두 자리 사이의 차이는 배치에 민감하다.",
+      "caption": "기체상에서 구조를 최적화한 구아이페네신의 두 O–H에 대한 기본 PM6 PKA 출력. 각 선은 하나의 시작 배치다. 에탄올 유전율로 얻은 구조의 결과는 비교표에 제시했다.",
       "sha256": "98566201e0882808f8c7128b04900bc0fbf3cd22797b926329729ca538fc62e2"
     },
     "approach": {
@@ -1223,18 +1572,30 @@
       "file": "figures/hydroxyl-approach.png",
       "caption": "한 세로선은 같은 배치에서 비교한 두 자리다. 파란 마름모는 말단 O14, 주황 원은 가운데 O12다. 높은 점일수록 가상점에서 가장 가까운 다른 중원자 핵까지의 거리가 크다.",
       "sha256": "034283e28fcceff6d8e68205aded00984bd35d239e5ee6049e998b6ca551c9ac"
+    },
+    "ds-guaifenesin-comparison": {
+      "file": "figures/ds-guaifenesin-comparison.png",
+      "caption": "구아이페네신의 공간채움 모형. C8–C9–C10 골격을 기준으로 시선을 맞췄다. 색 옆에는 접근 방향의 가상점 거리(RDKit), 표에는 지정한 원자 쌍의 핵 사이 거리(DS)를 표시했다. 상대 에너지는 MMFF94s 계산값이다.",
+      "sha256": "1664357df6a5d26c87e7f6620d2b4bf23d0f1af14c07066667bbe367b5c8c217"
     }
   },
   "source_sha256": {
-    "input.json": "cb6c83ef217777793678c2fcf250980ead7195c565fd436273052865ff829d45",
-    "case_notes.json": "7c74277a9810502aa10cb0f789821da2c91f691bbde0e46d5b223ab8cbe22b96",
+    "input.json": "9dc9f700c10e8c0e6d198a18e04a4b45f7be08d56a8c6d7ea96c36899009c5ed",
+    "case_notes.json": "e4d1f68cd734c9249ab416bcec92894739a73cd63f395a063300451b47be9e43",
     "raw/harness/comparison.json": "15152069306af6ef459909bd3e5601926db8d709f7c2b83915029268def5ef0d",
     "raw/harness/opencode.txt": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731",
     "raw/harness/pi.txt": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731",
     "raw/predictions/donor/comparison.json": "a4cfc7138343769f85f93a78e02e8ba19d82497c92530772ea00418c05113d0d",
     "raw/physical/guaifenesin-3d/summary.json": "6f9546801ea6b35ee9a217470a68c4c173c50e01d96e3ee1e03fbba55415d9b1",
     "raw/physical/guaifenesin-3d/rays.csv": "6e7190bd182cd57e958222f16990abef72077f131e2645105c9cc09b5283ba51",
+    "raw/physical/guaifenesin-3d/ds-conformer-01.sdf": "166b40b10a0fa46407ff2a6a00ccb364b35e77cef98870a9faf3ea5b376ea2fa",
+    "raw/physical/guaifenesin-3d/ds-conformer-10.sdf": "3169bef027d4b9651c722ac1b38268ab9249ccffe8e5473844be72c24581ed4b",
+    "raw/physical/guaifenesin-3d/ds-monitor-distances.csv": "1c3dd18d328364061fad61695c7b33e0af74b6577604a9e6717b9a8b3bbbb2fc",
     "raw/aizynth/baseline.json": "7c9fbd8069eab72f334d8d8631d96cc84324177658b5a33803bdefe654ec0a0c",
+    "raw/aizynth/comparisons/beta.json": "edbeb40cb8b3130d497f4b22de78e8985ee7c58cce6d0c7157df938235b08e85",
+    "raw/aizynth/comparisons/route-comparison.json": "eae8b46327873e47b206edec550c63455bc84796b889effc38cc40c6d2d6d35c",
+    "raw/mopac/guaifenesin/ethanol/comparison.json": "6e2995331df0d64cbf52afa27a82a1564d85b9ebc607f3fd6a92ba212b95eb65",
+    "raw/predictions/drfp-domain.json": "267a3fb13548d13acbb99f730c0151effa8456a9b6826ecd9db18005c5c9e3b5",
     "raw/synthex/manifest.json": "d577578b66051197e1ff168a4cdbfc06f8faa7ebe592b7b96416e34f4aa08902",
     "raw/synthex/routes.tree.json": "f37130d5869dc19739f0719fca83e4e79bf2b8f76eed351713ebc2e92556981a",
     "raw/physical/summary.json": "7c682d8f2bb8f4da1bc57ec0c7561932820f1b5e0f9d0113fadfa75426c0a45f",
@@ -1253,12 +1614,57 @@
     "raw/predictions/donor/askcos.json": "fbb7ac8ca76f14306c8eb7064e0e61220cbb33d3bfb48eb28a9d44eeb474427f",
     "raw/predictions/donor/askcos_quarc.json": "bf31dc405ff59ce8d7be410e65c83e179993a9288b2bc126883e9c850b697889",
     "raw/predictions/donor/parrot.json": "0753ce6f8b80243aef66cec9cbf760301aa65f15915162862322846ce8b4a500",
+    "raw/mopac/guaifenesin/conf-1.mop": "15c1826d22df2bb9df338f7e5408795b0e20e5b7776e0415a8184d3623f9a751",
+    "raw/mopac/guaifenesin/conf-1.out": "73db7cc93445706e930830944151e3d545aced6e9672455a828bdba6db37a517",
+    "raw/mopac/guaifenesin/conf-2.mop": "4e55ac140492066475d172988d8ef556b71feef1af2db77233b9393e6d69a59d",
+    "raw/mopac/guaifenesin/conf-2.out": "99d05cbb29e851b8fd04f88f40d83dd966266372a51b239191d51676ac9eae0c",
+    "raw/mopac/guaifenesin/conf-3.mop": "182de3fb290dfadbbd358938ce2387a222a4844b319f07d1a70f7236d54411d7",
+    "raw/mopac/guaifenesin/conf-3.out": "f9dead464a2848af51c70d366958f4ed821dbbc9bd3e93d80b48189af05068a3",
+    "raw/mopac/guaifenesin/ethanol/direct-keyword-check.mop": "83dec439901e5491036b625f3be308a26e9443fc047c24505c3f06c35546b75a",
+    "raw/mopac/guaifenesin/ethanol/direct-keyword-check.out": "b2796098067a0138318e7f3a28091786873f0dde84a42197fc8fb418eeb972eb",
+    "raw/mopac/guaifenesin/ethanol/conf-1-gas-check.mop": "0d03c1338da4be4f9d563c69f31cb444ee425b728b97eae1a275cbae4f42d54a",
+    "raw/mopac/guaifenesin/ethanol/conf-1-gas-check.out": "26c9b4f896364f2077eb5a81c659cd34eae84ec49f2a465e3fdb94aa5c5807fd",
+    "raw/mopac/guaifenesin/ethanol/conf-1-standard.mop": "3b2a9429972cab0424f5be803376941caf7791ac9507ad4eecee66f79107b23f",
+    "raw/mopac/guaifenesin/ethanol/conf-1-standard.out": "888ee6422f3e3be598d1b47003920515c2c73087a4fd5c40477eb826f88fbfe8",
+    "raw/mopac/guaifenesin/ethanol/conf-1-standard-pka.mop": "72ce2251278107b0329191f489b887efa410110839d68508c03b28d5da904b18",
+    "raw/mopac/guaifenesin/ethanol/conf-1-standard-pka.out": "0f3cddf72d52fd88c818e1d9d6cd9372bd32daf1c3eaa93fe8cb77121b469566",
+    "raw/mopac/guaifenesin/ethanol/conf-1-extended.mop": "a91264b22f98c2bf5274038c49353732cc8e33ac9cf592038aa2bfd5d05984a0",
+    "raw/mopac/guaifenesin/ethanol/conf-1-extended.out": "fda3c24f58369012866705bcbc8da9c135d954f539142c3e029cb1c56d5e12bf",
+    "raw/mopac/guaifenesin/ethanol/conf-1-extended-pka.mop": "2672235272ceb99815b5a55b6dd606db5c65cc9a4af1f54154f3aeeecfa69390",
+    "raw/mopac/guaifenesin/ethanol/conf-1-extended-pka.out": "3dd61bacf908717d023618f984c7e155e22c904719e1056724eb9df6c68b61bd",
+    "raw/mopac/guaifenesin/ethanol/conf-2-gas-check.mop": "038a84a60db7809bc3b6fc371ee9f5735334855f07779d0140b9e2cb50343458",
+    "raw/mopac/guaifenesin/ethanol/conf-2-gas-check.out": "5c400b43f36c634279524cd55d5a8cf208a9a46ec420f1f7561fd8d441a30975",
+    "raw/mopac/guaifenesin/ethanol/conf-2-standard.mop": "3f69b7dfe6175940831988a2c37bfbf44c6c1bb25013de3e9219d5c70e7b8fab",
+    "raw/mopac/guaifenesin/ethanol/conf-2-standard.out": "43d8039d092193b233c842ce8bd66a636b4d7dbdcd1f3b75fac179c1737ae6b3",
+    "raw/mopac/guaifenesin/ethanol/conf-2-standard-pka.mop": "4e8beced24c486f96ccc4aa1d0c5cc00eccb6a94960bce24f8d72af76edb2548",
+    "raw/mopac/guaifenesin/ethanol/conf-2-standard-pka.out": "a5bb9790bd192c70c605e42829c028e0b2c3ee51d178893466dadd03fb47ed54",
+    "raw/mopac/guaifenesin/ethanol/conf-2-extended.mop": "662b3afbc38e0cf206a214cf45a9b9909e56c66522bff25b4f7e74d7822224da",
+    "raw/mopac/guaifenesin/ethanol/conf-2-extended.out": "bc42712e6e83e7b4d2d6ab90e13f965278f4f1db614215a2b0b797cb6b4188b2",
+    "raw/mopac/guaifenesin/ethanol/conf-2-extended-pka.mop": "ae110a64b69de6828a90234ce9618effeca5a6f7650495e415b3e4a659a99740",
+    "raw/mopac/guaifenesin/ethanol/conf-2-extended-pka.out": "787ddb9752ed0b7cdd2f4022cea0faf4d7fd2e9c8020f1d2b83f785642d7155c",
+    "raw/mopac/guaifenesin/ethanol/conf-3-gas-check.mop": "0e52e02fbe660db1596c7cb5caa5f2013e783c206f15d8816eb017f0e7d000fb",
+    "raw/mopac/guaifenesin/ethanol/conf-3-gas-check.out": "cf05a2f9c82030280c288c604573e9321c6a6fc3da123202e0f2d45aa0fc13fd",
+    "raw/mopac/guaifenesin/ethanol/conf-3-standard.mop": "46414c97f7828fb05911cd09b1cb847a5b08a5a221519fd4b485b3c7ce6cf367",
+    "raw/mopac/guaifenesin/ethanol/conf-3-standard.out": "752c3737b8ce42cedd7453bb2e0da58802929dd8677d5c86c088153f612d73b6",
+    "raw/mopac/guaifenesin/ethanol/conf-3-standard-pka.mop": "56224328c5e0de5a1ca36b12660e338e3cf54848c7d2d9530cac04d07ae6f641",
+    "raw/mopac/guaifenesin/ethanol/conf-3-standard-pka.out": "fff57c2edff59a491e4afdf87a91ce0bba553a52dddbfef418ed2d2a4f7d7856",
+    "raw/mopac/guaifenesin/ethanol/conf-3-extended.mop": "c10bc22ea93c48618faa4cd137229e3ee5e5e5d608f3010f610222680de23871",
+    "raw/mopac/guaifenesin/ethanol/conf-3-extended.out": "0bb68f613f6b0537c3c20a111b42a07dfce5425b40c5062bf973d1f5a17b38b6",
+    "raw/mopac/guaifenesin/ethanol/conf-3-extended-pka.mop": "70ad2d0018263cc9542abedf06da96f9d6b215773bcb9fb79df8146c518d06c7",
+    "raw/mopac/guaifenesin/ethanol/conf-3-extended-pka.out": "796a515ebf3b4bd51dcd00366195439da0b9cea7341141ee5b788d754babee9e",
     "raw/physical/epoxide-approach.csv": "74988cd78669146c0b1519555e5d6fe222446b8be0143bc6d0eb078df3c980e7",
     "raw/physical/epoxide-approach.png": "18569d5079b522f2ccd091a2c85bcfe4272571a14fe66c434316083d6f44dc2a",
     "raw/physical/guaifenesin-3d/conformers.sdf": "0180cf169af5d307dd8bb0685b165676d8ca4b0757c71b190f2e154cde0677be",
     "raw/physical/guaifenesin-3d/clearance.png": "034283e28fcceff6d8e68205aded00984bd35d239e5ee6049e998b6ca551c9ac",
+    "raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.dsv": "82d42a7f73321e419b850a35f83fe0379310589661a3fc77294b2eef72997624",
+    "raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.dsv": "98f5bf24cfc8ffaee97867dad7e18fb9a84b324d38b1be07b54884e1507c1465",
+    "raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.png": "87df91403a022b6b8e5c1b3df59ecee171216768e5cbbea2728ce92973f496a3",
+    "raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.png": "264431227d6827bf9e6848a3c6ddf44eddf7e506048ab38fd09875b59b87743d",
+    "raw/physical/guaifenesin-3d/ds-views.pl": "f868f2045e6ff6009ccd53011f1b006bd1bb33d1329cc4df2685328c51f0c4aa",
+    "raw/physical/guaifenesin-3d/ds-comparison.py": "f7a874fea2fe71fa27eda92d31497564861ff8eafe61e5373340ab3c924761ac",
+    "raw/physical/guaifenesin-3d/ds-guaifenesin-comparison.png": "1664357df6a5d26c87e7f6620d2b4bf23d0f1af14c07066667bbe367b5c8c217",
     "raw/harness/task.json": "476425526f57be2dcf93e608a2f12054ba568179e6f5cd0c5177d53cf55e8f6e",
     "raw/harness/shared-input.txt": "2ef12f1bf45b3127dbe6654a1f4e075fd6c086bb1303abc040598a7e95e171c9"
   },
-  "skill_sha256": "313d7ae34c26badb0d68dd495cef4e466b8ba953c68e075cacf3eb2acfa50ca4"
+  "skill_sha256": "921153742e3ac42fd2545593afa2efabe4e682105717bd0cfd5cafea2bce7b00"
 }

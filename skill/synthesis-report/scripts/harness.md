@@ -1,6 +1,20 @@
 # 같은 스킬을 OpenCode와 Pi로 읽기
 
+## 제출 스킬로 Solar Pro 4 원고 비교
+
+두 CLI가 동일한 스킬·근거·집필 과제를 입력받고 Upstage의 같은 모델로 독립적인 한국어 요약 보고서를 작성한다. `UPSTAGE_API_KEY`는 실행 프로세스 환경에 설정한다. 메토카르바몰 시험은 OpenCode → Pi → Pi → OpenCode 순서로 진행했다. 공통 생성 설정은 온도 0과 낮은 추론 강도다. 실제 API 호출이 발생한다.
+
+```powershell
+python -X utf8 skill/synthesis-report/scripts/harness_writing.py --opencode <opencode.exe> --pi-cli <cli.js> --study results/methocarbamol --task results/methocarbamol/raw/harness/solar-task.json --out runs/solar-harness --repeats 2
+```
+
+로컬 중계기는 실제 CLI가 보낸 사용자 텍스트가 등록한 입력과 같은지 확인하고 각 CLI의 시스템 메시지를 유지한다. API가 반환한 원고와 화면에 출력된 원고의 해시도 대조한다. 여섯 항목의 조건은 실행 전 과제 파일에 기록되어 있다. 글자 수는 공백을 뺀 원본 Markdown 문자 수다. 구조·문맥에 대한 사후 평가는 원고와 대조해 별도로 보관했다. [과제와 채점 기준](../../../results/methocarbamol/raw/harness/solar-task.json) · [네 원고·API 응답 기록·대조 결과](../../../results/methocarbamol/raw/harness/solar-writing/)
+
+## 이전 스킬의 로컬 자료 판독 시험
+
 비교 대상은 동일한 근거에서 네 항목과 한 문장 해석을 뽑는 검토 과제다. 두 하네스에 같은 스킬·질문·근거를 한 사용자 메시지로 직접 전달한다. 두 프로그램의 고유 시스템 지침은 유지한다. 스킬의 자동 탐색, 조건 모델 재실행, 최종 보고서 작성은 이 시험의 범위 밖이다.
+
+저장된 비교는 작성 지침을 개정하기 전 커밋 `89c715c9deef9d19a815ab4c63d069563840dd9f`의 스킬을 사용했다. 해당 실행을 재현하려면 그 커밋을 별도 폴더에 체크아웃한 뒤 아래 명령을 실행한다. 현재 작업 폴더에서 실행하면 개정된 스킬을 두 하네스에 전달한다. 당시 두 하네스가 받은 전체 입력도 저장돼 있다. [당시 공통 입력](../../../results/methocarbamol/raw/harness/shared-input.txt) · [입력 해시와 두 응답의 판정](../../../results/methocarbamol/raw/harness/comparison.json)
 
 ## 준비
 

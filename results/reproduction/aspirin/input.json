@@ -1,0 +1,12 @@
+{
+  "name": "아스피린",
+  "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "source": "PubChem CID 2244 · acetylsalicylic acid",
+  "question": "살리실산에서 아스피린의 에스터 결합을 어떤 단계에서 만들 수 있으며 추천 조건의 수율을 판단할 근거가 있는가?",
+  "references": [
+    {
+      "title": "PubChem · 아스피린 구조, CID 2244",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244"
+    }
+  ]
+}

@@ -9,8 +9,10 @@ from rdkit import Chem, rdBase
 from physical_conformers import low_energy_ensemble
 
 
-def draw_figure(mol, conf, rows, carbons, output):
+def draw_figure(mol, conf, rows, carbons, output, korean_font=None):
     import matplotlib.pyplot as plt
+    from matplotlib.font_manager import FontProperties
+    face = FontProperties(fname=korean_font) if korean_font else None
 
     fig, (ax, chart) = plt.subplots(1, 2, figsize=(9.5, 4.2), gridspec_kw={'width_ratios': [1.2, 1]})
     coords = mol.GetConformer(conf).GetPositions()
@@ -37,34 +39,52 @@ def draw_figure(mol, conf, rows, carbons, output):
         i = atom.GetIdx()
         ax.scatter(*xy[i], s=205, color=colors[atom.GetAtomicNum()], edgecolor='white', linewidth=0.7, zorder=3)
         ax.text(*xy[i], str(i + 1), color='white', ha='center', va='center', fontsize=8, weight='bold', zorder=4)
-    axes_colors = ['#ab4b49', '#18756b']
+    axes_colors = ['#AA6128', '#176A82']
     for row, color in zip(first, axes_colors):
         i = row['carbon'] - 1
         probe = np.array([row['probe_x'], row['probe_y'], row['probe_z']]) @ basis
         points = np.stack((xy[i], probe))
         ax.plot(*points.T, linestyle='--', linewidth=1.5, color=color)
         ax.scatter(*probe, marker='x', color=color, s=70, linewidth=2)
-        ax.annotate(f"C{i+1} probe", probe, xytext=(0, 8), textcoords='offset points', ha='center', color=color, fontsize=9)
+        label = f"C{i+1} 가상점" if korean_font else f"C{i+1} probe"
+        ax.annotate(label, probe, xytext=(0, 9), textcoords='offset points', ha='center', color=color, fontproperties=face, fontsize=11)
     ax.set_aspect('equal')
     ax.margins(0.2, 0.25)
     ax.set_axis_off()
-    ax.set_title('Backside probes in the epoxide ring plane', fontsize=11, loc='left')
+    ax.set_title('고리 산소의 반대 방향에 둔 가상점' if korean_font else 'Backside probes in the epoxide ring plane',
+                 fontproperties=face,fontsize=13,loc='left')
 
-    for c, color in zip(carbons, axes_colors):
+    for c, color, marker in zip(carbons, axes_colors, ['s','o'], strict=True):
         values = [row['nearest_distance_A'] for row in rows if row['carbon'] == c + 1]
         ranks = list(range(1, len(values) + 1))
-        chart.plot(ranks, values, marker='o', linewidth=0, color=color, label=f'C{c+1}')
-    chart.set_xlabel('Conformer (ascending energy)')
-    chart.set_ylabel('Distance to nearest heavy atom (Å)')
+        label = f'C{c+1}'
+        if korean_font:
+            position = '말단' if mol.GetAtomWithIdx(int(c)).GetTotalNumHs(includeNeighbors=True)==2 else '치환'
+            label = f'{position} {label}'
+        chart.plot(ranks, values, marker=marker, markersize=7, linewidth=0, color=color, label=label)
+    chart.set_xlabel('분자 배치 (에너지가 낮은 순)' if korean_font else 'Conformer (ascending energy)',fontproperties=face)
+    chart.set_ylabel('가까운 중원자까지의 거리 (Å)' if korean_font else 'Distance to nearest heavy atom (Å)',fontproperties=face)
     chart.set_xticks(range(1, len(values) + 1))
     chart.set_ylim(0, max(row['nearest_distance_A'] for row in rows) + 0.65)
     chart.grid(axis='y', alpha=0.22)
     chart.spines[['right', 'top']].set_visible(False)
-    chart.legend(frameon=False, ncol=2, loc='lower right')
-    chart.set_title('Clearance around each approach point', fontsize=11, loc='left')
+    chart.legend(frameon=False, ncol=2, loc='lower right', prop=face)
+    chart.set_title('어느 탄소 쪽에 공간이 더 넓은가' if korean_font else 'Clearance around each approach point',
+                    fontproperties=face,fontsize=13,loc='left')
     fig.tight_layout(w_pad=2)
     fig.savefig(output, dpi=200, bbox_inches='tight', facecolor='white')
     plt.close(fig)
+
+
+def draw_saved_figure(coordinates, distances, output, korean_font):
+    """Replot the measured coordinates and distances without generating new conformers."""
+    mol = next(iter(Chem.SDMolSupplier(str(coordinates), removeHs=False)))
+    with distances.open(encoding="utf-8-sig",newline="") as stream:
+        rows = [{k: int(r[k]) for k in ("carbon","leaving_oxygen","conformer")} |
+                {k: float(r[k]) for k in ("probe_x","probe_y","probe_z","nearest_distance_A")}
+                for r in csv.DictReader(stream)]
+    carbons = sorted({r["carbon"]-1 for r in rows})
+    draw_figure(mol,0,rows,carbons,output,korean_font)
 
 
 def main():

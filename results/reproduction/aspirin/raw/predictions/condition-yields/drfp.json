@@ -1,0 +1,103 @@
+{
+  "model": "drfp",
+  "inputs": [
+    {
+      "id": "A1/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "components": [],
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A1/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "components": [
+        "O",
+        "O=S(=O)(O)O"
+      ],
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O.O.O=S(=O)(O)O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 41.063341516256344
+    },
+    {
+      "id": "A1/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O>>CC(=O)Oc1ccccc1C(=O)O",
+      "components": [
+        "O=S(=O)(O)O",
+        "O"
+      ],
+      "reaction_smiles": "CC(=O)OC(C)=O.O=C(O)c1ccccc1O.O=S(=O)(O)O.O>>CC(=O)Oc1ccccc1C(=O)O",
+      "reaction_class": "분류 확인 전",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    }
+  ],
+  "python": "3.14.6",
+  "versions": {
+    "drfp": "0.3.7",
+    "scikit-learn": "1.9.0",
+    "rdkit": "2025.9.6",
+    "numpy": "2.4.6"
+  },
+  "settings": {
+    "repository": "https://github.com/reymond-group/drfp",
+    "revision": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+    "data_sha256": "885a4b9e880ca5f88880d2ba43d4b81d468af8040ff2f20136dbc4539414b551",
+    "split_sha256": "0252f5d8abc1eeceb86293bcc790ee4592eca5491c3c1977be51b72244196319",
+    "training": "AstraZeneca ELN C–N coupling",
+    "training_input": "reactants, solvent, base >> product",
+    "split": 1,
+    "training_rows": 525,
+    "test_rows": 225,
+    "test_mae_percentage_points": 20.671932844797556,
+    "test_r2": 0.2409560738859805,
+    "constant_mean_baseline_mae": 26.28126095238095,
+    "regressor": "RandomForestRegressor(n_estimators=1000,random_state=42), unique train indices",
+    "encoder": "DRFP, 2048 bits, radius 3, rings and explicit hydrogens enabled"
+  },
+  "results": [
+    {
+      "id": "A1/baseline",
+      "raw_output_percent": 35.74949626948044,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 32.83048526287891
+    },
+    {
+      "id": "A1/askcos",
+      "raw_output_percent": 29.111696261904715,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 31.711806316367753
+    },
+    {
+      "id": "A1/parrot",
+      "raw_output_percent": 29.111696261904715,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 31.711806316367753
+    }
+  ],
+  "status": "completed"
+}

@@ -1,0 +1,222 @@
+{
+  "source_sha256": {
+    "inputs.json": "f5acb291539f84352606c5b87cab6671b8d5068f1f10bfce9ae2c7915bf64f48",
+    "askcos.json": "ab36bc4e6623e703f662cfd553ceb5cc0cf156d5474cf1b21a13be3da684c3b8",
+    "askcos_quarc.json": "c1d3883e0e297f123835b6e67b7dec6e1ae144466d462c4b819e22d42dfd5e5c",
+    "parrot.json": "dfae278d8c9fac53ec21376bfb61e4018b199d4f7c18af97e004ab63066813aa"
+  },
+  "models": [
+    "askcos",
+    "askcos_quarc",
+    "parrot"
+  ],
+  "stages": [
+    "A1",
+    "A2",
+    "R5"
+  ],
+  "representation": "Original precursors, original agents and intact recommended component strings on the left; temperature is metadata only.",
+  "reactions": [
+    {
+      "id": "A1/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A1/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1.ClCCl>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 26.830451130867004
+    },
+    {
+      "id": "A1/askcos_quarc",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "askcos_quarc",
+      "rank": 1,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [
+        "CCO"
+      ],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1.CCO>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": "[20.00, 30.00)"
+    },
+    {
+      "id": "A1/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "A1",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1>>NC(=O)OCC1CO1",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "C=CCOC(N)=O.O=C(OO)c1cccc(Cl)c1.ClCCl>>NC(=O)OCC1CO1",
+      "reaction_class": "peracid epoxidation of allyl carbamate",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A2/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "A2/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "CC#N",
+        "O=C(O[K])O[K]"
+      ],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O.CC#N.O=C(O[K])O[K]>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 63.822986912727345
+    },
+    {
+      "id": "A2/askcos_quarc",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "askcos_quarc",
+      "rank": 1,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "CCN(CC)CC",
+        "CCO"
+      ],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O.CCN(CC)CC.CCO>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": "[20.00, 30.00)"
+    },
+    {
+      "id": "A2/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "A2",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "CCO",
+        "[Na+].[OH-]"
+      ],
+      "reaction_smiles": "NC(=O)OCC1CO1.COc1ccccc1O.CCO.[Na+].[OH-]>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "R5/baseline",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "baseline",
+      "rank": null,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    },
+    {
+      "id": "R5/askcos",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "askcos",
+      "rank": 1,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO.ClCCl>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": 7.981666839122795
+    },
+    {
+      "id": "R5/askcos_quarc",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "askcos_quarc",
+      "rank": 1,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "ClCCl"
+      ],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO.ClCCl>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": "[20.00, 30.00)"
+    },
+    {
+      "id": "R5/parrot",
+      "kind": "route_condition_comparison",
+      "stage": "R5",
+      "condition_source": "parrot",
+      "rank": 1,
+      "original_reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO>>COc1ccccc1OCC(O)COC(N)=O",
+      "components": [
+        "C1CCOC1"
+      ],
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)CO.C1CCOC1>>COc1ccccc1OCC(O)COC(N)=O",
+      "reaction_class": "guaifenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": null,
+      "yield_checks": {},
+      "recommended_temperature_C": null
+    }
+  ]
+}

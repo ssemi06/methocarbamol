@@ -8,23 +8,110 @@
   "question": "AI가 제안한 경로에서 카바메이트의 위치는 어느 단계에 정해지는가? 그 단계가 달라지면 선택성을 설명하는 데 필요한 근거도 달라지는가?",
   "source": "https://doi.usp.org/USPNF/USPNF_M51200_04_01.html",
   "comparison": [
-    {"name":"구아이페네신","smiles":"COc1ccccc1OCC(O)CO","detail":"두 수산기가 있는 출발물질"},
-    {"name":"메토카르바몰","smiles":"COc1ccccc1OCC(O)COC(N)=O","detail":"말단 산소에 카바메이트"},
-    {"name":"β-위치이성질체","smiles":"COc1ccccc1OCC(OC(N)=O)CO","detail":"가운데 산소에 카바메이트"}
+    {
+      "name": "구아이페네신",
+      "smiles": "COc1ccccc1OCC(O)CO",
+      "detail": "두 자리에 모두 수산기(–OH)"
+    },
+    {
+      "name": "메토카르바몰",
+      "smiles": "COc1ccccc1OCC(O)COC(N)=O",
+      "detail": "사슬 끝 산소에 카바메이트"
+    },
+    {
+      "name": "β-위치이성질체",
+      "smiles": "COc1ccccc1OCC(OC(N)=O)CO",
+      "detail": "가운데 산소에 카바메이트"
+    }
   ],
   "comparison_scaffold": "COc1ccccc1OCC(O)CO",
-  "comparison_fork": ["말단 O14 반응", "가운데 O12 반응"],
-  "comparison_oxygen_offsets": [13,11],
-  "comparison_caption": "구아이페네신 골격의 말단 산소(파랑)와 가운데 산소(주황). 두 생성물은 카바메이트가 붙은 위치가 다르다.",
+  "comparison_fork": [
+    "말단 O14 반응",
+    "가운데 O12 반응"
+  ],
+  "comparison_oxygen_offsets": [
+    13,
+    11
+  ],
+  "comparison_caption": "세 구조를 같은 방향에서 비교했다. 구아이페네신을 기준으로 파랑 O14는 사슬 끝, 주황 O12는 가운데 산소다. 두 생성물에서 –C(=O)NH₂가 어느 산소에 이어지는지 볼 수 있다.",
   "references": [
-    {"title":"Nemala 등 (2020) · 제조 공정에서 β-불순물의 구조 확인","url":"https://japsonline.com/admin/php/uploads/3121_pdf.pdf","finding":"구아이페네신으로 메토카르바몰을 제조할 때 발견된 β-위치이성질체를 분리하고 NMR로 결합 위치를 확인했다. 그림 2와 3이 각각 경로와 크로마토그램이다."},
-    {"title":"Bredikhin 등 (2007) · 고리형 탄산에스터를 거치는 합성 경로","url":"https://doi.org/10.1016/j.tetasy.2007.05.019","finding":"이 문헌 경로에서는 구아이페네신의 두 수산기가 고리 형성에 모두 참여한다."},
-    {"title":"USP 원료의약품 개정 공지 · 불순물 기준 표 1","url":"https://www.uspnf.com/sites/default/files/usp_pdf/EN/USPNF/iras/methocarbamol.pdf","finding":"2016년 발효된 개정 공지에서 위치이성질체의 한도는 0.05%이다. 시험 대상은 완성된 원료의약품이며 반응 혼합물의 조성이나 수율을 말해 주지 않는다."},
-    {"title":"Merck · 구아이아콜 제품 물성 자료","url":"https://www.merckmillipore.com/deepweb/assets/sigmaaldrich/product/documents/108/554/g5502pis.pdf","finding":"구아이아콜 제품 자료의 녹는점은 27–29 °C, 끓는점은 204–206 °C이다. 과냉각되면 녹는점 아래에서도 액체일 수 있다. 순물질 값이며 용액의 용해도와 다르다."},
-    {"title":"MOPAC · PM6 pKa 모델의 적용 범위","url":"https://openmopac.net/Manual/pka.html","finding":"O–H 결합 길이와 수소의 모델 전하로 pKa를 추정한다. 분자 내 수소 결합에 가까운 배치는 계산값에 영향을 줄 수 있다."},
-    {"title":"Frontiers in Chemistry (2023) · 수용액 구아이아콜 pKa, 표 1","url":"https://doi.org/10.3389/fchem.2023.1211061","finding":"수용액의 구아이아콜 pKa 10.0과 수용액 스케일의 염기 짝산 pKa를 비교한다."},
-    {"title":"NIST 평가 자료 · 수용액의 트리에틸암모늄 산 해리","url":"https://srd.nist.gov/JPCRD/jpcrd615.pdf","finding":"물에서 트리에틸암모늄의 pKa는 약 10.7이다. 용매가 달라지면 정량적 비교 범위도 달라진다."},
-    {"title":"Thermo Fisher Scientific · m-클로로과벤조산 제제 물성","url":"https://static.fishersci.eu/content/dam/fishersci/en_EU/suppliers/scs/M-CPBA_data_sheet_ES.pdf","finding":"70–75% 제제의 열분해 정보를 순물질의 추정 끓는점과 구분한다."},
-    {"title":"NIST Chemistry WebBook · 아세토나이트릴의 상압 끓는점","url":"https://webbook.nist.gov/cgi/cbook.cgi?ID=C75058&Mask=4","finding":"상압 끓는점 354.8 K(약 81.65 °C)를 ASKCOS의 추천 온도와 비교한다."}
-  ]
+    {
+      "title": "Nemala 등 (2020) · 제조 공정에서 β-불순물의 구조 확인",
+      "url": "https://japsonline.com/admin/php/uploads/3121_pdf.pdf",
+      "finding": "구아이페네신으로 메토카르바몰을 제조할 때 발견된 β-위치이성질체를 분리하고 NMR로 결합 위치를 확인했다. 그림 2와 3이 각각 경로와 크로마토그램이다."
+    },
+    {
+      "title": "Bredikhin 등 (2007) · 고리형 탄산에스터를 거치는 합성 경로",
+      "url": "https://doi.org/10.1016/j.tetasy.2007.05.019",
+      "finding": "이 문헌 경로에서는 구아이페네신의 두 수산기가 고리 형성에 모두 참여한다."
+    },
+    {
+      "title": "USP 원료의약품 개정 공지 · 불순물 기준 표 1",
+      "url": "https://www.uspnf.com/sites/default/files/usp_pdf/EN/USPNF/iras/methocarbamol.pdf",
+      "finding": "2016년 발효된 개정 공지에서 위치이성질체의 한도는 0.05%이다. 시험 대상은 완성된 원료의약품이며 반응 혼합물의 조성이나 수율을 말해 주지 않는다."
+    },
+    {
+      "title": "Merck · 구아이아콜 제품 물성 자료",
+      "url": "https://www.merckmillipore.com/deepweb/assets/sigmaaldrich/product/documents/108/554/g5502pis.pdf",
+      "finding": "구아이아콜 제품 자료의 녹는점은 27–29 °C, 끓는점은 204–206 °C이다. 과냉각되면 녹는점 아래에서도 액체일 수 있다. 순물질 값이며 용액의 용해도와 다르다."
+    },
+    {
+      "title": "MOPAC · PM6 pKa 모델의 적용 범위",
+      "url": "https://openmopac.net/Manual/pka.html",
+      "finding": "O–H 결합 길이와 수소의 모델 전하로 pKa를 추정한다. 분자 내 수소 결합에 가까운 배치는 계산값에 영향을 줄 수 있다."
+    },
+    {
+      "title": "OpenMOPAC 23.2.5 · PKA와 EPS를 함께 입력할 때의 유전율 설정",
+      "url": "https://github.com/openmopac/mopac/blob/v23.2.5/src/input/wrtkey.F90#L1417-L1432"
+    },
+    {
+      "title": "AiZynthFinder 4.4.1 · 탐색 코드와 공개 모델",
+      "url": "https://github.com/MolecularAI/aizynthfinder/tree/v4.4.1"
+    },
+    {
+      "title": "ACS Central Science (2023) · 저온 얼음에서 카바민산과 이합체의 관측",
+      "url": "https://doi.org/10.1021/acscentsci.3c01108",
+      "finding": "이산화탄소와 암모니아로 만든 저온 얼음에서 자유 카바민산을 관측했다. 이 연구는 아세톤과의 에폭사이드 형성이나 통상 합성 조건에서의 시약 공급을 검증하지 않았다."
+    },
+    {
+      "title": "DRFP · AstraZeneca 수율 반응 데이터와 공식 분할",
+      "url": "https://github.com/reymond-group/drfp/tree/f3b713446a3c869d56d1f40ae4884e5ade796c83/data/az"
+    },
+    {
+      "title": "Frontiers in Chemistry (2023) · 수용액 구아이아콜 pKa, 표 1",
+      "url": "https://doi.org/10.3389/fchem.2023.1211061",
+      "finding": "수용액의 구아이아콜 pKa 10.0과 수용액 스케일의 염기 짝산 pKa를 비교한다."
+    },
+    {
+      "title": "NIST 평가 자료 · 수용액의 트리에틸암모늄 산 해리",
+      "url": "https://srd.nist.gov/JPCRD/jpcrd615.pdf",
+      "finding": "물에서 트리에틸암모늄의 pKa는 약 10.7이다. 용매가 달라지면 정량적 비교 범위도 달라진다."
+    },
+    {
+      "title": "Thermo Fisher Scientific · m-클로로과벤조산 제제 물성",
+      "url": "https://static.fishersci.eu/content/dam/fishersci/en_EU/suppliers/scs/M-CPBA_data_sheet_ES.pdf",
+      "finding": "70–75% 제제의 열분해 정보를 순물질의 추정 끓는점과 구분한다."
+    },
+    {
+      "title": "NIST Chemistry WebBook · 아세토나이트릴의 상압 끓는점",
+      "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C75058&Mask=4",
+      "finding": "상압 끓는점 354.8 K(약 81.65 °C)를 ASKCOS의 추천 온도와 비교한다."
+    },
+    {
+      "title": "IUPAC · 카바모일기의 구조",
+      "url": "https://iupac.qmul.ac.uk/BlueBook/P3.html"
+    },
+    {
+      "title": "IUPAC Gold Book · 카바메이트",
+      "url": "https://goldbook.iupac.org/terms/view/C00803"
+    }
+  ],
+  "structural_reading": {
+    "공유 구조": "구아이페네신의 두 알코올 산소가 달린 사슬",
+    "붙는 조각": "카바모일기 –C(=O)NH₂",
+    "결합": "O14 또는 O12의 산소 원자와 카바모일기의 카보닐 탄소 C 사이의 단일 결합. 산소와 산소가 연결되는 구조가 아님.",
+    "약물": "말단 O14에 카바모일기",
+    "β-위치이성질체": "가운데 O12에 카바모일기",
+    "전체 작용기": "–O–C(=O)NH₂ 카바메이트"
+  }
 }

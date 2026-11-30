@@ -14,26 +14,17 @@ def hash_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def drfp_predictions(rows, cache):
-    import pickle
-
+def drfp_encode(smiles):
     import numpy as np
-    import pandas as pd
     from drfp import DrfpEncoder
-    from sklearn.ensemble import RandomForestRegressor
-    from sklearn.metrics import mean_absolute_error, r2_score
 
-    def encode(smiles):
-        return np.asarray(
-            DrfpEncoder.encode(
-                list(smiles),
-                n_folded_length=2048,
-                radius=3,
-                rings=True,
-                include_hydrogens=True,
-            ),
-            dtype=np.uint8,
-        )
+    return np.asarray(DrfpEncoder.encode(list(smiles), n_folded_length=2048,
+                      radius=3, rings=True, include_hydrogens=True), dtype=np.uint8)
+
+
+def drfp_dataset(cache):
+    import pickle
+    import pandas as pd
 
     csv = cache / "az_no_rdkit.csv"
     idx = cache / "train_test_idxs.pickle"
@@ -53,19 +44,32 @@ def drfp_predictions(rows, cache):
         + ">>"
         + data.product_smiles
     )
-    x = encode(smiles)
-    y = data["yield"].to_numpy()
+    return smiles, data["yield"].to_numpy(), train, test
+
+
+def fit_drfp_regressor(fingerprints, yields):
+    from sklearn.ensemble import RandomForestRegressor
+
     regressor = RandomForestRegressor(n_estimators=1000, random_state=42, n_jobs=4)
-    regressor.fit(x[train], y[train])
+    return regressor.fit(fingerprints, yields)
+
+
+def drfp_predictions(rows, cache):
+    import numpy as np
+    from sklearn.metrics import mean_absolute_error, r2_score
+
+    smiles, y, train, test = drfp_dataset(cache)
+    x = drfp_encode(smiles)
+    regressor = fit_drfp_regressor(x[train], y[train])
     yhat = regressor.predict(x[test])
-    targets = encode(row["reaction_smiles"] for row in rows)
+    targets = drfp_encode(row["reaction_smiles"] for row in rows)
     predictions = regressor.predict(targets)
     spreads = np.std([tree.predict(targets) for tree in regressor.estimators_], axis=0)
     info = {
         "repository": "https://github.com/reymond-group/drfp",
         "revision": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
-        "data_sha256": hash_file(csv),
-        "split_sha256": expected,
+        "data_sha256": hash_file(cache / "az_no_rdkit.csv"),
+        "split_sha256": hash_file(cache / "train_test_idxs.pickle"),
         "training": "AstraZeneca ELN C–N coupling",
         "training_input": "reactants, solvent, base >> product",
         "split": 1,

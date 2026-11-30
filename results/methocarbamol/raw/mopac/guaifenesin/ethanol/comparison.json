@@ -1,0 +1,271 @@
+{
+  "smiles": "COc1ccccc1OCC(O)CO",
+  "version": "MOPAC v23.2.5",
+  "baseline_sha256": "3db2fae4cf46e264d15e98220166ea60b46950625743cae57f0dc1f01a077a26",
+  "epsilon": 24.5,
+  "native_keyword_test": {
+    "job": "direct-keyword-check",
+    "requested_epsilon": 24.5,
+    "printed_epsilon": 78.4,
+    "sites": [
+      {
+        "oxygen": 12,
+        "hydrogen": 25,
+        "pKa": 13.34
+      },
+      {
+        "oxygen": 14,
+        "hydrogen": 28,
+        "pKa": 13.355
+      }
+    ]
+  },
+  "conformers": [
+    {
+      "conformer": 1,
+      "baseline_input": "conf-1.mop",
+      "baseline_output": "conf-1.out",
+      "baseline_sites": [
+        {
+          "oxygen": 12,
+          "hydrogen": 25,
+          "pKa": 13.936
+        },
+        {
+          "oxygen": 14,
+          "hydrogen": 28,
+          "pKa": 14.162
+        }
+      ],
+      "gas_control": {
+        "job": "conf-1-gas-check",
+        "pka_epsilon": 78.4,
+        "sites": [
+          {
+            "oxygen": 12,
+            "hydrogen": 25,
+            "pKa": 13.936
+          },
+          {
+            "oxygen": 14,
+            "hydrogen": 28,
+            "pKa": 14.162
+          }
+        ]
+      },
+      "solvent_geometries": [
+        {
+          "job": "conf-1-standard",
+          "protocol": "standard",
+          "epsilon": 24.5,
+          "gradient_norm": 1.62208,
+          "stop": "trust radius below minimum",
+          "pka": {
+            "job": "conf-1-standard-pka",
+            "pka_epsilon": 78.4,
+            "sites": [
+              {
+                "oxygen": 12,
+                "hydrogen": 25,
+                "pKa": 13.363
+              },
+              {
+                "oxygen": 14,
+                "hydrogen": 28,
+                "pKa": 13.415
+              }
+            ]
+          }
+        },
+        {
+          "job": "conf-1-extended",
+          "protocol": "extended",
+          "epsilon": 24.5,
+          "gradient_norm": 0.63245,
+          "stop": "heat of formation essentially stationary",
+          "pka": {
+            "job": "conf-1-extended-pka",
+            "pka_epsilon": 78.4,
+            "sites": [
+              {
+                "oxygen": 12,
+                "hydrogen": 25,
+                "pKa": 12.859
+              },
+              {
+                "oxygen": 14,
+                "hydrogen": 28,
+                "pKa": 12.947
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "conformer": 2,
+      "baseline_input": "conf-2.mop",
+      "baseline_output": "conf-2.out",
+      "baseline_sites": [
+        {
+          "oxygen": 12,
+          "hydrogen": 25,
+          "pKa": 12.637
+        },
+        {
+          "oxygen": 14,
+          "hydrogen": 28,
+          "pKa": 14.882
+        }
+      ],
+      "gas_control": {
+        "job": "conf-2-gas-check",
+        "pka_epsilon": 78.4,
+        "sites": [
+          {
+            "oxygen": 12,
+            "hydrogen": 25,
+            "pKa": 12.637
+          },
+          {
+            "oxygen": 14,
+            "hydrogen": 28,
+            "pKa": 14.882
+          }
+        ]
+      },
+      "solvent_geometries": [
+        {
+          "job": "conf-2-standard",
+          "protocol": "standard",
+          "epsilon": 24.5,
+          "gradient_norm": 1.7587,
+          "stop": "trust radius below minimum",
+          "pka": {
+            "job": "conf-2-standard-pka",
+            "pka_epsilon": 78.4,
+            "sites": [
+              {
+                "oxygen": 12,
+                "hydrogen": 25,
+                "pKa": 12.356
+              },
+              {
+                "oxygen": 14,
+                "hydrogen": 28,
+                "pKa": 13.702
+              }
+            ]
+          }
+        },
+        {
+          "job": "conf-2-extended",
+          "protocol": "extended",
+          "epsilon": 24.5,
+          "gradient_norm": 4.45407,
+          "stop": "heat of formation essentially stationary",
+          "pka": {
+            "job": "conf-2-extended-pka",
+            "pka_epsilon": 78.4,
+            "sites": [
+              {
+                "oxygen": 12,
+                "hydrogen": 25,
+                "pKa": 12.427
+              },
+              {
+                "oxygen": 14,
+                "hydrogen": 28,
+                "pKa": 13.834
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "conformer": 3,
+      "baseline_input": "conf-3.mop",
+      "baseline_output": "conf-3.out",
+      "baseline_sites": [
+        {
+          "oxygen": 12,
+          "hydrogen": 25,
+          "pKa": 13.562
+        },
+        {
+          "oxygen": 14,
+          "hydrogen": 28,
+          "pKa": 13.748
+        }
+      ],
+      "gas_control": {
+        "job": "conf-3-gas-check",
+        "pka_epsilon": 78.4,
+        "sites": [
+          {
+            "oxygen": 12,
+            "hydrogen": 25,
+            "pKa": 13.562
+          },
+          {
+            "oxygen": 14,
+            "hydrogen": 28,
+            "pKa": 13.748
+          }
+        ]
+      },
+      "solvent_geometries": [
+        {
+          "job": "conf-3-standard",
+          "protocol": "standard",
+          "epsilon": 24.5,
+          "gradient_norm": 0.89712,
+          "stop": "trust radius below minimum",
+          "pka": {
+            "job": "conf-3-standard-pka",
+            "pka_epsilon": 78.4,
+            "sites": [
+              {
+                "oxygen": 12,
+                "hydrogen": 25,
+                "pKa": 13.347
+              },
+              {
+                "oxygen": 14,
+                "hydrogen": 28,
+                "pKa": 14.604
+              }
+            ]
+          }
+        },
+        {
+          "job": "conf-3-extended",
+          "protocol": "extended",
+          "epsilon": 24.5,
+          "gradient_norm": 1.08813,
+          "stop": "heat of formation essentially stationary",
+          "pka": {
+            "job": "conf-3-extended-pka",
+            "pka_epsilon": 78.4,
+            "sites": [
+              {
+                "oxygen": 12,
+                "hydrogen": 25,
+                "pKa": 13.297
+              },
+              {
+                "oxygen": 14,
+                "hydrogen": 28,
+                "pKa": 14.601
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Geometry sensitivity only. Gas and solvent geometries use the same fixed-coordinate PM6 PKA scoring protocol. MOPAC 23.2.5 uses 78.4 for this score. There is no ethanol-calibrated solution pKa or selectivity ratio.",
+  "manual": "https://openmopac.net/Manual/pka.html",
+  "implementation": "https://github.com/openmopac/mopac/blob/v23.2.5/src/input/wrtkey.F90#L1417-L1432"
+}

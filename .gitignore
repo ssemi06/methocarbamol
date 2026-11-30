@@ -7,3 +7,5 @@ __pycache__/
 aizynth-data/
 runs/
 ~$*
+BIOVIA_DS2025Client.exe
+*.exe
