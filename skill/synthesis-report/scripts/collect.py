@@ -546,7 +546,7 @@ def collect(study):
                 db.append(f"{value:g}" if value is not None else "—")
             matched[canonical(item["smiles"])]=db
             rows.append([label(item["smiles"]),f"{get('melting'):.1f}",f"{get('boiling'):.1f}"," / ".join(db)])
-        table("states","순물질 물성 · 모든 온도는 °C",["물질","EPI 녹는점","EPI 끓는점","DB 녹는점 / 끓는점"],rows)
+        table("states","순물질 물성",["물질","EPI 녹는점 (°C)","EPI 끓는점 (°C)","DB 녹는점 / 끓는점 (°C)"],rows)
         keys=["states"]
         normal_bp={canonical(key):ref for key,ref in notes.get("normal_boiling_points",{}).items()}
         compared,thermal_points=[],[]
@@ -681,10 +681,10 @@ def collect(study):
                     raise ValueError(f"Different manuscript or prompt for {path.name}")
                 sources.append(path.relative_to(study).as_posix())
                 review=audit["manuscripts"][path.name]
-                rows.append([record["harness"],str(record["repeat"]),str(record["characters"]),
+                rows.append([record["harness"],str(record["repeat"]),record["system_sha256"][:8],str(record["characters"]),
                              f"{sum(record['tests'].values())}/{len(writing['criteria'])}",review["formula"],review["pair_comparison"]])
-            table("harness-writing",f"Solar Pro 4 요약 원고 {len(rows)}편 · 사전 채점과 구조 대조",["하네스","회차","글자 수 (공백 제외)","항목 충족","분자식 비교 대상","경로 쌍의 비교 대상"],rows)
-            tables["harness-writing"]["widths"]=[.14,.07,.15,.12,.26,.26]
+            table("harness-writing",f"Solar Pro 4 요약 원고 {len(rows)}편 · 사전 채점과 구조 대조 · 시스템 지침은 네 실행이 서로 달랐다",["하네스","회차","시스템 지침 해시 앞 8자","글자 수 (공백 제외)","항목 충족","분자식 비교 대상","경로 쌍의 비교 대상"],rows)
+            tables["harness-writing"]["widths"]=[.11,.06,.14,.13,.10,.23,.23]
             keys.insert(0,"harness-writing")
         section(item["heading"],item["findings"],keys,chapter=item.get("chapter",8),tool=item.get("tool"))
         if "figure" in item:

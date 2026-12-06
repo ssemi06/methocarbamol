@@ -3,12 +3,12 @@
   "endpoint": "https://api.upstage.ai/v1/chat/completions",
   "model": "solar-pro4-260806",
   "requested_model": "solar-pro4",
-  "id": "161ac0db-84d5-4172-9cd5-d3784417f5c2",
+  "id": "c504cc04-779d-40a2-9bc8-3b505e94ba99",
   "finish_reason": "stop",
   "usage": {
-    "prompt_tokens": 9998,
-    "completion_tokens": 674,
-    "total_tokens": 10672,
+    "prompt_tokens": 12394,
+    "completion_tokens": 930,
+    "total_tokens": 13324,
     "prompt_tokens_details": {
       "cached_tokens": 3360,
       "audio_tokens": 0
@@ -20,8 +20,8 @@
       "rejected_prediction_tokens": 0
     }
   },
-  "content": "```json\n{\n  \"s01\": {\"select\": [1, 3, 4], \"cite\": [4, \"[표:condition-yields]\"]},\n  \"s02\": {\"select\": [1, 3, 4, 6], \"cite\": [6, \"[표:identity]\"]},\n  \"s03\": {\"select\": [1, 5, 6, 7], \"cite\": [7, \"[표:route-questions]\"]},\n  \"s04\": {\"select\": [1, 3, 5], \"cite\": [5, \"[표:tie-baseline]\"]},\n  \"s05\": {\"select\": [1, 2, 4], \"cite\": [2, \"[표:retrotargets]\"]},\n  \"s06\": {\"select\": [1, 2, 5], \"cite\": [5, \"[표:condition-main]\"]},\n  \"s07\": {\"select\": [1, 2, 3, 6, 7], \"cite\": [7, \"[표:donor-overlap]\"]},\n  \"s08\": {\"select\": [1, 2, 5, 10, 11, 12], \"cite\": [12, \"[표:condition-yields]\"]},\n  \"s09\": {\"select\": [1, 2, 3, 4], \"cite\": [4, \"[표:stage-decisions]\"]},\n  \"s10\": {\"select\": [1, 2, 6, 7, 8, 9], \"cite\": [9, \"[표:drfp-test-mae]\"]},\n  \"s11\": {\"select\": [1, 3, 4], \"cite\": [4, \"[표:model-settings]\"]},\n  \"s12\": {\"select\": [1, 2, 4, 5], \"cite\": [1, \"[표:temperatures]\"]},\n  \"s13\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [3, \"[표:pka]\"]},\n  \"s14\": {\"select\": [1, 2, 3, 5], \"cite\": [2, \"[표:base-evidence]\"]},\n  \"s15\": {\"select\": [1, 2, 3, 4], \"cite\": [3, \"[그림:approach]\"]},\n  \"s16\": {\"select\": [1, 2, 3], \"cite\": [3, \"[표:hydroxyl]\"]},\n  \"s17\": {\"select\": [1, 3, 4, 5], \"cite\": [3, \"[그림:ds-guaifenesin-comparison]\"]},\n  \"s18\": {\"select\": [1, 3, 4, 5, 6], \"cite\": [4, \"[표:harness-writing]\"]},\n  \"s19\": {\"select\": [1, 2, 3], \"cite\": []}\n}\n```",
-  "request_sha256": "f5fa929af659a45ccdd8fd22496fe9a7e6fb06f09f99ac036e10acf8f03e293f",
-  "evidence_sha256": "60de6b0d1bde22f5e82a43e7078b211eeceae2bb34df770695dc8d9f49738f1d",
-  "draft_sha256": "515fc21782abb0a2ff9d8d50aff5e26cc07148ac9a3a3bde33c0c4e2c7d752e2"
+  "content": "{\n  \"s01\": {\"select\": [1, 2, 3, 4], \"cite\": []},\n  \"s02\": {\"select\": [1, 2, 4, 7], \"cite\": [\"[표:identity]\", \"[그림:structures]\"]},\n  \"s03\": {\"select\": [1, 2, 4, 7], \"cite\": [\"[표:route-questions]\", \"[그림:tree-baseline]\"]},\n  \"s04\": {\"select\": [1, 2, 3, 5], \"cite\": [\"[표:tie-baseline]\", \"[그림:step-1]\"]},\n  \"s05\": {\"select\": [1, 2, 4, 5], \"cite\": [\"[표:retrotargets]\", \"[그림:comparison-route]\"]},\n  \"s06\": {\"select\": [1, 2, 7, 8, 9], \"cite\": [\"[표:condition-main]\"]},\n  \"s07\": {\"select\": [1, 2, 5, 6], \"cite\": [\"[표:donor-overlap]\"]},\n  \"s08\": {\"select\": [1, 2, 3, 6, 7, 8], \"cite\": [\"[표:condition-yields]\", \"[그림:condition-yield-outputs]\"]},\n  \"s09\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [\"[표:stage-decisions]\", \"[그림:hydroxyl-approach]\", \"[표:pka-solvent]\"]},\n  \"s10\": {\"select\": [1, 2, 3, 4, 5, 6, 7, 8], \"cite\": [\"[표:drfp-test-mae]\", \"[표:drfp-domain]\", \"[표:controls]\", \"[그림:drfp-neighbours]\", \"[표:condition-yields]\", \"[표:tie-baseline]\", \"[표:model-settings]\"]},\n  \"s11\": {\"select\": [1, 2, 3, 5], \"cite\": [\"[표:model-settings]\"]},\n  \"s12\": {\"select\": [1, 2, 3, 5, 7, 8, 9], \"cite\": [\"[그림:temperature-boiling]\", \"[표:temperatures]\", \"[표:states]\"]},\n  \"s13\": {\"select\": [1, 2, 3, 4, 5, 7, 8, 9], \"cite\": [\"[그림:pka-guaifenesin]\", \"[표:pka]\", \"[표:pka-solvent]\"]},\n  \"s14\": {\"select\": [1, 2, 3, 4, 5, 6, 7], \"cite\": [\"[표:base-evidence]\"]},\n  \"s15\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [\"[그림:approach]\"]},\n  \"s16\": {\"select\": [1, 2, 3, 4, 5, 6, 7, 8], \"cite\": [\"[그림:hydroxyl-approach]\", \"[표:hydroxyl]\"]},\n  \"s17\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [\"[그림:ds-guaifenesin-comparison]\"]},\n  \"s18\": {\"select\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], \"cite\": [\"[표:harness-writing]\", \"[표:harness]\"]},\n  \"s19\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [\"[표:ranked-askcos]\", \"[표:ranked-askcos_quarc]\", \"[표:ranked-parrot]\", \"[표:agreement-askcos]\", \"[표:agreement-askcos_quarc]\", \"[표:donor-top]\", \"[표:yields]\", \"[표:condition-yields-other]\"]}\n}",
+  "request_sha256": "2fd4fe7b37c591f6c2f68b56b8e3c27f2221ea6ce44cfbcc4bb2deb420fac6f8",
+  "evidence_sha256": "7b2a9b2632443b6a0637c8c5e3ca376d6da55be4f834a760ba8a2c426adf3b95",
+  "draft_sha256": "387a9933b08e3ea2eca83a22571a77fd3dd3d62d233ab283bd1ecdf47b81aec4"
 }
