@@ -1,6 +1,7 @@
 """Render the same structured section text to Word and a printable A4 PDF."""
 import os
 import re
+from itertools import groupby
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
@@ -97,6 +98,21 @@ def render(content, bundle, out, author, stem):
     word.core_properties.title = content["title"]
     reading_layout = bundle.get("report_schema_version", 1) >= 4
     compact = bundle.get("report_schema_version", 1) >= 5
+    if compact:
+        from matplotlib import get_data_path
+        companion = Path(get_data_path()) / "fonts/ttf/DejaVuSans.ttf"
+        pdfmetrics.registerFont(TTFont("BodySymbols",str(companion)))
+        main_glyphs = pdfmetrics.getFont("BodyKR").face.charToGlyph
+        other_glyphs = pdfmetrics.getFont("BodySymbols").face.charToGlyph
+
+    def pdf_text(value):
+        if not compact:
+            return escape(value)
+        chunks = []
+        for fallback, group in groupby(value, lambda ch: ord(ch) not in main_glyphs and ord(ch) in other_glyphs):
+            segment = escape("".join(group))
+            chunks.append(f'<font name="BodySymbols">{segment}</font>' if fallback else segment)
+        return "".join(chunks)
     section = word.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
     section.left_margin = section.right_margin = Cm(2)
@@ -136,7 +152,7 @@ def render(content, bundle, out, author, stem):
     def paragraph(value, key="body"):
         value = format_references(value, numbers)
         word.add_paragraph(value, style={"title":"Title","heading":"Heading 1","subheading":"Heading 2","body":"Normal","caption":"Caption"}[key])
-        flow.append(Paragraph(escape(value), pdf_styles[key]))
+        flow.append(Paragraph(pdf_text(value), pdf_styles[key]))
         if key not in ("heading","subheading","title"):
             flow.append(Spacer(1,4))
     paragraph(content["title"], "title")
@@ -172,7 +188,7 @@ def render(content, bundle, out, author, stem):
             word.paragraphs[-1].paragraph_format.keep_with_next = True
             word.add_paragraph(caption, style="Caption")
             flow.extend([KeepTogether([*leading_heading, PDFImage(str(path),width=width,height=width*h/w),
-                                       Paragraph(escape(caption),pdf_styles["caption"])]), Spacer(1,5 if compact else 8)])
+                                       Paragraph(pdf_text(caption),pdf_styles["caption"])]), Spacer(1,5 if compact else 8)])
             leading_heading.clear()
         if figure_first:
             for value in part["paragraphs"]:
@@ -200,7 +216,7 @@ def render(content, bundle, out, author, stem):
                     wt.rows[-1]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
                 pdf_row = []
                 for j,(col,text,weight) in enumerate(zip(cells,row,widths,strict=True)):
-                    pdf_cell = escape(str(text)).replace("\n","<br/>")
+                    pdf_cell = pdf_text(str(text)).replace("\n","<br/>")
                     if source_urls and i > 0 and j == 0:
                         url = source_urls[i-1]
                         word_link(col.paragraphs[0], str(text), url)
@@ -248,7 +264,7 @@ def render(content, bundle, out, author, stem):
             url=ref["url"]
             par=word.add_paragraph(style="Caption")
             word_link(par,title,url)
-            flow.append(Paragraph(f'<link href={quoteattr(url)} color="#12625F">{escape(title)}</link>',pdf_styles["caption"]))
+            flow.append(Paragraph(f'<link href={quoteattr(url)} color="#12625F">{pdf_text(title)}</link>',pdf_styles["caption"]))
     def footer(canvas, doc):
         canvas.setFont("BodyKR",8)
         canvas.drawRightString(190*mm,10*mm,f"{doc.page}")
