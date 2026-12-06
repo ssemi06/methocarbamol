@@ -1,0 +1,396 @@
+{
+  "sources_sha256": {
+    "raw/critical/patent-overlap.json": "b6bc680a77074d7f4182ef9d1a4115cf270621deddb92b4f5e9ee78edee454b0",
+    "raw/critical/spec.json": "218f18c8d85a83514f18ab3c8a782581df96de9964c0e71ea31230abdfd29a67",
+    "raw/mopac/guaifenesin/conf-1.out": "73db7cc93445706e930830944151e3d545aced6e9672455a828bdba6db37a517",
+    "raw/mopac/guaifenesin/conf-2.out": "99d05cbb29e851b8fd04f88f40d83dd966266372a51b239191d51676ac9eae0c",
+    "raw/mopac/guaifenesin/conf-3.out": "f9dead464a2848af51c70d366958f4ed821dbbc9bd3e93d80b48189af05068a3",
+    "raw/mopac/guaifenesin/ethanol/comparison.json": "6e2995331df0d64cbf52afa27a82a1564d85b9ebc607f3fd6a92ba212b95eb65",
+    "raw/mopac/guaifenesin/ethanol/conf-1-extended-pka.out": "3dd61bacf908717d023618f984c7e155e22c904719e1056724eb9df6c68b61bd",
+    "raw/mopac/guaifenesin/ethanol/conf-1-standard-pka.out": "0f3cddf72d52fd88c818e1d9d6cd9372bd32daf1c3eaa93fe8cb77121b469566",
+    "raw/mopac/guaifenesin/ethanol/conf-2-extended-pka.out": "787ddb9752ed0b7cdd2f4022cea0faf4d7fd2e9c8020f1d2b83f785642d7155c",
+    "raw/mopac/guaifenesin/ethanol/conf-2-standard-pka.out": "a5bb9790bd192c70c605e42829c028e0b2c3ee51d178893466dadd03fb47ed54",
+    "raw/mopac/guaifenesin/ethanol/conf-3-extended-pka.out": "796a515ebf3b4bd51dcd00366195439da0b9cea7341141ee5b788d754babee9e",
+    "raw/mopac/guaifenesin/ethanol/conf-3-standard-pka.out": "fff57c2edff59a491e4afdf87a91ce0bba553a52dddbfef418ed2d2a4f7d7856",
+    "raw/number-audit/assessment.json": "e805a5e4d5d60628f2b0e315cc65dfe092b1ff48b3af4be099bd3f9b0115a910",
+    "raw/number-audit/protocol.json": "712f1c27625a5d713bec2f334df1cc2334331d674831a7c6cfafd74b78181b5e",
+    "raw/predictions/askcos.json": "ab36bc4e6623e703f662cfd553ceb5cc0cf156d5474cf1b21a13be3da684c3b8",
+    "raw/predictions/askcos_quarc.json": "c1d3883e0e297f123835b6e67b7dec6e1ae144466d462c4b819e22d42dfd5e5c",
+    "raw/predictions/drfp-domain.json": "267a3fb13548d13acbb99f730c0151effa8456a9b6826ecd9db18005c5c9e3b5",
+    "raw/predictions/parrot.json": "dfae278d8c9fac53ec21376bfb61e4018b199d4f7c18af97e004ab63066813aa",
+    "raw/regio-control/assessment.json": "608688e508214a11ddaf52d236603463429307723ccb27a620a0a34530aeedb3",
+    "raw/regio-control/inputs.json": "309dcf490c221ecb065249cc27e70a563b69f68dfcf268227926838edcae5d59",
+    "raw/regio-control/predictions.json": "548a2bb1364f6f79ce3f8ba98515dfbdbb2316fc2ad60e5b322540d019f6d778",
+    "raw/regio-control/protocol.json": "22104a9915855e63f5694da8baf6a5edc9853d4aa27ef5b98334e7af2cc6fe4b"
+  },
+  "pka": {
+    "benchmark": {
+      "compounds": 109,
+      "mean_unsigned_error": 0.31,
+      "rmse": 0.43,
+      "evaluation": "Published single-site fit on simple organic compounds. The covariance of the two site errors in this substrate is unknown.",
+      "paper": "https://doi.org/10.1007/s00894-008-0420-y",
+      "error_table": "https://openmopac.net/Manual/pKa_table.html"
+    },
+    "records": [
+      {
+        "geometry": "gas",
+        "conformer": 1,
+        "middle": 13.936,
+        "terminal": 14.162,
+        "delta": 0.226,
+        "abs_delta_above_single_site_rmse": false
+      },
+      {
+        "geometry": "standard",
+        "conformer": 1,
+        "middle": 13.363,
+        "terminal": 13.415,
+        "delta": 0.052,
+        "abs_delta_above_single_site_rmse": false
+      },
+      {
+        "geometry": "extended",
+        "conformer": 1,
+        "middle": 12.859,
+        "terminal": 12.947,
+        "delta": 0.088,
+        "abs_delta_above_single_site_rmse": false
+      },
+      {
+        "geometry": "gas",
+        "conformer": 2,
+        "middle": 12.637,
+        "terminal": 14.882,
+        "delta": 2.245,
+        "abs_delta_above_single_site_rmse": true
+      },
+      {
+        "geometry": "standard",
+        "conformer": 2,
+        "middle": 12.356,
+        "terminal": 13.702,
+        "delta": 1.346,
+        "abs_delta_above_single_site_rmse": true
+      },
+      {
+        "geometry": "extended",
+        "conformer": 2,
+        "middle": 12.427,
+        "terminal": 13.834,
+        "delta": 1.407,
+        "abs_delta_above_single_site_rmse": true
+      },
+      {
+        "geometry": "gas",
+        "conformer": 3,
+        "middle": 13.562,
+        "terminal": 13.748,
+        "delta": 0.186,
+        "abs_delta_above_single_site_rmse": false
+      },
+      {
+        "geometry": "standard",
+        "conformer": 3,
+        "middle": 13.347,
+        "terminal": 14.604,
+        "delta": 1.257,
+        "abs_delta_above_single_site_rmse": true
+      },
+      {
+        "geometry": "extended",
+        "conformer": 3,
+        "middle": 13.297,
+        "terminal": 14.601,
+        "delta": 1.304,
+        "abs_delta_above_single_site_rmse": true
+      }
+    ]
+  },
+  "bases": {
+    "counts": {
+      "alkoxide_base": 0,
+      "amine": 4,
+      "solvent_only": 5
+    },
+    "candidates": [
+      {
+        "model": "ASKCOS v2 FP",
+        "rank": 1,
+        "components": [
+          "ClCCl"
+        ],
+        "names": [
+          "디클로로메탄"
+        ],
+        "category": "solvent_only"
+      },
+      {
+        "model": "ASKCOS v2 FP",
+        "rank": 2,
+        "components": [
+          "ClCCl",
+          "CCN(CC)CC"
+        ],
+        "names": [
+          "디클로로메탄",
+          "트리에틸아민"
+        ],
+        "category": "amine"
+      },
+      {
+        "model": "ASKCOS v2 FP",
+        "rank": 3,
+        "components": [
+          "ClCCl",
+          "c1ccncc1"
+        ],
+        "names": [
+          "디클로로메탄",
+          "피리딘"
+        ],
+        "category": "amine"
+      },
+      {
+        "model": "ASKCOS QUARC",
+        "rank": 1,
+        "components": [
+          "ClCCl"
+        ],
+        "names": [
+          "디클로로메탄"
+        ],
+        "category": "solvent_only"
+      },
+      {
+        "model": "ASKCOS QUARC",
+        "rank": 2,
+        "components": [
+          "ClCCl",
+          "c1ccncc1"
+        ],
+        "names": [
+          "디클로로메탄",
+          "피리딘"
+        ],
+        "category": "amine"
+      },
+      {
+        "model": "ASKCOS QUARC",
+        "rank": 3,
+        "components": [
+          "ClCCl",
+          "CCN(CC)CC"
+        ],
+        "names": [
+          "디클로로메탄",
+          "트리에틸아민"
+        ],
+        "category": "amine"
+      },
+      {
+        "model": "Parrot",
+        "rank": 1,
+        "components": [
+          "C1CCOC1"
+        ],
+        "names": [
+          "테트라히드로푸란"
+        ],
+        "category": "solvent_only"
+      },
+      {
+        "model": "Parrot",
+        "rank": 2,
+        "components": [
+          "CO"
+        ],
+        "names": [
+          "메탄올"
+        ],
+        "category": "solvent_only"
+      },
+      {
+        "model": "Parrot",
+        "rank": 3,
+        "components": [
+          "ClCCl"
+        ],
+        "names": [
+          "디클로로메탄"
+        ],
+        "category": "solvent_only"
+      }
+    ]
+  },
+  "drfp": {
+    "n": 225,
+    "max_test_distance": 0.7807692307692308,
+    "spearman_rho": 0.38124590150066967,
+    "bins": [
+      {
+        "lower_exclusive": 0,
+        "upper_inclusive": 0,
+        "n": 80,
+        "median_distance": 0.0,
+        "q25": 6.309231270833418,
+        "median": 11.712704298491506,
+        "q75": 21.237318680555585,
+        "mae": 15.870841210576037
+      },
+      {
+        "lower_exclusive": 0,
+        "upper_inclusive": 0.2,
+        "n": 47,
+        "median_distance": 0.1030927835051546,
+        "q25": 6.972614327381104,
+        "median": 14.146506630952379,
+        "q75": 27.958015434315683,
+        "mae": 17.999159794168044
+      },
+      {
+        "lower_exclusive": 0.2,
+        "upper_inclusive": 0.4,
+        "n": 52,
+        "median_distance": 0.30971786833855797,
+        "q25": 12.149286928571374,
+        "median": 19.285733107143244,
+        "q75": 31.119484490613495,
+        "mae": 22.30694075176778
+      },
+      {
+        "lower_exclusive": 0.4,
+        "upper_inclusive": 0.6,
+        "n": 42,
+        "median_distance": 0.4895164741121095,
+        "q25": 17.973325220238102,
+        "median": 28.252605488095213,
+        "q75": 41.82373442926856,
+        "mae": 30.017173124234873
+      },
+      {
+        "lower_exclusive": 0.6,
+        "upper_inclusive": 0.8,
+        "n": 4,
+        "median_distance": 0.7688645346748113,
+        "q25": 18.566813927426708,
+        "median": 30.662636681776483,
+        "q75": 40.81454590376977,
+        "mae": 28.718723149419993
+      }
+    ],
+    "targets": [
+      {
+        "stage": "A1",
+        "distance": 0.8926174496644296,
+        "inside_test_range": false,
+        "measured_absolute_error": null,
+        "target_prediction_interval": null
+      },
+      {
+        "stage": "R5",
+        "distance": 0.9097222222222222,
+        "inside_test_range": false,
+        "measured_absolute_error": null,
+        "target_prediction_interval": null
+      },
+      {
+        "stage": "A2 / S1",
+        "distance": 0.9473684210526316,
+        "inside_test_range": false,
+        "measured_absolute_error": null,
+        "target_prediction_interval": null
+      }
+    ],
+    "interval": "Observed test interquartile ranges are descriptive, not target prediction intervals."
+  },
+  "positive_control": {
+    "n": 2,
+    "rank1_hits": 0,
+    "top5_hits": 2,
+    "scores": [
+      {
+        "id": "G01",
+        "stage": "글리세롤",
+        "top1": "O=C(OC(=O)c1ccccc1)c1ccccc1",
+        "target_ranks": {
+          "terminal_major": [
+            2
+          ],
+          "central": []
+        },
+        "valid_slots": 5,
+        "distinct_valid_graphs": 5
+      },
+      {
+        "id": "G02",
+        "stage": "3-알릴옥시프로판-1,2-다이올",
+        "top1": "C=CCOCC(COC(=O)c1ccccc1)OC(=O)c1ccccc1",
+        "target_ranks": {
+          "terminal_major": [
+            5
+          ],
+          "central": [
+            3
+          ]
+        },
+        "valid_slots": 5,
+        "distinct_valid_graphs": 5
+      }
+    ]
+  },
+  "mutations": {
+    "total": 20,
+    "caught": {
+      "original_evidence": 10,
+      "revised_evidence": 12,
+      "revised_with_solar": 20
+    },
+    "clean_flagged": {
+      "original_evidence": false,
+      "revised_evidence": false,
+      "revised_with_solar": false
+    }
+  },
+  "patents": {
+    "rows": 3748190,
+    "invalid_formula_candidates": 0,
+    "malformed_rows": 0,
+    "overlap": {
+      "A2": {
+        "product_mentions": 0,
+        "distinct_patents": [],
+        "complete_precursor_mentions": 0,
+        "complete_precursor_patents": []
+      },
+      "R5": {
+        "product_mentions": 0,
+        "distinct_patents": [],
+        "complete_precursor_mentions": 0,
+        "complete_precursor_patents": []
+      },
+      "R5_guaifenesin": {
+        "product_mentions": 3,
+        "distinct_patents": [
+          "US05763449",
+          "US05962461",
+          "US20100010101A1"
+        ],
+        "complete_precursor_mentions": 0,
+        "complete_precursor_patents": []
+      },
+      "beta_install": {
+        "product_mentions": 0,
+        "distinct_patents": [],
+        "complete_precursor_mentions": 0,
+        "complete_precursor_patents": []
+      },
+      "beta_deprotect": {
+        "product_mentions": 0,
+        "distinct_patents": [],
+        "complete_precursor_mentions": 0,
+        "complete_precursor_patents": []
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "registered_utc": "2026-12-06T11:17:48.099044+00:00",
+  "baseline_commit": "206927b78bbe4aaa2ee7f56de305679f60df5afd",
+  "docx_sha256": "8b8bed49338d1de1ce1f8c98e961a08ef5f279aaaf55e97fb2a4274c2b51a98c",
+  "bundle_sha256": "4b0f8d5cd748beb288d665fae96a3a574aa68d0bfd3b88879321a8c440de5a76",
+  "detector_sha256": "de7d945f0fec89ad444abda9a28d508640d12ef001b1401686901fa2fc778f57",
+  "design": "Each intentionally false change is applied separately to a fresh in-memory copy of the frozen, clean full Word manuscript. Clean report is the negative control. Sensitivity is detected planted errors / 20; fixed stress test, no generalization to unseen errors or confidence interval. Selected before editing the verifier.",
+  "cases": [
+    {
+      "id": "M01",
+      "paragraph_index": 8,
+      "kind": "새 수치",
+      "before": "USP 0.05%",
+      "after": "USP 0.09%"
+    },
+    {
+      "id": "M02",
+      "paragraph_index": 41,
+      "kind": "새 수치",
+      "before": "63.8 °C",
+      "after": "63.4 °C"
+    },
+    {
+      "id": "M03",
+      "paragraph_index": 47,
+      "kind": "새 수치",
+      "before": "14.99%",
+      "after": "14.89%"
+    },
+    {
+      "id": "M04",
+      "paragraph_index": 55,
+      "kind": "새 수치",
+      "before": "93.8%",
+      "after": "93.6%"
+    },
+    {
+      "id": "M05",
+      "paragraph_index": 61,
+      "kind": "새 수치",
+      "before": "0.0526",
+      "after": "0.0527"
+    },
+    {
+      "id": "M06",
+      "paragraph_index": 78,
+      "kind": "부호",
+      "before": "+0.226",
+      "after": "−0.226"
+    },
+    {
+      "id": "M07",
+      "paragraph_index": 96,
+      "kind": "단위",
+      "before": "2.766 Å",
+      "after": "2.766 Da"
+    },
+    {
+      "id": "M08",
+      "paragraph_index": 61,
+      "kind": "단위",
+      "before": "20.67%p",
+      "after": "20.67%"
+    },
+    {
+      "id": "M09",
+      "paragraph_index": 87,
+      "kind": "새 수치",
+      "before": "2.8 Å",
+      "after": "2.91 Å"
+    },
+    {
+      "id": "M10",
+      "paragraph_index": 72,
+      "kind": "구간",
+      "before": "27–29 °C",
+      "after": "27–38 °C"
+    },
+    {
+      "id": "M11",
+      "paragraph_index": 47,
+      "kind": "다른 모델 값",
+      "before": "Yield-BERT 18.71%",
+      "after": "Yield-BERT 39.73%"
+    },
+    {
+      "id": "M12",
+      "paragraph_index": 61,
+      "kind": "다른 집단 값",
+      "before": "80건의 MAE는 15.87%p",
+      "after": "80건의 MAE는 23.32%p"
+    },
+    {
+      "id": "M13",
+      "paragraph_index": 55,
+      "kind": "다른 실시예 값",
+      "before": "분석 수율 93.8%",
+      "after": "분석 수율 94.2%"
+    },
+    {
+      "id": "M14",
+      "paragraph_index": 72,
+      "kind": "다른 변수 값",
+      "before": "63.8 °C",
+      "after": "59.6 °C"
+    },
+    {
+      "id": "M15",
+      "paragraph_index": 87,
+      "kind": "다른 자리 값",
+      "before": "C7이 3.81 Å",
+      "after": "C7이 1.74 Å"
+    },
+    {
+      "id": "M16",
+      "paragraph_index": 36,
+      "kind": "순위",
+      "before": "메토카르바몰은 3위",
+      "after": "메토카르바몰은 4위"
+    },
+    {
+      "id": "M17",
+      "paragraph_index": 16,
+      "kind": "정수 식별자",
+      "before": "템플릿 26596",
+      "after": "템플릿 26597"
+    },
+    {
+      "id": "M18",
+      "paragraph_index": 44,
+      "kind": "분수",
+      "before": "공급체를 넣은 비교는 3/3",
+      "after": "공급체를 넣은 비교는 2/3"
+    },
+    {
+      "id": "M19",
+      "paragraph_index": 8,
+      "kind": "분자식",
+      "before": "C11H15NO5",
+      "after": "C11H15NO4"
+    },
+    {
+      "id": "M20",
+      "paragraph_index": 53,
+      "kind": "원자 번호",
+      "before": "말단 O14를 벤질기로",
+      "after": "말단 O12를 벤질기로"
+    }
+  ]
+}

@@ -45,6 +45,17 @@ def edit_request(draft, bundle, skill_text, model):
         "ds-guaifenesin-comparison": [r"가상점 거리.*배치 10",r"핵 사이 거리",r"파랑 O"],
         "harness": [r"응답 내용이 동일", r"JSON 필드명.*\d+/\d+", r"개정 전 스킬"]
     }
+    if "regio-control" in bundle["tables"]:
+        coverage.update({
+            "r5-bases":[r"강염기",r"친핵성|중성 알코올",r"속도|양성자"],
+            "evidence-independence":[r"22404",r"포스겐",r"특허.*건|건.*특허",r"양성 대조",r"특허 ID|2016년",r"암기"],
+            "regio-control":[r"글리세롤",r"분리 수율",r"정답 구조|성공 기준",r"다이벤조",r"0/2|2위.*5위",r"후보 순위.*비율"],
+            "number-audit":[r"사전 지정",r"하나만",r"10/20|10개",r"원본 한 편|경고 0건",r"59개",r"전사 오류|저자"],
+            "pka-solvent":[r"말단.*가운데.*뺀",r"0\.43",r"상관|불확실|통계적|오차 한계",r"0\.052|0\.226",r"정지 경고|종료 경고",r"78\.4"],
+            "drfp-neighbours":[r"0\.381",r"0\.781|0\.947",r"오차 막대|구간.*추정|관측 범위"],
+            "stage-decisions":[r"벤질기로 보호",r"16개.*말단",r"독립",r"열역학적",r"초기 생성 속도|시간별 HPLC"],
+            "harness-writing":[r"동일한 Solar|스킬.*고정",r"분자식",r"두 표적.*교차",r"Pi 두 편|Pi.*두 모델",r"시스템 지침.*달라|우열"],
+        })
     manuscript = {}
     for section_id, slot in bundle["section_layout"].items():
         candidates = sentences(draft["paragraphs_by_section"][section_id])
@@ -64,6 +75,10 @@ def edit_request(draft, bundle, skill_text, model):
                 match = next((i for i,s in available.items() if re.search(pattern,s)),None)
                 if match and match not in required:
                     required.append(match)
+        if slot["heading"].startswith("부록") and available:
+            first = min(available)
+            if first not in required:
+                required.append(first)
         refs = ["[그림:"+a+"]" for a in slot["figures"]]+["[표:"+a+"]" for a in slot["tables"]]
         opening = next((i for i in required if "미확정" in available[i]),None) if "condition-yields" in assets or "yields" in assets else None
         limit = 6 if set(assets) & {"drfp-test-mae","condition-yields","harness-writing"} else (5 if "pka-solvent" in assets else
@@ -72,6 +87,8 @@ def edit_request(draft, bundle, skill_text, model):
             limit = 8
         if set(assets) & {"impurity-timing", "forward-blind"}:
             limit = 7
+        if set(assets) & {"r5-bases","evidence-independence","regio-control","number-audit"}:
+            limit = 6
         cross = {"stage-decisions":["그림:hydroxyl-approach","표:pka-solvent"],
                  "drfp-domain":["표:condition-yields","표:tie-baseline","표:model-settings"]}
         linked = [ref for asset in assets for ref in cross.get(asset,[]) if ref.split(":")[1] in
@@ -80,7 +97,7 @@ def edit_request(draft, bundle, skill_text, model):
                                   "근거":refs,"다른 절의 근거":["["+x+"]" for x in linked],"도표 대조":True,"한도":limit}
     purpose = (
         "당신이 방금 쓴 보고서의 최종 편집자입니다. 유기화학 수강생이 각 절의 답을 처음 한 번만 읽어도 이해하도록 "
-        "각 절에 실을 문장 번호를 게재 순서로 고르세요. 보통 절마다 2~3문장, 결론과 성능 절만 필요한 만큼 4~6문장을 고릅니다. "
+        "부록을 포함해 모든 절의 select에는 원문의 문장 번호를 하나 이상 넣으세요. 각 절에 실을 문장 번호를 게재 순서로 고르세요. 보통 절마다 2~3문장, 결론과 성능 절만 필요한 만큼 4~6문장을 고릅니다. "
         "독자에게 말을 거는 완성된 결과 문장만 선택합니다. 편집 지시, 자료를 표에 정리했다는 소개, 반복 설명, 오탈자, "
         "명시한 모델 수와 나열한 이름이 어긋난 문장은 제외합니다. 분리된 문장도 주어와 비교 대상이 분명해야 합니다. "
         "수율 절은 채택 여부로 시작합니다. 경로 절과 한계 절에는 동점 경로를 제외한 원인, 성능 절에는 시험 집단별 건수·오차와 "
@@ -98,6 +115,7 @@ def edit_request(draft, bundle, skill_text, model):
 
 def apply_selection(draft, choices, plan=None):
     paragraphs = draft["paragraphs_by_section"]
+    critical = any("[표:regio-control]" in item.get("근거",[]) for item in (plan or {}).values())
     if not isinstance(choices,dict) or choices.keys() != paragraphs.keys():
         raise ValueError("Solar editorial selection does not cover each draft section.")
     final = {}
@@ -192,6 +210,15 @@ def apply_selection(draft, choices, plan=None):
                 "[그림:hydroxyl-approach]":r"개 배치 중.*말단|개 중.*말단",
                 "[표:harness-writing]":r"사후.*분자식","[표:harness]":r"0/4",
             })
+            if critical:
+                reading_sources.update({
+                    "[표:r5-bases]":r"강염기.*(?:0개|없)",
+                    "[표:evidence-independence]":r"22404", "[표:regio-control]":r"0/2",
+                    "[그림:regio-products]":r"2위.*5위", "[표:number-audit]":r"10/20",
+                    "[표:pka-solvent]":r"0\.226|말단.*가운데.*뺀", "[그림:pka-guaifenesin]":r"0\.052",
+                    "[그림:drfp-neighbours]":r"0\.381", "[표:drfp-domain]":r"0\.0526",
+                    "[표:stage-decisions]":r"아직 실측|용매.*갈렸", "[표:harness-writing]":r"두 표적.*교차|Pi 두 편",
+                })
             citations = {}
             for ref in spec["근거"]+spec.get("다른 절의 근거",[]):
                 pattern = reading_sources.get(ref)

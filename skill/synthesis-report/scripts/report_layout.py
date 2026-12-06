@@ -70,6 +70,21 @@ def word_link(paragraph, title, url):
     paragraph._p.append(link)
 
 
+def asset_numbers(content):
+    numbers = {}
+    for field, kind in (("figures", "그림"), ("tables", "표")):
+        ordered_ids = (asset_id for part in content["sections"] for asset_id in part[field])
+        for number, asset_id in enumerate(ordered_ids, start=1):
+            numbers[kind, asset_id] = number
+    return numbers
+
+
+def manuscript_paragraphs(content):
+    numbers = asset_numbers(content)
+    values = [content["lead"]]+[p for part in content["sections"] for p in part["paragraphs"]]
+    return [format_references(p, numbers) for p in values]
+
+
 def render(content, bundle, out, author, stem):
     fonts = [os.getenv("SYNTHESIS_PDF_FONT"), "C:/Windows/Fonts/malgun.ttf",
              "/usr/share/fonts/truetype/nanum/NanumGothic.ttf", "/Library/Fonts/Arial Unicode.ttf"]
@@ -81,10 +96,12 @@ def render(content, bundle, out, author, stem):
     word.core_properties.author = author
     word.core_properties.title = content["title"]
     reading_layout = bundle.get("report_schema_version", 1) >= 4
+    compact = bundle.get("report_schema_version", 1) >= 5
     section = word.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
     section.left_margin = section.right_margin = Cm(2)
-    section.top_margin = section.bottom_margin = Cm(1.8)
+    margin_y = 15 if compact else 18
+    section.top_margin = section.bottom_margin = Cm(margin_y/10)
     footer_line = section.footer.paragraphs[0]
     footer_line.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     page_field = OxmlElement("w:fldSimple")
@@ -92,6 +109,8 @@ def render(content, bundle, out, author, stem):
     footer_line._p.append(page_field)
     definitions = {"body":(10,16,"263C45"),"title":(19,28,"153745"),
                    "heading":(14,23,"12625F"),"subheading":(12,19,"12625F"),"caption":(9,14,"405A65")}
+    if compact:
+        definitions.update(body=(10,14.8,"263C45"),caption=(9,12.3,"405A65"))
     pdf_styles = {}
     for key,(size,leading,color) in definitions.items():
         pdf_styles[key] = ParagraphStyle(key, fontName="BodyKR", fontSize=size, leading=leading,
@@ -104,18 +123,14 @@ def render(content, bundle, out, author, stem):
         size,leading,color = definitions[key]
         style.font.size = Pt(size)
         style.font.color.rgb = RGBColor.from_string(color)
-        style.paragraph_format.space_after = Pt(5)
+        style.paragraph_format.space_after = Pt(2 if compact else 5)
     if reading_layout:
         word.styles["Caption"].font.italic = False
-        word.styles["Normal"].paragraph_format.line_spacing = 1.15
+        word.styles["Normal"].paragraph_format.line_spacing = 1.10 if compact else 1.15
         for name in ("Heading 1","Heading 2"):
             word.styles[name].paragraph_format.space_before = Pt(9)
             word.styles[name].paragraph_format.space_after = Pt(3)
-    numbers = {}
-    for field, kind in (("figures", "그림"), ("tables", "표")):
-        ordered_ids = (asset_id for part in content["sections"] for asset_id in part[field])
-        for number, asset_id in enumerate(ordered_ids, start=1):
-            numbers[kind, asset_id] = number
+    numbers = asset_numbers(content)
 
     flow = []
     def paragraph(value, key="body"):
@@ -151,13 +166,13 @@ def render(content, bundle, out, author, stem):
             caption = f"그림 {numbers['그림', key]}. {asset['caption']}"
             with Image.open(path) as image:
                 w,h = image.size
-            width = min(170*mm, 115*mm*w/h)
+            width = min(170*mm, (100 if compact else 115)*mm*w/h)
             pic = word.add_picture(str(path), width=Cm(width/mm/10))
             pic._inline.docPr.set("descr", asset["caption"])
             word.paragraphs[-1].paragraph_format.keep_with_next = True
             word.add_paragraph(caption, style="Caption")
             flow.extend([KeepTogether([*leading_heading, PDFImage(str(path),width=width,height=width*h/w),
-                                       Paragraph(escape(caption),pdf_styles["caption"])]), Spacer(1,8)])
+                                       Paragraph(escape(caption),pdf_styles["caption"])]), Spacer(1,5 if compact else 8)])
             leading_heading.clear()
         if figure_first:
             for value in part["paragraphs"]:
@@ -194,7 +209,7 @@ def render(content, bundle, out, author, stem):
                         col.text = str(text)
                     if reading_layout:
                         par = col.paragraphs[0]
-                        par.paragraph_format.space_after = Pt(2)
+                        par.paragraph_format.space_after = Pt(1 if compact else 2)
                         par.paragraph_format.space_before = Pt(1)
                         par.paragraph_format.line_spacing = 1.08
                         for run in par.runs:
@@ -221,7 +236,7 @@ def render(content, bundle, out, author, stem):
                 leading_heading.clear()
             else:
                 flow.append(table)
-            flow.append(Spacer(1,8))
+            flow.append(Spacer(1,5 if compact else 8))
         if evidence_first:
             for value in part["paragraphs"]:
                 paragraph(value)
@@ -238,10 +253,10 @@ def render(content, bundle, out, author, stem):
         canvas.setFont("BodyKR",8)
         canvas.drawRightString(190*mm,10*mm,f"{doc.page}")
     if bundle.get("report_schema_version", 1) >= 2:
-        audit_document(word, bundle)
+        audit_document(word, bundle, manuscript_paragraphs(content))
     pdf = out/(stem+".pdf")
     SimpleDocTemplate(str(pdf),pagesize=A4,rightMargin=20*mm,leftMargin=20*mm,
-                      topMargin=18*mm,bottomMargin=18*mm,title=content["title"],author=author).build(
+                      topMargin=margin_y*mm,bottomMargin=margin_y*mm,title=content["title"],author=author).build(
                           flow,onFirstPage=footer,onLaterPages=footer)
     from pypdf import PdfReader
     count = len(PdfReader(str(pdf)).pages)

@@ -20,6 +20,7 @@ CAPTION = re.compile(r"표 \d+\. (.+)")
 
 def quantities(text):
     text = re.sub(r"https?://\S+|\[(?:표|그림):[^\]]+\]", " ", str(text))
+    text = re.sub(r"(?<=\d),(?=\d{3}(?:,|[^\d]|$))", "", text)
     text = RANGE.sub(lambda m: f"{m[1]} {m[3]} / {m[2]} {m[3]}", text)
     for match in TOKEN.finditer(text):
         value, unit = match.groups()
@@ -27,6 +28,18 @@ def quantities(text):
             if unit in ("건", "개") and re.search(r"쌍(?:은|는|이|가)\s*$",text[:match.start()]):
                 unit = "쌍"
             yield Decimal(value.replace("−", "-")), (unit or "").replace(" ", "")
+
+
+def quantity_cell(value, column):
+    unit = HEADER_UNIT.search(column)
+    parts = str(value).split("/")
+    if unit and all(part.strip() in ("—", "") or
+                    re.fullmatch(rf"{NUMBER}(?:\s*[–~]\s*{NUMBER})?", part.strip()) for part in parts):
+        for part in parts:
+            if part.strip() not in ("—", ""):
+                yield from quantities(f"{part.strip()} {unit[1]}")
+    else:
+        yield from quantities(str(value))
 
 
 def numeric_evidence(bundle):
@@ -39,6 +52,11 @@ def numeric_evidence(bundle):
     for item in bundle.get("observations", []):
         for text in item["findings"]:
             include(text)
+            # Grant and application archives are separate files. The evidence can list
+            # each recovered control separately while the manuscript gives their total.
+            controls = re.search(r"등록·출원에서 알려진 양성 대조는 각각 (\d+)건·(\d+)건 회수", text)
+            if controls:
+                bank["건"].add(sum(Decimal(n) for n in controls.groups()))
     for ref in bundle["target"].get("references", []):
         include(ref.get("finding", ""))
     include(bundle["target"].get("review_lead", ""))
@@ -48,11 +66,8 @@ def numeric_evidence(bundle):
         include(table["title"])
         for row in table["rows"]:
             for value, column in zip(row, table["columns"], strict=True):
-                unit = HEADER_UNIT.search(column)
-                if unit and re.fullmatch(rf"{NUMBER}(?:\s*[–~]\s*{NUMBER})?", str(value)):
-                    include(f"{value} {unit[1]}")
-                else:
-                    include(value)
+                for amount, unit in quantity_cell(value, column):
+                    bank[unit].add(amount)
     return bank
 
 
@@ -64,8 +79,42 @@ def supported(value, candidates):
                for c in candidates for rounding in (ROUND_HALF_EVEN, ROUND_HALF_UP))
 
 
-def audit_document(document, bundle):
+MODEL_PERCENT = re.compile(r"(Yield-BERT|DRFP)(?: 회귀)?\s+("+NUMBER+r")\s*%(?!\s*p)")
+PRINTED_NUMBER = re.compile(rf"({NUMBER})(?:\s*({UNIT}|위|순위|차|M)(?![A-Za-z]))?")
+
+
+def printed_signature(text):
+    # Include integers inside atom labels, ranks, formulae and denominators.
+    return [(Decimal(value.replace("−", "-")), unit.replace(" ", ""))
+            for value, unit in PRINTED_NUMBER.findall(text)]
+
+
+def role_evidence(bundle):
+    models = defaultdict(set)
+    for item in bundle.get("observations", []):
+        for line in item["findings"]:
+            for name, number in MODEL_PERCENT.findall(line):
+                models[name].add(Decimal(number))
+    for table in bundle["tables"].values():
+        for j, heading in enumerate(table["columns"]):
+            if "(%)" not in heading:
+                continue
+            for name in ("Yield-BERT", "DRFP"):
+                if name in heading:
+                    models[name].update(Decimal(str(r[j])) for r in table["rows"]
+                                        if re.fullmatch(NUMBER, str(r[j])))
+    for row in bundle["tables"].get("yields", {}).get("rows", []):
+        if row[1] in ("Yield-BERT", "DRFP") and re.fullmatch(NUMBER+"%", str(row[2])):
+            models[row[1]].add(Decimal(row[2][:-1]))
+    groups = {int(row[1]): Decimal(row[2]) for row in bundle["tables"].get("drfp-test-mae", {}).get("rows", [])
+              if str(row[1]).isdigit() and re.fullmatch(NUMBER, str(row[2]))}
+    return models, groups
+
+
+def audit_document(document, bundle, approved_paragraphs=None):
     bank = numeric_evidence(bundle)
+    models, groups = role_evidence(bundle)
+    prose = []
     expected = {t["title"]: t for t in bundle["tables"].values()}
     seen = set()
     checks = {"prose_values": 0, "table_cells": 0}
@@ -92,12 +141,25 @@ def audit_document(document, bundle):
             title = None
         elif match := CAPTION.fullmatch(block.text.strip()):
             title = match[1]
-        elif block.style.name == "Normal":
+        elif block.style.name == "Normal" and block.text.strip():
+            prose.append(block.text)
+            for name, number in MODEL_PERCENT.findall(block.text):
+                if models[name] and not supported(Decimal(number), models[name]):
+                    problems.append(f"모델별 수율 {name} {number}%")
+            for count, value in re.findall(r"(\d+)건의 MAE는\s*("+NUMBER+r")\s*%\s*p", block.text):
+                if int(count) in groups and not supported(Decimal(value), {groups[int(count)]}):
+                    problems.append(f"시험 집단의 MAE 불일치: {count}건 {value}%p")
             for value, unit in quantities(block.text):
                 checks["prose_values"] += 1
                 if not supported(value, bank[unit]):
                     problems.append(f"본문 수치 {value} {unit}: {block.text[:95]}")
     problems.extend(f"빠진 표: {name}" for name in sorted(set(expected) - seen))
+    if approved_paragraphs is not None:
+        if len(approved_paragraphs) != len(prose):
+            problems.append("Solar 원고와 본문 문단 수 불일치")
+        for i, (source, written) in enumerate(zip(approved_paragraphs, prose), 1):
+            if printed_signature(source) != printed_signature(written):
+                problems.append(f"Solar 원고의 수치·단위와 다른 본문 {i}번째 문단")
     if problems:
         raise ValueError(f"보고서 근거 불일치 {len(problems)}건\n" + "\n".join(problems))
     return checks
@@ -109,5 +171,11 @@ if __name__ == "__main__":
     parser.add_argument("--bundle", type=Path, help="Defaults to the evidence-bundle.json next to the DOCX.")
     args = parser.parse_args()
     path = args.bundle or args.docx.with_name("evidence-bundle.json")
-    result = audit_document(Document(args.docx), json.loads(path.read_text(encoding="utf-8-sig")))
+    approved = None
+    if (path.parent / "solar-response.json").is_file() and path.name == "evidence-bundle.json":
+        from publish import saved_content
+        from report_layout import manuscript_paragraphs
+        content, _, _ = saved_content(path.parent)
+        approved = manuscript_paragraphs(content)
+    result = audit_document(Document(args.docx), json.loads(path.read_text(encoding="utf-8-sig")), approved)
     print(f"본문 수치 {result['prose_values']}회, 표 {result['table_cells']}셀 대조 · 불일치 0건")

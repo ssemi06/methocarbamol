@@ -1,0 +1,36 @@
+{
+  "model": "solar-pro4-260806",
+  "id": "a6cba68d-e1cf-4147-8c2b-d5c305e7eff5",
+  "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
+  "system_sha256": "471a1ba12e904f3a0357513e5e6dd6cd38bf3e19d287f4a98e9eff9b276b5970",
+  "answer_sha256": "c60c0880313482d780d1857d90121ca90a1effa08e0d29fc8be0329c3c7bc7b7",
+  "usage": {
+    "prompt_tokens": 7891,
+    "completion_tokens": 1397,
+    "total_tokens": 9288,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 339,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "tool_count": 0,
+  "harness": "OpenCode",
+  "repeat": 2,
+  "characters": 1811,
+  "tests": {
+    "두 단계 연결": true,
+    "β 경로의 두 자리": true,
+    "ASKCOS 조건 수율 두 값": true,
+    "Parrot 조건 수율 두 값": true,
+    "학습 반응군과 적용 한계": true,
+    "실험 검증 질문": true
+  },
+  "manuscript": "opencode-2.md"
+}

@@ -1,0 +1,29 @@
+{
+  "registered_utc": "2026-12-06T11:14:24.183282+00:00",
+  "source": "https://doi.org/10.1016/j.tet.2015.12.074",
+  "model": "sagawa/ReactionT5v2-forward-USPTO_MIT",
+  "revision": "260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc",
+  "blinded_input_sha256": "309dcf490c221ecb065249cc27e70a563b69f68dfcf268227926838edcae5d59",
+  "literature": {
+    "G01": "Zhang et al., Table 3, entry 13, condition A. Glycerol (58) gave terminal monobenzoate (59); footnote d explicitly notes central 2-OBz glycerol. Table 67% with footnote 6%, prose states 73%; no exact selectivity ratio inferred. Glycerol is a triol with two equivalent terminal groups.",
+    "G02": "Table 2, entry 2, compound 6 to 7. 3-Allyloxypropane-1,2-diol gave isolated terminal monobenzoate 81%; the central isomer was not quantified."
+  },
+  "criterion": "Before prediction, primary endpoint for each substrate is exact whole graph of the literature major monobenzoate at beam 1. Report both monoesters within five raw slots, preserving duplicates, salts and multi-component returns. Ignore stereochemistry for unspecified/racemic endpoints. Incoming reagent SMILES encode benzoic anhydride, tetrabutylammonium benzoate and acetonitrile, not temperature, duration or quantities. No predicted product supplied; no inference of isomer ratio, initial rate, absence of a minor product, or validation for carbamoylation. Training-set membership unknown.",
+  "experimental_context": "For both cases paper condition A is 1.1 eq benzoic anhydride and 0.2 eq tetrabutylammonium benzoate, acetonitrile, 40 °C, 8–12 h. Compared with isolated products. Case order and substrate SMILES fixed.",
+  "predefined_targets": {
+    "G01": {
+      "stage": "글리세롤",
+      "targets": {
+        "terminal_major": "OCC(O)COC(=O)c1ccccc1",
+        "central": "OCC(OC(=O)c1ccccc1)CO"
+      }
+    },
+    "G02": {
+      "stage": "3-알릴옥시프로판-1,2-다이올",
+      "targets": {
+        "terminal_major": "C=CCOCC(O)COC(=O)c1ccccc1",
+        "central": "C=CCOCC(OC(=O)c1ccccc1)CO"
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "mopac_comparison": "raw/mopac/guaifenesin/ethanol/comparison.json",
+  "oxygen_sites": {
+    "center": 12,
+    "terminal": 14
+  },
+  "hydrogen_oxygens": {
+    "25": 12,
+    "28": 14
+  },
+  "benchmark": {
+    "compounds": 109,
+    "mean_unsigned_error": 0.31,
+    "rmse": 0.43,
+    "evaluation": "Published single-site fit on simple organic compounds. The covariance of the two site errors in this substrate is unknown.",
+    "paper": "https://doi.org/10.1007/s00894-008-0420-y",
+    "error_table": "https://openmopac.net/Manual/pKa_table.html"
+  },
+  "condition_id": "R5",
+  "condition_sources": {
+    "ASKCOS v2 FP": "raw/predictions/askcos.json",
+    "ASKCOS QUARC": "raw/predictions/askcos_quarc.json",
+    "Parrot": "raw/predictions/parrot.json"
+  },
+  "component_roles": {
+    "ClCCl": [
+      "디클로로메탄",
+      "solvent"
+    ],
+    "CCN(CC)CC": [
+      "트리에틸아민",
+      "amine"
+    ],
+    "c1ccncc1": [
+      "피리딘",
+      "amine"
+    ],
+    "C1CCOC1": [
+      "테트라히드로푸란",
+      "solvent"
+    ],
+    "CO": [
+      "메탄올",
+      "solvent"
+    ]
+  },
+  "base_scope": "Count a condition once if it contains a base strong enough to preform a simple alcohol alkoxide, or a tertiary amine, or only solvent. Classification reviewed for every R5 component. This does not exclude general-base catalysis, proton transfer or effects of solvent.",
+  "addition_reference": "https://doi.org/10.1016/S0040-4039(00)85256-9",
+  "drfp_domain": "raw/predictions/drfp-domain.json",
+  "target_groups": {
+    "A1": [
+      "A1"
+    ],
+    "R5": [
+      "R5"
+    ],
+    "A2 / S1": [
+      "A2",
+      "S1"
+    ]
+  },
+  "regio_dir": "raw/regio-control",
+  "audit_dir": "raw/number-audit",
+  "patent_search": "raw/critical/patent-overlap.json",
+  "regio_table": {
+    "G01": [
+      "글리세롤 (트리올)",
+      "말단 모노벤조에이트",
+      "벤조산 무수물 (투입 시약)"
+    ],
+    "G02": [
+      "3-알릴옥시프로판-1,2-다이올",
+      "말단 모노벤조에이트",
+      "다이벤조에이트"
+    ]
+  }
+}

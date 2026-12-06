@@ -124,6 +124,36 @@
       "title": "ReactionT5v2 · 사용한 가중치와 버전",
       "url": "https://huggingface.co/sagawa/ReactionT5v2-forward-USPTO_MIT/tree/260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc",
       "finding": "실행에 사용한 공개 체크포인트."
+    },
+    {
+      "title": "Stewart · PM6의 O–H 산성도 예측식",
+      "url": "https://doi.org/10.1007/s00894-008-0420-y",
+      "finding": "단순 유기물 109종으로 단일 pKa 식을 적합."
+    },
+    {
+      "title": "MOPAC · pKa 개발 자료의 화합물별 오차",
+      "url": "https://openmopac.net/Manual/pKa_table.html",
+      "finding": "평균 절대 오차 0.31, RMSE 0.43. 두 자리 차이의 표준오차는 제시하지 않는다."
+    },
+    {
+      "title": "Kočovský · 알코올과 트리클로로아세틸 이소시아네이트",
+      "url": "https://doi.org/10.1016/S0040-4039(00)85256-9",
+      "finding": "알코올과 이소시아네이트의 반응 및 후속 처리."
+    },
+    {
+      "title": "Zhang 등 · 글리세롤·다이올 벤조일화, 표 2·3",
+      "url": "https://doi.org/10.1016/j.tet.2015.12.074",
+      "finding": "말단 모노벤조에이트를 분리한 기질 두 종."
+    },
+    {
+      "title": "Lowe · 미국 특허 반응 원문 구조 자료",
+      "url": "https://doi.org/10.6084/m9.figshare.5104873.v1",
+      "finding": "2016년 9월까지 공개된 등록·출원 반응 자료."
+    },
+    {
+      "title": "MolecularAI · 공개 USPTO 정책 및 템플릿 파일",
+      "url": "https://zenodo.org/records/7341155",
+      "finding": "공개 정책과 템플릿 표의 배포처."
     }
   ],
   "structural_reading": {

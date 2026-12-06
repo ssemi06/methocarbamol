@@ -1,0 +1,34 @@
+{
+  "protocol_sha256": "22104a9915855e63f5694da8baf6a5edc9853d4aa27ef5b98334e7af2cc6fe4b",
+  "predictions_sha256": "548a2bb1364f6f79ce3f8ba98515dfbdbb2316fc2ad60e5b322540d019f6d778",
+  "results": [
+    {
+      "id": "G01",
+      "stage": "글리세롤",
+      "top1": "O=C(OC(=O)c1ccccc1)c1ccccc1",
+      "target_ranks": {
+        "terminal_major": [
+          2
+        ],
+        "central": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "G02",
+      "stage": "3-알릴옥시프로판-1,2-다이올",
+      "top1": "C=CCOCC(COC(=O)c1ccccc1)OC(=O)c1ccccc1",
+      "target_ranks": {
+        "terminal_major": [
+          5
+        ],
+        "central": [
+          3
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    }
+  ]
+}

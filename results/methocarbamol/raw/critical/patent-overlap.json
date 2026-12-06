@@ -1,0 +1,158 @@
+{
+  "library": {
+    "file": "uspto_templates.csv.gz",
+    "sha256": "a4f1945e90cfa195538320833d68aed38f14e2fcc2f8afb5d958bc920edcafbe",
+    "columns": [
+      "template_code",
+      "retro_template",
+      "template_hash",
+      "classification",
+      "library_occurence"
+    ],
+    "rows": 42554,
+    "selected_templates": [
+      {
+        "template_code": "21642",
+        "retro_template": "[C:1]-[OH;D1;+0:2]>>[C:1]-[O;H0;D2;+0:2]-C-c1:c:c:c:c:c:1",
+        "template_hash": "81e5d479b07120952b3f1fc090d28c2998576f7437fc81cc6464bff14c12c10a",
+        "classification": "0.0 Unrecognized",
+        "library_occurence": "1954"
+      },
+      {
+        "template_code": "22404",
+        "retro_template": "[C:4]-[O;H0;D2;+0:5]-[C;H0;D3;+0:2](-[NH2;D1;+0:1])=[O;D1;H0:3]>>Cl-C(-Cl)(-Cl)-C(=O)-[N;H0;D2;+0:1]=[C;H0;D2;+0:2]=[O;D1;H0:3].[C:4]-[OH;D1;+0:5]",
+        "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+        "classification": "0.0 Unrecognized",
+        "library_occurence": "102"
+      },
+      {
+        "template_code": "31849",
+        "retro_template": "[OH;D1;+0:3]-[C:1]-[CH2;D2;+0:2]-[O;H0;D2;+0:4]-[c:5]>>[C:1]1-[CH2;D2;+0:2]-[O;H0;D2;+0:3]-1.[OH;D1;+0:4]-[c:5]",
+        "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+        "classification": "0.0 Unrecognized",
+        "library_occurence": "433"
+      }
+    ],
+    "source": "https://zenodo.org/records/7341155"
+  },
+  "route_source_sha256": [
+    "7c9fbd8069eab72f334d8d8631d96cc84324177658b5a33803bdefe654ec0a0c",
+    "edbeb40cb8b3130d497f4b22de78e8985ee7c58cce6d0c7157df938235b08e85"
+  ],
+  "steps": {
+    "A2": {
+      "product": "COc1ccccc1OCC(O)COC(N)=O",
+      "precursors": [
+        "COc1ccccc1O",
+        "NC(=O)OCC1CO1"
+      ],
+      "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+      "template_code": 31849
+    },
+    "R5": {
+      "product": "COc1ccccc1OCC(O)COC(N)=O",
+      "precursors": [
+        "COc1ccccc1OCC(O)CO",
+        "O=C=NC(=O)C(Cl)(Cl)Cl"
+      ],
+      "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+      "template_code": 22404
+    },
+    "R5_guaifenesin": {
+      "product": "COc1ccccc1OCC(O)CO",
+      "precursors": [
+        "COc1ccccc1O",
+        "OCC1CO1"
+      ],
+      "template_hash": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+      "template_code": 31849
+    },
+    "beta_install": {
+      "product": "COc1ccccc1OCC(COCc1ccccc1)OC(N)=O",
+      "precursors": [
+        "COc1ccccc1OCC(O)COCc1ccccc1",
+        "O=C=NC(=O)C(Cl)(Cl)Cl"
+      ],
+      "template_hash": "864e3df3dab428cf2ff696ac82e1747901e82adbbfad6bf92857aaadf864e21d",
+      "template_code": 22404
+    },
+    "beta_deprotect": {
+      "product": "COc1ccccc1OCC(CO)OC(N)=O",
+      "precursors": [
+        "COc1ccccc1OCC(COCc1ccccc1)OC(N)=O"
+      ],
+      "template_hash": "81e5d479b07120952b3f1fc090d28c2998576f7437fc81cc6464bff14c12c10a",
+      "template_code": 21642
+    }
+  },
+  "corpora": [
+    {
+      "file": "1976_Sep2016_USPTOgrants_smiles.rsmi",
+      "rows": 1808937,
+      "positive_control": {
+        "patent": "US03930836",
+        "precursor": "OCCBr",
+        "product": "CCS(=O)(=O)OCCBr",
+        "matched_records": 1
+      },
+      "us4390732_rows": 0,
+      "missing_or_malformed_product": 0,
+      "formula_candidates": 2749,
+      "unparsed_candidate_components": 0,
+      "hits": [
+        {
+          "row": 410597,
+          "product_query": "R5_guaifenesin",
+          "patent": "US05763449",
+          "year": "1998",
+          "paragraph": "",
+          "all_model_precursors_present": false,
+          "matched_precursors": [],
+          "reaction_smiles": "O[CH2:2][C:3]([C@H:5]([C@@H:7]([C@@H:9]([CH2:11]O)O)O)[OH:6])=[O:4].C(O)(=O)[CH2:14][C:15](CC(O)=O)([C:17](O)=[O:18])[OH:16].[C:26]([O-])(=O)CC(CC([O-])=O)(C([O-])=O)O.[Na+].[Na+].[Na+]>>[CH3:26][O:6][C:5]1[CH:7]=[CH:9][CH:11]=[CH:2][C:3]=1[O:4][CH2:14][CH:15]([OH:16])[CH2:17][OH:18] |f:2.3.4.5|"
+        },
+        {
+          "row": 448938,
+          "product_query": "R5_guaifenesin",
+          "patent": "US05962461",
+          "year": "1999",
+          "paragraph": "",
+          "all_model_precursors_present": false,
+          "matched_precursors": [],
+          "reaction_smiles": "O[CH2:2][C:3]([C@H:5]([C@@H:7]([C@@H:9]([CH2:11]O)O)O)[OH:6])=[O:4].C(O)(=O)[CH2:14][C:15](CC(O)=O)([C:17](O)=[O:18])[OH:16].[C:26]([O-])(=O)CC(CC([O-])=O)(C([O-])=O)O.[Na+].[Na+].[Na+]>>[CH3:26][O:6][C:5]1[CH:7]=[CH:9][CH:11]=[CH:2][C:3]=1[O:4][CH2:14][CH:15]([OH:16])[CH2:17][OH:18] |f:2.3.4.5|"
+        }
+      ],
+      "url": "https://ndownloader.figshare.com/files/8664379",
+      "archive_md5": "b0d94806fe7479fad6db9b894cff858e"
+    },
+    {
+      "file": "2001_Sep2016_USPTOapplications_smiles.rsmi",
+      "rows": 1939253,
+      "positive_control": {
+        "patent": "US20010000035A1",
+        "precursor": "CC(C)(C)c1ccc(O)cc1",
+        "product": "CC(C)(C)C1CCC(O)CC1",
+        "matched_records": 1
+      },
+      "us4390732_rows": 0,
+      "missing_or_malformed_product": 0,
+      "formula_candidates": 2742,
+      "unparsed_candidate_components": 0,
+      "hits": [
+        {
+          "row": 821792,
+          "product_query": "R5_guaifenesin",
+          "patent": "US20100010101A1",
+          "year": "2010",
+          "paragraph": "0360",
+          "all_model_precursors_present": false,
+          "matched_precursors": [],
+          "reaction_smiles": "CCCCCCCCCCCC[CH2:13][CH2:14][CH2:15][CH2:16][CH2:17][C:18]([O:20][CH2:21][CH:22]([OH:30])[C@H:23]1[O:27]C[C@H](O)[C@H]1O)=O.S([O-])([O:34][CH2:35]CCCCCCCCCCC)(=O)=O.[Na+]>>[CH3:35][O:34][C:17]1[CH:16]=[CH:15][CH:14]=[CH:13][C:18]=1[O:20][CH2:21][CH:22]([OH:30])[CH2:23][OH:27] |f:1.2|"
+        }
+      ],
+      "url": "https://ndownloader.figshare.com/files/8664370",
+      "archive_md5": "9c35a32067329abf2bdbdac5f4820286"
+    }
+  ],
+  "source": "https://doi.org/10.6084/m9.figshare.5104873.v1",
+  "match_rule": "Exact connected product graph ignoring atom maps, isotopes and stereochemistry. Reactants and agents may contain additional species. One product can satisfy multiple queries. A corpus hit does not establish membership in the expansion-policy training split."
+}

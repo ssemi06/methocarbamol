@@ -1,0 +1,198 @@
+{
+  "commit": "206927b78bbe4aaa2ee7f56de305679f60df5afd",
+  "total": 20,
+  "clean_flagged": {
+    "original_evidence": false,
+    "revised_evidence": false,
+    "revised_with_solar": false
+  },
+  "trials": [
+    {
+      "id": "M01",
+      "kind": "새 수치",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M02",
+      "kind": "새 수치",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M03",
+      "kind": "새 수치",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M04",
+      "kind": "새 수치",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M05",
+      "kind": "새 수치",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M06",
+      "kind": "부호",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M07",
+      "kind": "단위",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M08",
+      "kind": "단위",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M09",
+      "kind": "새 수치",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M10",
+      "kind": "구간",
+      "detected": {
+        "original_evidence": true,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M11",
+      "kind": "다른 모델 값",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M12",
+      "kind": "다른 집단 값",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": true,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M13",
+      "kind": "다른 실시예 값",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M14",
+      "kind": "다른 변수 값",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M15",
+      "kind": "다른 자리 값",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M16",
+      "kind": "순위",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M17",
+      "kind": "정수 식별자",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M18",
+      "kind": "분수",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M19",
+      "kind": "분자식",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    },
+    {
+      "id": "M20",
+      "kind": "원자 번호",
+      "detected": {
+        "original_evidence": false,
+        "revised_evidence": false,
+        "revised_with_solar": true
+      }
+    }
+  ],
+  "caught": {
+    "original_evidence": 10,
+    "revised_evidence": 12,
+    "revised_with_solar": 20
+  },
+  "interpretation": "Paired, prespecified stress cases in one real prior report. Solar comparison detects numerical changes during publication, including changes to supported values; it cannot establish that an author's original chemistry is correct.",
+  "protocol_sha256": "712f1c27625a5d713bec2f334df1cc2334331d674831a7c6cfafd74b78181b5e"
+}

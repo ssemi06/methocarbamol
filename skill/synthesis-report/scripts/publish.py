@@ -51,6 +51,15 @@ def prepare(study, out):
     bundle = {"report_schema_version":4,"target":target,"observations":index["observations"],"steps":index["steps"],
               "tables":index["tables"],"figures":figures(target,index,out/"figures"),
               "source_sha256":sources, "skill_sha256":digest(SKILL)}
+    if archive := index.get("print_archive_tables"):
+        if missing := set(archive)-bundle["tables"].keys():
+            raise ValueError(f"Unknown archive table: {missing}")
+        bundle["report_schema_version"] = 5
+        bundle["tables"] = {k:t for k,t in bundle["tables"].items() if k not in archive}
+        bundle["observations"] = [dict(item, tables=[k for k in item["tables"] if k not in archive])
+                                  for item in bundle["observations"]
+                                  if not (item["tables"] and set(item["tables"]) <= set(archive)
+                                          and not item.get("figure_keys"))]
     for key,asset in index.get("attachments",{}).items():
         if asset["path"] not in sources or not key.replace("-","").isalnum():
             raise ValueError("Invalid attachment reference")
@@ -223,6 +232,19 @@ def solar_request(bundle, provider="upstage"):
         request["messages"][1]["content"] += (
             "\n정방향 검증에서는 각 단계의 이름·첫 후보·목표물의 순위를 한 문장에 묶으세요. 문헌 대조 결과를 함께 쓰세요. "
             "순위는 수율이나 혼합물 분율을 주지 않는다는 점을 마지막에 한 문장으로 정리하세요. 같은 뜻을 두 번 반복하는 '첫 후보였고 1위'는 '1위'로 쓰세요.")
+    if "regio-control" in bundle["tables"]:
+        request["max_tokens"] = 16384
+        request["messages"][1]["content"] += (
+            "\n재검증 결과를 생략하지 마세요. pKa에서 개발자의 단일 자리 평균 절대 오차 0.31·RMSE 0.43과 Δ의 불확실성을 구분하세요. "
+            "R5 절에서는 9개 후보의 세 가지 분류와 중성 알코올의 친핵성 부가를 쓰세요. 결론에서 세 관찰은 독립적인 속도 측정이 아니라는 이유를 쓰세요. "
+            "공개 특허 원자료 검색 건수·구조 일치와 특정 정책의 학습 여부를 구분하고 숫자는 원자료 그대로 씁니다. "
+            "위치선택성 대조에서는 글리세롤과 다이올의 주생성물 순위 및 사전 1위 기준 결과를 제시하세요. "
+            "검증기 절에서는 10/20, 12/20, 20/20이 각각 무엇을 검출하는지 밝히세요. DRFP 그림의 상관과 거리 범위를 설명하고 "
+            "관측 범위 밖의 표적에 임의의 오차 구간을 붙이지 마세요. 여러 절에 같은 숫자를 반복하지 마세요. "
+            "실험이 제안 단계면 그 점을 명시하고 표 제목만으로 충분한 개별 숫자를 본문에서 모두 열거하지 마세요. "
+            "반응 좌우가 같아도 원자료 수록과 학습 분할은 별개입니다. 독자가 처음 읽을 때 기호의 뜻을 알 수 있도록 한국어로 씁니다. "
+            "한 절은 보통 2~4문장, 본문 전체는 한글 공백 포함 8,000자 안으로 씁니다. 표의 각 행을 본문에서 되풀이하지 마세요. "
+            "모든 절 ID를 포함하고 마지막 JSON의 괄호까지 닫으세요. 원고 제목과 도입은 겹치지 않게 쓰세요.")
     if not highlights:
         request["messages"][1]["content"] += ("\n절 제목은 조판기가 붙입니다. 문단은 화학적 관찰로 시작하세요. "
             "스킬에 든 다른 분자와 작용기 예시는 이 표적의 본문에 옮기지 마세요.")
@@ -352,7 +374,7 @@ def edit_saved(out):
     return render_saved(out)
 
 
-def render_saved(out):
+def saved_content(out):
     receipt = verified_receipt(out,"solar")
     bundle = load(out/"evidence-bundle.json")
     if (out/"solar-edit-response.json").is_file():
@@ -384,10 +406,15 @@ def render_saved(out):
                 raise ValueError(f"Missing Solar paragraph in {key}.")
             sections.append(dict(slot, paragraphs=body_text))
         content = {"title": content.get("title"), "lead": content.get("lead"), "sections": sections}
+    check_report(content, bundle)
+    return content, bundle, receipt
+
+
+def render_saved(out):
+    content, bundle, receipt = saved_content(out)
     for asset in bundle["figures"].values():
         if asset["sha256"] != digest(out/asset["file"]):
             raise ValueError("Figure digest mismatch: "+asset["file"])
-    check_report(content,bundle)
     return render(content,bundle,out,receipt["model"],"report")
 
 

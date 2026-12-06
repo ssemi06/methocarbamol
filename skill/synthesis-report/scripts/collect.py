@@ -732,6 +732,9 @@ def collect(study):
             plots["forward-products"] = {"type":"structure_ranks","panels":panels,"caption":spec["caption"]}
             observations[-1]["figure_keys"] = ["forward-products"]
         runs["forward"] = {**run,"status":"completed"}
+    if critical := notes.get("critical_analysis"):
+        from critical_sections import attach
+        attach(study,critical,use,section,table,tables,plots,observations)
     tables["model-settings"] = model_inventory(runs, notes.get("unrun_reasons", {}))
     section("사용한 모델과 설정", [], ["model-settings"], chapter=7)
     if appendix:
@@ -764,6 +767,7 @@ def collect(study):
     section("요약", summary, chapter=0)
     observations.sort(key=lambda item: item["chapter"])
     return {"sources":list(dict.fromkeys(sources)),"observations":observations,"steps":steps,"tables":tables,"plots":plots,
+            **({"print_archive_tables":notes["print_archive_tables"]} if notes.get("print_archive_tables") else {}),
             **({"reader_points":notes["reader_points"]} if notes.get("reader_points") else {}),
             "trees":trees,"attachments":attachments,"tied_forward_routes":tied_checks,"alternatives":notes.get("alternatives",[]),
             "alternative_legend":notes.get("alternative_legend",{})}

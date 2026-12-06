@@ -1,0 +1,91 @@
+{
+  "model": "sagawa/ReactionT5v2-forward-USPTO_MIT",
+  "revision": "260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc",
+  "source": "https://github.com/sagawatatsuya/ReactionT5v2",
+  "settings": {
+    "num_beams": 5,
+    "num_return_sequences": 5,
+    "min_length": 1,
+    "max_length": 300,
+    "do_sample": false
+  },
+  "files_sha256": {
+    "config.json": "c637cdad4f34d56a638ac6031e742a407b2ed6b9d2d674f1e8bc8cb02034ae90",
+    "generation_config.json": "aed028489d41ae6a673920da9d103f2f58a650c3fbc50bd880b35e30a481dba6",
+    "model.safetensors": "b5fdde934cb203742547527154c3af33560a143e606118dcea81076f0e4ab458",
+    "special_tokens_map.json": "a19f21a50f05b46cbbad085149d520ab1bc843a43976a08693df39f6ccc796d4",
+    "tokenizer.json": "0ef5dc3e20dbfd2a3cafafbbbb61c3de27bc88372e0d96771d2b5fffe9cc0ed0",
+    "tokenizer_config.json": "28ddd7e807d75d1b217963c1d15e8e5d57d3e5404999a25ef4e352de78daff5a"
+  },
+  "device": "cpu",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "rdkit": "2026.03.6"
+  },
+  "inputs_sha256": "309dcf490c221ecb065249cc27e70a563b69f68dfcf268227926838edcae5d59",
+  "results": [
+    {
+      "id": "G01",
+      "model_input": "REACTANT:OCC(O)CO.O=C(OC(=O)c1ccccc1)c1ccccc1REAGENT:CC#N.CCCC[N+](CCCC)(CCCC)CCCC.O=C([O-])c1ccccc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "O=C(OC(=O)c1ccccc1)c1ccccc1",
+          "score": -0.011596163734793663
+        },
+        {
+          "rank": 2,
+          "smiles": "O=C(OCC(O)CO)c1ccccc1",
+          "score": -0.14937421679496765
+        },
+        {
+          "rank": 3,
+          "smiles": "O=C(O)c1ccccc1",
+          "score": -0.15294249355793
+        },
+        {
+          "rank": 4,
+          "smiles": "O=C(OCC(O)COC(=O)c1ccccc1)c1ccccc1",
+          "score": -0.1709374487400055
+        },
+        {
+          "rank": 5,
+          "smiles": "O=C(OC(=O)c1ccccc1)c1ccccc1.OCC(O)CO",
+          "score": -0.48397865891456604
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "model_input": "REACTANT:C=CCOCC(O)CO.O=C(OC(=O)c1ccccc1)c1ccccc1REAGENT:CC#N.CCCC[N+](CCCC)(CCCC)CCCC.O=C([O-])c1ccccc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "C=CCOCC(COC(=O)c1ccccc1)OC(=O)c1ccccc1",
+          "score": -0.0005869081942364573
+        },
+        {
+          "rank": 2,
+          "smiles": "C=CCOCC(COCc1ccccc1)OC(=O)c1ccccc1",
+          "score": -0.17170321941375732
+        },
+        {
+          "rank": 3,
+          "smiles": "C=CCOCC(CO)OC(=O)c1ccccc1",
+          "score": -0.3505900502204895
+        },
+        {
+          "rank": 4,
+          "smiles": "O=C(O)c1ccccc1",
+          "score": -0.5277304649353027
+        },
+        {
+          "rank": 5,
+          "smiles": "C=CCOCC(O)COC(=O)c1ccccc1",
+          "score": -0.5815776586532593
+        }
+      ]
+    }
+  ]
+}

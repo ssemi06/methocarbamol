@@ -1,6 +1,6 @@
 # 같은 분자량, 다른 결합 위치 — 메토카르바몰의 위치선택성은 AI 경로마다 어느 단계에서 정해지는가
 
-[최종 보고서 PDF · 20쪽](report/final/report.pdf) · [최종 보고서 Word · 20쪽](report/final/report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md)
+[최종 보고서 PDF · 18쪽](report/final/report.pdf) · [최종 보고서 Word · 20쪽](report/final/report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md)
 
 ### 이 저장소를 처음 여는 사람에게
 
@@ -25,7 +25,7 @@
 | 경로 | 카바메이트 위치가 정해지는 시점 | 남는 선택성 질문 | 그 질문에 답하는 분석 |
 |---|---|---|---|
 | A1 → A2 (AiZynthFinder 1순위) | **출발물질을 고르는 순간.** 알릴 카바메이트에 이미 카바메이트가 있다 | 에폭사이드의 **어느 탄소**가 공격받는가 | 글리시딜 카바메이트의 3D 접근 거리 |
-| R5 (AiZynthFinder 5순위) | **마지막 단계.** 구아이페네신에 카바모일기를 붙인다 | 두 –OH 중 **어느 산소**가 반응하는가 | 구아이페네신 두 O–H의 PM6 pKa, 3D 접근 거리 |
+| R5 (AiZynthFinder 5순위) | **마지막 단계.** 구아이페네신에 카바모일기를 붙인다 | 두 –OH 중 **어느 산소**가 반응하는가 | 중성 다이올의 3D 접근 공간, 조건 후보의 염기 유무, 자리별 초기 속도 측정 제안 |
 
 두 경로는 같은 표적에 도달한다. A2에서 반대쪽 탄소가 공격받으면 아릴 에터의 위치가 바뀌고, R5에서 가운데 산소가 반응하면 카바메이트의 위치가 바뀐다. **약전 β-불순물과 직접 이어지는 것은 R5의 산소 선택이다.**
 
@@ -44,7 +44,15 @@ AiZynthFinder의 표적만 `COc1ccccc1OCC(OC(N)=O)CO`로 바꿨다. USPTO 정책
 
 β의 동점인 다른 5단계 경로는 카바메이트가 이미 있는 염화물과 구아이아콜을 마지막에 연결했다(35172). 저장된 완결 경로를 교차 비교한 **12쌍 중 마지막 템플릿이 같은 쌍은 0쌍**, 직전 전구체 조합이 같은 쌍도 0쌍이었다. 두 표적의 첫 경로는 출발물질 두 종(구아이아콜·m-클로로과벤조산)과 개환·에폭시화 템플릿을 공유했으나 이를 서로 다른 기질에 적용했다. 이 사례에서 역합성은 표적의 결합 위치를 구별했다. 같은 반응액에서 두 생성물이 생기는 비율은 별도로 검증할 문제다.
 
-**모델은 말단 O14를 벤질기로 보호한 상태에서 가운데 O12에 카바메이트를 도입하는 경로를 제안했다.** 이는 β-이성질체의 공동 최고점 두 경로 중 처음 저장된 5단계 경로다. 마지막에 벤질기를 제거하면 말단 O14가 다시 수산기가 된다. 이 설계는 말단이 먼저 반응하거나 가운데 자리와 경쟁할 가능성을 차단한다. 보호기 없는 구아이페네신에서 어느 쪽이 더 빨리 반응하는지는 자리별 초기 생성 속도를 측정해야 판단할 수 있다. [β 경로 그림](report/final/figures/comparison-route.png) · [β 원본 탐색](results/methocarbamol/raw/aizynth/comparisons/beta.json) · [12쌍의 구조·템플릿 대조](results/methocarbamol/raw/aizynth/comparisons/route-comparison.json)
+**모델은 말단 O14를 벤질기로 보호한 상태에서 가운데 O12에 카바메이트를 도입하는 경로를 제안했다.** 이는 β-이성질체의 공동 최고점 두 경로 중 처음 저장된 5단계 경로다. 마지막에 벤질기를 제거하면 말단 O14가 다시 수산기가 된다. 이 설계에서는 결합을 만들 때 자유 수산기가 가운데에만 남는다. 보호기 없는 구아이페네신에서 어느 쪽이 더 빨리 반응하는지는 자리별 초기 생성 속도를 측정해야 판단할 수 있다. [β 경로 그림](report/final/figures/comparison-route.png) · [β 원본 탐색](results/methocarbamol/raw/aizynth/comparisons/beta.json) · [12쌍의 구조·템플릿 대조](results/methocarbamol/raw/aizynth/comparisons/route-comparison.json)
+
+### 모델이 문헌 공정을 다시 제시한 것일까?
+
+R5에서는 자유 구아이페네신에, β 경로에서는 말단을 벤질기로 막은 기질에 카바메이트를 도입했다. 두 단계는 공개 정책 라이브러리에서 **템플릿 22404의 전체 해시가 일치**한다. 라이브러리 빈도는 102회다. β 경로의 마지막 탈보호는 21642, 약물 대표 경로 A2의 마지막 개환은 31849다. Nemala 등의 그림 2에는 자유 구아이페네신·포스겐·암모니아가 나온다. R5와 출발 다이올은 같지만 공급 시약이 다르고, A2의 구아이아콜·글리시딜 카바메이트 조합도 이 그림에는 없다. [공정의 실제 반응식](https://japsonline.com/admin/php/uploads/3121_pdf.pdf) · [경로·템플릿 전체 해시](results/methocarbamol/raw/critical/patent-overlap.json) · [템플릿 배포본](https://zenodo.org/records/7341155)
+
+Lowe가 공개한 미국 특허의 등록 반응 1,808,937행과 출원 반응 1,939,253행, 총 **3,748,190행**을 검색했다. 생성물은 원자 지도·입체표지를 지운 전체 연결 구조로 대조했다. 전구체는 두 성분이 반응물 또는 시약 칸에 함께 있는지 확인했다. 구아이페네신 생성물은 세 공보에서 찾았지만 모델의 글리시돌·구아이아콜을 함께 쓴 행은 없었다. 메토카르바몰·β·벤질 보호 카바메이트의 생성물 일치는 각각 0건이었다. 등록·출원에서 알려진 별도 대조 반응은 한 건씩 회수했다. 비교 가능한 분자식 후보 중 RDKit 해석 실패는 0건이었다. [Lowe 원자료](https://doi.org/10.6084/m9.figshare.5104873.v1) · [행 번호·공보 번호·입력 구조](results/methocarbamol/raw/critical/patent-overlap.json)
+
+수집이 끝난 2016년 뒤에 나온 2020년 논문 자체는 이 자료에 들어갈 수 없다. 반면 실제로 구아이페네신을 제조한 US4390732도 추출본의 공보 번호에서 찾을 수 없었다. 구조 검색 결과만으로 특정 학습 분할의 포함 여부나 암기를 판단할 수 없는 이유다. **보호기 경로는 모델의 설계, 공정 불순물은 다른 조건에서의 실험 관찰, 3D는 같은 골격의 접근 공간이다. 세 자료를 독립적인 초기 반응속도 측정으로 셀 수 없다.** [특허 원문](https://patents.google.com/patent/US4390732A/en) · [정책 학습 도구](https://github.com/MolecularAI/aizynthtrain)
 
 ### 생성물을 가리면 정방향 모델도 같은 약물을 찾는가?
 
@@ -57,6 +65,17 @@ AiZynthFinder의 표적만 `COc1ccccc1OCC(OC(N)=O)CO`로 바꿨다. USPTO 정책
 | 특허 대조 · 글리시돌 + 구아이아콜, NaOH | 구아이페네신 | 실험에서 얻은 중간체 1위 |
 
 정방향 모델이 문헌 대조의 생성물을 찾았어도 A2에서는 두 역합성 모델이 공통으로 제안한 약물을 재현하지 못했다. 이 세 입력은 모델의 제안과 선택성의 실험 근거를 구분하는 사례다. 학습 자료에 이들 반응이 포함됐는지는 확인하지 않았고, 후보 순위에서 생성 비율을 추정할 수 없다. [후보 구조 그림](report/final/figures/forward-products.png) · [사전 등록한 구조](results/methocarbamol/raw/forward/protocol.json) · [모델의 실제 입력과 15개 후보](results/methocarbamol/raw/forward/predictions.json) · [단계별 채점](results/methocarbamol/raw/forward/assessment.json) · [저자 코드](https://github.com/sagawatatsuya/ReactionT5v2)
+
+### 문헌에서 결합 위치를 아는 기질도 맞혔는가?
+
+Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기준을 먼저 고정했다. ReactionT5v2에는 기질·시약·용매 구조만 입력했다. 온도, 당량과 시간은 이 모델이 읽는 입력에 없다. 글리세롤은 두 말단이 동등한 트리올이어서, 두 –OH를 가진 3-알릴옥시프로판-1,2-다이올도 함께 시험했다. [문헌 표 2·3](https://doi.org/10.1016/j.tet.2015.12.074) · [사전 등록](results/methocarbamol/raw/regio-control/protocol.json) · [입력과 예측 원본](results/methocarbamol/raw/regio-control/)
+
+| 기질 | 실험에서 분리한 주생성물 | 예측 1위 | 말단 모노에스터 | 가운데 모노에스터 |
+|---|---|---|---:|---:|
+| 글리세롤 | 말단 1-모노벤조에이트 | 투입 시약인 벤조산 무수물 | 2위 | 상위 5개 밖 |
+| 3-알릴옥시프로판-1,2-다이올 | 말단 모노벤조에이트 | 두 자리가 모두 반응한 다이벤조에이트 | 5위 | 3위 |
+
+**사전 기준인 ‘문헌 주생성물을 1위로 예측’은 0/2였다.** 상위 5개 안에는 두 주생성물이 모두 들어갔다. 글리세롤 실험에서 가운데 이성질체가 함께 관찰됐고, 다이올의 81%는 말단 생성물의 분리 수율이다. 순위와 분리 수율 어느 쪽에서도 두 자리의 초기 속도비를 읽을 수 없다. 이 대조로 확인한 범위는 두 벤조일화 사례까지다. [원래 후보 순서로 채점한 결과](results/methocarbamol/raw/regio-control/assessment.json) · [두 기질의 말단·가운데 생성물 구조](report/final/figures/regio-products.png)
 
 ### β-불순물의 검출 시점과 중간체 수율은 어떻게 검증했는가?
 
@@ -76,7 +95,7 @@ python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
-Upstage 콘솔의 **Solar Pro 4**(`solar-pro4-260806`)가 스킬과 연구 근거를 읽고 본문을 썼고, 같은 모델이 초안을 편집했다. PDF 5–6쪽의 그림 10·표 5에서는 반응물만 보고 예측한 구조를, 7쪽의 그림 11·표 8에서는 A2의 조건별 수율 모델 출력을 확인할 수 있다. 8쪽 표 9는 단계별 실험 판단을 모았다. 9쪽에는 특허 중간체의 실측·예측 수율과 β-불순물의 생성 시점을 가릴 세 시료의 분석 설계를 함께 실었다. 추천 염기의 근거는 14쪽 표 19, 두 하네스의 원고 비교는 16쪽 표 21, 세부 조건 부록은 17쪽부터다. Word와 PDF는 각각 20쪽이며, 그림 18개·표 30개와 본문 수치 82곳·표 720셀을 점검했다. [최종 근거 묶음](report/final/evidence-bundle.json)
+Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF는 18쪽, Microsoft Word에서 다시 나눈 DOCX는 20쪽**이다. PDF 8–9쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9–10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조와 검증기 시험, 13쪽은 PM6의 공표 오차와 두 자리 차이를 다룬다. 그림 19개·표 28개를 조판하고, 본문 수치 103회와 표 615셀을 검사했다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json)
 
 첫 Word 메모를 반영해 수율 판정을 절 앞에 놓고 가상 개환 생성물과 약전 불순물의 구조를 나란히 제시했다. 첫 Solar 응답에서 구조 그림 다섯 개가 빠져 스킬에서 절별 그림과 표를 배정했다. 두 번째 응답에서 수율·모델 설정 절에 집필 지시가 섞인 점을 수정해 세 번째 원고를 만들었다. [Word 검토 메모](report/feedback/round1.docx) · [첫 Solar 응답](report/feedback/solar-01/solar-response.json) · [두 번째 Solar 응답](report/feedback/solar-02/solar-response.json) · [초기 Word 검토본](report/review/review.docx) · [세 번째 원고](report/feedback/solar-03/report.docx)
 
@@ -111,7 +130,7 @@ python -X utf8 skill/synthesis-report/scripts/publish.py comments report/feedbac
 - **조건 모델**에서 개환 단계의 1순위는 수업용 ASKCOS v2 FP가 아세토나이트릴·탄산칼륨(63.8 °C), Parrot이 에탄올·수산화나트륨(온도 미제공), 공개 ASKCOS QUARC가 에탄올·트리에틸아민(20 °C 이상 30 °C 미만)이었다. 두 구조 시험 P1·P2의 상위 성분 조합 중 공통/전체는 v2 FP가 2/4, Parrot이 0/6, QUARC가 1/3이었다. 분모는 두 입력을 합쳐 중복을 제거한 조합 수다. [ASKCOS v2 FP](results/methocarbamol/raw/predictions/askcos.json) · [Parrot](results/methocarbamol/raw/predictions/parrot.json) · [QUARC](results/methocarbamol/raw/predictions/askcos_quarc.json) · [비교 원본](results/methocarbamol/raw/predictions/probe_overlap.json)
 - **조건별 수율 모델 출력**은 같은 A2 반응식에 실제 1순위 성분을 추가해 얻었다. Yield-BERT와 DRFP 순서로, 추가 성분 없는 대조는 14.99%와 40.55%, ASKCOS v2 FP는 18.71%와 39.73%, QUARC는 21.98%와 40.39%, Parrot은 20.77%와 41.20%였다. 두 회귀기는 C–N 커플링으로 학습했다. A2는 에폭사이드 고리 열림이며 세 조건을 넣은 최대 지문 유사도도 0.0710~0.0909로 시험 최솟값 0.2192보다 낮다. 온도는 수율 회귀 입력에 쓰지 않았다. 세 단계와 전체 경로의 수율은 미확정이다. [조건별 입력·두 모델 응답·지문 대조](results/methocarbamol/raw/predictions/condition-yields) · [재실행 방법](skill/synthesis-report/scripts/predict_usage.md)
 - **DRFP 시험 오차**는 학습 반응과 지문이 같은 80건에서 평균 15.87 %p, 일치하는 학습 지문이 없는 145건에서 평균 23.32 %p였다. **이 시험에서는 지문이 다른 그룹의 평균 절대 오차(MAE)가 7.45 %p 더 컸다.** 전체 225건의 MAE는 20.67 %p로, 학습 세트의 평균 수율을 모든 시험 반응에 적용한 기준선(26.28 %p)보다 5.61 %p 작았다. [시험별 유사도·실측 수율·예측 오차](results/methocarbamol/raw/predictions/drfp-domain.json)
-- **MOPAC PM6**에서 pKa(O14)−pKa(O12)는 세 시작 배치에서 0.226, 2.245, 0.186이었다. 가운데 O12의 계산 pKa가 모두 더 작았고, 이 산소에 카바메이트가 붙으면 β-이성질체가 된다. 산성도 계산만으로 R5에서 말단 목표물이 우세할지를 설명하기 어렵다. A2에서 염기와 비교할 산성 자리는 다른 분자인 구아이아콜의 페놀성 O–H다. [구아이페네신](results/methocarbamol/raw/mopac/guaifenesin/summary.json) · [구아이아콜](results/methocarbamol/raw/mopac/guaiacol/summary.json)
+- **MOPAC PM6**에서 pKa(O14)−pKa(O12)는 세 시작 배치에서 0.226, 2.245, 0.186이었다. 가운데 O12의 계산 pKa가 모두 더 작았고, 이 산소에 카바메이트가 붙으면 β-이성질체가 된다. R5의 후보에는 알콕사이드를 미리 형성할 강염기가 없어 이 산성도 순서로 중성 산소의 공격 속도 순위를 매길 수 없다. A2에서 염기와 비교할 산성 자리는 다른 분자인 구아이아콜의 페놀성 O–H다. [구아이페네신](results/methocarbamol/raw/mopac/guaifenesin/summary.json) · [구아이아콜](results/methocarbamol/raw/mopac/guaiacol/summary.json)
 - **EPI Suite**에서 메토카르바몰의 추정 녹는점은 120.5 °C, DB 수록값은 92 °C다. 용매에서는 추정값의 오차가 더 크고 **방향도 일정하지 않다.** 디클로로메탄은 추정 끓는점 105.5 °C에 수록값 40.0 °C로 추정값이 65.5 °C 높고, 메탄올은 추정 39.4 °C에 수록값 64.7 °C로 25.3 °C 낮다. 그래서 A1의 추천 온도 26.8 °C에서 디클로로메탄의 끓는점 여유는 추정값으로 약 79 °C, 수록값으로 13 °C가 된다. 메탄올은 R5의 Parrot 2순위이고 Parrot은 온도를 내지 않아 같은 대조를 할 수 없다. **추정값만으로 "추천 온도에서 끓는가"를 판단하면 두 용매에서 서로 반대 방향으로 틀린다.** 아세토나이트릴은 A2의 63.8 °C가 EPI의 압력 불명 수록값 59.6 °C를 넘지만 NIST 상압 끓는점 81.65 °C보다 낮다. [EPI 원본 요약](results/methocarbamol/raw/physical/summary.csv) · [NIST 아세토나이트릴](https://webbook.nist.gov/cgi/cbook.cgi?ID=C75058&Mask=4)
 - **3D 접근 공간**에서 A2의 에폭사이드 말단 C7이 치환 C6보다 여섯 배치 모두 넓었다(중앙값 3.81 Å와 1.74 Å). R5의 구아이페네신은 말단 O14가 23개 배치 중 16개에서 더 넓었고, 나머지 7개에서는 가운데 O12가 더 넓었다(각 자리 중앙값 4.96 Å와 3.82 Å). **이 16:7은 에너지 순서와 부분적으로만 갈린다.** 2.20 kcal/mol 아래의 아홉 배치(0.00–1.54 kcal/mol)는 예외 없이 말단이 넓었고, 가운데가 넓은 일곱 배치는 모두 2.20 kcal/mol 이상이다. 그러나 그 위에서는 두 무리가 섞인다. 말단이 넓은 배치는 0.00–4.95 kcal/mol, 가운데가 넓은 배치는 2.20–4.68 kcal/mol에 걸쳐 있어 2.20–4.68 구간이 겹치고, 이 구간의 열네 배치 중 일곱은 여전히 말단이 넓다. 즉 에너지가 낮은 쪽에서만 분리되고 전체가 에너지로 나뉘지는 않는다. 볼츠만 가중은 하지 않았으므로 이 경향을 배치 분율로 환산하지 않는다. 탄소의 뒷면 접근과 중성 알코올 산소의 열린 방향을 각각 RDKit로 측정했다.
   - **왜 겹치는지는 DS로 잰 거리에 나타난다.** 최저 에너지 배치 1에서 가운데 O12의 수소는 메톡시 산소 O2를 향해 H⋯O 2.00 Å, O–H⋯O 150°에 있다. 분자 내 수소 결합의 기하 조건을 만족하는 접촉이며, 이 접힘이 배치를 안정화하는 동시에 가운데 산소를 고리 쪽으로 끌어당겨 접근 방향을 막는다. 가운데가 더 열린 배치 10에서는 같은 쌍의 O⋯O가 6.10 Å로 끊어져 있다. 같은 배치에서 측정된 나머지 접촉(O–H⋯O 110°, 114°, 115°)은 결합한 원자들의 기하에서 비롯한 근접이므로 수소 결합으로 세지 않았다. 이 계산은 MMFF94s 고립 분자 배치이고 추천 용매 중 에탄올·물은 수소 결합 주개이므로, 용액에서 이 접힘이 유지된다고 보지 않는다. [DS 측정 거리](results/methocarbamol/raw/physical/guaifenesin-3d/ds-monitor-distances.csv) [에폭사이드 거리](results/methocarbamol/raw/physical/epoxide-approach.csv) · [구아이페네신 배치별 거리](results/methocarbamol/raw/physical/guaifenesin-3d/rays.csv) · [구아이페네신 3D 구조](results/methocarbamol/raw/physical/guaifenesin-3d/conformers.sdf)
@@ -127,9 +146,9 @@ python -X utf8 skill/synthesis-report/scripts/publish.py comments report/feedbac
 | 문헌의 제조 공정 | β-이성질체를 공정 불순물로 분리하고 NMR로 가운데 산소의 결합 위치를 확인 | 해당 공정에서 실제로 생긴 불순물의 구조 |
 | PM6 pKa | 세 시작 배치 모두 기체·COSMO 구조에서 가운데 O12의 계산 pKa가 더 낮았음 | 계산에 사용한 구조에서 가운데 O–H의 산성도가 더 높게 평가됨 |
 
-에너지가 가장 낮은 아홉 배치에서는 말단 O14 쪽의 접근 공간이 모두 더 넓었다. PM6 계산에서는 에탄올 유전율을 넣어 구조를 완화한 뒤에도 가운데 O12의 pKa가 더 낮았다. 접근 공간과 산성도는 서로 다른 성질을 나타낸다. 두 자리의 반응 장벽과 PM6 pKa의 오차 범위는 이 연구에서 구하지 않았다. **R5에서 두 자리의 상대 반응성을 판단하려면 보호기 없는 구아이페네신을 같은 조건에서 반응시켜 위치이성질체별 초기 생성 속도를 비교해야 한다.**
+에너지가 가장 낮은 아홉 배치에서는 말단 O14 주변이 더 넓었다. 이 결과와 보호기 설계는 같은 구아이페네신 골격의 영향을 받는다. Nemala 등이 사용한 공정은 별도 시약을 썼다. 가운데 O–H와 메톡시 산소의 분자 내 수소 결합(RDKit 배치 1의 H⋯O 2.00 Å, 150°)은 한 배치에서 관찰한 기하학적 특징이다. PM6와 RDKit에 사용한 배치도 서로 다르다. **보호기 없는 기질에서 두 자리의 초기 생성 속도를 비교한 실험은 이 근거들에 없다.**
 
-가운데 O–H와 메톡시 산소 사이의 분자 내 수소 결합은 두 지표가 엇갈리는 이유 중 하나일 수 있다(RDKit 배치 1의 H⋯O 2.00 Å, 150°). PM6 산성도와 RDKit 접근 거리는 서로 다른 좌표 집합에서 얻었으므로 이 배치 하나로 인과관계를 확인할 수 없다.
+**R5에는 알콕사이드를 미리 만들 강염기가 있었는가?** ASKCOS v2 FP·QUARC와 Parrot의 상위 3개씩, 총 9개 조건을 모두 읽었다. 강염기가 든 후보는 **0/9**, 트리에틸아민이나 피리딘이 든 후보는 **4/9**, 용매만 제시한 후보는 **5/9**였다. 세 모델의 1순위는 모두 용매만 담았다. A2에 추천된 수산화나트륨은 다른 반응의 조건이다. R5의 시약에서는 중성 알코올의 산소가 이소시아네이트 탄소에 부가할 수 있다. 문헌은 초기 부가체 생성과 그 뒤의 가수분해를 구분한다. 아민의 촉매 작용도 가능하다. pKa는 O–H의 해리 평형을 설명하지만, 두 중성 산소 중 어느 쪽이 더 빨리 부가하는지를 판정하지 못한다. [9개 후보의 전체 성분](results/methocarbamol/raw/critical/analysis.json) · [Kočovský의 반응 연구](https://doi.org/10.1016/S0040-4039(00)85256-9)
 
 **에탄올 유전율로 구조를 바꾼 결과.** 같은 세 시작 좌표에 ε=24.5를 적용했다. MOPAC 23.2.5는 `PKA EPS=24.5`를 함께 쓰면 78.4를 사용하므로, 먼저 `PM6 EPS=24.5`로 구조를 완화한 다음 좌표를 고정해 기존과 같은 PKA 식을 적용했다. 기체상 구조에서도 같은 단일점 절차로 기존 여섯 값을 소수 셋째 자리까지 재현했다. R5에서 에탄올은 민감도 시험용 용매다. R5의 1순위 용매는 ASKCOS v2 FP에서 디클로로메탄, Parrot에서 테트라히드로푸란이었다. [MOPAC PKA 설명](https://openmopac.net/Manual/pka.html) · [23.2.5의 유전율 처리](https://github.com/openmopac/mopac/blob/v23.2.5/src/input/wrtkey.F90#L1417-L1432)
 
@@ -141,7 +160,54 @@ python -X utf8 skill/synthesis-report/scripts/publish.py comments report/feedbac
 
 가운데 O12의 지표가 세 배치 모두 낮았다. 차이는 배치 1·2에서 줄고 3에서 커졌다. 기본 최적화는 세 번 모두 이동 반경 하한에서 멈췄다. MOPAC이 제시한 설정으로 반경 제한을 완화하자 차이가 각각 +0.088, +1.407, +1.304였다. 이때도 잔류 기울기가 남았다. 표는 용매 환경에서 구조를 바꾸었을 때의 민감도를 보여 준다. 에탄올 용액의 절대 pKa와 반응의 위치선택비는 미확정이다. [두 조건의 구조·수치와 원본 출력](results/methocarbamol/raw/mopac/guaifenesin/ethanol/)
 
+**ΔpKa와 방법의 오차.** 개발자가 단순 유기물 109종의 단일 pKa에 맞춘 식에서 평균 절대 오차는 **0.31**, 평균제곱근오차(RMSE)는 **0.43**이다. 기체 구조와 표준 COSMO 구조의 차이 6개 중 3개는 0.43보다 작고 3개는 컸다. 특히 배치 1에서 +0.052라는 차이를 정밀한 자리 구별로 보기 어렵다. 반대로 큰 차이까지 모두 오차 안에 있다고 할 수도 없다. 한 분자의 두 자리에서 오차가 얼마나 함께 움직이는지 주어지지 않아 단일 자리 RMSE로 Δ의 유의성이나 신뢰구간을 계산할 수 없다. [Stewart의 방법 논문](https://doi.org/10.1007/s00894-008-0420-y) · [개발자의 화합물별 오차표](https://openmopac.net/Manual/pKa_table.html) · [원본 출력에서 다시 읽은 값](results/methocarbamol/raw/critical/analysis.json)
+
 **수율 학습 데이터와의 거리.** AstraZeneca C–N 커플링 공식 분할 1의 학습 525건을 고정하고, 각 대상 반응 및 시험 225건 각각에서 최대 DRFP Tanimoto 유사도를 구했다. A2(S1과 동일)는 **0.0526**(공통 6 / 합집합 114비트), A1은 0.1074, R5는 0.0903이었다. 시험 분포의 최솟값 **0.2192**, 중앙값 **0.8598**보다 세 단계 모두 낮았다. 학습 반응과 지문이 같은 시험 80건을 제외한 145건의 최근접 유사도 중앙값은 **0.6909**였다. 학습 지문에는 용매와 염기도 포함되므로 유사도에는 반응 종류와 입력 성분 차이가 함께 반영된다. [시험 분포 그림](report/final/figures/drfp-neighbours.png) · [225건 전체와 최근접 학습 행](results/methocarbamol/raw/predictions/drfp-domain.json)
+
+### 시험 오차를 어느 거리까지 참고할 수 있는가?
+
+거리 0은 가장 가까운 학습 반응과 지문이 같다는 뜻이다. 시험 반응 225건에서 거리와 수율 절대오차의 스피어만 순위상관은 **+0.381**이었다. 각 점은 한 시험 반응이다. 굵은 표시는 거리 구간 안의 오차 중앙값과 가운데 50% 범위다. [시험별 실측·예측값](results/methocarbamol/raw/predictions/drfp-domain.json)
+
+![학습 반응까지의 거리와 시험 수율 절대오차. 아래 세 삼각형은 시험 범위 밖에 있는 표적 거리.](report/final/figures/drfp-neighbours.png)
+
+| 가장 가까운 학습 반응까지의 거리 | 시험 건수 | 절대오차 중앙값 (%p) | 가운데 50% 범위 (%p) |
+|---|---:|---:|---:|
+| 0 (동일 지문) | 80 | 11.71 | 6.31–21.24 |
+| 0.0 초과 ~ 0.2 이하 | 47 | 14.15 | 6.97–27.96 |
+| 0.2 초과 ~ 0.4 이하 | 52 | 19.29 | 12.15–31.12 |
+| 0.4 초과 ~ 0.6 이하 | 42 | 28.25 | 17.97–41.82 |
+| 0.6 초과 ~ 0.8 이하 | 4 | 30.66 | 18.57–40.81 |
+
+시험에서 관찰한 가장 먼 거리는 **0.781**이다. A1 **0.893**, R5 **0.910**, A2/S1 **0.947**은 모두 그보다 멀다. 그림의 아래 칸은 이들의 거리만 보여 준다. 세 단계의 실측 수율이나 해당 거리에서의 시험 잔차가 없어 표적별 오차 막대를 추정할 수 없다. [거리·구간·상관 재계산](results/methocarbamol/raw/critical/analysis.json)
+
+### Word 숫자 검증기는 실제 오류를 얼마나 잡았는가?
+
+이전 제출 Word를 20번 새로 열어 본문의 수치·분모·순위·원자 번호 등을 한 곳씩 바꿨다. 같은 20개 문서를 세 검사에 넣었다. 바꾸지 않은 원본 한 편에서는 어느 검사도 경고하지 않았다. [주입 위치와 변경 전후 값](results/methocarbamol/raw/number-audit/protocol.json) · [오류별 탐지 결과](results/methocarbamol/raw/number-audit/assessment.json)
+
+| 검사 | 찾은 오류 | 해석 |
+|---|---:|---|
+| 기존 원자료 대조 | 10/20 | 일부 단위·값의 오류를 놓쳤다. |
+| 개선한 원자료 대조 | 12/20 | 모델명·집단과 값의 짝을 더 검사해 두 건을 추가 검출했다. |
+| 개선한 검사 + 저장된 Solar 원문 대조 | 20/20 | 저자가 승인한 원문 이후 바뀐 숫자와 단위를 모두 검출했다. |
+
+물성표의 17행에는 온도 열이 세 개다. 51개 셀을 다시 해석하니 EPI 추정 온도 34개와 DB 온도 25개, 총 **59개**가 단위와 함께 대조됐다. 원자료만으로는 주입 오류 8개를 놓쳤다. 20/20은 이 원고의 전사 오류에 대한 관찰값이며, Solar가 처음부터 잘못 쓴 과학적 주장이나 새 문서의 오류 전체를 검증한 수치로 일반화할 수 없다.
+
+### 추가 검증 재실행
+
+원자료에서 pKa·염기 분류·수율 거리와 대조 반응의 순위를 다시 계산할 수 있다. 첫 명령의 산출물을 제출본의 `raw/critical/analysis.json`과 대조한다. 두 번째 명령은 Git 이력에 보존한 이전 Word로 20개 오류 주입을 재실행하므로 전체 이력이 있는 복제본에서 실행한다.
+
+```powershell
+python -X utf8 skill/synthesis-report/scripts/critical_analysis.py --study results/methocarbamol --spec results/methocarbamol/raw/critical/spec.json --out runs/critical-analysis.json
+python -X utf8 skill/synthesis-report/scripts/mutation_audit.py --protocol results/methocarbamol/raw/number-audit/protocol.json --out runs/mutations.json
+python -X utf8 skill/synthesis-report/scripts/forward_check.py predict --inputs results/methocarbamol/raw/regio-control/inputs.json --out runs/regio-predictions.json
+python -X utf8 skill/synthesis-report/scripts/forward_check.py score --protocol results/methocarbamol/raw/regio-control/protocol.json --predictions runs/regio-predictions.json --out runs/regio-assessment.json
+```
+
+특허 원자료를 처음부터 검색하려면 Figshare의 등록·출원 SMILES 압축 파일 두 개 및 같은 이름의 압축 해제 `.rsmi` 파일을 한 폴더에 둔다. AiZynthFinder 공개 정책의 `uspto_unique_templates.csv.gz` 또는 내려받을 때 이름을 바꾼 `uspto_templates.csv.gz`를 함께 지정한다. 스크립트가 원본 압축 파일 MD5와 경로별 템플릿 해시를 대조한다. [Figshare 원본](https://doi.org/10.6084/m9.figshare.5104873.v1) · [정책 파일](https://zenodo.org/records/7341155) · [구조 검색 코드](skill/synthesis-report/scripts/patent_overlap.py)
+
+```powershell
+python -X utf8 skill/synthesis-report/scripts/patent_overlap.py --study results/methocarbamol --library <템플릿.csv.gz> --corpus-dir <특허_자료_폴더> --out runs/patent-overlap.json
+```
 
 ## 왜 메토카르바몰인가?
 
@@ -160,7 +226,7 @@ python -X utf8 skill/synthesis-report/scripts/publish.py comments report/feedbac
 
 | 후보 | 보고서의 핵심 질문 | 선정 판단 |
 |---|---|---|
-| **메토카르바몰** | 원하는 –OH가 반응한다는 근거가 있는가? | **선정.** 비교 대상이 약전에 명시되어 있고, 비교할 두 자리가 **둘 다 O–H**라 PM6 pKa의 적용 범위와 맞으며, 산성도와 3차원 접근성이 같은 질문으로 모인다. |
+| **메토카르바몰** | 원하는 –OH가 반응한다는 근거가 있는가? | **선정.** 비교 대상이 약전에 명시되어 있고, 비교할 두 자리가 **둘 다 O–H**라 PM6 pKa의 적용 범위와 맞으며, 산성도·3차원 공간·실제 반응 속도의 역할을 구별해 시험할 수 있다. |
 | 에텐자미드 | 에터와 아마이드 중 어느 것을 먼저 형성하는 경로가 유리한가? | 구조와 경로 그림이 간결하다. 모델이 한 경로만 찾으면 나머지는 모델 결과가 아닌 문헌 비교안으로 제시해야 한다. |
 | 덱스판테놀 | 합성 경로가 목표물의 입체배치까지 보존하는가? | 입체화학을 시각화하기 좋다. 다만 출력에서 입체 표기가 누락된 것과 실제 반응에서 입체배치가 소실된 것은 구별해야 한다. |
 
@@ -220,7 +286,7 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 | **하네스 비교** | 제출 스킬과 Solar Pro 4를 고정하고 OpenCode·Pi에서 각각 두 편을 집필했다. 네 편이 사전 점검 6/6이었고, 분자식과 경로의 비교 대상을 원문과 대조해 과학적 차이를 기록했다 | 원고 네 편 및 이전 로컬 모델 비교 보관 |
 | **Discovery Studio Visualizer 구조 확인** | 배치 1과 10을 같은 시선·배율의 공간채움(CPK) 모형으로 저장했다. 두 배치 모두 지정한 원자 쌍 5개와 가운데 산소에서 두 에터 산소까지의 거리를 측정했다 | DS 2025 측정·그림 완료 |
 | **β-이성질체 역합성 탐색** | 조건 모델에만 묻던 질문을 경로 모델에도 물었다. 표적만 바꾸고 정책·재고·시드·반복을 고정해 저장 경로를 12쌍으로 교차 비교했다 | 완료 |
-| **MOPAC 용매 유전율 재계산** | 추천 용매가 에탄올·물인데 기체상 구조로만 비교하고 있었다. ε=24.5로 구조를 완화해 서열이 바뀌는지 확인했고, `PKA EPS` 동시 지정 시 78.4로 바뀌는 동작도 함께 기록했다 | 완료 |
+| **MOPAC 용매 유전율 재계산** | 기체상에서만 최적화했던 구조에 에탄올 유전율을 적용해 민감도를 시험했다. ε=24.5로 구조를 완화해 서열이 바뀌는지 확인했고, `PKA EPS` 동시 지정 시 78.4로 바뀌는 동작도 함께 기록했다 | 완료 |
 | **수율 모델의 학습 범위와 시험 오차** | 학습 525건에 대한 최근접 Tanimoto 유사도를 구하고, 시험 225건의 실측·예측 수율로 학습 지문 일치 여부에 따른 평균 절대 오차를 비교했다 | 완료 |
 | **생성물을 가린 정방향 예측** | 반응물만 넣은 A2·R5와 문헌 대조에서 1위 구조와 목표물의 순위를 확인했다. 독립 실행 두 번에서 15개 후보와 점수가 모두 일치했다 | ReactionT5v2 실행·구조 대조 완료 |
 | **특허 실측 수율과 재계산** | 같은 구아이페네신 합성 단계의 두 실시예를 두 수율 모델에 넣었다. 특허의 혼합물 분석 수율과 정제 후 분리 수율을 구별했다 | 실시예 2건과 모델 출력 4개 대조 |
@@ -255,7 +321,7 @@ python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.p
 
 ### OpenCode와 Pi 비교
 
-최신 제출 스킬과 같은 근거를 고정해 OpenCode와 Pi에서 Solar Pro 4 요약 원고를 각각 두 번 썼다. 네 편 모두 사전 기준 6/6을 충족했고 β-이성질체를 분자식 비교 대상으로 지목했다. 두 하네스 모두 두 번째 원고에서 붙는 카바모일 조각의 구조식에 연결 산소까지 포함했다. OpenCode 첫 원고와 Pi 두 번째 원고는 동일한 역합성 모델의 두 표적을 비교한 12쌍을 모델 간 비교라고 썼고, 나머지 두 편은 두 표적을 명시하지 않았다. 하네스가 붙인 시스템 지침이 같은 하네스의 두 회차를 포함해 네 번 모두 달라, 원고 차이를 하네스와 회차 중 하나에 귀속할 수 없다. [이번 원고 네 편과 응답 기록](results/methocarbamol/raw/harness/solar-writing-dec/) · [판정 기준과 근거](results/methocarbamol/raw/harness/solar-writing-dec/reading-audit.json) · [직전 스킬의 원고](results/methocarbamol/raw/harness/solar-writing/)
+최신 제출 스킬과 동일한 근거로 OpenCode와 Pi에서 Solar Pro 4 원고를 두 번씩 작성했다. 네 원고 모두 사전 항목 6/6을 충족했다. 두 하네스 모두 1회차에는 분자식이 같은 물질을 β-이성질체로 맞혔고 2회차에는 전구체 구아이페네신으로 잘못 썼다. Pi 두 원고는 같은 역합성 모델이 두 표적에 낸 경로 12쌍을 모델 간 비교라고 했고, OpenCode 두 원고도 두 표적을 명시하지 않았다. 네 실행의 시스템 지침 해시도 모두 달라 하네스와 회차 효과를 분리할 수 없다. [네 원고·API 응답](results/methocarbamol/raw/harness/solar-writing-critical/) · [원문별 판정](results/methocarbamol/raw/harness/solar-writing-critical/reading-audit.json) · [직전 스킬의 비교](results/methocarbamol/raw/harness/solar-writing-dec/)
 
 이전 스킬(커밋 `89c715c`)로는 로컬 Qwen2.5-1.5B-Instruct를 사용해 두 하네스의 자료 판독 결과를 비교했다. OpenCode 1.2.10과 Pi 0.73.1은 서로 다른 시스템 지침을 받았고 응답 해시는 일치했다. 두 답은 근거값을 포함했다.
 

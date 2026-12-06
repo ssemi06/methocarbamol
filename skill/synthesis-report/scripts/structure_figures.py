@@ -282,7 +282,17 @@ def figures(target, evidence, out):
             for i, item in enumerate(panels):
                 row, col = divmod(i, columns)
                 x, y = col*w, row*h
-                sheet.paste(molecule(item["smiles"], w-22, h-82), (x+11, y+39))
+                scaffold = None
+                location = {}
+                if substrate := item.get("align_to"):
+                    scaffold = Chem.MolFromSmiles(substrate)
+                    rdDepictor.Compute2DCoords(scaffold)
+                    product = Chem.MolFromSmiles(item["smiles"])
+                    sites = product.GetSubstructMatches(Chem.MolFromSmarts(item["site_smarts"]))
+                    if len(sites) != 1 or not product.HasSubstructMatch(scaffold):
+                        raise ValueError("The highlighted regioisomer site or substrate is ambiguous.")
+                    location[sites[0][0]] = BLUE if item["position"]=="terminal" else GOLD
+                sheet.paste(molecule(item["smiles"], w-22, h-82, location, scaffold), (x+11, y+39))
                 centered(pen, (x+w//2, y+24), item["title"], 30)
                 centered(pen, (x+w//2, y+h-24), item["rank"], 28)
             for x in range(w, sheet.width, w):
@@ -297,6 +307,46 @@ def figures(target, evidence, out):
         from matplotlib import pyplot as plt
         from matplotlib.font_manager import FontProperties
         face = FontProperties(fname=font(14).path)
+        if plot.get("type") == "yield_error_distance":
+            fig, axes = plt.subplots(2, 1, sharex=True, figsize=(7.4, 3.45), layout="constrained",
+                                     gridspec_kw={"height_ratios":[3.1, 1.15], "hspace":.02})
+            ax, lane = axes
+            for panel in axes:
+                panel.axvspan(plot["max_test_distance"], 1, color="#FCF0E3", zorder=0)
+                if panel is ax:
+                    panel.axvline(plot["max_test_distance"], color="#A36C39", lw=1, ls="--")
+                panel.spines[["top","right"]].set_visible(False)
+            x, y = zip(*plot["points"], strict=True)
+            ax.scatter(x,y, s=13, alpha=.43, color="#487989", edgecolors="none",
+                       label=f"시험 반응 {len(x)}건")
+            bins = plot["bins"]
+            bx = [r["median_distance"] for r in bins]
+            med = [r["median"] for r in bins]
+            ax.errorbar(bx, med, yerr=[[r["median"]-r["q25"] for r in bins],
+                                       [r["q75"]-r["median"] for r in bins]],
+                        marker="D", ms=5, capsize=3, color="#163E56", lw=1.8, linestyle="none",
+                        label="거리 구간별 중앙값과 사분위 범위")
+            ax.set_ylabel("수율 절대오차 (%p)",fontproperties=face)
+            ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(-.01,1.22), ncol=2, prop=face)
+            ax.grid(axis="y", color="#D8E2E5", linewidth=.6)
+            ax.set_axisbelow(True)
+            ax.tick_params(axis="x",bottom=False)
+            ax.text(.985,.95,"시험 범위 밖",transform=ax.transAxes,ha="right",va="top",
+                    color="#87461E",fontproperties=face)
+            targets=plot["targets"]
+            for i, row in enumerate(targets):
+                d=row["distance"]
+                lane.plot(d, i, marker="v", markersize=6, color="#A74C1D")
+                lane.annotate(f'{row["stage"]}   {d:.3f}',(d,i),xytext=(-7,0),textcoords="offset points",
+                              ha="right",va="center",color="#693C26",fontproperties=face)
+            lane.set(ylim=(len(targets)-.52,-.50), xlim=(-.025,1.0), yticks=[])
+            lane.set_ylabel("표적 위치",fontproperties=face)
+            lane.set_xlabel("가장 가까운 학습 반응까지의 거리 (1 - Tanimoto 유사도)",fontproperties=face)
+            lane.spines["left"].set_visible(False)
+            fig.savefig(out/(key+".png"),dpi=230,facecolor="white")
+            plt.close(fig)
+            inventory[key]={"file":"figures/"+key+".png","caption":plot["caption"]}
+            continue
         if plot.get("type") == "literature_yields":
             fig, ax = plt.subplots(figsize=(7, 2.25), layout="constrained")
             series = [("Yield-BERT", "#31629B", "o"), ("DRFP 회귀", "#A55214", "s"), ("특허 분석 수율", "#14634F", "D")]

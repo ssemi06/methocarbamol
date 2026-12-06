@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "id": "G01",
+      "reactants": [
+        "OCC(O)CO",
+        "O=C(OC(=O)c1ccccc1)c1ccccc1"
+      ],
+      "reagents": [
+        "CC#N",
+        "CCCC[N+](CCCC)(CCCC)CCCC.[O-]C(=O)c1ccccc1"
+      ]
+    },
+    {
+      "id": "G02",
+      "reactants": [
+        "C=CCOCC(O)CO",
+        "O=C(OC(=O)c1ccccc1)c1ccccc1"
+      ],
+      "reagents": [
+        "CC#N",
+        "CCCC[N+](CCCC)(CCCC)CCCC.[O-]C(=O)c1ccccc1"
+      ]
+    }
+  ]
+}

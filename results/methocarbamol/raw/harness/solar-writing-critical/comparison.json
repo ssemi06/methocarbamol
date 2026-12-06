@@ -1,0 +1,169 @@
+{
+  "skill_sha256": "2f0bde2d63e3518bed95f366b28908baf312485533b37f6ce91542dbd14027c9",
+  "shared_input_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
+  "task_sha256": "a5ea9ecce9efaa3f104a2ffc64905460c1a40b4f5a67ef9c8c5a056abcecc040",
+  "model": "solar-pro4",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "versions": {
+    "OpenCode": "1.2.10",
+    "Pi": "0.73.1"
+  },
+  "sampling": {
+    "temperature": 0,
+    "reasoning_effort": "low"
+  },
+  "criteria": [
+    "두 단계 연결",
+    "β 경로의 두 자리",
+    "ASKCOS 조건 수율 두 값",
+    "Parrot 조건 수율 두 값",
+    "학습 반응군과 적용 한계",
+    "실험 검증 질문"
+  ],
+  "runs": [
+    {
+      "model": "solar-pro4-260806",
+      "id": "5e547dee-2d9b-4d8f-b984-9fa8bec4ae82",
+      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
+      "system_sha256": "25a08b422096251a987a01e92e35d8f1741180031c40e3185578707e533cd9f0",
+      "answer_sha256": "9e86efff61709ede444393cee11429a76e91bad4b55eecb6c61fa91d278bf4f2",
+      "usage": {
+        "prompt_tokens": 7891,
+        "completion_tokens": 1425,
+        "total_tokens": 9316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 339,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "tool_count": 0,
+      "harness": "OpenCode",
+      "repeat": 1,
+      "characters": 1841,
+      "tests": {
+        "두 단계 연결": true,
+        "β 경로의 두 자리": true,
+        "ASKCOS 조건 수율 두 값": true,
+        "Parrot 조건 수율 두 값": true,
+        "학습 반응군과 적용 한계": true,
+        "실험 검증 질문": true
+      },
+      "manuscript": "opencode-1.md"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "id": "893cd98a-f1a2-45e0-adb8-ee170a340d82",
+      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
+      "system_sha256": "3fe46d7ed64180e25a4cda9718ddd4b4b5d070558f942826f9845564fc9618d0",
+      "answer_sha256": "897462990e9bd3ed5c76a9bbbe3e61b7048d322dbbad04b54513693c48ecb018",
+      "usage": {
+        "prompt_tokens": 6108,
+        "completion_tokens": 1113,
+        "total_tokens": 7221,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 315,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "tool_count": 0,
+      "harness": "Pi",
+      "repeat": 1,
+      "characters": 1368,
+      "tests": {
+        "두 단계 연결": true,
+        "β 경로의 두 자리": true,
+        "ASKCOS 조건 수율 두 값": true,
+        "Parrot 조건 수율 두 값": true,
+        "학습 반응군과 적용 한계": true,
+        "실험 검증 질문": true
+      },
+      "manuscript": "pi-1.md"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "id": "3321ec9d-75e7-45b5-a677-cbcda1f699e5",
+      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
+      "system_sha256": "f26d8c2ea6e48bfee1968b7c0db4825955b59adafd36bbfda7dbdb8cea5daf42",
+      "answer_sha256": "f74d4157061fb74143571be7c0e7d856ec5256fc52df86ef79c4cda3c526362f",
+      "usage": {
+        "prompt_tokens": 6108,
+        "completion_tokens": 1829,
+        "total_tokens": 7937,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 360,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "tool_count": 0,
+      "harness": "Pi",
+      "repeat": 2,
+      "characters": 2511,
+      "tests": {
+        "두 단계 연결": true,
+        "β 경로의 두 자리": true,
+        "ASKCOS 조건 수율 두 값": true,
+        "Parrot 조건 수율 두 값": true,
+        "학습 반응군과 적용 한계": true,
+        "실험 검증 질문": true
+      },
+      "manuscript": "pi-2.md"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "id": "a6cba68d-e1cf-4147-8c2b-d5c305e7eff5",
+      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
+      "system_sha256": "471a1ba12e904f3a0357513e5e6dd6cd38bf3e19d287f4a98e9eff9b276b5970",
+      "answer_sha256": "c60c0880313482d780d1857d90121ca90a1effa08e0d29fc8be0329c3c7bc7b7",
+      "usage": {
+        "prompt_tokens": 7891,
+        "completion_tokens": 1397,
+        "total_tokens": 9288,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 339,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "tool_count": 0,
+      "harness": "OpenCode",
+      "repeat": 2,
+      "characters": 1811,
+      "tests": {
+        "두 단계 연결": true,
+        "β 경로의 두 자리": true,
+        "ASKCOS 조건 수율 두 값": true,
+        "Parrot 조건 수율 두 값": true,
+        "학습 반응군과 적용 한계": true,
+        "실험 검증 질문": true
+      },
+      "manuscript": "opencode-2.md"
+    }
+  ]
+}
