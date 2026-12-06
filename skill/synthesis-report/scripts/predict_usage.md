@@ -62,3 +62,24 @@ python -X utf8 skill/synthesis-report/scripts/predict_donor_compare.py --origina
 ```
 
 모델의 점수나 온도 구간과 별개로, 완전한 성분 조합을 RDKit로 정규화해 교집합과 합집합을 센다. 같은 조합이 여러 순위에 있어도 한 번만 센다. 공급체를 넣기 전후 두 생성물이 각각 그대로인지, 비교 쌍의 반응물이 같은지, 실제 추가된 반응물이 하나인지도 확인한다. 결과에는 반응 양변의 중원자 원소별 차이와 입력 파일 해시가 남는다.
+
+## 문헌 실험과 정방향 생성물 대조
+
+메토카르바몰 연구의 `raw/literature/crosscheck.json`에는 문헌의 출발 시료·측정 시점과 제안한 시료 대조가 들어 있다. `guai-patent/inputs.json`은 예측 경로의 반응물·생성물에 특허 실시예의 촉매를 더한 입력이다. 수율 실행기는 `reaction_smiles`만 모델에 건넨다. 같은 환경에서 아래 명령을 실행하면 문헌값을 보관한 입력과 원래의 두 수율 모델을 대조할 수 있다. `collect.py`는 경로 원본, 예측에 사용된 구조, 체크포인트, 홀드아웃 결과를 확인한 뒤 수율 그림을 생성할 자료를 모은다. [특허 실시예](https://patents.google.com/patent/US4390732A/en) · [Pouli 등의 시간별 HPLC 실험](https://pubmed.ncbi.nlm.nih.gov/8046603/)
+
+```powershell
+$scripts = "skill/synthesis-report/scripts"
+$case = "results/methocarbamol/raw/literature/guai-patent"
+python "$scripts/predict_models.py" --model yieldbert --cache <cache> --input "$case/inputs.json" --out runs/patent-yieldbert.json
+python "$scripts/predict_models.py" --model drfp --cache <cache> --input "$case/inputs.json" --out runs/patent-drfp.json
+```
+
+생성물을 가린 시험은 `forward/inputs.json`에 반응물·시약만, `protocol.json`에 사전에 선정한 목표·경쟁 구조와 채점 규칙을 따로 보관한다. 예측 명령은 채점 파일을 읽지 않는다. 조건 모델이 목표물을 보고 추천한 시약도 표적 시험 입력에서 제외했다. 라세미 표적을 위해 입체 표기만 제외한 전체 생성물 그래프를 대조하고, 중복·유효하지 않은 후보는 원래 순위 자리에 남긴다. 같은 프로그램으로 다른 물질을 시험하려면 두 입력 파일의 구조와 근거를 그 연구에 맞게 지정한다.
+
+```powershell
+$case = "results/methocarbamol/raw/forward"
+python "$scripts/forward_check.py" predict --inputs "$case/inputs.json" --out runs/forward.json
+python "$scripts/forward_check.py" score --protocol "$case/protocol.json" --predictions runs/forward.json --out runs/assessment.json
+```
+
+정방향 추론은 RDKit·PyTorch·Transformers·huggingface_hub가 필요하다. 처음 실행하면 저자 배포본에서 고정 리비전의 체크포인트와 토크나이저를 받는다. 같은 파일이 있으면 `--model-dir`로 지정한다. `predictions.json`에는 실제 모델 입력 문자열, 다섯 원시 후보와 점수, 환경 버전, 파일 SHA-256이 저장된다. `assessment.json`은 목표별 일치 순위와 서로 다른 유효 구조 수를 보관한다. [저자 코드](https://github.com/sagawatatsuya/ReactionT5v2/blob/76eb08068e10fe255cae5d563a91e1c1e9abac54/task_forward/prediction.py) · [고정 체크포인트](https://huggingface.co/sagawa/ReactionT5v2-forward-USPTO_MIT/tree/260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc)

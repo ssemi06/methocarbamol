@@ -273,11 +273,50 @@ def figures(target, evidence, out):
             caption+=", ".join(legend)+"에 해당한다."
         inventory[key] = {"file":"figures/"+key+".png","caption":caption}
     for key,plot in evidence.get("plots",{}).items():
+        if plot.get("type") == "structure_ranks":
+            panels = plot["panels"]
+            w, h = 600, 237
+            columns = 3 if len(panels) > 4 else 2
+            sheet = Image.new("RGB",(columns*w, ((len(panels)+columns-1)//columns)*h),"white")
+            pen = ImageDraw.Draw(sheet)
+            for i, item in enumerate(panels):
+                row, col = divmod(i, columns)
+                x, y = col*w, row*h
+                sheet.paste(molecule(item["smiles"], w-22, h-82), (x+11, y+39))
+                centered(pen, (x+w//2, y+24), item["title"], 30)
+                centered(pen, (x+w//2, y+h-24), item["rank"], 28)
+            for x in range(w, sheet.width, w):
+                pen.line((x, 10, x, sheet.height-10), fill="#CDDBDE", width=2)
+            for y in range(h, sheet.height, h):
+                pen.line((12, y, sheet.width-12, y), fill="#CDDBDE", width=2)
+            sheet.save(out/(key+".png"))
+            inventory[key] = {"file":"figures/"+key+".png", "caption":plot["caption"]}
+            continue
         import matplotlib
         matplotlib.use("Agg")
         from matplotlib import pyplot as plt
         from matplotlib.font_manager import FontProperties
         face = FontProperties(fname=font(14).path)
+        if plot.get("type") == "literature_yields":
+            fig, ax = plt.subplots(figsize=(7, 2.25), layout="constrained")
+            series = [("Yield-BERT", "#31629B", "o"), ("DRFP 회귀", "#A55214", "s"), ("특허 분석 수율", "#14634F", "D")]
+            for y, row in enumerate(plot["rows"]):
+                ax.hlines(y, 0, 100, color="#CAD5D6", linewidth=1.2)
+                for value, (label, color, marker) in zip(row[1:], series, strict=True):
+                    ax.scatter(value, y, color=color, marker=marker, s=52, zorder=3, label=label if y == 0 else None)
+                    ax.annotate(f"{value:.1f}%", (value, y), xytext=(0, 7), textcoords="offset points",
+                                ha="center", fontsize=9, color=color, weight="bold")
+            ax.set_xlim(-1, 102)
+            ax.set_ylim(len(plot["rows"])-.53, -.58)
+            ax.set_yticks(range(len(plot["rows"])), [r[0] for r in plot["rows"]], fontproperties=face)
+            ax.set_xlabel("수율 (%)", fontproperties=face)
+            ax.spines[["top", "right", "left"]].set_visible(False)
+            ax.tick_params(axis="y", length=0)
+            ax.legend(prop=face, loc="lower center", bbox_to_anchor=(.5, 1), ncol=3, frameon=False)
+            fig.savefig(out/(key+".png"), dpi=220)
+            plt.close(fig)
+            inventory[key] = {"file":"figures/"+key+".png", "caption":plot["caption"]}
+            continue
         if plot.get("type") in ("neighbour_distances", "temperature_boiling"):
             from matplotlib.ticker import MaxNLocator
             is_similarity = plot["type"] == "neighbour_distances"

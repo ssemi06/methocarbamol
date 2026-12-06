@@ -1,0 +1,36 @@
+{
+  "registered_utc": "2026-12-06T10:25:20.328625+00:00",
+  "blinded_input_sha256": "70da677131a30b62a3cd25e9d44f6bda378d6ba91833c91257693aae1bdebe68",
+  "route_source_sha256": "7c9fbd8069eab72f334d8d8631d96cc84324177658b5a33803bdefe654ec0a0c",
+  "prediction_inputs_sha256": "f5acb291539f84352606c5b87cab6671b8d5068f1f10bfce9ae2c7915bf64f48",
+  "models": [
+    "Molecular Transformer MIT_mixed_augm if the public checkpoint and compatible official runtime are available",
+    "ReactionT5v2-forward-USPTO_MIT at 260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc using the author-released checkpoint and tokenizer"
+  ],
+  "ranking": "First five raw beam hypotheses in native order; leave invalid or duplicate slots in place. Exact whole-product graph after RDKit canonical non-isomeric SMILES conversion (unspecified target racemate); retain raw stereochemistry and fragments. An N-trichloroacetyl adduct is a separate candidate, not a free carbamate. No top-k rank is a yield or a minor-product fraction.",
+  "inputs": "Only the two substrates in the recorded A2 and R5 edges; no product, label, temperature, inferred work-up or product-conditioned recommendations in the predictive input. Positive control X03 includes NaOH from US4390732A example 1. Training-set membership of these particular structures has not been checked.",
+  "predefined_targets": {
+    "X01": {
+      "stage": "A2",
+      "targets": {
+        "drug": "COc1ccccc1OCC(O)COC(N)=O",
+        "aryl_middle": "COc1ccccc1OC(CO)COC(N)=O"
+      }
+    },
+    "X02": {
+      "stage": "R5",
+      "targets": {
+        "drug": "COc1ccccc1OCC(O)COC(N)=O",
+        "beta": "COc1ccccc1OCC(OC(N)=O)CO",
+        "terminal_N_trichloroacetyl": "COc1ccccc1OCC(O)COC(=O)NC(=O)C(Cl)(Cl)Cl",
+        "middle_N_trichloroacetyl": "COc1ccccc1OCC(OC(=O)NC(=O)C(Cl)(Cl)Cl)CO"
+      }
+    },
+    "X03": {
+      "stage": "patent intermediate",
+      "targets": {
+        "guaifenesin": "COc1ccccc1OCC(O)CO"
+      }
+    }
+  }
+}

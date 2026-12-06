@@ -1,0 +1,58 @@
+{
+  "heading": "문헌 실험으로 다시 본 중간체 수율과 β-불순물",
+  "yield_directory": "raw/literature/guai-patent",
+  "route_source": "raw/aizynth/baseline.json",
+  "comparator_directory": "raw/predictions/condition-yields",
+  "source_url": "https://patents.google.com/patent/US4390732A/en",
+  "source_title": "US4390732A, 실시예 1·2·5",
+  "substrate_names": "구아이아콜과 글리시돌",
+  "product_name": "구아이페네신",
+  "labels": {
+    "example-1-NaOH": "실시예 1 · NaOH",
+    "example-2-KOCN": "실시예 2 · KOCN"
+  },
+  "isolation": {
+    "example": "실시예 5",
+    "endpoint": "첫 결정화 후 회수한 분리 수율",
+    "percent": 82
+  },
+  "impurity_evidence": [
+    {
+      "source": "https://japsonline.com/admin/php/uploads/3121_pdf.pdf",
+      "study": "Nemala 등, 2020, 그림 2·3 및 NMR 구조 규명",
+      "authors": "Nemala 등",
+      "starting_sample": "구아이페네신으로 메토카르바몰을 제조한 공정 시료",
+      "observation": "β-위치이성질체를 분리하고 그 결합 위치를 확인. 처음 생성된 시점이나 특정 R5 조건의 자리별 속도는 측정하지 않음."
+    },
+    {
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8046603/",
+      "study": "Pouli 등, 1994, Journal of Pharmaceutical Sciences 83, 499–501, 초록의 농도–시간 결과",
+      "authors": "Pouli 등",
+      "starting_sample": "이미 합성된 메토카르바몰의 완충 수용액",
+      "conditions": "pH 8.0–10.0, 70–80 °C, 이온강도 0.5 M",
+      "observation": "시간별 HPLC 분석에서 염기 촉매 가수분해는 주로 가운데 카바메이트인 이성질체를 거쳐 구아이페네신으로 진행. 추천 유기용매나 실제 후처리에서 같은 속도·비율인지는 미측정."
+    }
+  ],
+  "proposed_controls": {
+    "title": "β-불순물의 생성 시점을 가리기 위한 채취·분석 설계 (제안)",
+    "analytes": "메토카르바몰·β-이성질체·구아이페네신",
+    "readout": "세 물질의 표준 검량과 회수율을 확인한 HPLC로 정량. 채취 즉시 반응을 멈추는 과정 자체가 세 물질의 조성을 바꾸지 않는지도 표준으로 확인.",
+    "rows": [
+      [
+        "반응 중 시료",
+        "초기부터 시간별로 채취하고 즉시 반응 정지",
+        "β가 언제부터 검출되는지 기록"
+      ],
+      [
+        "같은 시료의 후처리 전·후",
+        "시료를 나누어 한쪽만 실제 후처리",
+        "회수율·희석을 보정한 β 양이 달라지는지 비교"
+      ],
+      [
+        "순수 메토카르바몰 표준",
+        "같은 용매·염기·온도와 후처리에서 시간별 측정",
+        "처음 β가 없던 표준에서 β가 새로 생기는지 확인"
+      ]
+    ]
+  }
+}

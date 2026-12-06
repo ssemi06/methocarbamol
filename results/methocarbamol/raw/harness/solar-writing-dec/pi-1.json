@@ -1,0 +1,36 @@
+{
+  "model": "solar-pro4-260806",
+  "id": "5c1fc581-f104-4dd3-ba16-45e6e2c6acb0",
+  "user_sha256": "f00c5f9b01fe2474cc351ecdab075cf6ec95f99721668b9e22e5774962dd3858",
+  "system_sha256": "13e265e1963180e96fe1d7665ccabfb7aa20b3f1050e001ab4502910f018efbc",
+  "answer_sha256": "f14b6911e4a6edd165fa4bea3224b520befb2f406cee3a2097408efff5fb47e9",
+  "usage": {
+    "prompt_tokens": 5878,
+    "completion_tokens": 4970,
+    "total_tokens": 10848,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3817,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "tool_count": 0,
+  "harness": "Pi",
+  "repeat": 1,
+  "characters": 1899,
+  "tests": {
+    "두 단계 연결": true,
+    "β 경로의 두 자리": true,
+    "ASKCOS 조건 수율 두 값": true,
+    "Parrot 조건 수율 두 값": true,
+    "학습 반응군과 적용 한계": true,
+    "실험 검증 질문": true
+  },
+  "manuscript": "pi-1.md"
+}

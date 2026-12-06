@@ -106,6 +106,26 @@
       {
         "title": "IUPAC Gold Book · 카바메이트",
         "url": "https://goldbook.iupac.org/terms/view/C00803"
+      },
+      {
+        "title": "Pouli 등 (1994) · 완충 수용액에서 메토카르바몰·β·구아이페네신을 시간별 추적",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8046603/",
+        "finding": "pH 8.0–10.0, 70–80 °C 수용액에서 관찰한 경로이다."
+      },
+      {
+        "title": "US4390732A · 구아이페네신 분석 수율(실시예 1·2)과 첫 결정화 수율(실시예 5)",
+        "url": "https://patents.google.com/patent/US4390732A/en",
+        "finding": "실시예 1·2의 분석 수율은 93.8%, 94.2%. 실시예 5의 결정 분리 수율은 82%."
+      },
+      {
+        "title": "Sagawa와 Kojima · ReactionT5v2 정방향 모델 코드",
+        "url": "https://github.com/sagawatatsuya/ReactionT5v2",
+        "finding": "저자가 공개한 정방향 생성물 예측 구현."
+      },
+      {
+        "title": "ReactionT5v2 · 사용한 가중치와 버전",
+        "url": "https://huggingface.co/sagawa/ReactionT5v2-forward-USPTO_MIT/tree/260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc",
+        "finding": "실행에 사용한 공개 체크포인트."
       }
     ],
     "structural_reading": {
@@ -124,7 +144,7 @@
       "findings": [
         "AiZynthFinder의 공동 최고점 중 처음 저장된 2단계 경로는 알릴 카바메이트를 에폭시화한 뒤 구아이아콜로 고리를 열어 메토카르바몰을 얻는 경로다. SynthEx도 같은 개환 단계를 제안했다.",
         "에폭시화 단계에서 ASKCOS v2와 Parrot은 모두 디클로로메탄을 1순위로 추천했다. 개환 단계에서는 ASKCOS v2가 아세토나이트릴·탄산칼륨을, Parrot이 에탄올·수산화나트륨을 추천했다.",
-        "Yield-BERT와 DRFP 회귀가 학습한 C–N 커플링은 이 경로의 반응 유형과 다르다. 단계별 수율과 전체 수율은 미확정이다."
+        "Yield-BERT와 DRFP 회귀가 학습한 C–N 커플링은 이 경로의 반응 유형과 다르다. 메토카르바몰 경로 A1·A2·R5의 실측 수율과 전체 경로 수율은 미확정. 문헌 실측값이 있는 곳은 별개의 구아이페네신 중간 단계."
       ],
       "tables": []
     },
@@ -184,6 +204,25 @@
       ]
     },
     {
+      "chapter": 2,
+      "heading": "생성물을 가렸을 때 어느 구조가 나오는가",
+      "findings": [
+        "A2 · 글리시딜 카바메이트 + 구아이아콜. 첫 후보 구아이아콜 글리시딜 에터. 구조별 순위: 메토카르바몰 상위 5개에 없음, 가상 개환 이성질체 상위 5개에 없음.",
+        "R5 · 구아이페네신 + 트리클로로아세틸 이소시아네이트. 첫 후보 고리형 카바메이트 (옥사졸리디논). 구조별 순위: 메토카르바몰 3위, β-불순물 상위 5개에 없음, 말단 보호 부가체 상위 5개에 없음, 가운데 보호 부가체 상위 5개에 없음.",
+        "문헌 대조 · 글리시돌 + 구아이아콜, NaOH. 첫 후보 구아이페네신. 구조별 순위: 구아이페네신 1위.",
+        "목표·경쟁 구조 및 문헌 양성 대조를 결과 확인 전에 정함. A2·R5에는 저장된 두 반응물만 제공. 목적 생성물·추천 조건·후처리 정보 미제공. 상위 5개 원래 빔 순위를 그대로 보존하며 순위는 수율·생성 비율이 아니다.",
+        "R5 역합성 단계는 후처리를 지정하지 않았다. 질소에 트리클로로아세틸기가 남은 두 부가체는 자유 카바메이트와 별도 판정. 입체가 미지정인 라세미 표적에 맞춰 원자 연결이 같은지 비교.",
+        "문헌 양성 대조는 구아이페네신 제조 중간 단계에 한정. 이 사례의 모델 학습 자료 포함 여부 및 두 실제 경로 단계의 혼합물 조성은 확인되지 않음.",
+        "A2 첫 후보에는 에폭사이드 고리가 남고 카바메이트가 없다. R5 첫 후보에는 질소와 산소가 모두 들어간 5원 고리 카바메이트가 있다. 두 구조는 AI 예측이며 시료에서 확인된 부산물이 아니다."
+      ],
+      "tables": [
+        "forward-blind"
+      ],
+      "figure_keys": [
+        "forward-products"
+      ]
+    },
+    {
       "chapter": 3,
       "heading": "같은 단계에서 추천 조건은 얼마나 일치하는가",
       "findings": [
@@ -211,7 +250,7 @@
       "chapter": 4,
       "heading": "이 경로의 수율을 보고할 수 있는가",
       "findings": [
-        "단계별 수율과 전체 경로 수율은 미확정이다. A2의 원시 출력은 Yield-BERT 14.99%, DRFP 회귀 40.55%였다. A1의 알켄 에폭시화, A2의 에폭사이드 개환, R5의 카바메이트 형성 모두 이 회귀기들이 학습한 C–N 커플링과 다르다.",
+        "메토카르바몰 경로 A1·A2·R5의 실측 수율과 전체 경로 수율은 미확정. 문헌 실측값이 있는 곳은 별개의 구아이페네신 중간 단계. A2의 원시 출력은 Yield-BERT 14.99%, DRFP 회귀 40.55%였다. A1의 알켄 에폭시화, A2의 에폭사이드 개환, R5의 카바메이트 형성 모두 이 회귀기들이 학습한 C–N 커플링과 다르다.",
         "기본 A2 입력과 ASKCOS v2 FP·공개 QUARC·Parrot이 추천한 1순위 조건을 더한 입력을 각각 같은 두 회귀기에 넣었다. 세 추천의 온도는 수율 회귀 입력 변수에 포함되지 않았다."
       ],
       "tables": [
@@ -228,11 +267,41 @@
         "A1과 A2는 처음 저장된 공동 최고점 경로의 연속 단계다. R5는 같은 탐색에서 5순위로 저장된 다른 경로의 마지막 단계다([표:stage-decisions]). A1에서 ASKCOS v2와 Parrot은 같은 용매를 추천했고, A2에서는 용매와 염기가 모두 달랐다.",
         "S1의 에폭사이드 말단 공격은 표적의 원자 연결을 만들고, 고립 분자의 3D 접근 거리도 이 방향과 일치한다. Parrot과 ASKCOS 공개 QUARC의 1순위는 모두 에탄올을 포함하지만 염기는 다르다. 따라서 에탄올은 서로 다른 추천이 겹치는 비교 조건이며, 최적 조건이나 예상 수율은 확정할 수 없다.",
         "β의 벤질 보호 설계는 말단 O14가 O12와 경쟁하거나 먼저 반응할 가능성을 차단한다. 중성 구아이페네신 23개 배치 중 16개에서 O14 방향의 접근 공간이 더 넓었다. Nemala 등의 제조 공정에서는 말단 카바메이트가 제품이고 가운데 카바메이트도 불순물로 분리·확인됐다(그림 2·3). 반면 PM6의 세 배치에서 계산 산성도는 가운데 O12 쪽이 더 높았다. 경쟁을 배제한 설계, 기하 거리, 공정 생성물의 정체, O–H 산성도는 서로 다른 양을 측정한다. 이들을 표결하거나 R5의 자리별 속도·선택비로 환산할 수 없다. 두 자리가 노출된 같은 기질에서 이성질체별 초기 생성 속도를 비교해야 한다.",
-        "위치이성질체별 초기 생성 속도를 비교할 관측법은 반응 혼합물의 크로마토그램과 분리 성분의 결합 위치를 확인하는 NMR이다."
+        "위치이성질체별 초기 생성 속도를 비교할 관측법은 반응 혼합물의 크로마토그램과 분리 성분의 결합 위치를 확인하는 NMR이다.",
+        "A1에서 두 모델의 1순위 용매 일치. A2는 추천 염기와 용매가 다름.",
+        "β 경로 설계에서 말단 O14를 벤질기로 보호한 뒤 가운데 O12에 카바모일기를 도입. 보호기 없는 기질의 상대 반응성은 미측정.",
+        "구아이페네신 중성 배치 23개 중 16개에서 말단 O14 주위 접근 공간이 큼. Nemala 공정 자료에서도 말단 카바메이트가 목표물이며 가운데 카바메이트 β는 분리된 불순물.",
+        "PM6에서 가운데 O12의 산성도 지표가 더 낮음. 산성도 결과만으로는 왜 말단 카바메이트가 목표 생성물인지 설명할 수 없다.",
+        "부위별 초기 반응 속도와 후처리 중 변화는 별도 질문. 시간별 반응 시료와 같은 조건에 둔 순수 표준을 HPLC로 비교."
       ],
       "tables": [
         "stage-decisions"
       ]
+    },
+    {
+      "chapter": 5,
+      "heading": "문헌 실험으로 다시 본 중간체 수율과 β-불순물",
+      "findings": [
+        "5순위 경로의 2단계, 구아이아콜과 글리시돌에서 구아이페네신 형성. 메토카르바몰의 마지막 합성 단계는 별도.",
+        "실시예 1 · NaOH: 반응 온도 90 °C, 분석 수율 93.8%, Yield-BERT 17.30%, DRFP 회귀 42.28%.",
+        "실시예 2 · KOCN: 반응 온도 90 °C, 분석 수율 94.2%, Yield-BERT 18.72%, DRFP 회귀 37.90%.",
+        "실측 분석 수율에서 모델 출력을 뺀 차이 범위 51.5–76.5 %p.",
+        "회귀기에 입력한 것은 반응물·촉매·생성물이며 온도·당량·시간은 제외.",
+        "실시예 5의 첫 결정화 후 회수한 분리 수율 82%. 분석 수율과 측정 시점이 다르다.",
+        "Nemala 등 · 구아이페네신으로 메토카르바몰을 제조한 공정 시료 · β-위치이성질체를 분리하고 그 결합 위치를 확인. 처음 생성된 시점이나 특정 R5 조건의 자리별 속도는 측정하지 않음.",
+        "Pouli 등 · 이미 합성된 메토카르바몰의 완충 수용액 · pH 8.0–10.0, 70–80 °C, 이온강도 0.5 M · 시간별 HPLC 분석에서 염기 촉매 가수분해는 주로 가운데 카바메이트인 이성질체를 거쳐 구아이페네신으로 진행. 추천 유기용매나 실제 후처리에서 같은 속도·비율인지는 미측정.",
+        "최종 시료의 β 검출만으로 합성 중 생성과 생성 후 변화를 구분할 수 없다.",
+        "아직 수행하지 않은 비교 설계. 반응 중 시료 / 같은 시료의 후처리 전·후 / 순수 메토카르바몰 표준. 순수 표준에서 시간이 지나 β가 증가하면 생성 후 변화가 가능하다는 관측 근거.",
+        "제안한 HPLC 관측 대상: 메토카르바몰·β-이성질체·구아이페네신. 세 물질의 표준 검량과 회수율을 확인한 HPLC로 정량. 채취 즉시 반응을 멈추는 과정 자체가 세 물질의 조성을 바꾸지 않는지도 표준으로 확인.",
+        "실제 최종 약물 단계의 수율·자리별 속도·β 생성 시점은 미확정. 후처리에서 β가 증가하면 분리·농축과 화학적 변화를 구별해야 한다."
+      ],
+      "tables": [
+        "impurity-timing"
+      ],
+      "figure_keys": [
+        "literature-yields"
+      ],
+      "start_page": true
     },
     {
       "chapter": 6,
@@ -354,13 +423,22 @@
       "chapter": 8,
       "heading": "같은 스킬을 OpenCode와 Pi로 읽었을 때",
       "findings": [
-        "최종 스킬 전문·근거·질문과 Solar Pro 4 모델을 고정하고 OpenCode와 Pi가 각각 두 번 작성. 실행 순서는 OpenCode, Pi, Pi, OpenCode. 공통 사용자 입력 해시는 네 번 모두 같았다.",
-        "고정하지 못한 조건: 시스템 지침 해시가 네 실행 모두 달랐고 같은 하네스의 1회차와 2회차 사이에서도 달랐다. 그래서 원고 차이가 하네스에서 온 것인지 회차에서 온 것인지 이 자료로는 가를 수 없다.",
-        "네 편 모두 사전 정의한 여섯 항목을 포함(6/6). 원고 네 편의 텍스트 해시는 모두 달랐다. 사후 원문 대조에서 OpenCode 두 편은 메토카르바몰과 같은 분자식인 물질을 구아이페네신으로 잘못 썼고 Pi 두 편은 β-이성질체로 썼다. 세 편은 두 표적의 경로 비교를 두 모델의 비교로 잘못 썼고 Pi 첫 원고는 두 표적을 명시하지 않았다.",
-        "서로 다른 원고와 두 번의 반복만으로 하네스의 일반적인 우열은 미확정. 예전 스킬·소형 Qwen의 별도 자료 판독 과제에서는 양쪽 답이 동일했고 지정 필드는 0/4."
+        "Solar Pro 4와 제출 스킬 전문·공통 사용자 질문·근거를 고정. OpenCode와 Pi가 각각 요약 원고 2편씩 작성. 네 원고는 모두 6/6 항목을 충족하고 서로 다른 텍스트를 출력.",
+        "시스템 지침 해시는 네 실행이 모두 달랐고 같은 하네스의 1회차와 2회차 사이에서도 달랐다. 관찰한 차이를 하네스나 회차 하나에 귀속할 수 없다.",
+        "네 원고 모두 약물과 같은 분자식인 물질을 β-위치이성질체로 지목. OpenCode와 Pi 각각 두 번째 원고는 도입에서 카바모일기 구조식에 연결 산소까지 포함해 카바메이트 전체 구조로 적음.",
+        "12쌍은 동일한 AiZynthFinder가 두 표적에서 찾은 저장 완결 경로의 교차 비교. OpenCode 첫 원고와 Pi 두 번째 원고는 모델 간 비교라고 잘못 썼고, 나머지 두 편은 두 표적을 명시하지 않았다. 각 하네스 두 번으로 일반적 우열 미확정."
       ],
       "tables": [
-        "harness-writing",
+        "harness-writing"
+      ]
+    },
+    {
+      "chapter": 8,
+      "heading": "소형 Qwen으로 정해진 네 항목을 읽었을 때",
+      "findings": [
+        "이전 스킬과 로컬 소형 Qwen으로 같은 자료에서 값을 읽어 지정한 JSON 항목 네 개로 반환하는 과제를 OpenCode와 Pi가 한 번씩 수행했다. 두 응답 내용은 같았고 요청한 필드명은 양쪽 모두 0/4개였다. 이 과제의 모델·스킬·질문은 Solar 원고 비교와 다르다."
+      ],
+      "tables": [
         "harness"
       ]
     },
@@ -1475,8 +1553,67 @@
         ]
       ]
     },
+    "harness-writing": {
+      "title": "Solar Pro 4 요약 원고 4편 · 사전 채점과 구조 대조 · 시스템 지침은 네 실행이 서로 달랐다",
+      "columns": [
+        "하네스",
+        "회차",
+        "시스템 지침 해시 앞 8자",
+        "글자 수 (공백 제외)",
+        "항목 충족",
+        "분자식 비교 대상",
+        "경로 쌍의 비교 대상"
+      ],
+      "rows": [
+        [
+          "OpenCode",
+          "1",
+          "11995011",
+          "1244",
+          "6/6",
+          "β-이성질체로 정확",
+          "두 모델로 오기"
+        ],
+        [
+          "Pi",
+          "1",
+          "13e265e1",
+          "1899",
+          "6/6",
+          "β-이성질체로 정확",
+          "두 표적 명시 안 함"
+        ],
+        [
+          "Pi",
+          "2",
+          "890cb49c",
+          "3529",
+          "6/6",
+          "β-이성질체로 정확",
+          "두 모델로 오기"
+        ],
+        [
+          "OpenCode",
+          "2",
+          "77ed91c7",
+          "2013",
+          "6/6",
+          "β-이성질체로 정확",
+          "두 표적 명시 안 함"
+        ]
+      ],
+      "widths": [
+        0.11,
+        0.06,
+        0.14,
+        0.13,
+        0.1,
+        0.23,
+        0.23
+      ]
+    },
     "harness": {
-      "title": "출력 형식 준수 여부 · 요청한 JSON 필드 4개",
+      "title": "소형 Qwen 자료 판독 · OpenCode와 Pi 각 1회 · 지정한 JSON 항목 4개",
       "columns": [
         "지정 항목",
         "근거값",
@@ -1508,65 +1645,6 @@
           "지정 필드 없음",
           "지정 필드 없음"
         ]
-      ]
-    },
-    "harness-writing": {
-      "title": "Solar Pro 4 요약 원고 4편 · 사전 채점과 구조 대조 · 시스템 지침은 네 실행이 서로 달랐다",
-      "columns": [
-        "하네스",
-        "회차",
-        "시스템 지침 해시 앞 8자",
-        "글자 수 (공백 제외)",
-        "항목 충족",
-        "분자식 비교 대상",
-        "경로 쌍의 비교 대상"
-      ],
-      "rows": [
-        [
-          "OpenCode",
-          "1",
-          "9a5b6112",
-          "1592",
-          "6/6",
-          "구아이페네신으로 오기",
-          "두 모델로 오기"
-        ],
-        [
-          "Pi",
-          "1",
-          "e03afd09",
-          "1657",
-          "6/6",
-          "β-이성질체로 정확",
-          "두 표적 명시 안 함"
-        ],
-        [
-          "Pi",
-          "2",
-          "f2078261",
-          "1859",
-          "6/6",
-          "β-이성질체로 정확",
-          "두 모델로 오기"
-        ],
-        [
-          "OpenCode",
-          "2",
-          "ae1b8c22",
-          "1929",
-          "6/6",
-          "구아이페네신으로 오기",
-          "두 모델로 오기"
-        ]
-      ],
-      "widths": [
-        0.11,
-        0.06,
-        0.14,
-        0.13,
-        0.1,
-        0.23,
-        0.23
       ]
     },
     "stage-decisions": {
@@ -1607,6 +1685,68 @@
         0.25,
         0.21,
         0.12
+      ],
+      "keep_together": true
+    },
+    "impurity-timing": {
+      "title": "β-불순물의 생성 시점을 가리기 위한 채취·분석 설계 (제안)",
+      "columns": [
+        "비교 시료",
+        "채취·처리",
+        "판별할 관찰값"
+      ],
+      "rows": [
+        [
+          "반응 중 시료",
+          "초기부터 시간별로 채취하고 즉시 반응 정지",
+          "β가 언제부터 검출되는지 기록"
+        ],
+        [
+          "같은 시료의 후처리 전·후",
+          "시료를 나누어 한쪽만 실제 후처리",
+          "회수율·희석을 보정한 β 양이 달라지는지 비교"
+        ],
+        [
+          "순수 메토카르바몰 표준",
+          "같은 용매·염기·온도와 후처리에서 시간별 측정",
+          "처음 β가 없던 표준에서 β가 새로 생기는지 확인"
+        ]
+      ],
+      "widths": [
+        0.24,
+        0.37,
+        0.39
+      ],
+      "keep_together": true
+    },
+    "forward-blind": {
+      "title": "생성물을 가린 정방향 예측 · 원래 순서의 상위 다섯 후보에서 구조 대조",
+      "columns": [
+        "제공한 반응물·시약",
+        "첫 생성물 후보",
+        "사전에 등록한 구조의 순위"
+      ],
+      "rows": [
+        [
+          "A2 · 글리시딜 카바메이트 + 구아이아콜",
+          "구아이아콜 글리시딜 에터",
+          "메토카르바몰 상위 5개에 없음\n가상 개환 이성질체 상위 5개에 없음"
+        ],
+        [
+          "R5 · 구아이페네신 + 트리클로로아세틸 이소시아네이트",
+          "고리형 카바메이트 (옥사졸리디논)",
+          "메토카르바몰 3위\nβ-불순물 상위 5개에 없음\n말단 보호 부가체 상위 5개에 없음\n가운데 보호 부가체 상위 5개에 없음"
+        ],
+        [
+          "문헌 대조 · 글리시돌 + 구아이아콜, NaOH",
+          "구아이페네신",
+          "구아이페네신 1위"
+        ]
+      ],
+      "widths": [
+        0.3,
+        0.27,
+        0.43
       ],
       "keep_together": true
     },
@@ -1660,6 +1800,12 @@
           "조건",
           "서비스 버전 미기록 · 상위 3개",
           "완료"
+        ],
+        [
+          "ReactionT5v2",
+          "생성물",
+          "260cf4aa · CPU · 빔 5개",
+          "완료"
         ]
       ],
       "widths": [
@@ -1675,7 +1821,8 @@
         "https://github.com/wangxr0526/Parrot",
         "https://github.com/rxn4chemistry/rxn_yields",
         "https://github.com/reymond-group/drfp",
-        "https://askcos.mit.edu/openapi.json"
+        "https://askcos.mit.edu/openapi.json",
+        "https://github.com/sagawatatsuya/ReactionT5v2"
       ],
       "keep_together": true
     }
@@ -1746,6 +1893,16 @@
       "caption": "같은 분자 배치에서 두 O–H의 계산 지표를 뺐다. 0의 오른쪽이면 가운데 O12의 지표가 더 낮아 수소를 더 쉽게 내놓는 방향이다. 지정한 용매 유전율은 구조 최적화에만 적용했다. 각 자리의 값은 표에 실었다.",
       "sha256": "6502d43daef1a49a49215145da9f130ef9b8cd4a888fdc44f45c6770de2a282f"
     },
+    "literature-yields": {
+      "file": "figures/literature-yields.png",
+      "caption": "US4390732A, 실시예 1·2·5. 구아이아콜과 글리시돌에서 구아이페네신을 만드는 단계의 분석 수율과 모델 출력을 비교했다. 촉매를 바꾼 두 실시예에서 모델에는 온도와 시간을 입력하지 않았다.",
+      "sha256": "76b51dba83f5118043d3c17560b1aa802679456642ede335ff0dba036fe52c94"
+    },
+    "forward-products": {
+      "file": "figures/forward-products.png",
+      "caption": "왼쪽과 가운데는 사전에 등록한 구조, 오른쪽은 모델이 실제 1위로 낸 구조다. A2는 에폭사이드가 남은 글리시딜 에터, R5는 질소와 산소가 들어간 5원 고리 카바메이트였다. 표의 문헌 대조도 같은 방식으로 시험했다.",
+      "sha256": "0fe8c82e427eee42f7084dd1414586e7de9d39565018fd61b5128dfa338d412a"
+    },
     "approach": {
       "file": "figures/approach.png",
       "caption": "왼쪽 십자 표시는 각 탄소 쪽에서 반응물이 접근한다고 가정한 위치다. 오른쪽의 점이 높을수록 그 위치에서 가장 가까운 다른 중원자까지의 거리가 길다. RDKit로 구한 고립 분자 배치의 비교다.",
@@ -1763,8 +1920,8 @@
     }
   },
   "source_sha256": {
-    "input.json": "3695a3c2f089cc8247c32637e53be2a84bebaf6e019819f4d2552ac3f0cf0fc6",
-    "case_notes.json": "864a93f17fea1a83f9c47004d1872e5ddb6e74fa405d1e8d4dbfa85dbb3e0c62",
+    "input.json": "cdb5f0293bf83dcbf60a30d67ddaad7ceaae268e9db64d31849b6795178956a6",
+    "case_notes.json": "10c46f89293e3ab3efd8a880aea5b8a3bbc408fab2cc4f9005271e01fd116ed0",
     "raw/harness/comparison.json": "15152069306af6ef459909bd3e5601926db8d709f7c2b83915029268def5ef0d",
     "raw/harness/opencode.txt": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731",
     "raw/harness/pi.txt": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731",
@@ -1852,22 +2009,30 @@
     "raw/physical/guaifenesin-3d/ds-views.pl": "f868f2045e6ff6009ccd53011f1b006bd1bb33d1329cc4df2685328c51f0c4aa",
     "raw/physical/guaifenesin-3d/ds-comparison.py": "f7a874fea2fe71fa27eda92d31497564861ff8eafe61e5373340ab3c924761ac",
     "raw/physical/guaifenesin-3d/ds-guaifenesin-comparison.png": "1664357df6a5d26c87e7f6620d2b4bf23d0f1af14c07066667bbe367b5c8c217",
+    "raw/harness/solar-task.json": "a5ea9ecce9efaa3f104a2ffc64905460c1a40b4f5a67ef9c8c5a056abcecc040",
+    "raw/harness/solar-writing-dec/shared-input.txt": "f00c5f9b01fe2474cc351ecdab075cf6ec95f99721668b9e22e5774962dd3858",
+    "raw/harness/solar-writing-dec/opencode-1.json": "6684924cf1a45dbd97408629f1c24b693af84c826e2e1a601c2f589255eb1d9c",
+    "raw/harness/solar-writing-dec/pi-1.json": "b38c6f06d9c121dad580b7e45907c2e632db8caf0459ca71c31dd4c9f0378e8d",
+    "raw/harness/solar-writing-dec/pi-2.json": "37b81c1c56244559345a086fd3d47ea5887cb3dcebe4c9ac20b276fa5a4aa48d",
+    "raw/harness/solar-writing-dec/opencode-2.json": "283d0f97c67fe276a2aac82c9e2401ed20696130b1d9c46c3c2b9a5b0fca038c",
+    "raw/harness/solar-writing-dec/comparison.json": "89b2b77461aaadf2f1a071d874364ddfb359a5239e00210bc3eb143948330654",
+    "raw/harness/solar-writing-dec/reading-audit.json": "6f839ef1553ef169481013e1e65235b7b3cdf65acb09df5c47450ae98a153784",
+    "raw/harness/solar-writing-dec/opencode-1.md": "6e6b0644b38f071f04a546465b053aeddbdb44eb4efbd7a46042836fc6e36ac8",
+    "raw/harness/solar-writing-dec/pi-1.md": "4f63f8fc455551e68e702b49f7bcba6ba684ead36726b848d3e5ebb97a4d90e5",
+    "raw/harness/solar-writing-dec/pi-2.md": "33d29e842273665fb8b4083b9aa8a2f103c912ef848d38ca6a93151ee1fd481a",
+    "raw/harness/solar-writing-dec/opencode-2.md": "04cf1c58cd4af204b0d288642071cb5c044a68495010f8ee984d04e4c6cbddf1",
     "raw/harness/task.json": "476425526f57be2dcf93e608a2f12054ba568179e6f5cd0c5177d53cf55e8f6e",
     "raw/harness/shared-input.txt": "2ef12f1bf45b3127dbe6654a1f4e075fd6c086bb1303abc040598a7e95e171c9",
-    "raw/harness/solar-task.json": "a5ea9ecce9efaa3f104a2ffc64905460c1a40b4f5a67ef9c8c5a056abcecc040",
-    "raw/harness/solar-writing/shared-input.txt": "748fd9783d404cc2af0e11d4b279dd8e6c1e1c95e394bd4c4862165b422efc15",
-    "raw/harness/solar-writing/opencode-1.json": "314fbb61deeacc5d24eaca1fb9da2c9d99bfc115a6d6cb240e80a855b8407964",
-    "raw/harness/solar-writing/pi-1.json": "9b5f0cbad261a53fb77e60976b301eda6bc9f5e6bfdaeb33dd395563032e5878",
-    "raw/harness/solar-writing/pi-2.json": "e2145cd133107a66ec9d701d10611b01dc3d47f65fccb6654981dae035ba0560",
-    "raw/harness/solar-writing/opencode-2.json": "0dd117017c25260149ba37a249844cb8e244fa5b91e1383e39e1c16cd32ee2f0",
-    "raw/harness/solar-writing/comparison.json": "3f429453eeab7cb8eadb4a188885b53b74f0b365ca0427225941d9dfbce647f1",
-    "raw/harness/solar-writing/reading-audit.json": "05c9d879ab6661102fefc6a0135c1ba7f2a851bb5da73f00aa5d46244124f0a5",
-    "raw/harness/solar-writing/opencode-1.md": "c459600b97d49912587a1f62cc375aaf021be0fd293153fe850635f0c89d5f76",
-    "raw/harness/solar-writing/pi-1.md": "4ff9e7daf6b69c7c0d07001a61c9ab8093350b6bd0c853842350af47eb6eb363",
-    "raw/harness/solar-writing/pi-2.md": "449062cbcf5b84075c81bb6e854add60f3876dc49976bf4dbba94333178a9a18",
-    "raw/harness/solar-writing/opencode-2.md": "f78f14de07072ebdb87b810d94c7aad7711fbd8c4d125517cf4969b33223e182"
+    "raw/literature/crosscheck.json": "4c1483e4a4cbd9e89217663b226c3d352420c0b8598071abf9457c8441e094a5",
+    "raw/literature/guai-patent/inputs.json": "db108727eb3bda045c3bf8d50c6d87aa0052b403a265875a7b34c2d764fdf0c4",
+    "raw/literature/guai-patent/yieldbert.json": "8cfc785f5118a8091d65c44c7a65854a6b68f9ff9dffcc0f46f490312cc1870d",
+    "raw/literature/guai-patent/drfp.json": "354379fe70431e4b05cbbe1b84310370b159f2de5d3a176e07540f3a5ffd4775",
+    "raw/forward/inputs.json": "70da677131a30b62a3cd25e9d44f6bda378d6ba91833c91257693aae1bdebe68",
+    "raw/forward/protocol.json": "08a221819443f78c2b6fee7887e2963b35676a31e5b23f3c3b042e0b2eaa1514",
+    "raw/forward/predictions.json": "44b3a4213354f2b35f297a0f7254fec24f5aacfeb1f3abd7b94a683a9b9454af",
+    "raw/forward/assessment.json": "d37dbf79b4f97be78460af93b36b29071ed421a34b528c853cde4cc4a24f31de"
   },
-  "skill_sha256": "f388359c2889871c2e4b7e3b43dbd9e4b7db57e5c33695cea5d6752e6469845d",
+  "skill_sha256": "38b8a3ee20b449e506caa180086f11c1616e5ea512d2a4b3d66f951ef15dd11f",
   "tied_forward_routes": {
     "baseline": [
       {
@@ -2148,7 +2313,7 @@
       "facts": [
         "대표 경로 A1 → A2 · 알릴 카바메이트 → 삼각형 고리(에폭사이드) → 구아이아콜과 고리 열림",
         "고리 열림을 두 경로 모델이 공통 제안. 두 조건 모델의 A1 1순위 용매는 디클로로메탄. A2 용매·염기는 서로 다름",
-        "경로 실측 수율 없음. C–N 결합용 모델의 학습 범위와 다름"
+        "메토카르바몰 경로 A1·A2·R5의 실측 수율과 전체 경로 수율은 미확정. 문헌 실측값이 있는 곳은 별개의 구아이페네신 중간 단계. 두 수율 회귀 모델의 학습 반응은 C–N 커플링."
       ]
     },
     "표적과 문헌 근거": {
@@ -2218,7 +2383,7 @@
     },
     "이 경로의 수율을 보고할 수 있는가": {
       "facts": [
-        "단계별·전체 수율 미확정. Yield-BERT와 DRFP 회귀는 C–N 커플링을 학습했고 A2는 에폭사이드 고리 열림. A2 실측 수율 없음.",
+        "메토카르바몰 경로 A1·A2·R5의 실측 수율과 전체 경로 수율은 미확정. 문헌 실측값이 있는 곳은 별개의 구아이페네신 중간 단계. A1은 이중결합 에폭시화, A2는 고리 개환, R5는 카바모일기 도입. 두 회귀기 학습은 C–N 커플링.",
         "같은 A2 원래 반응식에 세 조건 모델의 1순위 성분을 각각 더함. 수율 모형은 성분만 입력받으며 온도는 제외. 표의 값은 Yield-BERT, DRFP 순서.",
         "성분 없는 대조와 다른 세 조건의 최댓값을 보인 추천도 두 수율 회귀기 사이에 다름. 가장 높은 원시 출력만으로 실험 조건을 고를 근거 부족.",
         "추가 성분 없는 원래 반응식 · Yield-BERT 14.99%, DRFP 40.55%. ASKCOS v2 FP 아세토나이트릴·탄산칼륨 · Yield-BERT 18.71%, DRFP 39.73%. Parrot 에탄올·수산화나트륨 · Yield-BERT 20.77%, DRFP 41.20%.",
@@ -2230,10 +2395,11 @@
     },
     "합성 가능성에 대한 판단": {
       "facts": [
-        "A1 용매 추천 일치, A2 조건은 모델마다 다름",
-        "말단 O14의 벤질 보호는 경쟁 방지 설계. RDKit 중성 구아이페네신 23개 배치 중 16개에서 말단 방향 공간이 큼",
-        "Nemala 제조 자료 · 말단 제품, 가운데 β-불순물 분리. PM6의 세 배치 · 가운데 O12 쪽 산성도 지표가 더 낮음",
-        "미확인 · 두 산소가 함께 노출된 기질의 자리별 초기 생성 속도. 이성질체를 분리해 시간별 생성량을 비교하고 NMR로 위치 확인"
+        "A1에서 두 모델의 1순위 용매 일치. A2는 추천 염기와 용매가 다름.",
+        "β 경로 설계에서 말단 O14를 벤질기로 보호한 뒤 가운데 O12에 카바모일기를 도입. 보호기 없는 기질의 상대 반응성은 미측정.",
+        "구아이페네신 중성 배치 23개 중 16개에서 말단 O14 주위 접근 공간이 큼. Nemala 공정 자료에서도 말단 카바메이트가 목표물이며 가운데 카바메이트 β는 분리된 불순물.",
+        "PM6에서 가운데 O12의 산성도 지표가 더 낮음. 산성도 결과만으로는 왜 말단 카바메이트가 목표 생성물인지 설명할 수 없다.",
+        "부위별 초기 반응 속도와 후처리 중 변화는 별도 질문. 시간별 반응 시료와 같은 조건에 둔 순수 표준을 HPLC로 비교."
       ]
     },
     "모델의 성능과 한계": {
@@ -2250,7 +2416,8 @@
     "사용한 모델과 설정": {
       "facts": [
         "AiZynthFinder 4.4.1 · USPTO에서 배운 반응 규칙과 ZINC 재고. SynthEx · 마지막 검토에 실패했지만 후보는 보존",
-        "ASKCOS·Parrot · 생성물을 정해 놓고 조건을 추천. Yield-BERT·DRFP · 수율 예측 및 학습 범위 대조. 정확한 버전과 저장소 링크는 모델 표에 있음"
+        "ASKCOS·Parrot · 생성물을 정해 놓고 조건을 추천. Yield-BERT·DRFP · 수율 예측 및 학습 범위 대조. 정확한 버전과 저장소 링크는 모델 표에 있음",
+        "정방향 구조 확인은 ReactionT5v2 저자 배포 모델. 반응물을 제시해 상위 다섯 생성물 후보를 받음."
       ]
     },
     "반응 온도에서의 물질 상태": {
@@ -2293,10 +2460,10 @@
     },
     "같은 스킬을 OpenCode와 Pi로 읽었을 때": {
       "facts": [
-        "최종 스킬 전문·근거·질문과 Solar Pro 4 모델을 고정하고 OpenCode와 Pi가 각각 두 번 작성. 실행 순서는 OpenCode, Pi, Pi, OpenCode. 공통 사용자 입력 해시는 네 번 모두 같았다.",
-        "고정하지 못한 조건: 시스템 지침 해시가 네 실행 모두 달랐고 같은 하네스의 1회차와 2회차 사이에서도 달랐다. 그래서 원고 차이가 하네스에서 온 것인지 회차에서 온 것인지 이 자료로는 가를 수 없다.",
-        "네 편 모두 사전 정의한 여섯 항목을 포함(6/6). 원고 네 편의 텍스트 해시는 모두 달랐다. 사후 원문 대조에서 OpenCode 두 편은 메토카르바몰과 같은 분자식인 물질을 구아이페네신으로 잘못 썼고 Pi 두 편은 β-이성질체로 썼다. 세 편은 두 표적의 경로 비교를 두 모델의 비교로 잘못 썼고 Pi 첫 원고는 두 표적을 명시하지 않았다.",
-        "서로 다른 원고와 두 번의 반복만으로 하네스의 일반적인 우열은 미확정. 예전 스킬·소형 Qwen의 별도 자료 판독 과제에서는 양쪽 답이 동일했고 지정 필드는 0/4."
+        "Solar Pro 4와 제출 스킬 전문·공통 사용자 질문·근거를 고정. OpenCode와 Pi가 각각 요약 원고 2편씩 작성. 네 원고는 모두 6/6 항목을 충족하고 서로 다른 텍스트를 출력.",
+        "시스템 지침 해시는 네 실행이 모두 달랐고 같은 하네스의 1회차와 2회차 사이에서도 달랐다. 관찰한 차이를 하네스나 회차 하나에 귀속할 수 없다.",
+        "네 원고 모두 약물과 같은 분자식인 물질을 β-위치이성질체로 지목. OpenCode와 Pi 각각 두 번째 원고는 도입에서 카바모일기 구조식에 연결 산소까지 포함해 카바메이트 전체 구조로 적음.",
+        "12쌍은 동일한 AiZynthFinder가 두 표적에서 찾은 저장 완결 경로의 교차 비교. OpenCode 첫 원고와 Pi 두 번째 원고는 모델 간 비교라고 잘못 썼고, 나머지 두 편은 두 표적을 명시하지 않았다. 각 하네스 두 번으로 일반적 우열 미확정."
       ],
       "rows": {
         "harness-writing": "all"
@@ -2315,6 +2482,14 @@
       "facts": [
         "A1(고리 형성), A2 또는 S1(고리 열림), R5(카바모일기 도입)는 실제 경로 반응. P1·P2와 공급체를 더한 P1′·P2′는 생성물 위치를 바꾼 비교 입력. 각 표의 2·3순위는 후보이고 A2와 S1은 같은 입력."
       ]
+    },
+    "소형 Qwen으로 정해진 네 항목을 읽었을 때": {
+      "facts": [
+        "이전 스킬과 로컬 소형 Qwen으로 같은 자료에서 값을 읽어 지정한 JSON 항목 네 개로 반환하는 과제를 OpenCode와 Pi가 한 번씩 수행했다. 두 응답 내용은 같았고 요청한 필드명은 양쪽 모두 0/4개였다. 이 과제의 모델·스킬·질문은 Solar 원고 비교와 다르다."
+      ],
+      "rows": {
+        "harness": "all"
+      }
     }
   },
   "section_layout": {
@@ -2372,6 +2547,16 @@
       ]
     },
     "s06": {
+      "heading": "생성물을 가렸을 때 어느 구조가 나오는가",
+      "level": 2,
+      "figures": [
+        "forward-products"
+      ],
+      "tables": [
+        "forward-blind"
+      ]
+    },
+    "s07": {
       "heading": "3. 합성 조건",
       "level": 1,
       "figures": [],
@@ -2379,7 +2564,7 @@
         "condition-main"
       ]
     },
-    "s07": {
+    "s08": {
       "heading": "공급체와 생성물을 바꾸면 조건 추천이 달라지는가",
       "level": 2,
       "figures": [],
@@ -2387,7 +2572,7 @@
         "donor-overlap"
       ]
     },
-    "s08": {
+    "s09": {
       "heading": "4. 산출율(수율)",
       "level": 1,
       "figures": [
@@ -2397,7 +2582,7 @@
         "condition-yields"
       ]
     },
-    "s09": {
+    "s10": {
       "heading": "5. 합성 실험에 대한 결론",
       "level": 1,
       "figures": [],
@@ -2406,7 +2591,18 @@
       ],
       "evidence_first": true
     },
-    "s10": {
+    "s11": {
+      "heading": "문헌 실험으로 다시 본 중간체 수율과 β-불순물",
+      "level": 2,
+      "figures": [
+        "literature-yields"
+      ],
+      "tables": [
+        "impurity-timing"
+      ],
+      "start_page": true
+    },
+    "s12": {
       "heading": "6. 모델의 성능과 한계",
       "level": 1,
       "figures": [
@@ -2418,7 +2614,7 @@
         "drfp-domain"
       ]
     },
-    "s11": {
+    "s13": {
       "heading": "7. 사용한 모델과 설정",
       "level": 1,
       "figures": [],
@@ -2426,7 +2622,7 @@
         "model-settings"
       ]
     },
-    "s12": {
+    "s14": {
       "heading": "EPI Web Suite · 반응 온도에서의 물질 상태",
       "level": 2,
       "figures": [
@@ -2438,7 +2634,7 @@
       ],
       "chapter_heading": "8. 추가 분석"
     },
-    "s13": {
+    "s15": {
       "heading": "MOPAC PM6 · 어느 O–H에서 수소가 더 쉽게 떨어지는가",
       "level": 2,
       "figures": [
@@ -2449,7 +2645,7 @@
         "pka-solvent"
       ]
     },
-    "s14": {
+    "s16": {
       "heading": "산·염기 평형 · 추천 염기는 구아이아콜에서 수소를 받을 수 있는가",
       "level": 2,
       "figures": [],
@@ -2457,7 +2653,7 @@
         "base-evidence"
       ]
     },
-    "s15": {
+    "s17": {
       "heading": "RDKit · 에폭사이드의 어느 탄소에 접근하기 쉬운가",
       "level": 2,
       "figures": [
@@ -2465,7 +2661,7 @@
       ],
       "tables": []
     },
-    "s16": {
+    "s18": {
       "heading": "RDKit · 구아이페네신의 어느 산소 주변이 더 열려 있는가",
       "level": 2,
       "figures": [
@@ -2475,7 +2671,7 @@
         "hydroxyl"
       ]
     },
-    "s17": {
+    "s19": {
       "heading": "Discovery Studio Visualizer · 공간채움 모형에서 본 두 알코올 산소의 주변",
       "level": 2,
       "figures": [
@@ -2483,16 +2679,23 @@
       ],
       "tables": []
     },
-    "s18": {
+    "s20": {
       "heading": "같은 스킬을 OpenCode와 Pi로 읽었을 때",
       "level": 2,
       "figures": [],
       "tables": [
-        "harness-writing",
+        "harness-writing"
+      ]
+    },
+    "s21": {
+      "heading": "소형 Qwen으로 정해진 네 항목을 읽었을 때",
+      "level": 2,
+      "figures": [],
+      "tables": [
         "harness"
       ]
     },
-    "s19": {
+    "s22": {
       "heading": "부록 · 조건 후보와 수율 원본 대조",
       "level": 1,
       "figures": [],

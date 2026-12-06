@@ -104,6 +104,26 @@
     {
       "title": "IUPAC Gold Book · 카바메이트",
       "url": "https://goldbook.iupac.org/terms/view/C00803"
+    },
+    {
+      "title": "Pouli 등 (1994) · 완충 수용액에서 메토카르바몰·β·구아이페네신을 시간별 추적",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8046603/",
+      "finding": "pH 8.0–10.0, 70–80 °C 수용액에서 관찰한 경로이다."
+    },
+    {
+      "title": "US4390732A · 구아이페네신 분석 수율(실시예 1·2)과 첫 결정화 수율(실시예 5)",
+      "url": "https://patents.google.com/patent/US4390732A/en",
+      "finding": "실시예 1·2의 분석 수율은 93.8%, 94.2%. 실시예 5의 결정 분리 수율은 82%."
+    },
+    {
+      "title": "Sagawa와 Kojima · ReactionT5v2 정방향 모델 코드",
+      "url": "https://github.com/sagawatatsuya/ReactionT5v2",
+      "finding": "저자가 공개한 정방향 생성물 예측 구현."
+    },
+    {
+      "title": "ReactionT5v2 · 사용한 가중치와 버전",
+      "url": "https://huggingface.co/sagawa/ReactionT5v2-forward-USPTO_MIT/tree/260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc",
+      "finding": "실행에 사용한 공개 체크포인트."
     }
   ],
   "structural_reading": {

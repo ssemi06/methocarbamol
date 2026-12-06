@@ -8,6 +8,7 @@ MODEL_SOURCES = {
     "yieldbert": ("Yield-BERT", "수율", "https://github.com/rxn4chemistry/rxn_yields"),
     "drfp": ("DRFP 회귀", "수율", "https://github.com/reymond-group/drfp"),
     "askcos_quarc": ("ASKCOS 공개 QUARC", "조건", "https://askcos.mit.edu/openapi.json"),
+    "forward": ("ReactionT5v2", "생성물", "https://github.com/sagawatatsuya/ReactionT5v2"),
 }
 
 
@@ -23,6 +24,8 @@ def run_setting(key, run):
         parts = [version, settings.get("configuration", "").split(",")[0]]
     elif key in ("parrot", "yieldbert"):
         parts = [version, settings.get("checkpoint")]
+    elif key == "forward":
+        parts = [run["revision"][:8], f"CPU · 빔 {settings['num_beams']}개"]
     elif key == "drfp":
         parts = [version, run.get("versions", {}).get("drfp")]
         if "training_rows" in settings and "test_rows" in settings:
@@ -39,7 +42,7 @@ def model_inventory(runs, missing_reasons):
                      "solved": "재고 기준 완결", "unsolved": "재고 기준 미완결"}
     for key, (name, role, url) in MODEL_SOURCES.items():
         run = runs.get(key)
-        if key == "askcos_quarc" and run is None:
+        if key in ("askcos_quarc", "forward") and run is None:
             continue
         links.append(url)
         if run is None:

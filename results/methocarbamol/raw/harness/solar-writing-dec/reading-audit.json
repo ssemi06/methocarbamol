@@ -1,0 +1,28 @@
+{
+  "comparison_sha256": "89b2b77461aaadf2f1a071d874364ddfb359a5239e00210bc3eb143948330654",
+  "method": "실행 전 등록한 공통 질문의 여섯 내용 항목을 채점한 뒤, 직전 하네스 비교와 같은 기준으로 첫 구조 설명과 12쌍의 비교 대상을 대조했다. 작용기 명칭과 구조식은 사후에 별도로 확인했다.",
+  "benchmarks": {
+    "formula": "약물과 β-이성질체의 분자식이 같다. 약물은 말단, β는 가운데 산소에 카바메이트가 있다.",
+    "pair_comparison": "동일한 AiZynthFinder의 두 표적에서 얻은 저장 완결 경로 교차비교 12쌍."
+  },
+  "manuscripts": {
+    "opencode-1.md": {
+      "formula": "β-이성질체로 정확",
+      "pair_comparison": "두 모델로 오기"
+    },
+    "opencode-2.md": {
+      "formula": "β-이성질체로 정확",
+      "pair_comparison": "두 표적 명시 안 함",
+      "additional_note": "도입의 카바모일기 구조식에 연결 산소까지 포함해 카바메이트 전체 구조로 표기."
+    },
+    "pi-1.md": {
+      "formula": "β-이성질체로 정확",
+      "pair_comparison": "두 표적 명시 안 함"
+    },
+    "pi-2.md": {
+      "formula": "β-이성질체로 정확",
+      "pair_comparison": "두 모델로 오기",
+      "additional_note": "도입의 카바모일기 구조식에 연결 산소까지 포함해 카바메이트 전체 구조로 표기."
+    }
+  }
+}

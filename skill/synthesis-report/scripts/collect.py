@@ -663,7 +663,7 @@ def collect(study):
                     value="지정 필드 없음" if not field["present"] else "미확정" if field["value"] is None else str(field["value"])
                     row.append(value)
                 rows.append(row)
-            table("harness",f"출력 형식 준수 여부 · 요청한 JSON 필드 {len(run['expected'])}개",
+            table("harness",item.get("harness_title",f"출력 형식 준수 여부 · 요청한 JSON 필드 {len(run['expected'])}개"),
                   ["지정 항목","근거값",*headers],rows)
             keys.append("harness")
         if "writing_run" in item:
@@ -699,6 +699,39 @@ def collect(study):
             conclusion["tables"].append("stage-decisions")
         else:
             section("합성 실험에 대한 결론", [], ["stage-decisions"], chapter=5)
+    if notes.get("literature_crosscheck"):
+        from external_evidence import literature_yields
+        spec = use(study / notes["literature_crosscheck"])
+        refs = {item["url"] for item in target.get("references", [])}
+        if not {spec["source_url"], *(e["source"] for e in spec["impurity_evidence"])} <= refs:
+            raise ValueError("The primary literature citations must be included in the report.")
+        rows, facts = literature_yields(study, spec, use)
+        design = spec["proposed_controls"]
+        table("impurity-timing", design["title"], ["비교 시료", "채취·처리", "판별할 관찰값"], design["rows"])
+        tables["impurity-timing"].update(widths=[.24, .37, .39], keep_together=True)
+        for record in spec["impurity_evidence"]:
+            facts.append(" · ".join(str(record[k]) for k in ("authors","starting_sample","conditions","observation") if k in record))
+        facts.extend(["최종 시료의 β 검출만으로 합성 중 생성과 생성 후 변화를 구분할 수 없다.",
+                      "아직 수행하지 않은 비교 설계. " + " / ".join(row[0] for row in design["rows"])
+                      + ". 순수 표준에서 시간이 지나 β가 증가하면 생성 후 변화가 가능하다는 관측 근거.",
+                      "제안한 HPLC 관측 대상: " + design["analytes"] + ". " + design["readout"],
+                      "실제 최종 약물 단계의 수율·자리별 속도·β 생성 시점은 미확정. 후처리에서 β가 증가하면 분리·농축과 화학적 변화를 구별해야 한다."])
+        plots["literature-yields"] = {"type":"literature_yields","rows":rows,
+              "caption":f"{spec['source_title']}. {spec['substrate_names']}에서 {spec['product_name']}을 만드는 단계의 분석 수율과 모델 출력을 비교했다. 촉매를 바꾼 두 실시예에서 모델에는 온도와 시간을 입력하지 않았다."}
+        section(spec["heading"],facts,["impurity-timing"],chapter=5)
+        observations[-1].update(figure_keys=["literature-yields"], start_page=True)
+    if spec := notes.get("forward_check"):
+        from external_evidence import forward_results
+        rows, facts, run, panels = forward_results(study, spec, use)
+        table("forward-blind","생성물을 가린 정방향 예측 · 원래 순서의 상위 다섯 후보에서 구조 대조",
+              ["제공한 반응물·시약", "첫 생성물 후보", "사전에 등록한 구조의 순위"],rows)
+        tables["forward-blind"].update(widths=[.30,.27,.43],keep_together=True)
+        facts.extend(spec["scope"])
+        section("생성물을 가렸을 때 어느 구조가 나오는가",facts,["forward-blind"],chapter=2)
+        if panels:
+            plots["forward-products"] = {"type":"structure_ranks","panels":panels,"caption":spec["caption"]}
+            observations[-1]["figure_keys"] = ["forward-products"]
+        runs["forward"] = {**run,"status":"completed"}
     tables["model-settings"] = model_inventory(runs, notes.get("unrun_reasons", {}))
     section("사용한 모델과 설정", [], ["model-settings"], chapter=7)
     if appendix:

@@ -1,0 +1,122 @@
+{
+  "model": "sagawa/ReactionT5v2-forward-USPTO_MIT",
+  "revision": "260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc",
+  "source": "https://github.com/sagawatatsuya/ReactionT5v2",
+  "settings": {
+    "num_beams": 5,
+    "num_return_sequences": 5,
+    "min_length": 1,
+    "max_length": 300,
+    "do_sample": false
+  },
+  "files_sha256": {
+    "config.json": "c637cdad4f34d56a638ac6031e742a407b2ed6b9d2d674f1e8bc8cb02034ae90",
+    "generation_config.json": "aed028489d41ae6a673920da9d103f2f58a650c3fbc50bd880b35e30a481dba6",
+    "model.safetensors": "b5fdde934cb203742547527154c3af33560a143e606118dcea81076f0e4ab458",
+    "special_tokens_map.json": "a19f21a50f05b46cbbad085149d520ab1bc843a43976a08693df39f6ccc796d4",
+    "tokenizer.json": "0ef5dc3e20dbfd2a3cafafbbbb61c3de27bc88372e0d96771d2b5fffe9cc0ed0",
+    "tokenizer_config.json": "28ddd7e807d75d1b217963c1d15e8e5d57d3e5404999a25ef4e352de78daff5a"
+  },
+  "device": "cpu",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "rdkit": "2026.03.6"
+  },
+  "inputs_sha256": "70da677131a30b62a3cd25e9d44f6bda378d6ba91833c91257693aae1bdebe68",
+  "results": [
+    {
+      "id": "X01",
+      "model_input": "REACTANT:NC(=O)OCC1CO1.COc1ccccc1OREAGENT: ",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COc1ccccc1OCC1CO1",
+          "score": -0.01751825585961342
+        },
+        {
+          "rank": 2,
+          "smiles": "COc1ccccc1OCC1COC(=O)N1",
+          "score": -0.10647809505462646
+        },
+        {
+          "rank": 3,
+          "smiles": "CNC(=O)O.COc1ccccc1OCC1CO1",
+          "score": -0.13871176540851593
+        },
+        {
+          "rank": 4,
+          "smiles": "CNC(=O)OCC(O)COc1ccccc1OC",
+          "score": -0.21244734525680542
+        },
+        {
+          "rank": 5,
+          "smiles": "NC(=O)OCC(O)COc1ccccc1",
+          "score": -0.22875848412513733
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "model_input": "REACTANT:O=C=NC(=O)C(Cl)(Cl)Cl.COc1ccccc1OCC(O)COREAGENT: ",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COc1ccccc1OCC1COC(=O)N1",
+          "score": -0.009587762877345085
+        },
+        {
+          "rank": 2,
+          "smiles": "COc1ccccc1OCC1COC(=O)N1.NC(=O)C(Cl)(Cl)Cl",
+          "score": -0.0755755752325058
+        },
+        {
+          "rank": 3,
+          "smiles": "COc1ccccc1OCC(O)COC(N)=O",
+          "score": -0.1173793226480484
+        },
+        {
+          "rank": 4,
+          "smiles": "COc1ccccc1OCC1COC(=O)N1.O=C([O-])C(Cl)(Cl)Cl",
+          "score": -0.17855770885944366
+        },
+        {
+          "rank": 5,
+          "smiles": "COc1ccccc1OCC1COC(=O)N1.Cl",
+          "score": -0.19578605890274048
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "model_input": "REACTANT:OCC1CO1.COc1ccccc1OREAGENT:[Na+].[OH-]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COc1ccccc1OCC(O)CO",
+          "score": -8.964080734585878e-06
+        },
+        {
+          "rank": 2,
+          "smiles": "COc1ccccc1OCC1CO1",
+          "score": -0.6476719975471497
+        },
+        {
+          "rank": 3,
+          "smiles": "COc1ccccc1OC1(CO)CO1",
+          "score": -0.76931232213974
+        },
+        {
+          "rank": 4,
+          "smiles": "COc1ccccc1OC1OC1CO",
+          "score": -0.8688217401504517
+        },
+        {
+          "rank": 5,
+          "smiles": "COc1ccccc1OC1CCCCC1=O",
+          "score": -0.8762984871864319
+        }
+      ]
+    }
+  ]
+}

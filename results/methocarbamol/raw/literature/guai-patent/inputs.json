@@ -1,0 +1,39 @@
+{
+    "route_source":  "results/methocarbamol/raw/aizynth/baseline.json",
+    "route_sha256":  "7c9fbd8069eab72f334d8d8631d96cc84324177658b5a33803bdefe654ec0a0c",
+    "route_rank":  5,
+    "forward_step_index_one_based":  2,
+    "raw_reaction":  "OCC1CO1.COc1ccccc1O\u003e\u003eCOc1ccccc1OCC(O)CO",
+    "representation":  "Substrates and the named reaction catalyst only, in original route reactant order. Predictors receive only reaction_smiles; temperature, quantities, time, quench, purification and measured yield are not predictive inputs.",
+    "additional_literature_endpoint":  "US4390732A Example 5: crystallized first crop 82 percent, separate work-up applicable to Examples 1, 2 or 3. Not used as a reaction-melt target.",
+    "reactions":  [
+                      {
+                          "id":  "example-1-NaOH",
+                          "kind":  "literature_reaction",
+                          "source":  "US4390732A, Example 1",
+                          "source_url":  "https://patents.google.com/patent/US4390732A/en",
+                          "reaction_smiles":  "OCC1CO1.COc1ccccc1O.[Na+].[OH-]\u003e\u003eCOc1ccccc1OCC(O)CO",
+                          "reaction_class":  "phenolic opening of glycidol to guaifenesin",
+                          "matches_buchwald_hartwig":  false,
+                          "contains_training_conditions":  false,
+                          "experimental_temperature_C":  90,
+                          "solvent_added":  false,
+                          "measured_yield_percent":  93.8,
+                          "endpoint":  "Reaction-melt analytical yield relative to theory; Example 1 explicitly GC; Example 2 uses Example 1 procedure."
+                      },
+                      {
+                          "id":  "example-2-KOCN",
+                          "kind":  "literature_reaction",
+                          "source":  "US4390732A, Example 2",
+                          "source_url":  "https://patents.google.com/patent/US4390732A/en",
+                          "reaction_smiles":  "OCC1CO1.COc1ccccc1O.[K+].[O-]C#N\u003e\u003eCOc1ccccc1OCC(O)CO",
+                          "reaction_class":  "phenolic opening of glycidol to guaifenesin",
+                          "matches_buchwald_hartwig":  false,
+                          "contains_training_conditions":  false,
+                          "experimental_temperature_C":  90,
+                          "solvent_added":  false,
+                          "measured_yield_percent":  94.2,
+                          "endpoint":  "Reaction-melt analytical yield relative to theory; Example 1 explicitly GC; Example 2 uses Example 1 procedure."
+                      }
+                  ]
+}

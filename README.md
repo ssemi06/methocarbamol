@@ -1,13 +1,13 @@
 # 같은 분자량, 다른 결합 위치 — 메토카르바몰의 위치선택성은 AI 경로마다 어느 단계에서 정해지는가
 
-[최종 보고서 PDF · 16쪽](report/final/report.pdf) · [최종 보고서 Word · 18쪽](report/final/report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md)
+[최종 보고서 PDF · 20쪽](report/final/report.pdf) · [최종 보고서 Word · 20쪽](report/final/report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md)
 
 ### 이 저장소를 처음 여는 사람에게
 
 | 보려는 것 | 위치 |
 |---|---|
 | 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — Solar Pro 4가 아래 스킬을 읽고 작성했다 |
-| 교수자가 호출할 스킬 | [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md) — 모델 6종의 저장소 주소와 실행·해석 지침 |
+| 교수자가 호출할 스킬 | [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md) — 필수 모델 6종과 추가 정방향 모델의 저장소·실행 지침 |
 | **다른 물질에서도 되는지** | [`report/reproduction/aspirin/`](report/reproduction/aspirin) — 아스피린을 새로 입력해 경로·조건·수율·보고서까지 생성한 결과 |
 | 모델 원본 출력 | [`results/methocarbamol/raw/`](results/methocarbamol/raw) — 실행한 모든 모델의 입출력, 버전, 실패 기록 |
 | 재현 절차 | 아래 "파일과 재현 방법" |
@@ -46,6 +46,24 @@ AiZynthFinder의 표적만 `COc1ccccc1OCC(OC(N)=O)CO`로 바꿨다. USPTO 정책
 
 **모델은 말단 O14를 벤질기로 보호한 상태에서 가운데 O12에 카바메이트를 도입하는 경로를 제안했다.** 이는 β-이성질체의 공동 최고점 두 경로 중 처음 저장된 5단계 경로다. 마지막에 벤질기를 제거하면 말단 O14가 다시 수산기가 된다. 이 설계는 말단이 먼저 반응하거나 가운데 자리와 경쟁할 가능성을 차단한다. 보호기 없는 구아이페네신에서 어느 쪽이 더 빨리 반응하는지는 자리별 초기 생성 속도를 측정해야 판단할 수 있다. [β 경로 그림](report/final/figures/comparison-route.png) · [β 원본 탐색](results/methocarbamol/raw/aizynth/comparisons/beta.json) · [12쌍의 구조·템플릿 대조](results/methocarbamol/raw/aizynth/comparisons/route-comparison.json)
 
+### 생성물을 가리면 정방향 모델도 같은 약물을 찾는가?
+
+공개 가중치와 토크나이저 버전을 고정한 ReactionT5v2에 A2와 R5의 반응물만 주었다. 정답과 경쟁 구조는 추론 전에 채점 파일에 별도로 저장했다. 생성물에 따라 추천한 조건이나 후처리 정보는 예측기에 넣지 않았다.
+
+| 입력 | 모델이 제시한 1위 | 목표·경쟁 구조의 순위 |
+|---|---|---|
+| A2 · 글리시딜 카바메이트 + 구아이아콜 | 에폭사이드가 남은 구아이아콜 글리시딜 에터 | 메토카르바몰과 가운데 아릴 에터 경쟁 구조 모두 상위 5개 밖 |
+| R5 · 구아이페네신 + 트리클로로아세틸 이소시아네이트 | 고리형 카바메이트(옥사졸리디논) | 메토카르바몰 3위. β와 두 N-트리클로로아세틸 부가체는 상위 5개 밖 |
+| 특허 대조 · 글리시돌 + 구아이아콜, NaOH | 구아이페네신 | 실험에서 얻은 중간체 1위 |
+
+정방향 모델이 문헌 대조의 생성물을 찾았어도 A2에서는 두 역합성 모델이 공통으로 제안한 약물을 재현하지 못했다. 이 세 입력은 모델의 제안과 선택성의 실험 근거를 구분하는 사례다. 학습 자료에 이들 반응이 포함됐는지는 확인하지 않았고, 후보 순위에서 생성 비율을 추정할 수 없다. [후보 구조 그림](report/final/figures/forward-products.png) · [사전 등록한 구조](results/methocarbamol/raw/forward/protocol.json) · [모델의 실제 입력과 15개 후보](results/methocarbamol/raw/forward/predictions.json) · [단계별 채점](results/methocarbamol/raw/forward/assessment.json) · [저자 코드](https://github.com/sagawatatsuya/ReactionT5v2)
+
+### β-불순물의 검출 시점과 중간체 수율은 어떻게 검증했는가?
+
+구아이페네신으로 메토카르바몰을 제조한 공정에서 Nemala 등은 β-이성질체를 분리해 구조를 확인했다. Pouli 등은 **이미 합성된 메토카르바몰**을 pH 8–10, 70–80 °C의 완충 수용액에 두고 HPLC로 시간별 농도를 측정했다. 그 조건에서는 가수분해가 주로 β-이성질체를 거쳐 구아이페네신으로 진행했다. 실제 추천 용매에서 β가 언제 생기는지는 아직 열려 있다. 보고서에는 반응 직후 시료, 같은 시료의 후처리 전후, 순수 메토카르바몰 표준을 비교하는 측정 설계를 실었다. [공정의 불순물 분리](https://japsonline.com/admin/php/uploads/3121_pdf.pdf) · [시간별 분해 실험](https://pubmed.ncbi.nlm.nih.gov/8046603/) · [시료 채취 설계와 문헌 근거](results/methocarbamol/raw/literature/crosscheck.json)
+
+**5순위 경로 두 번째 단계**인 글리시돌·구아이아콜의 구아이페네신 합성은 US4390732A의 실시예와 반응물·생성물이 일치한다. NaOH를 사용한 실시예 1의 분석 수율은 93.8%였고, 같은 성분을 넣은 Yield-BERT와 DRFP 회귀 출력은 각각 17.30%, 42.28%였다. KOCN을 사용한 실시예 2는 같은 순서로 94.2%, 18.72%, 37.90%였다. 실측값과 모델 출력의 차이는 이 두 실시예에서 51.5~76.5%p였다. 실험 온도 90 °C는 회귀기 입력에 포함되지 않는다. 실시예 5의 82%는 첫 결정화 후의 분리 수율이다. 최종 약물 단계 A2와 R5의 실측 수율은 미확정이다. [특허 실시예 1·2·5](https://patents.google.com/patent/US4390732A/en) · [실제 모델 입출력](results/methocarbamol/raw/literature/guai-patent/) · [수율 대조 그림](report/final/figures/literature-yields.png)
+
 ## 파일과 재현 방법
 
 교수자가 새 물질을 입력할 때는 저장소 루트에서 `skill/synthesis-report/SKILL.md`를 하네스에 읽힌 뒤 물질명 또는 SMILES를 지정한다. 사용 예시는 아래에 있다. 이미 제출된 메토카르바몰 원고는 인증 없이 다시 조판할 수 있다. 먼저 `python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt`를 실행한 뒤, 새 출력 폴더를 지정한다.
@@ -58,7 +76,7 @@ python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
-Upstage 콘솔의 **Solar Pro 4**(`solar-pro4-260806`)가 스킬 전문과 연구 근거를 읽고 본문을 썼고, 같은 모델이 초안을 편집했다. PDF 5쪽은 실제 합성 단계별 1순위 조건, 6쪽 그림 10·표 7은 A2 조건별 수율 모델 출력, 7쪽 표 8은 실험 판단이다. 11쪽 표 17에서 추천 염기의 근거를, 13쪽 표 19에서 두 하네스의 원고 차이를 볼 수 있다. 세부 조건 후보는 14쪽부터 부록에 실었다. 그림 16개와 표 28개가 있으며 본문 수치 45곳과 표 687셀을 대조했다. [최종 근거 묶음](report/final/evidence-bundle.json)
+Upstage 콘솔의 **Solar Pro 4**(`solar-pro4-260806`)가 스킬과 연구 근거를 읽고 본문을 썼고, 같은 모델이 초안을 편집했다. PDF 5–6쪽의 그림 10·표 5에서는 반응물만 보고 예측한 구조를, 7쪽의 그림 11·표 8에서는 A2의 조건별 수율 모델 출력을 확인할 수 있다. 8쪽 표 9는 단계별 실험 판단을 모았다. 9쪽에는 특허 중간체의 실측·예측 수율과 β-불순물의 생성 시점을 가릴 세 시료의 분석 설계를 함께 실었다. 추천 염기의 근거는 14쪽 표 19, 두 하네스의 원고 비교는 16쪽 표 21, 세부 조건 부록은 17쪽부터다. Word와 PDF는 각각 20쪽이며, 그림 18개·표 30개와 본문 수치 82곳·표 720셀을 점검했다. [최종 근거 묶음](report/final/evidence-bundle.json)
 
 첫 Word 메모를 반영해 수율 판정을 절 앞에 놓고 가상 개환 생성물과 약전 불순물의 구조를 나란히 제시했다. 첫 Solar 응답에서 구조 그림 다섯 개가 빠져 스킬에서 절별 그림과 표를 배정했다. 두 번째 응답에서 수율·모델 설정 절에 집필 지시가 섞인 점을 수정해 세 번째 원고를 만들었다. [Word 검토 메모](report/feedback/round1.docx) · [첫 Solar 응답](report/feedback/solar-01/solar-response.json) · [두 번째 Solar 응답](report/feedback/solar-02/solar-response.json) · [초기 Word 검토본](report/review/review.docx) · [세 번째 원고](report/feedback/solar-03/report.docx)
 
@@ -84,7 +102,7 @@ python -X utf8 skill/synthesis-report/scripts/publish.py comments report/feedbac
 
 스킬을 등록한 하네스에서는 `$synthesis-report 메토카르바몰. 저장된 모델 결과로 합성 경로·조건·수율을 비교하고, Upstage 콘솔의 Solar Pro 4로 최종 Word와 PDF를 작성해 줘.`라고 입력한다. 파일을 직접 읽는 하네스에서는 같은 요청에 `skill/synthesis-report/SKILL.md` 경로를 지정한다.
 
-메토카르바몰 경로 탐색을 독립적으로 반복해 저장된 6개 경로의 구조·순서·점수가 일치했다. 별도 작업 폴더에서 아스피린 SMILES로 새 연구를 시작해 AiZynthFinder, ASKCOS v2 FP, Parrot, Yield-BERT, DRFP와 조건별 수율 입력을 실행했다. 같은 스킬을 받은 Solar Pro 4가 아스피린의 정방향 경로와 모델 한계를 담은 5쪽 PDF와 Word를 생성했다. 재현 시험에는 이 PC에 설치한 모델과 캐시를 사용했다. [아스피린 모델 실행 원본](results/reproduction/aspirin) · [아스피린 PDF](report/reproduction/aspirin/report.pdf) · [Solar 요청·응답과 Word](report/reproduction/aspirin) · [메토카르바몰 경로 독립 재실행](results/methocarbamol/raw/aizynth/baseline_replay.json)
+메토카르바몰 경로 탐색을 독립적으로 반복해 저장된 6개 경로의 구조·순서·점수가 일치했다. 별도 작업 폴더에서 아스피린 SMILES로 새 연구를 시작해 AiZynthFinder, ASKCOS v2 FP, Parrot, Yield-BERT, DRFP와 조건별 수율 입력을 실행했다. 같은 스킬을 받은 Solar Pro 4가 아스피린의 정방향 경로와 모델 한계를 담은 PDF 5쪽과 Word 6쪽을 생성했다. 재현 시험에는 이 PC에 설치한 모델과 캐시를 사용했다. [아스피린 모델 실행 원본](results/reproduction/aspirin) · [아스피린 PDF](report/reproduction/aspirin/report.pdf) · [Solar 요청·응답과 Word](report/reproduction/aspirin) · [메토카르바몰 경로 독립 재실행](results/methocarbamol/raw/aizynth/baseline_replay.json)
 
 ## 실제 실행에서 확인한 점
 
@@ -204,6 +222,9 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 | **β-이성질체 역합성 탐색** | 조건 모델에만 묻던 질문을 경로 모델에도 물었다. 표적만 바꾸고 정책·재고·시드·반복을 고정해 저장 경로를 12쌍으로 교차 비교했다 | 완료 |
 | **MOPAC 용매 유전율 재계산** | 추천 용매가 에탄올·물인데 기체상 구조로만 비교하고 있었다. ε=24.5로 구조를 완화해 서열이 바뀌는지 확인했고, `PKA EPS` 동시 지정 시 78.4로 바뀌는 동작도 함께 기록했다 | 완료 |
 | **수율 모델의 학습 범위와 시험 오차** | 학습 525건에 대한 최근접 Tanimoto 유사도를 구하고, 시험 225건의 실측·예측 수율로 학습 지문 일치 여부에 따른 평균 절대 오차를 비교했다 | 완료 |
+| **생성물을 가린 정방향 예측** | 반응물만 넣은 A2·R5와 문헌 대조에서 1위 구조와 목표물의 순위를 확인했다. 독립 실행 두 번에서 15개 후보와 점수가 모두 일치했다 | ReactionT5v2 실행·구조 대조 완료 |
+| **특허 실측 수율과 재계산** | 같은 구아이페네신 합성 단계의 두 실시예를 두 수율 모델에 넣었다. 특허의 혼합물 분석 수율과 정제 후 분리 수율을 구별했다 | 실시예 2건과 모델 출력 4개 대조 |
+| **β-불순물이 생긴 시점** | 제조 중 불순물 분리 연구와 완성 약물의 가수분해 연구를 읽고, 반응 중 시료·후처리 전후·순수 표준에서 어떤 변화를 측정할지 정했다 | 문헌 대조 완료, HPLC 실험은 제안 |
 | **Solar Pro 4 본문 생성** | Upstage의 실제 응답과 입력 해시를 보관했다. Word와 PDF에서 20쪽 제한과 도표 수를 확인했다 | 완료 |
 
 ### 구아이페네신 두 배치의 공간채움 모형
@@ -234,11 +255,11 @@ python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.p
 
 ### OpenCode와 Pi 비교
 
-제출 스킬과 같은 근거를 OpenCode·Pi에 전달하고 같은 Solar Pro 4로 두 번씩 요약 원고를 썼다. 여섯 항목은 네 편 모두 충족했다. OpenCode 두 편은 같은 분자식인 물질을 구아이페네신으로 잘못 썼고, Pi 두 편은 약전 β-이성질체로 썼다. 세 편이 두 표적의 경로 비교를 두 모델의 비교라고 해석했다. 하네스마다 두 편이고 같은 하네스 안에서도 원고가 달라졌다. [원고 네 편](results/methocarbamol/raw/harness/solar-writing/) · [사전 기준](results/methocarbamol/raw/harness/solar-task.json) · [사후 원문 대조](results/methocarbamol/raw/harness/solar-writing/reading-audit.json)
+최신 제출 스킬과 같은 근거를 고정해 OpenCode와 Pi에서 Solar Pro 4 요약 원고를 각각 두 번 썼다. 네 편 모두 사전 기준 6/6을 충족했고 β-이성질체를 분자식 비교 대상으로 지목했다. 두 하네스 모두 두 번째 원고에서 붙는 카바모일 조각의 구조식에 연결 산소까지 포함했다. OpenCode 첫 원고와 Pi 두 번째 원고는 동일한 역합성 모델의 두 표적을 비교한 12쌍을 모델 간 비교라고 썼고, 나머지 두 편은 두 표적을 명시하지 않았다. 하네스가 붙인 시스템 지침이 같은 하네스의 두 회차를 포함해 네 번 모두 달라, 원고 차이를 하네스와 회차 중 하나에 귀속할 수 없다. [이번 원고 네 편과 응답 기록](results/methocarbamol/raw/harness/solar-writing-dec/) · [판정 기준과 근거](results/methocarbamol/raw/harness/solar-writing-dec/reading-audit.json) · [직전 스킬의 원고](results/methocarbamol/raw/harness/solar-writing/)
 
 이전 스킬(커밋 `89c715c`)로는 로컬 Qwen2.5-1.5B-Instruct를 사용해 두 하네스의 자료 판독 결과를 비교했다. OpenCode 1.2.10과 Pi 0.73.1은 서로 다른 시스템 지침을 받았고 응답 해시는 일치했다. 두 답은 근거값을 포함했다.
 
-별개로 **형식 준수에는 실패했다.** 요청한 네 필드의 정확 일치는 양쪽 모두 0/4다. 두 답이 지정한 키(`A2_carbon` 등) 대신 근거 자료의 구조를 그대로 복사했고 해석 문장도 생성하지 않았다. 값은 맞고 형식이 틀렸으므로, 이 0/4는 하네스 차이가 아니라 1.5B 로컬 모델의 지시 준수 한계로 읽는다. 두 원인을 구분하려면 더 큰 모델에서 같은 과제를 반복해야 한다.
+별개로 **형식 준수에는 실패했다.** 요청한 네 필드의 정확 일치는 양쪽 모두 0/4다. 두 답이 지정한 키(`A2_carbon` 등) 대신 근거 자료의 구조를 그대로 복사했고 해석 문장도 생성하지 않았다. 정해진 형식을 놓친 원인은 이 단회 비교만으로 특정할 수 없다.
 
 `comparison.json`의 요청 기록은 4건이다. OpenCode의 첫 요청이 CPU에서 응답 대기 240초에 도달해 자동 재요청됐고(두 요청의 사용자·시스템 해시는 각각 일치), 나머지 한 건은 Pi의 내부 추가 요청으로 `exact_shared_input`이 `false`다. 채점 대상은 각 CLI가 반환한 응답 한 건씩이다. 이 비교는 로컬 모델의 근거 판독 한 건을 다루며 일반적인 하네스 성능으로 확대하지 않는다. [OpenCode 응답](results/methocarbamol/raw/harness/opencode.txt) · [Pi 응답](results/methocarbamol/raw/harness/pi.txt) · [요청·판정 기록](results/methocarbamol/raw/harness/comparison.json) · [비교 재현 방법](skill/synthesis-report/scripts/harness.md)
 

@@ -1,0 +1,73 @@
+{
+  "model": "drfp",
+  "inputs": [
+    {
+      "id": "example-1-NaOH",
+      "kind": "literature_reaction",
+      "source": "US4390732A, Example 1",
+      "source_url": "https://patents.google.com/patent/US4390732A/en",
+      "reaction_smiles": "OCC1CO1.COc1ccccc1O.[Na+].[OH-]>>COc1ccccc1OCC(O)CO",
+      "reaction_class": "phenolic opening of glycidol to guaifenesin",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "experimental_temperature_C": 90,
+      "solvent_added": false,
+      "measured_yield_percent": 93.8,
+      "endpoint": "Reaction-melt analytical yield relative to theory; Example 1 explicitly GC; Example 2 uses Example 1 procedure."
+    },
+    {
+      "id": "example-2-KOCN",
+      "kind": "literature_reaction",
+      "source": "US4390732A, Example 2",
+      "source_url": "https://patents.google.com/patent/US4390732A/en",
+      "reaction_smiles": "OCC1CO1.COc1ccccc1O.[K+].[O-]C#N>>COc1ccccc1OCC(O)CO",
+      "reaction_class": "phenolic opening of glycidol to guaifenesin",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false,
+      "experimental_temperature_C": 90,
+      "solvent_added": false,
+      "measured_yield_percent": 94.2,
+      "endpoint": "Reaction-melt analytical yield relative to theory; Example 1 explicitly GC; Example 2 uses Example 1 procedure."
+    }
+  ],
+  "python": "3.14.6",
+  "versions": {
+    "drfp": "0.3.7",
+    "scikit-learn": "1.9.0",
+    "rdkit": "2025.9.6",
+    "numpy": "2.4.6"
+  },
+  "settings": {
+    "repository": "https://github.com/reymond-group/drfp",
+    "revision": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+    "data_sha256": "885a4b9e880ca5f88880d2ba43d4b81d468af8040ff2f20136dbc4539414b551",
+    "split_sha256": "0252f5d8abc1eeceb86293bcc790ee4592eca5491c3c1977be51b72244196319",
+    "training": "AstraZeneca ELN C–N coupling",
+    "training_input": "reactants, solvent, base >> product",
+    "split": 1,
+    "training_rows": 525,
+    "test_rows": 225,
+    "test_mae_percentage_points": 20.671932844797556,
+    "test_r2": 0.24095607388598084,
+    "constant_mean_baseline_mae": 26.28126095238095,
+    "regressor": "RandomForestRegressor(n_estimators=1000,random_state=42), unique train indices",
+    "encoder": "DRFP, 2048 bits, radius 3, rings and explicit hydrogens enabled"
+  },
+  "results": [
+    {
+      "id": "example-1-NaOH",
+      "raw_output_percent": 42.28423103174601,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 33.1587503785691
+    },
+    {
+      "id": "example-2-KOCN",
+      "raw_output_percent": 37.904782007936475,
+      "applicable": false,
+      "reportable_yield_percent": null,
+      "tree_sd_percentage_points": 34.20410800990372
+    }
+  ],
+  "status": "completed"
+}

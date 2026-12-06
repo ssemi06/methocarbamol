@@ -1,0 +1,44 @@
+{
+  "protocol_sha256": "08a221819443f78c2b6fee7887e2963b35676a31e5b23f3c3b042e0b2eaa1514",
+  "predictions_sha256": "44b3a4213354f2b35f297a0f7254fec24f5aacfeb1f3abd7b94a683a9b9454af",
+  "results": [
+    {
+      "id": "X01",
+      "stage": "A2",
+      "top1": "COc1ccccc1OCC1CO1",
+      "target_ranks": {
+        "drug": [],
+        "aryl_middle": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "X02",
+      "stage": "R5",
+      "top1": "COc1ccccc1OCC1COC(=O)N1",
+      "target_ranks": {
+        "drug": [
+          3
+        ],
+        "beta": [],
+        "terminal_N_trichloroacetyl": [],
+        "middle_N_trichloroacetyl": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "X03",
+      "stage": "patent intermediate",
+      "top1": "COc1ccccc1OCC(O)CO",
+      "target_ranks": {
+        "guaifenesin": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    }
+  ]
+}

@@ -17,7 +17,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, Image as PDFImage
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, PageBreak, Image as PDFImage
 from check_numbers import audit_document
 
 
@@ -130,9 +130,13 @@ def render(content, bundle, out, author, stem):
         paragraph(f"{target['name']} · 입력 SMILES {target['smiles']}", "caption")
     paragraph(content["lead"])
     for part in content["sections"]:
+        if part.get("start_page"):
+            flow.append(PageBreak())
         if part.get("chapter_heading"):
             paragraph(part["chapter_heading"], "heading")
         paragraph(part["heading"], "subheading" if part.get("level") == 2 else "heading")
+        if part.get("start_page"):
+            word.paragraphs[-1].paragraph_format.page_break_before = True
         evidence_first = part.get("evidence_first") is True
         figure_first = part.get("figure_first") is True and part["figures"] and not evidence_first
         leading_heading = []

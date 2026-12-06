@@ -2,6 +2,8 @@
 *.py text eol=lf
 *.json text eol=lf
 results/**/raw/** -text whitespace=cr-at-eol
+# Preserve Markdown hard line breaks in the harnesses' recorded responses.
+results/**/raw/harness/**/*.md whitespace=-blank-at-eol,cr-at-eol
 # MOPAC's original fixed-width output is included in the evidence hashes.
 results/**/raw/mopac/**/*.out whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 # RDKit writes data-field headers with a space after the conformer index.

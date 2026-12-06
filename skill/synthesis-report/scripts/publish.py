@@ -106,6 +106,8 @@ def section_layout(bundle):
             heading = CHAPTER_TITLES[chapter]
         sections.append({"heading":heading, "level":level, "figures":list(assets),
                          "tables":obs.get("tables",[])})
+        if obs.get("start_page"):
+            sections[-1]["start_page"] = True
         if chapter_heading:
             sections[-1]["chapter_heading"] = chapter_heading
         if chapter is not None:
@@ -128,7 +130,8 @@ def section_layout(bundle):
 
 def review(bundle,out):
     layout = bundle.get("section_layout") or section_layout(bundle)
-    sections = [dict(slot, paragraphs=obs["findings"])
+    highlights = bundle.get("reader_points", {})
+    sections = [dict(slot, paragraphs=highlights.get(obs["heading"], {}).get("facts", obs["findings"]))
                 for slot, obs in zip(layout.values(), bundle["observations"], strict=True)]
     target = bundle["target"]
     lead = "Word 메모용 검토본"
@@ -196,17 +199,30 @@ def solar_request(bundle, provider="upstage"):
         "다음은 원자료에서 발췌한 구조·측정값과 조판되는 도표 목록입니다.\n"
         + json.dumps(material, ensure_ascii=False) +
         "\n각 절에서 독자가 가져갈 답을 먼저 쓰고, 가장 잘 보여 주는 수치나 구조에 그림·표 ID를 붙이세요. "
-        "표와 그림의 데이터는 본문 뒤에 그대로 인쇄됩니다. 각 절은 한두 개의 짧은 문단으로 집필하세요. "
+        "표와 그림의 데이터는 본문에 함께 인쇄됩니다. 자료 항목마다 새 문단을 만들지 마세요. "
+        "각 절의 JSON 배열에는 결과와 해석을 묶은 짧은 문단을 한 개 또는 두 개의 문자열로 담으세요. "
         "각 물질의 실행 자료에 있는 사실만 씁니다. 조건별 수율 표는 원래 입력과 성분을 더한 입력을 구별하고 두 모델 이름과 숫자를 정확하게 짝지으세요. "
         "pKa 비교 자료가 있으면 추천 염기·기질을 지목하고 용매에 따른 해석 범위를 밝히세요. 보고서 제목과 도입을 포함해 작용기 전체와 결합 조각의 이름을 구별하세요. "
         "조건 수율 표가 있으면 대표 단계에서 두 추천 조건 각각의 두 출력을 숫자로 짝지으세요. "
         "학습 지문별 오차 자료가 있으면 일치·불일치·전체 시험의 건수와 MAE 숫자를 세 쌍 모두 본문에 넣으세요. "
         "근거 표시는 반드시 [표:개별ID] [그림:개별ID] 형식입니다. 하네스별 집필 비교와 모델 실패는 자료가 있을 때만 쓰세요. "
-        "출판된 보고서 본문만 담은 아래 형식의 JSON 객체를 반환하세요.\n" + json.dumps(shape, ensure_ascii=False)
+        "출판된 보고서 본문만 담은 아래 형식의 JSON 객체를 반환하세요. 절 ID를 그대로 쓰고 한 절의 두 문단은 같은 배열 안에 넣으세요.\n" + json.dumps(shape, ensure_ascii=False)
     )
     request = {"model":MODEL, "temperature":0,
                "messages":[{"role":"system", "content":SKILL.read_text(encoding="utf-8")},
                            {"role":"user", "content":prompt}]}
+    if "impurity-timing" in bundle["tables"]:
+        request["messages"][1]["content"] += (
+            "\n문헌 실험 절에는 두 개의 문단 문자열을 반환하세요. 첫 문단은 구아이페네신을 만드는 중간 단계의 "
+            "수율 비교, 둘째는 β가 언제 생기는지에 관한 문헌 관찰과 제안입니다. 저자 이름이면 충분하며 학술지·쪽수는 참고자료에 둡니다. 특허의 단계와 분석·분리 수율의 차이, "
+            "두 모델과 실측값의 차이 범위를 짚습니다. 제조 공정에서 불순물을 분리한 연구와 완성 약물을 가열한 연구를 "
+            "각각 출발 시료와 함께 설명하세요. β를 한 번 검출해서는 생성 시점을 특정할 수 없는 이유, 순수 표준·후처리 전후의 HPLC에서 무엇이 바뀌면 어느 설명을 지지할지 쓰세요. 인용한 완충 수용액 조건은 실험한 범위에서 설명하세요. "
+            "저자마다 시료와 관찰을 짧은 한 문장으로 연결하고 장소나 같은 명사를 되풀이하지 마세요. "
+            "세 시료가 실린 표는 다시 나열하지 말고, 순수 표준에서 새로 생긴 β와 후처리 전후 β 양의 변화가 각각 어떤 해석을 지지하는지 짧게 풀어 쓰세요.")
+    if "forward-blind" in bundle["tables"]:
+        request["messages"][1]["content"] += (
+            "\n정방향 검증에서는 각 단계의 이름·첫 후보·목표물의 순위를 한 문장에 묶으세요. 문헌 대조 결과를 함께 쓰세요. "
+            "순위는 수율이나 혼합물 분율을 주지 않는다는 점을 마지막에 한 문장으로 정리하세요. 같은 뜻을 두 번 반복하는 '첫 후보였고 1위'는 '1위'로 쓰세요.")
     if not highlights:
         request["messages"][1]["content"] += ("\n절 제목은 조판기가 붙입니다. 문단은 화학적 관찰로 시작하세요. "
             "스킬에 든 다른 분자와 작용기 예시는 이 표적의 본문에 옮기지 마세요.")
@@ -251,12 +267,30 @@ def submit(study, out, provider="upstage"):
     return render_saved(out)
 
 
-def parse_solar_content(raw):
+def parse_solar_content(raw, section_ids=()):
+    def combine_paragraph_arrays(pairs):
+        # Some replies repeat an adjacent section ID instead of placing both paragraphs in one array.
+        fields = {}
+        previous = None
+        for key, value in pairs:
+            if key in fields:
+                arrays = (fields[key], value)
+                if key != previous or key not in section_ids or not all(
+                    isinstance(a, list) and all(isinstance(p, str) for p in a) for a in arrays
+                ):
+                    raise ValueError(f"Ambiguous repeated key in Solar draft: {key}.")
+                fields[key].extend(value)
+            else:
+                fields[key] = value
+            previous = key
+        return fields
+
+    hook = combine_paragraph_arrays if section_ids else None
     body = raw.strip()
     if body.startswith("```") and body.endswith("```"):
         body = body.split("\n", 1)[1].rsplit("```", 1)[0]
     try:
-        return json.loads(body)
+        return json.loads(body, object_pairs_hook=hook)
     except json.JSONDecodeError as error:
         # Some complete replies close the last paragraph array with an object brace.
         # Only a final delimiter can change. JSON strings and the stored reply stay intact.
@@ -264,7 +298,7 @@ def parse_solar_content(raw):
         if (error.msg != "Expecting ',' delimiter" or not suffix.startswith("}")
                 or not re.fullmatch(r"[\s}\]]+", suffix)):
             raise
-        content = json.loads(body[:error.pos] + "]" + suffix[1:])
+        content = json.loads(body[:error.pos] + "]" + suffix[1:], object_pairs_hook=hook)
         print("Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.")
         return content
 
@@ -280,13 +314,39 @@ def verified_receipt(out, prefix):
     return receipt
 
 
+def read_draft(receipt, bundle, join_repeated=True):
+    expected = bundle.get("section_layout")
+    content = parse_solar_content(receipt["content"], expected if join_repeated else ())
+    if not expected:
+        return content
+    original = content["paragraphs_by_section"]
+    grouped = {}
+    previous = None
+    next_letter = "b"
+    for key, paragraphs in original.items():
+        if not isinstance(paragraphs, list) or not all(isinstance(p, str) and p.strip() for p in paragraphs):
+            raise ValueError(f"Invalid Solar paragraphs in {key}.")
+        if key in expected:
+            grouped[key] = list(paragraphs)
+            previous, next_letter = key, "b"
+        elif previous and key == previous + next_letter:
+            # An adjacent continuation is still the same planned section. Preserve every authored paragraph.
+            grouped[previous].extend(paragraphs)
+            next_letter = chr(ord(next_letter) + 1)
+        else:
+            raise ValueError(f"Unexpected Solar section {key}.")
+    if grouped.keys() != expected.keys() or not all(grouped.values()):
+        raise ValueError("Solar draft does not cover all planned sections.")
+    return {**content, "paragraphs_by_section": grouped}
+
+
 def edit_saved(out):
     if not (out/"solar-edit-response.json").exists():
         receipt = verified_receipt(out, "solar")
         bundle = load(out/"evidence-bundle.json")
         if bundle["skill_sha256"] != digest(SKILL):
             raise ValueError("The saved draft was written with a different SKILL.md.")
-        draft = parse_solar_content(receipt["content"])
+        draft = read_draft(receipt,bundle)
         request = edit_request(draft,bundle,SKILL.read_text(encoding="utf-8"),MODEL)
         complete_request(out,receipt["provider"],"solar-edit",request,digest(out/"solar-response.json"))
     return render_saved(out)
@@ -294,7 +354,6 @@ def edit_saved(out):
 
 def render_saved(out):
     receipt = verified_receipt(out,"solar")
-    content = parse_solar_content(receipt["content"])
     bundle = load(out/"evidence-bundle.json")
     if (out/"solar-edit-response.json").is_file():
         editor = verified_receipt(out,"solar-edit")
@@ -302,9 +361,17 @@ def render_saved(out):
             raise ValueError("Editorial response does not match the saved draft.")
         edit_prompt = load(out/"solar-edit-request.json")["messages"][1]["content"]
         plan = json.loads(edit_prompt.rsplit("\n",1)[-1])
+        # Earlier editorial requests numbered sentences after JSON decoding kept the last duplicate.
+        numbered_all = all("원문 문단 수" in spec for spec in plan.values())
+        content = read_draft(receipt, bundle, join_repeated=numbered_all)
+        if numbered_all and any(len(content["paragraphs_by_section"][key]) != spec["원문 문단 수"]
+                                for key, spec in plan.items()):
+            raise ValueError("Paragraph counts do not match the original editorial request.")
         content = apply_selection(content,parse_solar_content(editor["content"]),plan)
     elif bundle.get("reader_points"):
         raise ValueError("Complete the Solar editorial pass with publish.py edit --out <report folder>.")
+    else:
+        content = read_draft(receipt, bundle)
     if "section_layout" in bundle:
         layout = bundle["section_layout"]
         paragraphs = content.get("paragraphs_by_section")

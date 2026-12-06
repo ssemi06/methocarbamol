@@ -18,6 +18,12 @@ def sentences(paragraphs):
 def edit_request(draft, bundle, skill_text, model):
     # Preserve evidence that would change the scientific interpretation if omitted.
     coverage = {
+        "impurity-timing": [r"Pouli|완충 수용액|가열한 수용액", r"Nemala|공정 시료",
+                           r"순수 표준에서.*(?:증가|생기)|표준.*(?:생성 후|생성 뒤)", r"검출.*(?:특정|구분|가리|판단)|생성 시점.*(?:구분|특정)", r"추천.*용매"],
+        "literature-yields": [r"글리시돌|중간체.*수율", r"분석 수율.*Yield-BERT.*DRFP|Yield-BERT.*DRFP.*분석 수율", r"51\.5|퍼센트포인트", r"분리 수율|결정화"],
+        "forward-blind": [r"글리시딜 에터",r"메토카르바몰.*(?:없|들지|빠|밖)|목표물.*(?:없|들지|밖)",
+                          r"옥사졸리디논|첫 후보.*고리형", r"메토카르바몰.*3위|3위.*메토카르바몰|목표물.*3위",
+                          r"(?:문헌|양성) 대조.*구아이페네신", r"선택비|생성 비율|혼합물.*(?:분율|조성)|실험.*비율"],
         "identity": [r"NMR", r"카바모일기이고|카바모일기이며", r"표적을 선택"],
         "route-questions": [r"1순위.*출발물질", r"5순위.*수산기",r"어느 탄소"],
         "tie-baseline": [r"삼각형 고리", r"가상 구조", r"템플릿"],
@@ -28,12 +34,12 @@ def edit_request(draft, bundle, skill_text, model):
         "condition-yields": [r"미확정|미채택", r"ASKCOS.*%|Parrot.*%", r"온도.*(?:입력|제외)",r"QUARC.*최고|최고.*QUARC",r"C[–−-]N"],
         "condition-main": [r"ASKCOS.*Parrot|Parrot.*ASKCOS", r"수소 결합"],
         "base-evidence": [r"짝산|수용액.*pKa",r"용매|에탄올"],
-        "harness-writing": [r"스킬.*모델.*(?:고정|동일)|OpenCode와 Pi가 각각",r"항목|원고.*충족",r"분자식",r"두 표적의 경로 비교",r"우열|일반화"],
+        "harness-writing": [r"스킬.*모델.*(?:고정|동일)|OpenCode와 Pi가 각각",r"항목|원고.*충족",r"분자식|Pi 첫",r"두 표적|두 모델",r"시스템 지침",r"회차.*(?:구분|분리|돌릴|가를|귀속)|우열"],
         "drfp-domain": [r"SynthEx.*검토", r"지문은.*구조", r"유사도는.*시험군"],
         "drfp-test-mae": [r"실측 수율.*계산|실제 오차.*실측", r"(?:시험 전체|전체 시험).*%p",r"MAE는 실측"],
-        "stage-decisions": [r"벤질 보호",r"Nemala",r"초기 생성 속도"],
+        "stage-decisions": [r"벤질.*보호",r"16개|16/23",r"(?:산성도|PM6).*(?:설명|가운데)",r"초기.*속도|시간별.*시료"],
         "temperatures": [r"상압 끓는점", r"녹는점.*용해도",r"결합 쌍극자"],
-        "pka-solvent": [r"차이가 작.*경고", r"유전율은 구조 최적화",r"가운데 O\d+의 지표가 더 낮",r"절대 pKa"],
+        "pka-solvent": [r"차이가 작.*경고", r"유전율은 구조 최적화",r"가운데.*(?:더 낮|낮았|낮다)",r"0\.226|0\.052",r"절대 pKa"],
         "approach": [r"중앙값.*Å",r"거리 비교는.*반응 속도"],
         "hydroxyl": [r"배치 수는.*확률"],
         "ds-guaifenesin-comparison": [r"가상점 거리.*배치 10",r"핵 사이 거리",r"파랑 O"],
@@ -43,7 +49,7 @@ def edit_request(draft, bundle, skill_text, model):
     for section_id, slot in bundle["section_layout"].items():
         candidates = sentences(draft["paragraphs_by_section"][section_id])
         assets = slot["figures"] + slot["tables"]
-        boilerplate = r"그림·표 ID|설명해야 하며|그림 캡션에 밝혔다|두 지표의 거리 크기를 서로 순위|ASCOS|^첫째, 하네스를|^둘째, 모델이 요청한 출력 형식|형식 판정 표에는 무엇을|이 비교의 결론은 두 가지"
+        boilerplate = r"그림·표 ID|설명해야 하며|그림 캡션에 밝혔다|두 지표의 거리 크기를 서로 순위|ASCOS|^첫째, 하네스를|^둘째, 모델이 요청한 출력 형식|형식 판정 표에는 무엇을|이 비교의 결론은 두 가지|관찰과 제안은 다음과 같다[.]"
         available = {i:s for i,(_,s) in enumerate(candidates,1) if not re.search(boilerplate,s)}
         if not available:
             available = {i:s for i,(_,s) in enumerate(candidates,1)}
@@ -64,11 +70,13 @@ def edit_request(draft, bundle, skill_text, model):
                 (4 if set(assets) & {"identity","stage-decisions","donor-overlap","tie-baseline"} else 3))
         if "drfp-test-mae" in assets:
             limit = 8
+        if set(assets) & {"impurity-timing", "forward-blind"}:
+            limit = 7
         cross = {"stage-decisions":["그림:hydroxyl-approach","표:pka-solvent"],
                  "drfp-domain":["표:condition-yields","표:tie-baseline","표:model-settings"]}
         linked = [ref for asset in assets for ref in cross.get(asset,[]) if ref.split(":")[1] in
                   bundle["tables" if ref.startswith("표:") else "figures"]]
-        manuscript[section_id] = {"주제":slot["heading"],"문장":available,"필수":required,"첫문장":opening,
+        manuscript[section_id] = {"주제":slot["heading"],"원문 문단 수":len(draft["paragraphs_by_section"][section_id]),"문장":available,"필수":required,"첫문장":opening,
                                   "근거":refs,"다른 절의 근거":["["+x+"]" for x in linked],"도표 대조":True,"한도":limit}
     purpose = (
         "당신이 방금 쓴 보고서의 최종 편집자입니다. 유기화학 수강생이 각 절의 답을 처음 한 번만 읽어도 이해하도록 "
@@ -137,6 +145,10 @@ def apply_selection(draft, choices, plan=None):
                 citations[index].append(ref)
         # Keep numerical claims next to the original measurement, rather than an adjacent summary table.
         reading_sources = {
+            "[그림:literature-yields]":r"93\.8|분석 수율.*모델|모델.*분석 수율",
+            "[표:impurity-timing]":r"순수.*표준|표준.*시간",
+            "[그림:forward-products]":r"A2.*(?:위|후보)|R5.*부가체",
+            "[표:forward-blind]":r"문헌 대조|양성 대조|상위.*(?:순위|부가체)",
             "[그림:structures]":r"같은 기가 가운데|가운데 산소에.*이성질체",
             "[표:route-questions]":r"5순위.*수산기",
             "[표:tie-baseline]":r"템플릿 \d+.*아세톤",

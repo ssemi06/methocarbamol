@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "id": "X01",
+      "reactants": [
+        "NC(=O)OCC1CO1",
+        "COc1ccccc1O"
+      ],
+      "reagents": []
+    },
+    {
+      "id": "X02",
+      "reactants": [
+        "O=C=NC(=O)C(Cl)(Cl)Cl",
+        "COc1ccccc1OCC(O)CO"
+      ],
+      "reagents": []
+    },
+    {
+      "id": "X03",
+      "reactants": [
+        "OCC1CO1",
+        "COc1ccccc1O"
+      ],
+      "reagents": [
+        "[Na+].[OH-]"
+      ]
+    }
+  ]
+}
