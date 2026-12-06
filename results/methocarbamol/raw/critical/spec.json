@@ -73,5 +73,25 @@
       "말단 모노벤조에이트",
       "다이벤조에이트"
     ]
+  },
+  "component_media": {
+    "ClCCl": "aprotic_nonaqueous",
+    "CCN(CC)CC": "aprotic_nonaqueous",
+    "c1ccncc1": "aprotic_nonaqueous",
+    "C1CCOC1": "aprotic_nonaqueous",
+    "CO": "protic_nonaqueous"
+  },
+  "degradation_reference": {
+    "study": "Pouli 등, 1994, Journal of Pharmaceutical Sciences 83, 499–501",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/8046603/",
+    "starting_sample": "이미 합성된 메토카르바몰",
+    "medium": "aqueous",
+    "pH_min": 8.0,
+    "pH_max": 10.0,
+    "temperature_min_C": 70,
+    "temperature_max_C": 80,
+    "ionic_strength_M": 0.5,
+    "observation": "염기 촉매 가수분해가 주로 가운데 카바메이트 이성질체를 거쳐 구아이페네신으로 진행",
+    "scope": "Compare only the medium, the base present and the temperature of the published degradation window against the saved R5 condition candidates. This is an overlap of stated conditions, not a measured rate in either system, and it says nothing about the separate phosgene/ammonia process or about any aqueous work-up that follows the coupling."
   }
 }

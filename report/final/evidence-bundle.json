@@ -362,6 +362,29 @@
       ]
     },
     {
+      "chapter": 5,
+      "heading": "최종 시료의 β는 합성 중에 생길 수밖에 없는가",
+      "findings": [
+        "Pouli 등은 이미 합성된 메토카르바몰을 완충 수용액(pH 8.0–10.0, 70–80 °C, 이온강도 0.5 M)에 두고 시간별로 추적했다. 염기 촉매 가수분해는 주로 가운데 카바메이트 이성질체를 거쳤다. 그 경로가 열리려면 메토카르바몰이 이미 있어야 하므로, 이 경로는 카바모일화 단계와 그 이후에만 해당한다.",
+        "저장한 R5 조건 후보 9개를 같은 세 축으로 대조했다. 수성 매질 0개, 수산화물 0개이며, 온도를 출력한 6개는 모두 30 °C 미만로 분해 관찰의 하한 70 °C보다 40 °C 이상 낮다. 세 축을 함께 만족하는 후보는 0개다. (표 13)",
+        "즉 모델이 추천한 카바모일화 조건에서는 보고된 분해 경로가 열리지 않는다. 이 대조는 적어 둔 조건끼리의 비교이며 어느 쪽의 속도도 측정하지 않았다. 포스겐·암모니아 공정과 결합 이후의 수성 후처리는 이 비교에 들어 있지 않아, 공정 시료에서 분리한 β의 생성 시점은 여전히 이 자료로 가릴 수 없다."
+      ],
+      "tables": [
+        "r5-degradation"
+      ]
+    },
+    {
+      "chapter": 5,
+      "heading": "지금 자료로 말할 수 있는 것",
+      "findings": [
+        "이 보고서의 답은 선택성이 정해지는 단계가 두 경로에서 다르다는 것으로, A1 → A2는 알릴 카바메이트를 고르는 순간 카바메이트 자리가 함께 정해지고 R5는 마지막 카바모일화에서 정해진다.",
+        "R5가 말단 O14로 간다는 판단을 지금 받치는 근거는, 고립 배치 23개 중 16개에서 말단 쪽 공간이 더 넓다는 구조 사실과 문헌 공정이 메토카르바몰을 주생성물로 내고 β를 분리 가능한 부생성물로 낸다는 관찰 둘뿐이다.",
+        "검토에서 뺀 근거는 셋으로, 역합성의 보호기 전략은 β 도입과 템플릿 22404를 공유해 독립이 아니고, pKa는 O–H 해리 평형이라 중성 알코올의 부가 자리를 판정하지 못하며, 정방향 모델은 사전 기준 1위 적중 0/2로 자리 판정에 쓰지 않는다.",
+        "남은 두 근거도 자리별 초기 속도를 측정한 것은 아니므로, 이 결론은 구조와 공정 관찰이 받치는 범위까지다."
+      ],
+      "tables": []
+    },
+    {
       "chapter": 6,
       "heading": "모델의 성능과 한계",
       "findings": [
@@ -1616,6 +1639,37 @@
       ],
       "keep_together": true
     },
+    "r5-degradation": {
+      "title": "보고된 분해 조건과 R5 조건 후보의 대조",
+      "columns": [
+        "비교 축",
+        "Pouli의 분해 조건",
+        "R5 조건 후보 9개"
+      ],
+      "rows": [
+        [
+          "매질",
+          "완충 수용액",
+          "수성 0개, 양성자성 유기 1개, 비양성자성 8개"
+        ],
+        [
+          "염기",
+          "pH 8.0–10.0의 염기 촉매",
+          "수산화물 0개, 3차 아민 4개, 용매만 5개"
+        ],
+        [
+          "온도",
+          "70–80 °C",
+          "온도를 출력한 6개 모두 30 °C 미만"
+        ]
+      ],
+      "widths": [
+        0.14,
+        0.36,
+        0.5
+      ],
+      "keep_together": true
+    },
     "regio-control": {
       "title": "문헌 주생성물을 가린 정방향 예측 · 모노벤조에이트의 결합 위치별 순위",
       "columns": [
@@ -1857,7 +1911,7 @@
   },
   "source_sha256": {
     "input.json": "514b9881eef326cc771c89ee5550a4deb14fc2f18d787ef6e9501512ac37ec61",
-    "case_notes.json": "cc81aa86ff2840466971252bb1fdc307d516ccbb18f2fa488fdfe41fea8e74b3",
+    "case_notes.json": "bb75b8bf513f0277e8d149b736a99609b7dfc1e9623385eef6c88684f5aa45e8",
     "raw/harness/comparison.json": "15152069306af6ef459909bd3e5601926db8d709f7c2b83915029268def5ef0d",
     "raw/harness/opencode.txt": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731",
     "raw/harness/pi.txt": "40afe593fba5c197e502c253377299cd1d1a855b0d32dfcec481d0cf8cd67731",
@@ -1967,8 +2021,8 @@
     "raw/forward/protocol.json": "08a221819443f78c2b6fee7887e2963b35676a31e5b23f3c3b042e0b2eaa1514",
     "raw/forward/predictions.json": "44b3a4213354f2b35f297a0f7254fec24f5aacfeb1f3abd7b94a683a9b9454af",
     "raw/forward/assessment.json": "d37dbf79b4f97be78460af93b36b29071ed421a34b528c853cde4cc4a24f31de",
-    "raw/critical/spec.json": "218f18c8d85a83514f18ab3c8a782581df96de9964c0e71ea31230abdfd29a67",
-    "raw/critical/analysis.json": "b8d5ddbd5713ca68105e65256d8a2a2517d6ba5da470d85169b2d0da35192a2d",
+    "raw/critical/spec.json": "37be16067b1e4a8e85e6cea74bf8463c31d6d6d0129d4089d6acd981b4baabf2",
+    "raw/critical/analysis.json": "1934b15478d7b82a08295fef0416e30019e9b1a4fafd16c1ca339c53c7caa7bd",
     "raw/critical/patent-overlap.json": "b6bc680a77074d7f4182ef9d1a4115cf270621deddb92b4f5e9ee78edee454b0",
     "raw/number-audit/assessment.json": "e805a5e4d5d60628f2b0e315cc65dfe092b1ff48b3af4be099bd3f9b0115a910",
     "raw/number-audit/protocol.json": "712f1c27625a5d713bec2f334df1cc2334331d674831a7c6cfafd74b78181b5e",
@@ -1977,7 +2031,7 @@
     "raw/regio-control/predictions.json": "548a2bb1364f6f79ce3f8ba98515dfbdbb2316fc2ad60e5b322540d019f6d778",
     "raw/regio-control/protocol.json": "22104a9915855e63f5694da8baf6a5edc9853d4aa27ef5b98334e7af2cc6fe4b"
   },
-  "skill_sha256": "2f0bde2d63e3518bed95f366b28908baf312485533b37f6ce91542dbd14027c9",
+  "skill_sha256": "fc25dec7fc8a2e213f0cb2f71b74304b498391db76d78101393b5fdc92bbe7f5",
   "tied_forward_routes": {
     "baseline": [
       {
@@ -2259,7 +2313,7 @@
         "대표 경로 A1 → A2 · 알릴 카바메이트 → 삼각형 고리(에폭사이드) → 구아이아콜과 고리 열림",
         "고리 열림을 두 경로 모델이 공통 제안. 두 조건 모델의 A1 1순위 용매는 디클로로메탄. A2 용매·염기는 서로 다름",
         "메토카르바몰 경로 A1·A2·R5의 실측 수율과 전체 경로 수율은 미확정. 문헌 실측값이 있는 곳은 별개의 구아이페네신 중간 단계. 두 수율 회귀 모델의 학습 반응은 C–N 커플링.",
-        "β 경로·문헌·3D는 서로 다른 관찰. 두 자리의 초기 속도는 미측정. 산성도는 중성 알코올이 이소시아네이트에 부가하는 반응의 속도 순위를 판정하지 못한다."
+        "검토로 확인한 것: 위치선택성 양성 대조에서 문헌 주생성물 1위 적중 0/2. 주입한 오류 검출은 원자료만으로 10/20, Solar 원문까지 대조하면 20/20. 수율 표적 셋은 모두 시험 분포 밖이라 오차 막대를 줄 수 없다. R5와 β 도입은 같은 템플릿을 쓴다."
       ]
     },
     "표적과 문헌 근거": {
@@ -2574,6 +2628,20 @@
       ]
     },
     "s14": {
+      "heading": "최종 시료의 β는 합성 중에 생길 수밖에 없는가",
+      "level": 2,
+      "figures": [],
+      "tables": [
+        "r5-degradation"
+      ]
+    },
+    "s15": {
+      "heading": "지금 자료로 말할 수 있는 것",
+      "level": 2,
+      "figures": [],
+      "tables": []
+    },
+    "s16": {
       "heading": "6. 모델의 성능과 한계",
       "level": 1,
       "figures": [
@@ -2585,7 +2653,7 @@
         "drfp-domain"
       ]
     },
-    "s15": {
+    "s17": {
       "heading": "위치선택성이 알려진 기질을 맞히는가",
       "level": 2,
       "figures": [
@@ -2595,7 +2663,7 @@
         "regio-control"
       ]
     },
-    "s16": {
+    "s18": {
       "heading": "숫자가 틀린 원고를 검증기가 얼마나 찾아내는가",
       "level": 2,
       "figures": [],
@@ -2603,7 +2671,7 @@
         "number-audit"
       ]
     },
-    "s17": {
+    "s19": {
       "heading": "7. 사용한 모델과 설정",
       "level": 1,
       "figures": [],
@@ -2611,7 +2679,7 @@
         "model-settings"
       ]
     },
-    "s18": {
+    "s20": {
       "heading": "EPI Web Suite · 반응 온도에서의 물질 상태",
       "level": 2,
       "figures": [
@@ -2623,7 +2691,7 @@
       ],
       "chapter_heading": "8. 추가 분석"
     },
-    "s19": {
+    "s21": {
       "heading": "MOPAC PM6 · 어느 O–H에서 수소가 더 쉽게 떨어지는가",
       "level": 2,
       "figures": [
@@ -2633,7 +2701,7 @@
         "pka-solvent"
       ]
     },
-    "s20": {
+    "s22": {
       "heading": "산·염기 평형 · 추천 염기는 구아이아콜에서 수소를 받을 수 있는가",
       "level": 2,
       "figures": [],
@@ -2641,7 +2709,7 @@
         "base-evidence"
       ]
     },
-    "s21": {
+    "s23": {
       "heading": "RDKit · 에폭사이드의 어느 탄소에 접근하기 쉬운가",
       "level": 2,
       "figures": [
@@ -2649,7 +2717,7 @@
       ],
       "tables": []
     },
-    "s22": {
+    "s24": {
       "heading": "RDKit · 구아이페네신의 어느 산소 주변이 더 열려 있는가",
       "level": 2,
       "figures": [
@@ -2659,7 +2727,7 @@
         "hydroxyl"
       ]
     },
-    "s23": {
+    "s25": {
       "heading": "Discovery Studio Visualizer · 공간채움 모형에서 본 두 알코올 산소의 주변",
       "level": 2,
       "figures": [
@@ -2667,7 +2735,7 @@
       ],
       "tables": []
     },
-    "s24": {
+    "s26": {
       "heading": "같은 스킬을 OpenCode와 Pi로 읽었을 때",
       "level": 2,
       "figures": [],
@@ -2675,7 +2743,7 @@
         "harness-writing"
       ]
     },
-    "s25": {
+    "s27": {
       "heading": "부록 · 조건 후보와 수율 원본 대조",
       "level": 1,
       "figures": [],

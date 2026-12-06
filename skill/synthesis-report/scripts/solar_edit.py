@@ -55,6 +55,7 @@ def edit_request(draft, bundle, skill_text, model):
             "drfp-neighbours":[r"0\.381",r"0\.781|0\.947",r"오차 막대|구간.*추정|관측 범위"],
             "stage-decisions":[r"벤질기로 보호",r"16개.*말단",r"독립",r"열역학적",r"초기 생성 속도|시간별 HPLC"],
             "harness-writing":[r"동일한 Solar|스킬.*고정",r"분자식",r"두 표적.*교차",r"Pi 두 편|Pi.*두 모델",r"시스템 지침.*달라|우열"],
+            "r5-degradation":[r"Pouli|완충 수용액",r"이미 있어야|카바모일화 단계와 그 이후",r"수성.*0개|수산화물.*0개",r"70 °C|40 °C",r"속도.*측정하지|후처리.*들어 있지"],
         })
     manuscript = {}
     for section_id, slot in bundle["section_layout"].items():
@@ -71,7 +72,14 @@ def edit_request(draft, bundle, skill_text, model):
                 if choice is not None and choice not in required:
                     required.append(choice)
         if slot["heading"] == "요약":
-            for pattern in [r"대표 경로", r"용매", r"실측 수율|수율.*미확정"]:
+            for pattern in [r"대표 경로", r"용매", r"실측 수율|수율.*미확정",
+                            r"0/2|10/20|20/20|분포 밖|오차 막대|같은 템플릿"]:
+                match = next((i for i,s in available.items() if re.search(pattern,s)),None)
+                if match and match not in required:
+                    required.append(match)
+        if slot["heading"] == "지금 자료로 말할 수 있는 것":
+            for pattern in [r"정해지는 단계|이 보고서의 답", r"받치는 근거|좁혀진다",
+                            r"뺀 근거|적중", r"초기 속도를 측정한 것은 아니|받치는 범위"]:
                 match = next((i for i,s in available.items() if re.search(pattern,s)),None)
                 if match and match not in required:
                     required.append(match)
@@ -83,11 +91,15 @@ def edit_request(draft, bundle, skill_text, model):
         opening = next((i for i in required if "미확정" in available[i]),None) if "condition-yields" in assets or "yields" in assets else None
         limit = 6 if set(assets) & {"drfp-test-mae","condition-yields","harness-writing"} else (5 if "pka-solvent" in assets else
                 (4 if set(assets) & {"identity","stage-decisions","donor-overlap","tie-baseline"} else 3))
+        if slot["heading"] == "요약":
+            limit = 4
+        if slot["heading"] == "지금 자료로 말할 수 있는 것":
+            limit = 7
         if "drfp-test-mae" in assets:
             limit = 8
         if set(assets) & {"impurity-timing", "forward-blind"}:
             limit = 7
-        if set(assets) & {"r5-bases","evidence-independence","regio-control","number-audit"}:
+        if set(assets) & {"r5-bases","evidence-independence","regio-control","number-audit","r5-degradation"}:
             limit = 6
         cross = {"stage-decisions":["그림:hydroxyl-approach","표:pka-solvent"],
                  "drfp-domain":["표:condition-yields","표:tie-baseline","표:model-settings"]}

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from statistics import correlation, mean, median
@@ -67,6 +68,43 @@ def error_distribution(domain, target_groups):
             "bins":bins,"targets":unique,"interval":"Observed test interquartile ranges are descriptive, not target prediction intervals."}
 
 
+def temperature_bounds(candidate):
+    """Read the highest temperature a saved condition candidate still allows."""
+    if "temperature_C" in candidate:
+        value = round(float(candidate["temperature_C"]), 2)
+        return {"temperature_text": f"{value:.1f} °C", "temperature_upper_C": value,
+                "temperature_upper_is_exclusive": False}
+    text = candidate.get("temperature_bin_C")
+    if text is None:
+        return {"temperature_text": None, "temperature_upper_C": None,
+                "temperature_upper_is_exclusive": None}
+    match = re.fullmatch(r"[\[(]\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*([\])])", text)
+    if not match:
+        raise ValueError(f"Unreadable temperature bin: {text}")
+    return {"temperature_text": f"{float(match[1]):.0f} °C 이상 {float(match[2]):.0f} °C 미만"
+                                if match[3] == ")" else text,
+            "temperature_upper_C": float(match[2]), "temperature_upper_is_exclusive": match[3] == ")"}
+
+
+def condition_overlap(spec, recs):
+    """Compare the saved R5 candidates with the published degradation window."""
+    window = spec["degradation_reference"]
+    rated = [r for r in recs if r["temperature_upper_C"] is not None]
+    hottest = max(rated, key=lambda r: r["temperature_upper_C"])
+    return {"degradation": window, "candidates_total": len(recs),
+            "aqueous_candidates": sum(r["medium"] == "aqueous" for r in recs),
+            "protic_candidates": sum(r["medium"] == "protic_nonaqueous" for r in recs),
+            "hydroxide_candidates": sum(r["category"] == "alkoxide_base" for r in recs),
+            "candidates_with_temperature": len(rated),
+            "highest_recommended_C": hottest["temperature_upper_C"],
+            "highest_is_exclusive_bound": hottest["temperature_upper_is_exclusive"],
+            "degradation_floor_C": window["temperature_min_C"],
+            "temperature_gap_C": round(window["temperature_min_C"] - hottest["temperature_upper_C"], 2),
+            "overlapping_candidates": sum(
+                r["medium"] == "aqueous" and r["temperature_upper_C"] is not None
+                and r["temperature_upper_C"] >= window["temperature_min_C"] for r in recs)}
+
+
 def calculate(study, spec_path):
     study, spec_path = study.resolve(), spec_path.resolve()
     spec = read(spec_path)
@@ -108,8 +146,15 @@ def calculate(study, spec_path):
                 raise ValueError("Incomplete base classification.")
             category = "alkoxide_base" if "alkoxide_base" in roles else "amine" if "amine" in roles else "solvent_only"
             counts[category] += 1
+            media = {spec["component_media"][s] for s in candidate["components"]}
+            if not media or not media <= {"aqueous","protic_nonaqueous","aprotic_nonaqueous"}:
+                raise ValueError("Incomplete medium classification.")
             recs.append({"model":model,"rank":candidate["rank"],"components":candidate["components"],
-                         "names":[s[0] for s in selected],"category":category})
+                         "names":[s[0] for s in selected],"category":category,
+                         "medium":"aqueous" if "aqueous" in media
+                                  else "protic_nonaqueous" if "protic_nonaqueous" in media
+                                  else "aprotic_nonaqueous",
+                         **temperature_bounds(candidate)})
     domain = load(spec["drfp_domain"])
     regio = study/spec["regio_dir"]
     for name in ("inputs","protocol","predictions","assessment"):
@@ -141,6 +186,7 @@ def calculate(study, spec_path):
             "drfp":error_distribution(domain,spec["target_groups"]),
             "positive_control":{"n":len(positives),"rank1_hits":sum(1 in r for r in positives),
                                 "top5_hits":sum(bool(r) for r in positives),"scores":scored["results"]},
+            "condition_overlap":condition_overlap(spec,recs),
             "mutations":{k:audit[k] for k in ("total","caught","clean_flagged")},
             "patents":{"rows":count_rows,"invalid_formula_candidates":sum(c["unparsed_candidate_components"] for c in patents["corpora"]),
                        "malformed_rows":sum(c["missing_or_malformed_product"] for c in patents["corpora"]),

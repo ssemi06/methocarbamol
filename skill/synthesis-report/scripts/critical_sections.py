@@ -68,6 +68,25 @@ def attach(study, config, use, section, table, tables, plots, observations):
     facts.append(f'등록·출원에서 알려진 양성 대조는 각각 {screened[0]}건·{screened[1]}건 회수했다. 구아이페네신 제조 특허 US4390732의 공보 번호는 원자료에서 {known}건이었다. 분자식 후보 중 해석 불가 {hits["invalid_formula_candidates"]}건을 별도로 기록했다. 원문에 있는 반응도 추출 자료에서는 누락될 수 있다.')
     section("보호 전략과 문헌은 독립된 근거인가",facts,["evidence-independence"],chapter=5)
 
+    window = analysis["condition_overlap"]
+    decay = window["degradation"]
+    aprotic = window["candidates_total"]-window["aqueous_candidates"]-window["protic_candidates"]
+    bound = "미만" if window["highest_is_exclusive_bound"] else "이하"
+    table("r5-degradation","보고된 분해 조건과 R5 조건 후보의 대조",
+          ["비교 축","Pouli의 분해 조건","R5 조건 후보 "+str(window["candidates_total"])+"개"],[
+              ["매질","완충 수용액",
+               f'수성 {window["aqueous_candidates"]}개, 양성자성 유기 {window["protic_candidates"]}개, 비양성자성 {aprotic}개'],
+              ["염기",f'pH {decay["pH_min"]}–{decay["pH_max"]}의 염기 촉매',
+               f'수산화물 {window["hydroxide_candidates"]}개, 3차 아민 {counts["amine"]}개, 용매만 {counts["solvent_only"]}개'],
+              ["온도",f'{decay["temperature_min_C"]}–{decay["temperature_max_C"]} °C',
+               f'온도를 출력한 {window["candidates_with_temperature"]}개 모두 {window["highest_recommended_C"]:.0f} °C {bound}']])
+    tables["r5-degradation"].update(widths=[.14,.36,.50],keep_together=True)
+    section("최종 시료의 β는 합성 중에 생길 수밖에 없는가",[
+        f'Pouli 등은 이미 합성된 메토카르바몰을 완충 수용액(pH {decay["pH_min"]}–{decay["pH_max"]}, {decay["temperature_min_C"]}–{decay["temperature_max_C"]} °C, 이온강도 {decay["ionic_strength_M"]} M)에 두고 시간별로 추적했다. 염기 촉매 가수분해는 주로 가운데 카바메이트 이성질체를 거쳤다. 그 경로가 열리려면 메토카르바몰이 이미 있어야 하므로, 이 경로는 카바모일화 단계와 그 이후에만 해당한다.',
+        f'저장한 R5 조건 후보 {window["candidates_total"]}개를 같은 세 축으로 대조했다. 수성 매질 {window["aqueous_candidates"]}개, 수산화물 {window["hydroxide_candidates"]}개이며, 온도를 출력한 {window["candidates_with_temperature"]}개는 모두 {window["highest_recommended_C"]:.0f} °C {bound}로 분해 관찰의 하한 {window["degradation_floor_C"]} °C보다 {window["temperature_gap_C"]:.0f} °C 이상 낮다. 세 축을 함께 만족하는 후보는 {window["overlapping_candidates"]}개다. (표 13)',
+        '즉 모델이 추천한 카바모일화 조건에서는 보고된 분해 경로가 열리지 않는다. 이 대조는 적어 둔 조건끼리의 비교이며 어느 쪽의 속도도 측정하지 않았다. 포스겐·암모니아 공정과 결합 이후의 수성 후처리는 이 비교에 들어 있지 않아, 공정 시료에서 분리한 β의 생성 시점은 여전히 이 자료로 가릴 수 없다.'
+    ],["r5-degradation"],chapter=5)
+
     control = analysis["positive_control"]
     rows=[]
     def describe_rank(slots):
@@ -123,3 +142,12 @@ def attach(study, config, use, section, table, tables, plots, observations):
     plot.update(type="yield_error_distance", **drfp,
                 points=[[1-r["max_tanimoto"],r["absolute_error_percentage_points"]] for r in domain["test_neighbours"]],
                 caption=f'점은 시험 반응 {drfp["n"]}건의 실측 수율과 예측값 사이의 절대오차다. 마름모와 세로선은 거리 구간의 오차 중앙값과 중간 50%다. 가장 먼 시험 구간은 {drfp["bins"][-1]["n"]}건. 아래 삼각형은 실측 오차가 없는 표적의 가로 위치만 표시했다.')
+
+    space = next(r for r in tables["hydroxyl"]["rows"] if r[0] == "O14")[3]
+    wider, retained = (x.strip() for x in space.split("/"))
+    section("지금 자료로 말할 수 있는 것",[
+        '이 보고서의 답은 선택성이 정해지는 단계가 두 경로에서 다르다는 것으로, A1 → A2는 알릴 카바메이트를 고르는 순간 카바메이트 자리가 함께 정해지고 R5는 마지막 카바모일화에서 정해진다.',
+        f'R5가 말단 O14로 간다는 판단을 지금 받치는 근거는, 고립 배치 {retained}개 중 {wider}개에서 말단 쪽 공간이 더 넓다는 구조 사실과 문헌 공정이 메토카르바몰을 주생성물로 내고 β를 분리 가능한 부생성물로 낸다는 관찰 둘뿐이다.',
+        f'검토에서 뺀 근거는 셋으로, 역합성의 보호기 전략은 β 도입과 템플릿 {donor}를 공유해 독립이 아니고, pKa는 O–H 해리 평형이라 중성 알코올의 부가 자리를 판정하지 못하며, 정방향 모델은 사전 기준 1위 적중 {control["rank1_hits"]}/{control["n"]}로 자리 판정에 쓰지 않는다.',
+        '남은 두 근거도 자리별 초기 속도를 측정한 것은 아니므로, 이 결론은 구조와 공정 관찰이 받치는 범위까지다.'
+    ],chapter=5)

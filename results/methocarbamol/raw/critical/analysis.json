@@ -1,7 +1,7 @@
 {
   "sources_sha256": {
     "raw/critical/patent-overlap.json": "b6bc680a77074d7f4182ef9d1a4115cf270621deddb92b4f5e9ee78edee454b0",
-    "raw/critical/spec.json": "218f18c8d85a83514f18ab3c8a782581df96de9964c0e71ea31230abdfd29a67",
+    "raw/critical/spec.json": "37be16067b1e4a8e85e6cea74bf8463c31d6d6d0129d4089d6acd981b4baabf2",
     "raw/mopac/guaifenesin/conf-1.out": "73db7cc93445706e930830944151e3d545aced6e9672455a828bdba6db37a517",
     "raw/mopac/guaifenesin/conf-2.out": "99d05cbb29e851b8fd04f88f40d83dd966266372a51b239191d51676ac9eae0c",
     "raw/mopac/guaifenesin/conf-3.out": "f9dead464a2848af51c70d366958f4ed821dbbc9bd3e93d80b48189af05068a3",
@@ -123,7 +123,11 @@
         "names": [
           "디클로로메탄"
         ],
-        "category": "solvent_only"
+        "category": "solvent_only",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": "8.0 °C",
+        "temperature_upper_C": 7.98,
+        "temperature_upper_is_exclusive": false
       },
       {
         "model": "ASKCOS v2 FP",
@@ -136,7 +140,11 @@
           "디클로로메탄",
           "트리에틸아민"
         ],
-        "category": "amine"
+        "category": "amine",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": "0.3 °C",
+        "temperature_upper_C": 0.28,
+        "temperature_upper_is_exclusive": false
       },
       {
         "model": "ASKCOS v2 FP",
@@ -149,7 +157,11 @@
           "디클로로메탄",
           "피리딘"
         ],
-        "category": "amine"
+        "category": "amine",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": "9.7 °C",
+        "temperature_upper_C": 9.65,
+        "temperature_upper_is_exclusive": false
       },
       {
         "model": "ASKCOS QUARC",
@@ -160,7 +172,11 @@
         "names": [
           "디클로로메탄"
         ],
-        "category": "solvent_only"
+        "category": "solvent_only",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": "20 °C 이상 30 °C 미만",
+        "temperature_upper_C": 30.0,
+        "temperature_upper_is_exclusive": true
       },
       {
         "model": "ASKCOS QUARC",
@@ -173,7 +189,11 @@
           "디클로로메탄",
           "피리딘"
         ],
-        "category": "amine"
+        "category": "amine",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": "20 °C 이상 30 °C 미만",
+        "temperature_upper_C": 30.0,
+        "temperature_upper_is_exclusive": true
       },
       {
         "model": "ASKCOS QUARC",
@@ -186,7 +206,11 @@
           "디클로로메탄",
           "트리에틸아민"
         ],
-        "category": "amine"
+        "category": "amine",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": "20 °C 이상 30 °C 미만",
+        "temperature_upper_C": 30.0,
+        "temperature_upper_is_exclusive": true
       },
       {
         "model": "Parrot",
@@ -197,7 +221,11 @@
         "names": [
           "테트라히드로푸란"
         ],
-        "category": "solvent_only"
+        "category": "solvent_only",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": null,
+        "temperature_upper_C": null,
+        "temperature_upper_is_exclusive": null
       },
       {
         "model": "Parrot",
@@ -208,7 +236,11 @@
         "names": [
           "메탄올"
         ],
-        "category": "solvent_only"
+        "category": "solvent_only",
+        "medium": "protic_nonaqueous",
+        "temperature_text": null,
+        "temperature_upper_C": null,
+        "temperature_upper_is_exclusive": null
       },
       {
         "model": "Parrot",
@@ -219,7 +251,11 @@
         "names": [
           "디클로로메탄"
         ],
-        "category": "solvent_only"
+        "category": "solvent_only",
+        "medium": "aprotic_nonaqueous",
+        "temperature_text": null,
+        "temperature_upper_C": null,
+        "temperature_upper_is_exclusive": null
       }
     ]
   },
@@ -338,6 +374,31 @@
         "distinct_valid_graphs": 5
       }
     ]
+  },
+  "condition_overlap": {
+    "degradation": {
+      "study": "Pouli 등, 1994, Journal of Pharmaceutical Sciences 83, 499–501",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8046603/",
+      "starting_sample": "이미 합성된 메토카르바몰",
+      "medium": "aqueous",
+      "pH_min": 8.0,
+      "pH_max": 10.0,
+      "temperature_min_C": 70,
+      "temperature_max_C": 80,
+      "ionic_strength_M": 0.5,
+      "observation": "염기 촉매 가수분해가 주로 가운데 카바메이트 이성질체를 거쳐 구아이페네신으로 진행",
+      "scope": "Compare only the medium, the base present and the temperature of the published degradation window against the saved R5 condition candidates. This is an overlap of stated conditions, not a measured rate in either system, and it says nothing about the separate phosgene/ammonia process or about any aqueous work-up that follows the coupling."
+    },
+    "candidates_total": 9,
+    "aqueous_candidates": 0,
+    "protic_candidates": 1,
+    "hydroxide_candidates": 0,
+    "candidates_with_temperature": 6,
+    "highest_recommended_C": 30.0,
+    "highest_is_exclusive_bound": true,
+    "degradation_floor_C": 70,
+    "temperature_gap_C": 40.0,
+    "overlapping_candidates": 0
   },
   "mutations": {
     "total": 20,
