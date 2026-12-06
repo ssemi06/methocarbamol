@@ -48,6 +48,9 @@ def json_number(value):
 
 def search(args, record):
     import numpy as np
+    # Load onnxruntime before pandas pulls in pyarrow: on Windows the pyarrow
+    # runtime DLLs break onnxruntime's own, and the order decides which wins.
+    import onnxruntime  # noqa: F401
     from aizynthfinder.aizynthfinder import AiZynthFinder
     from aizynthfinder.chem import Molecule
 

@@ -3,10 +3,12 @@
 Python 3.11 가상환경에서 실행한다. 공개 USPTO 확장 정책, USPTO 가능성 필터, ZINC 재고를 사용한다. 모델과 재고는 로컬 데이터 폴더에 보관한다.
 
 ```text
-python -m pip install "aizynthfinder==4.4.1" "reaction-utils==1.9.3" "boto3==1.42.5" "botocore==1.42.5" "numpy==1.26.4" "onnxruntime==1.23.2" "tables==3.10.1"
+python -m pip install "aizynthfinder==4.4.1" "reaction-utils==1.9.3" "boto3==1.42.5" "botocore==1.42.5" "numpy==1.26.4" "onnxruntime==1.23.2" "tables==3.10.1" "pyarrow==17.0.0"
 mkdir aizynth-data
 download_public_data aizynth-data
 ```
+
+`pyarrow`를 함께 고정하지 않으면 최신 버전이 설치돼 `pyarrow requires NumPy 2.0 or newer`로 실행이 멈춘다. 17.0.0은 NumPy 1.x에 맞춰 빌드된 판이다. 윈도에서는 pyarrow의 런타임 DLL이 onnxruntime의 것을 가려 `DLL load failed while importing onnxruntime_pybind11_state`가 날 수 있어, 실행 스크립트가 onnxruntime을 먼저 불러온다.
 
 서버가 전송을 중단하면 위 다운로드를 다시 실행하거나, 스크립트의 `PUBLIC_FILES`에 있는 네 파일만 내려받아 같은 이름으로 보관한다. 가장 큰 파일은 ZINC 재고(663,232,280바이트)다. 실행 스크립트가 각 파일의 MD5를 배포처 값과 대조한 뒤 검색을 시작한다.
 
