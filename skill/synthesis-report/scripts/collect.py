@@ -269,6 +269,17 @@ def collect(study):
                          " · ".join(codes) or "—"])
         table("retrotargets",f'USPTO 정책·ZINC 재고 · 표적별 MCTS 반복 횟수 {reference["iterations"]}회 / {other["iterations"]}회',
               ["표적","완결 / 탐색 경로","완결 / 저장 경로","첫 경로 단계 수","공동 최고점의 마지막 템플릿"],rows)
+        if "seed_control" in cfg:
+            control=use(study/cfg["seed_control"])
+            if control["target"] != canonical(target["smiles"]):
+                raise ValueError("The seed control searched another target.")
+            if control["settings_held_fixed"] != {k:v for k,v in matched["search_settings"].items() if k!="seed"}:
+                raise ValueError("The seed control did not hold the comparison settings fixed.")
+            for name,digest in control["source_sha256"].items():
+                path=raw/"aizynth"/name if name=="baseline.json" else raw/"aizynth"/"comparisons"/name
+                if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                    raise ValueError(f"Recompute the AiZynthFinder seed control: {name} changed.")
+                use(path)
         section(cfg["heading"],cfg["findings"],["retrotargets"],chapter=2)
         if other_raw.get("routes"):
             key="comparison-route"

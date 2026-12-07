@@ -28,6 +28,7 @@ def edit_request(draft, bundle, skill_text, model):
         "route-questions": [r"1순위.*출발물질", r"5순위.*수산기",r"어느 탄소"],
         "tie-baseline": [r"삼각형 고리", r"가상 구조", r"템플릿"],
         "comparison-route": [r"벤질기", r"반응 속도.*측정"],
+        "retrotargets": [r"시드만|세 시드", r"전역 난수|회차 변동"],
         "ranked-parrot": [r"수소 결합", r"°C.*Parrot"],
         "donor-overlap": [r"P1은.*P2",r"공급체.*\d+/\d+", r"카바모일기를",r"P1′.*P2′",r"공통 3/3|3/3으로",r"겹침.*비율"],
         "yields": [r"(?:단계별|전체).*수율.*미확정"],
@@ -36,7 +37,7 @@ def edit_request(draft, bundle, skill_text, model):
         "base-evidence": [r"짝산|수용액.*pKa",r"용매|에탄올"],
         "harness-writing": [r"스킬.*모델.*(?:고정|동일)|OpenCode와 Pi가 각각",r"항목|원고.*충족",r"분자식|Pi 첫",r"두 표적|두 모델",r"시스템 지침",r"회차.*(?:구분|분리|돌릴|가를|귀속)|우열"],
         "drfp-domain": [r"SynthEx.*검토", r"지문은.*구조", r"유사도는.*시험군"],
-        "drfp-test-mae": [r"실측 수율.*계산|실제 오차.*실측", r"(?:시험 전체|전체 시험).*%p",r"MAE는 실측"],
+        "drfp-test-mae": [r"실측 수율.*계산|실제 오차.*실측", r"(?:시험 전체|전체 시험).*%p",r"MAE는 실측", r"pyarrow|설치 문서만|재현을 시험"],
         "stage-decisions": [r"벤질.*보호",r"16개|16/23",r"(?:산성도|PM6).*(?:설명|가운데)",r"초기.*속도|시간별.*시료"],
         "temperatures": [r"상압 끓는점", r"녹는점.*용해도",r"결합 쌍극자"],
         "pka-solvent": [r"차이가 작.*경고", r"유전율은 구조 최적화",r"가운데.*(?:더 낮|낮았|낮다)",r"0\.226|0\.052",r"절대 pKa"],
@@ -100,6 +101,8 @@ def edit_request(draft, bundle, skill_text, model):
         if set(assets) & {"impurity-timing", "forward-blind"}:
             limit = 7
         if set(assets) & {"r5-bases","evidence-independence","regio-control","number-audit","r5-degradation"}:
+            limit = 6
+        if "retrotargets" in assets:
             limit = 6
         cross = {"stage-decisions":["그림:hydroxyl-approach","표:pka-solvent"],
                  "drfp-domain":["표:condition-yields","표:tie-baseline","표:model-settings"]}

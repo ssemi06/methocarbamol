@@ -1,0 +1,103 @@
+{
+  "source_sha256": {
+    "baseline.json": "7c9fbd8069eab72f334d8d8631d96cc84324177658b5a33803bdefe654ec0a0c",
+    "seed-7.json": "cc34b49f292629ace15db13b82415af498eee33d3448ec1957960996c08f38e8",
+    "seed-13.json": "63784c32f1ab179f62d1c2f0b2205129a50dc1292ff64742a973fe944a9b8b8c"
+  },
+  "target": "COc1ccccc1OCC(O)COC(N)=O",
+  "settings_held_fixed": {
+    "algorithm": "mcts",
+    "expansion": "uspto",
+    "filter": "uspto",
+    "stock": "zinc",
+    "exclude_target_from_stock": true,
+    "return_first": false,
+    "iterations": 100,
+    "time_limit_seconds": 120,
+    "additional_stock_exclusions": []
+  },
+  "versions": {
+    "aizynthfinder": "4.4.1",
+    "rdkit": "2023.9.6",
+    "onnxruntime": "1.23.2",
+    "numpy": "1.26.4",
+    "tables": "3.10.1"
+  },
+  "seeds": [
+    42,
+    7,
+    13
+  ],
+  "runs": [
+    {
+      "file": "baseline.json",
+      "seed": 42,
+      "found": 120,
+      "solved": 13,
+      "iterations": 100,
+      "seconds": 41.28,
+      "top_solved_rank": 1,
+      "top_steps": 2,
+      "top_starting_materials": [
+        "C=CCOC(N)=O",
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "top_root_template": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+      "same_top_route_as_first_seed": true,
+      "same_root_template_as_first_seed": true,
+      "same_root_precursors_as_first_seed": true,
+      "same_starting_materials_as_first_seed": true,
+      "solved_route_count": 6,
+      "solved_routes_shared_with_first_seed": 6
+    },
+    {
+      "file": "seed-7.json",
+      "seed": 7,
+      "found": 120,
+      "solved": 13,
+      "iterations": 100,
+      "seconds": 23.44,
+      "top_solved_rank": 1,
+      "top_steps": 2,
+      "top_starting_materials": [
+        "C=CCOC(N)=O",
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "top_root_template": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+      "same_top_route_as_first_seed": true,
+      "same_root_template_as_first_seed": true,
+      "same_root_precursors_as_first_seed": true,
+      "same_starting_materials_as_first_seed": true,
+      "solved_route_count": 6,
+      "solved_routes_shared_with_first_seed": 6
+    },
+    {
+      "file": "seed-13.json",
+      "seed": 13,
+      "found": 120,
+      "solved": 13,
+      "iterations": 100,
+      "seconds": 25.63,
+      "top_solved_rank": 1,
+      "top_steps": 2,
+      "top_starting_materials": [
+        "C=CCOC(N)=O",
+        "COc1ccccc1O",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "top_root_template": "bf5369820e301f55247060e395e32ec23a07700f539b07e3bf2118312f420e85",
+      "same_top_route_as_first_seed": true,
+      "same_root_template_as_first_seed": true,
+      "same_root_precursors_as_first_seed": true,
+      "same_starting_materials_as_first_seed": true,
+      "solved_route_count": 6,
+      "solved_routes_shared_with_first_seed": 6
+    }
+  ],
+  "identical_top_route_across_all_seeds": true,
+  "identical_root_template_across_all_seeds": true,
+  "solved_routes_common_to_all_seeds": 6,
+  "scope": "Routes are matched by canonical precursor sets and full template hashes, not by rank. This measures run-to-run stability of the stored search under the same stock and models. It does not measure yield, selectivity, or whether a route would work in a flask."
+}

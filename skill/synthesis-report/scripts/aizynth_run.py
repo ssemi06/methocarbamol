@@ -93,8 +93,14 @@ def search(args, record):
     finder.prepare_tree()
     for s in args.exclude_stock:
         finder.stock.exclude(probes[s])
+    # MCTS draws from the global RNGs only to break ties. Recording whether the
+    # streams moved tells a later reader if the seed could have changed anything.
+    before = (random.getstate(), np.random.get_state()[1].tobytes(), np.random.get_state()[2])
     finder.tree_search()
     finder.build_routes()
+    after = (random.getstate(), np.random.get_state()[1].tobytes(), np.random.get_state()[2])
+    record["rng_consumed"] = {"python_random": before[0] != after[0],
+                              "numpy_random": before[1:] != after[1:]}
     record["search_stats"] = finder.search_stats
     record["statistics"] = finder.extract_statistics()
     routes = []
