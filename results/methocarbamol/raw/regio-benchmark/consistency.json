@@ -1,0 +1,378 @@
+{
+  "recorded_sha256": "e9fb2787db3c0cc2b20722e8fb75bec27894f2ce22becaefd37ba9ef5671bb8d",
+  "perturbed_sha256": "c935a458e70a70b00658e481e4d77651de0d2ac8eba2aae71696751b8e84b4be",
+  "comparable": 41,
+  "same_verdict": {
+    "count": 41,
+    "rate": 1.0,
+    "wilson95": [
+      0.9143,
+      1.0
+    ]
+  },
+  "recorded_site_first": {
+    "before": 41,
+    "after": 41,
+    "before_rate": 1.0,
+    "after_rate": 1.0,
+    "wilson95_after": [
+      0.9143,
+      1.0
+    ]
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": null,
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": null,
+      "comparable": false
+    },
+    {
+      "id": "B02",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B03",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B05",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B06",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B07",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B08",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B09",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B10",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B13",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B14",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B15",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B16",
+      "recorded_run_choice": null,
+      "perturbed_run_choice": null,
+      "recorded_site_first_before": null,
+      "recorded_site_first_after": null,
+      "comparable": false
+    },
+    {
+      "id": "B17",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B19",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B20",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B21",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B22",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": null,
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": null,
+      "comparable": false
+    },
+    {
+      "id": "B23",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B24",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B25",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B26",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B27",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B28",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B29",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B30",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B31",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B32",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B33",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B34",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B35",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B36",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B37",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B38",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B39",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B40",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B41",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B43",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B44",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B45",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B46",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B47",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B48",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    },
+    {
+      "id": "B50",
+      "recorded_run_choice": "observed",
+      "perturbed_run_choice": "observed_site",
+      "recorded_site_first_before": true,
+      "recorded_site_first_after": true,
+      "comparable": true
+    }
+  ],
+  "interpretation": "Each run is read as one yes-or-no decision: did the model put the site the patent records first among the isomers of that substrate? The paired comparison asks how often that decision survives one fluorine placed away from both sites. Runs that returned none of the registered isomers are not comparable and are left out of every rate."
+}

@@ -1,0 +1,68 @@
+{
+  "columns": [
+    "시험 세트",
+    "대조한 사례",
+    "기록된 자리를 1순위로",
+    "완전 구조 1순위"
+  ],
+  "rows": [
+    [
+      "특허 기록 반응 50건",
+      "50건",
+      "49건 (98%)",
+      "43건 (86%)"
+    ],
+    [
+      "같은 기질에 먼 플루오린 하나",
+      "41건",
+      "41건 (100%)",
+      "대조 없음"
+    ],
+    [
+      "규칙 기준선 · 1차>페놀>2차>3차",
+      "50건",
+      "41건 (82%)",
+      "해당 없음"
+    ],
+    [
+      "코퍼스 밖 문헌 반응",
+      "2건",
+      "1건",
+      "0건"
+    ]
+  ],
+  "model": "sagawa/ReactionT5v2-forward-USPTO_MIT",
+  "statistics": {
+    "top1_wilson95": [
+      0.7381,
+      0.9305
+    ],
+    "site_wilson95": [
+      0.895,
+      0.9965
+    ],
+    "perturbed_wilson95": [
+      0.9143,
+      1.0
+    ],
+    "rule_wilson95": [
+      0.692,
+      0.9023
+    ],
+    "uniform_choice": 0.444,
+    "model_vs_rule": {
+      "endpoint": "recorded site ranked above the isomers the record does not report",
+      "both": 40,
+      "model_only": 9,
+      "rule_only": 1,
+      "neither": 0,
+      "mcnemar_exact_two_sided": 0.0215
+    }
+  },
+  "sources_sha256": {
+    "results\\methocarbamol\\raw\\regio-benchmark\\assessment.json": "3a698a99be43b69ccde0b5253d48a87a9102cf6dd5f79d7db5b0e3b302f66049",
+    "results\\methocarbamol\\raw\\regio-benchmark\\consistency.json": "c87dbf3caba6df53791f1b7b58f0ebf80bdead705215cbe084fdae71c18ed6e0",
+    "results\\methocarbamol\\raw\\regio-control\\assessment.json": "608688e508214a11ddaf52d236603463429307723ccb27a620a0a34530aeedb3"
+  },
+  "reading": "The recorded set says what the model reproduces, the perturbed twin says whether that survives when the reaction is no longer on record, the rule baseline says how much of it a four-line preference order already gives, and the journal cases are the only ones outside the patent corpus the training data is drawn from."
+}

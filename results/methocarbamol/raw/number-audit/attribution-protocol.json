@@ -1,0 +1,69 @@
+{
+  "registered_utc": "2026-12-13T07:00:23.212556+00:00",
+  "report_dir": "report/final-02",
+  "docx_sha256": "b2d12ce54fad459ad7fdd19669997e404cfd61e0ab14c981bba4e22106d4c68e",
+  "bundle_sha256": "92488ce1b4f8707ef7541cb3c61a96a90062583766b24b431ef6dcce10278970",
+  "design": "Each planted change is applied separately to a fresh in-memory copy of one finished report of this pipeline. The clean report is the negative control. Every case keeps the digits of the sentence except the denominator case and the model-confusion case that carries a yield figure, so the set probes attribution rather than arithmetic. Fixed stress test: no generalization to unseen errors and no confidence interval.",
+  "categories": {
+    "귀속": "수치는 그대로 두고 시약·물질·원자·모델 이름만 바꾼 오류",
+    "분모": "비율의 분모만 바꾼 오류"
+  },
+  "cases": [
+    {
+      "id": "N1",
+      "kind": "시약 귀속",
+      "category": "귀속",
+      "before": "탄산칼륨의 탄산수소 이온",
+      "after": "수산화칼륨의 탄산수소 이온",
+      "paragraph_index": 126
+    },
+    {
+      "id": "N2",
+      "kind": "모델 혼동",
+      "category": "귀속",
+      "before": "ASKCOS QUARC 1순위는 에탄올",
+      "after": "Parrot 1순위는 에탄올",
+      "paragraph_index": 125
+    },
+    {
+      "id": "N3",
+      "kind": "원자 귀속",
+      "category": "귀속",
+      "before": "사슬 끝 C7이 3.81 Å",
+      "after": "사슬 끝 C6이 3.81 Å",
+      "paragraph_index": 129
+    },
+    {
+      "id": "N4",
+      "kind": "분모",
+      "category": "분모",
+      "before": "23개 중 16개는 말단 O14 쪽",
+      "after": "26개 중 16개는 말단 O14 쪽",
+      "paragraph_index": 133
+    },
+    {
+      "id": "N5",
+      "kind": "시약 귀속",
+      "category": "귀속",
+      "before": "실시예 1(NaOH)",
+      "after": "실시예 1(KOH)",
+      "paragraph_index": 67
+    },
+    {
+      "id": "N6",
+      "kind": "물질 혼동",
+      "category": "귀속",
+      "before": "Nemala 등은 구아이페네신으로 메토카르바몰을 제조한",
+      "after": "Nemala 등은 구아이아콜로 메토카르바몰을 제조한",
+      "paragraph_index": 68
+    },
+    {
+      "id": "N7",
+      "kind": "모델 혼동 · 수치 동반",
+      "category": "귀속",
+      "before": "QUARC의 트리에틸아민·에탄올 21.98%",
+      "after": "Parrot의 트리에틸아민·에탄올 21.98%",
+      "paragraph_index": 58
+    }
+  ]
+}

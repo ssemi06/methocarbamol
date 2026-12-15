@@ -69,30 +69,33 @@ def build(folder):
     draw = ImageDraw.Draw(canvas)
     ink, muted, rule = "#183746", "#48606a", "#c9d4d7"
     regular, value_font, title = font(33), font(41, True), font(48, True)
+    note_font = font(27)
     for i, (n, view) in enumerate(zip((1, 10), views)):
         left = i * 840
-        draw.text((left + 48, 54), f"배치 {n}", font=title, fill=ink, anchor="lm")
+        draw.text((left + 48, 54), f"형태 {n}", font=title, fill=ink, anchor="lm")
         energy = float(rays[n, 12]["relative_kcal_mol"])
         draw.text((left + 798, 58), f"상대 에너지 {energy:.2f} kcal/mol", font=regular, fill=muted, anchor="rm")
         pic = ImageOps.contain(view.crop(crop), (745, 420), Image.Resampling.LANCZOS)
         canvas.paste(pic, (left + (840 - pic.width) // 2, 108 + (420 - pic.height) // 2))
-        for x, site, label, color in [(65, 12, "가운데 O3", "#ffba59"), (444, 14, "말단 O4", "#66c9f0")]:
+        for x, site, label, note, color in [(65, 12, "가운데 O12", "(DS: O3)", "#ffba59"),
+                                           (444, 14, "말단 O14", "(DS: O4)", "#66c9f0")]:
             x += left
             draw.ellipse((x, 562, x+29, 591), fill=color, outline=muted, width=2)
             draw.text((x + 42, 577), label, font=regular, fill=ink, anchor="lm")
+            draw.text((x + 42, 614), note, font=note_font, fill=muted, anchor="lm")
             value = float(rays[n, site]["clearance_A"])
-            draw.text((x + 227, 577), f"{value:.2f} Å", font=value_font, fill=ink, anchor="lm")
-    draw.line((840, 24, 840, 608), fill=rule, width=2)
-    draw.text((840, 640), "각 산소에서 2.8 Å 떨어진 가상점과 가장 가까운 다른 중원자 사이의 거리 (RDKit)", font=regular, fill=muted, anchor="mm")
+            draw.text((x + 235, 577), f"{value:.2f} Å", font=value_font, fill=ink, anchor="lm")
+    draw.line((840, 24, 840, 630), fill=rule, width=2)
+    draw.text((840, 662), "각 산소에서 2.8 Å 떨어진 가상점과 가장 가까운 다른 중원자 사이의 거리 (RDKit)", font=regular, fill=muted, anchor="mm")
     draw.line((44, 695, 1636, 695), fill=rule, width=3)
-    draw.text((48, 749), "Discovery Studio에서 측정한 원자 간 거리 (Å)", font=font(40, True), fill=ink, anchor="lm")
+    draw.text((48, 749), "Discovery Studio에서 측정한 원자 간 거리 (Å · O3 = 가운데 O12, O4 = 말단 O14)", font=font(34, True), fill=ink, anchor="lm")
     positions = [366 + 279*i for i in range(len(pairs))]
     draw.rectangle((44, 803, 1636, 864), fill="#edf3f4")
     draw.text((69, 833), "원자 쌍", font=regular, fill=ink, anchor="lm")
     for x, (a, b) in zip(positions, pairs):
         draw.text((x, 833), f"{a}–{b}", font=regular, fill=ink, anchor="mm")
     for y, n in [(916, 1), (1008, 10)]:
-        draw.text((69, y), f"배치 {n}", font=regular, fill=ink, anchor="lm")
+        draw.text((69, y), f"형태 {n}", font=regular, fill=ink, anchor="lm")
         for x, (a, b) in zip(positions, pairs):
             draw.text((x, y), f"{distances[n, a, b]:.3f}", font=font(39), fill=ink, anchor="mm")
     draw.line((44, 962, 1636, 962), fill=rule, width=2)

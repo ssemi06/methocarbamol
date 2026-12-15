@@ -1,0 +1,22 @@
+{
+  "reactions": [
+    {
+      "id": "B2",
+      "kind": "aizynth_route",
+      "source": "../analogue/aizynth.json, top ranked solved tree, forward_steps[1]",
+      "reaction_smiles": "NC(=O)OCC1CO1.Oc1ccc(Cl)cc1>>NC(=O)OCC(O)COc1ccc(Cl)cc1",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    },
+    {
+      "id": "B7",
+      "kind": "aizynth_comparator",
+      "source": "../analogue/aizynth.json, solved rank 7, final forward step",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.OCC(O)COc1ccc(Cl)cc1>>NC(=O)OCC(O)COc1ccc(Cl)cc1",
+      "reaction_class": "chlorphenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    }
+  ]
+}

@@ -1,0 +1,1579 @@
+{
+  "model": "sagawa/ReactionT5v2-forward-USPTO_MIT",
+  "revision": "260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc",
+  "source": "https://github.com/sagawatatsuya/ReactionT5v2",
+  "settings": {
+    "num_beams": 5,
+    "num_return_sequences": 5,
+    "min_length": 1,
+    "max_length": 300,
+    "do_sample": false
+  },
+  "files_sha256": {
+    "config.json": "c637cdad4f34d56a638ac6031e742a407b2ed6b9d2d674f1e8bc8cb02034ae90",
+    "generation_config.json": "aed028489d41ae6a673920da9d103f2f58a650c3fbc50bd880b35e30a481dba6",
+    "model.safetensors": "b5fdde934cb203742547527154c3af33560a143e606118dcea81076f0e4ab458",
+    "special_tokens_map.json": "a19f21a50f05b46cbbad085149d520ab1bc843a43976a08693df39f6ccc796d4",
+    "tokenizer.json": "0ef5dc3e20dbfd2a3cafafbbbb61c3de27bc88372e0d96771d2b5fffe9cc0ed0",
+    "tokenizer_config.json": "28ddd7e807d75d1b217963c1d15e8e5d57d3e5404999a25ef4e352de78daff5a"
+  },
+  "device": "cpu",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.1",
+    "rdkit": "2026.09.3"
+  },
+  "inputs_sha256": "b6858cfebebc684187501e030644c3345bd856ba92350a7aadb2a3cca431ca35",
+  "results": [
+    {
+      "id": "B01",
+      "model_input": "REACTANT:CN1CCC23c4c5ccc(O)c4OC2C(O)C=CC3C1C5.C1CCOC1REAGENT:CCI.Cl.O.O.[H-].[K+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCOc1ccc2c3c1OC1C(O)C=CC4C(C2)N(C)CCC341",
+          "score": -0.00012060083099640906
+        },
+        {
+          "rank": 2,
+          "smiles": "CCOC1C=CC2C3Cc4ccc(O)c5c4C2(CCN3C)C1O5",
+          "score": -0.18345613777637482
+        },
+        {
+          "rank": 3,
+          "smiles": "CCOOC1C=CC2C3Cc4ccc(O)c5c4C2(CCN3C)C1O5",
+          "score": -0.21839681267738342
+        },
+        {
+          "rank": 4,
+          "smiles": "CCCOc1ccc2c3c1OC1C(O)C=CC4C(C2)N(C)CCC341",
+          "score": -0.24260738492012024
+        },
+        {
+          "rank": 5,
+          "smiles": "CCOOC1C=CC2C3Cc4ccc(OC)c5c4C2(CCN3C)C1O5",
+          "score": -0.2640441954135895
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "model_input": "REACTANT:COC1OC(CO)(COCc2ccccc2)C(OCc2ccccc2)C1O.O=C1c2ccccc2C(=O)N1OREAGENT:C1CCOC1.CCOC(=O)N=NC(=O)OCC.c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COC1OC(COCc2ccccc2)(CON2C(=O)c3ccccc3C2=O)C(OCc2ccccc2)C1O",
+          "score": -5.9604616353681195e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "NC1C(O)OC(COCc2ccccc2)(CON2C(=O)c3ccccc3C2=O)C1OCc1ccccc1",
+          "score": -0.3009641468524933
+        },
+        {
+          "rank": 3,
+          "smiles": "COC1OC(CN2C(=O)c3ccccc3C2=O)(COCc2ccccc2)C(OCc2ccccc2)C1O",
+          "score": -0.31138017773628235
+        },
+        {
+          "rank": 4,
+          "smiles": "COC1OC(COCc2ccccc2)(CO)C(OCc2ccccc2)C1ON1C(=O)c2ccccc2C1=O",
+          "score": -0.3289242088794708
+        },
+        {
+          "rank": 5,
+          "smiles": "COC1OC(CO)(CON2C(=O)c3ccccc3C2=O)C(OCc2ccccc2)C1O",
+          "score": -0.3528575301170349
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "model_input": "REACTANT:Cc1cn(C2CC(O)C(CO)O2)c(=O)[nH]c1=O.O=C1c2ccccc2C(=O)N1OREAGENT:CC(C)OC(=O)N=NC(=O)OC(C)C.CN(C)C=O.c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "Cc1cn(C2CC(O)C(CON3C(=O)c4ccccc4C3=O)O2)c(=O)[nH]c1=O",
+          "score": -5.8833902585320175e-05
+        },
+        {
+          "rank": 2,
+          "smiles": "Cc1cn(C2CC(O)C(C(O)N3C(=O)c4ccccc4C3=O)O2)c(=O)[nH]c1=O",
+          "score": -0.1113632470369339
+        },
+        {
+          "rank": 3,
+          "smiles": "Cc1cn(C2CC(O)C(C(=O)ON3C(=O)c4ccccc4C3=O)O2)c(=O)[nH]c1=O",
+          "score": -0.17361237108707428
+        },
+        {
+          "rank": 4,
+          "smiles": "Cc1cn(C2CC(O)C(CN3C(=O)c4ccccc4C3=O)O2)c(=O)[nH]c1=O",
+          "score": -0.1992815136909485
+        },
+        {
+          "rank": 5,
+          "smiles": "Cc1cn(C2CC(O)C(CO)O2)c(=O)[nH]c1=O.O=C1c2ccccc2C(=O)N1O",
+          "score": -0.29890939593315125
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "model_input": "REACTANT:OCC(O)CO.OB(O)OREAGENT: ",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "OCC(O)COB(O)O",
+          "score": -0.0008132343064062297
+        },
+        {
+          "rank": 2,
+          "smiles": "O=C(CO)[C@H](O)[C@@H](O)[C@H](O)CO",
+          "score": -0.2866520285606384
+        },
+        {
+          "rank": 3,
+          "smiles": "O=CC(O)COB(O)O",
+          "score": -0.3106060028076172
+        },
+        {
+          "rank": 4,
+          "smiles": "OCC(O)COB(O)O.[O-]B([O-])[O-]",
+          "score": -0.33937782049179077
+        },
+        {
+          "rank": 5,
+          "smiles": "OCC(O)COB(O)O.[CH2-]C(C)=O",
+          "score": -0.35514935851097107
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "model_input": "REACTANT:CC(O)(CO)c1cnc(N2CCN(c3nnc(Cc4ccccc4)c4ccccc34)CC2)cn1.CS(=O)(=O)ClREAGENT:C1CCOC1.CCN(CC)CC",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(O)(COS(C)(=O)=O)c1cnc(N2CCN(c3nnc(Cc4ccccc4)c4ccccc34)CC2)cn1",
+          "score": -6.843486488605777e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "CCC(O)(COS(C)(=O)=O)c1cnc(N2CCN(c3nnc(Cc4ccccc4)c4ccccc34)CC2)cn1",
+          "score": -0.2899695932865143
+        },
+        {
+          "rank": 3,
+          "smiles": "CC1(c2cnc(N3CCN(c4nnc(Cc5ccccc5)c5ccccc45)CC3)cn2)CO1",
+          "score": -0.2949075698852539
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(C)(O)c1cnc(N2CCN(c3nnc(Cc4ccccc4)c4ccccc34)CC2)cn1",
+          "score": -0.36100947856903076
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(=O)c1cnc(N2CCN(c3nnc(Cc4ccccc4)c4ccccc34)CC2)cn1",
+          "score": -0.4037565290927887
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "model_input": "REACTANT:CC(c1ccc(CO)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F.CS(=O)(=O)ClREAGENT:C1CCOC1.CCN(CC)CC.CCOC(C)=O",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(c1ccc(COS(C)(=O)=O)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+          "score": -1.4597051567477592e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(c1ccc(COCCOS(C)(=O)=O)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+          "score": -0.3216322064399719
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(c1ccc(CCl)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+          "score": -0.3571717143058777
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(c1ccc(COS(C)(=O)=O)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F.Cl",
+          "score": -0.4365784525871277
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(c1ccc(CC#N)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+          "score": -0.4452422559261322
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "model_input": "REACTANT:CCCc1c(O)cc2oc3cc(Cl)cn3c(=O)c2c1O.CN(C)S(=O)(=O)ClREAGENT:CCOC(C)=O.CN(C)c1ccncc1.Cc1ccccc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCCc1c(OS(=O)(=O)N(C)C)cc2oc3cc(Cl)cn3c(=O)c2c1O",
+          "score": -2.28273027147452e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "CCCc1c(O)cc2oc3cc(Cl)cn3c(=O)c2c1OS(=O)(=O)N(C)C",
+          "score": -0.32237929105758667
+        },
+        {
+          "rank": 3,
+          "smiles": "CCCC1=C(O)c2c(oc3cc(Cl)cn3c2=O)C(O)C1=S(=O)(=O)N(C)C",
+          "score": -0.32604163885116577
+        },
+        {
+          "rank": 4,
+          "smiles": "CCCOc1c(OS(=O)(=O)N(C)C)cc2oc3cc(Cl)cn3c(=O)c2c1O",
+          "score": -0.3558068573474884
+        },
+        {
+          "rank": 5,
+          "smiles": "CCCC1=C(O)C(=O)c2c(oc3cc(Cl)cn23)C1S(=O)(=O)N(C)C",
+          "score": -0.36298489570617676
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "model_input": "REACTANT:COC(=O)C1CCC(O)(c2ncc(-c3cc(CO)cc(Nc4nccc(C(F)(F)F)n4)c3)s2)CC1(C)C.CS(=O)(=O)ClREAGENT:CCN(CC)CC.ClCCl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COC(=O)C1CCC(O)(c2ncc(-c3cc(COS(C)(=O)=O)cc(Nc4nccc(C(F)(F)F)n4)c3)s2)CC1(C)C",
+          "score": 0.0
+        },
+        {
+          "rank": 2,
+          "smiles": "COC(=O)C1CCC(O)(c2ncc(-c2cc(COS(C)(=O)=O)cc(Nc3nccc(C(F)(F)F)n3)c2)CC1(C)C",
+          "score": -0.24294711649417877
+        },
+        {
+          "rank": 3,
+          "smiles": "CS(=O)(=O)OCc1cc(Nc2nccc(C(F)(F)F)n2)cc(-c2cnc(C3(O)CCC(C(=O)O)C(C)(C)C3)s2)c1",
+          "score": -0.2557224929332733
+        },
+        {
+          "rank": 4,
+          "smiles": "COC(=O)C1CCC(O)(c2ncc(-c3cc(CCl)cc(Nc4nccc(C(F)(F)F)n4)c3)s2)CC1(C)C",
+          "score": -0.2916587293148041
+        },
+        {
+          "rank": 5,
+          "smiles": "COC(=O)C1CCC(O)(c2ncc(-c3cc(COS(C)(=O)=O)cc(Nc4nccc(C(F)(F)F)n4)c3)s2)CC1(C)C.Cl",
+          "score": -0.2958815097808838
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "model_input": "REACTANT:COc1cc(CO)ccc1Cc1c(C)nc(N)nc1O.Cc1cc(C)c(S(=O)(=O)Cl)c(C)c1REAGENT:C1CCOC1.CCN(C(C)C)C(C)C.O",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COc1cc(CO)ccc1Cc1c(C)nc(N)nc1OS(=O)(=O)c1c(C)cc(C)cc1C",
+          "score": -2.0861564564711443e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "COc1cc(COS(=O)(=O)c2c(C)cc(C)cc2C)ccc1Cc1c(C)nc(N)nc1O",
+          "score": -0.27849093079566956
+        },
+        {
+          "rank": 3,
+          "smiles": "COc1cc(CCl)ccc1Cc1c(C)nc(N)nc1OS(=O)(=O)c1c(C)cc(C)cc1C",
+          "score": -0.28898945450782776
+        },
+        {
+          "rank": 4,
+          "smiles": "COc1cc(CO)ccc1Cc1c(C)nc(N)nc1S(=O)(=O)c1c(C)cc(C)cc1C",
+          "score": -0.2967500686645508
+        },
+        {
+          "rank": 5,
+          "smiles": "COc1cc(CO)ccc1Cc1c(C)nc(N)nc1OS(=O)(=O)c1cccc(C)c1",
+          "score": -0.3038969933986664
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "model_input": "REACTANT:OCC1CC(Nc2cc(NC3CCc4ccccc43)ncn2)CC1O.CC(C)(C)OC(=O)NS(=O)(=O)ClREAGENT:CC#N.Cc1cc(C(C)(C)C)nc(C(C)(C)C)c1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(C)(C)OC(=O)NS(=O)(=O)OCC1CC(Nc2cc(NC3CCc4ccccc43)ncn2)CC1O",
+          "score": -2.218009740317939e-06
+        },
+        {
+          "rank": 2,
+          "smiles": "CN(C)C1CCc2ccccc2C1Nc1cc(NC2CC(O)C(COS(=O)(=O)NC(=O)OC(C)(C)C)C2)ncn1",
+          "score": -0.21437367796897888
+        },
+        {
+          "rank": 3,
+          "smiles": "NS(=O)(=O)OCC1CC(Nc2cc(NC3CCc4ccccc43)ncn2)CC1O",
+          "score": -0.22453580796718597
+        },
+        {
+          "rank": 4,
+          "smiles": "O=S(=O)([O-])NCC1CC(Nc2cc(NC3CCc4ccccc43)ncn2)CC1O",
+          "score": -0.25338035821914673
+        },
+        {
+          "rank": 5,
+          "smiles": "NC(=O)OCC1CC(Nc2cc(NC3CCc4ccccc43)ncn2)CC1O",
+          "score": -0.264465868473053
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "model_input": "REACTANT:OCCCN1CC(O)C2(CC2)C1.CS(=O)(=O)ClREAGENT:CCN(CC)CC.ClCCl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CS(=O)(=O)OCCCN1CC(O)C2(CC2)C1",
+          "score": -5.298188909819146e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "CS(=O)(=O)OCCCN1CC(O)C2(CC2)C1.Cl",
+          "score": -0.5317680835723877
+        },
+        {
+          "rank": 3,
+          "smiles": "CS(=O)(=O)CCCCN1CC(O)C2(CC2)C1",
+          "score": -0.5506787896156311
+        },
+        {
+          "rank": 4,
+          "smiles": "CS(=O)(=O)N1CCCN(CC(O)C2(C)CC2)C1",
+          "score": -0.5651538968086243
+        },
+        {
+          "rank": 5,
+          "smiles": "CS(=O)(=O)N1CCCN(CC(O)C2(CC2)C1",
+          "score": -0.6025736927986145
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "model_input": "REACTANT:[N-]=[N+]=NC1CCN(CCO)CC1O.CS(=O)(=O)ClREAGENT:Cc1cccc(C)n1.ClCCl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CS(=O)(=O)OCCN1CCC(N=[N+]=[N-])C(O)C1",
+          "score": -2.3841796803480975e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "CS(=O)(=O)OCCN1CCC(N=[N+]=[N-])C(O)C1.CS(=O)(=O)O",
+          "score": -0.35220643877983093
+        },
+        {
+          "rank": 3,
+          "smiles": "CS(=O)(=O)OCCN1CCC(N=[N+]=[N-])C(O)C1",
+          "score": -0.4099922776222229
+        },
+        {
+          "rank": 4,
+          "smiles": "CS(=O)(=O)OCCCN1CCC(N=[N+]=[N-])C(O)C1",
+          "score": -0.42542535066604614
+        },
+        {
+          "rank": 5,
+          "smiles": "CS(=O)(=O)OCCN1CCC(N=[N+]=[N-])C(O)C1.Cl",
+          "score": -0.4280168414115906
+        }
+      ]
+    },
+    {
+      "id": "B13",
+      "model_input": "REACTANT:CC(C)(C)OC(=O)N1CC(C(O)Cc2ccccc2[N+](=O)[O-])OCC1CO.CC(C)(C)[Si](Cl)(c1ccccc1)c1ccccc1REAGENT:CCCCCCC.CN(C)C=O.ClCCl.c1c[nH]cn1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccccc2[N+](=O)[O-])OCC1CO[Si](c1ccccc1)(c1ccccc1)C(C)(C)C",
+          "score": -7.372620893875137e-05
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccccc2[N+](=O)[O-])OCC1CO[Si](c1cccc(C)c1)(c1ccccc1)C(C)(C)C",
+          "score": -0.06792329251766205
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccccc2[N+](=O)[O-])OCC1CO[Si](c1cccc(C(C)(C)C)c1)(c1ccccc1)C(C)(C)C",
+          "score": -0.13213975727558136
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccccc2[N+](=O)[O-])OCC1CO[Si](c1cccc1)(c1ccccc1)C(C)(C)C",
+          "score": -0.14617246389389038
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccccc2[N+](=O)[O-])OCC1CO[Si](c1ccccc1)(c1ccccc1)C(C)(C)C",
+          "score": -0.15807895362377167
+        }
+      ]
+    },
+    {
+      "id": "B14",
+      "model_input": "REACTANT:CC1(C)C=C(n2ccc(C(O)CCO)cc2=O)c2cc(C#N)ccc2O1.CC(C)(C)[Si](C)(C)ClREAGENT:CCN(CC)CC.ClCCl.O=P([O-])([O-])[O-]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC1(C)C=C(n2ccc(C(O)CCO[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2O1",
+          "score": 0.0
+        },
+        {
+          "rank": 2,
+          "smiles": "CC1(C)C=C(n2ccc(C(CCO[Si](C)(C)C(C)(C)C)O[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2O1",
+          "score": -0.2181047946214676
+        },
+        {
+          "rank": 3,
+          "smiles": "CC1(C)C=C(n2ccc(C(O)CCO[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2O1.CC1(C)C=C(n2ccc(C(O)CCO[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2O1",
+          "score": -0.21934880316257477
+        },
+        {
+          "rank": 4,
+          "smiles": "CC1(C)C=C(n2ccc(C(O)CCO[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2O1.CC1(C)C=C(n2ccc(C(O)CCO[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2)O1",
+          "score": -0.22496332228183746
+        },
+        {
+          "rank": 5,
+          "smiles": "CC1(C)C=C(n2ccc(C(OCCO[Si](C)(C)C(C)(C)C)O[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2O1",
+          "score": -0.2431996464729309
+        }
+      ]
+    },
+    {
+      "id": "B15",
+      "model_input": "REACTANT:COC(=O)Cc1csc2cc(O)cc(O)c12.CC(C)[Si](Cl)(C(C)C)C(C)CREAGENT:CN(C)C=O.O.c1c[nH]cn1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COC(=O)Cc1csc2cc(O[Si](C(C)C)(C(C)C)C(C)C)cc(O)c12",
+          "score": 0.0
+        },
+        {
+          "rank": 2,
+          "smiles": "COC(=O)Cc1csc2c([Si](C(C)C)(C(C)C)C(C)C)c(O)cc(O)c12",
+          "score": -0.36629119515419006
+        },
+        {
+          "rank": 3,
+          "smiles": "COC(=O)Cc1csc2cc(O[Si](C(C)C)(C(C)C)C(C)C)cc(O",
+          "score": -0.4133722186088562
+        },
+        {
+          "rank": 4,
+          "smiles": "COC(=O)c1csc2cc(O[Si](C(C)C)(C(C)C)C(C)C)cc(O)c12",
+          "score": -0.41624680161476135
+        },
+        {
+          "rank": 5,
+          "smiles": "COC(=O)Cc1csc2cc(O[Si](C(C)C)(C(C)C)C(C)C)cc(OC)c12",
+          "score": -0.4297238886356354
+        }
+      ]
+    },
+    {
+      "id": "B16",
+      "model_input": "REACTANT:Cc1ccc(SC2OC(CO)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3ccccc3C2=O)cc1.CC(C)(C)[Si](Cl)(c1ccccc1)c1ccccc1REAGENT:CCOC(C)=O.CN(C)C=O.c1c[nH]cn1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "Cc1ccc(SC2OC(CO[Si](c3ccccc3)(c3ccccc3)C(C)(C)C)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3cccc4cccc2c34)cc1",
+          "score": -0.009081173688173294
+        },
+        {
+          "rank": 2,
+          "smiles": "Cc1ccc(SC2OC(CO[Si](c3ccccc3)(c3ccccc3)C(C)(C)C)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3cccc4c3C2=O)cc1",
+          "score": -0.023224065080285072
+        },
+        {
+          "rank": 3,
+          "smiles": "Cc1ccc(SC2OC(CO[Si](c3ccccc3)(c3ccccc3)C(C)(C)C)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3cccccccc3C2=O)cc1",
+          "score": -0.024317864328622818
+        },
+        {
+          "rank": 4,
+          "smiles": "Cc1ccc(SC2OC(CO[Si](c3ccccc3)(c3ccccc3)C(C)(C)C)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3cccc4cccc(c34)C2=O)cc1",
+          "score": -0.02647271752357483
+        },
+        {
+          "rank": 5,
+          "smiles": "Cc1ccc(SC2OC(CO[Si](c3ccccc3)(c3ccccc3)C(C)(C)C)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3cccc4cccc3C2=O)cc1",
+          "score": -0.0307637769728899
+        }
+      ]
+    },
+    {
+      "id": "B17",
+      "model_input": "REACTANT:O=C(Nc1cccc(C(O)CO)c1)OCc1ccccc1.CC(C)(C)[Si](C)(C)ClREAGENT:CN(C)C=O.c1c[nH]cn1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(C)(C)[Si](C)(C)OCC(O)c1cccc(NC(=O)OCc2ccccc2)c1",
+          "score": -5.852029403285997e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(O)(CO[Si](C)(C)C(C)(C)C)c1cccc(NC(=O)OCc2ccccc2)c1",
+          "score": -0.2518962621688843
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(O)(c1cccc(NC(=O)OCc2ccccc2)c1)C(O)CO[Si](C)(C)C(C)(C)C",
+          "score": -0.26169028878211975
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(C)(C)[Si](C)(C)C(O)C(O)c1cccc(NC(=O)OCc2ccccc2)c1",
+          "score": -0.28746506571769714
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(O)(O)c1cccc(NC(=O)OCc2ccccc2)c1",
+          "score": -0.4052067697048187
+        }
+      ]
+    },
+    {
+      "id": "B18",
+      "model_input": "REACTANT:O=C1NC2C(CC(CO)C(O)C2O)O1.CC(C)(C)[Si](C)(C)ClREAGENT:CN(C)C=O.O.c1c[nH]cn1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(C)(C)[Si](C)(C)OCC1CC2OC(=O)NC2C(O)C1O",
+          "score": -0.00011127353354822844
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(C)(C)[Si](C)(C)C(O)C1CC2OC(=O)NC2C(O)C1O",
+          "score": -0.12764078378677368
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(=O)OC1C(CO[Si](C)(C)C(C)(C)C)CC2OC(=O)NC2C1O",
+          "score": -0.18639874458312988
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(=O)OC1C(O)C(CO[Si](C)(C)C(C)(C)C)CC2OC(=O)NC21",
+          "score": -0.2076270580291748
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(O)C1CC2OC(=O)NC2C(O[Si](C)(C)C(C)(C)C)C1O",
+          "score": -0.22704358398914337
+        }
+      ]
+    },
+    {
+      "id": "B19",
+      "model_input": "REACTANT:OCC1OCC(n2cnc3cc(Cl)c(Cl)cc32)CC1O.CC(C)(C)[Si](C)(C)ClREAGENT:CN(C)C=O.O.c1c[nH]cn1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(C)(C)[Si](C)(C)OCC1OCC(n2cnc3cc(Cl)c(Cl)cc32)CC1O",
+          "score": -2.479754766682163e-05
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(C)(C)[Si](C)(C)C(O)C1OCC(n2cnc3cc(Cl)c(Cl)cc32)CC1O",
+          "score": -0.13522370159626007
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(O)C1CC(n2cnc3cc(Cl)c(Cl)cc32)COC1CO[Si](C)(C)C(C)(C)C",
+          "score": -0.14243796467781067
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(C)(C)[Si](C)(C)C(O)C1CC(n2cnc3cc(Cl)c(Cl)cc32)COC1CO",
+          "score": -0.16480571031570435
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(C)(C)[Si](C)(C)C(O)C1CC(n2cnc3cc(Cl)c(Cl)cc32)CO1",
+          "score": -0.18111759424209595
+        }
+      ]
+    },
+    {
+      "id": "B20",
+      "model_input": "REACTANT:OCCCC1c2c(Br)cccc2CCC1O.CC(C)(C)[Si](C)(C)ClREAGENT:CN(C)C=O.O.c1c[nH]cn1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(C)(C)[Si](C)(C)OCCCC1c2c(Br)cccc2CCC1O",
+          "score": -2.555453193053836e-06
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(O)C1CCc2cccc(Br)c2C1CCCO[Si](C)(C)C(C)(C)C",
+          "score": -0.2507261335849762
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(=O)OC1CCc2cccc(Br)c2C1CCCO[Si](C)(C)C(C)(C)C",
+          "score": -0.3067382276058197
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(O)C1(CCCO[Si](C)(C)C(C)(C)C)c2c(Br)cccc2CCC1O",
+          "score": -0.3864973485469818
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(C)(C)[Si](C)(C)OC1CCc2cccc(Br)c2C1CCCO",
+          "score": -0.3917831480503082
+        }
+      ]
+    },
+    {
+      "id": "B21",
+      "model_input": "REACTANT:CC(=O)NC1C(O)OC(CO)C(O)C1O.CCCCCCCC(=O)ClREAGENT:CN(C)C=O.c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCCCCCCC(=O)OCC1OC(O)C(NC(C)=O)C(O)C1O",
+          "score": -6.574546773663315e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "CCCCCCCC(=O)OCC1OC(O)C(NC(C)=O)C(O)C1O.CCCCCCCC(=O)OCC1OC(O)C(NC(C)=O)C(O)C1O",
+          "score": -0.21017560362815857
+        },
+        {
+          "rank": 3,
+          "smiles": "CCCCCCCC(=O)OCC1OC(OC(=O)CCCCCCC)C(O)C(O)C1O",
+          "score": -0.33170345425605774
+        },
+        {
+          "rank": 4,
+          "smiles": "CCCCCCCC(=O)OCC1OC(OC(=O)CCCCCCC)C(O)C(O)C1NC(C)=O",
+          "score": -0.33617550134658813
+        },
+        {
+          "rank": 5,
+          "smiles": "CCCCCCCC(=O)OCC1OC(O)C(NC(C)=O)C(O)C1O.CCCCCCCC(=O)O",
+          "score": -0.3508453071117401
+        }
+      ]
+    },
+    {
+      "id": "B22",
+      "model_input": "REACTANT:CC(C1OCCO1)C1CCC2C3C=CC4(O)CC(O)CC(O)C4(C)C3CCC12C.CC(=O)OC(C)=OREAGENT:c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(=O)OC1CC(O)C2(C)C3CCC4(C)C(C(C)C5OCCO5)CCC4C3C=CC2(O)C1",
+          "score": -0.00011656165588647127
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(=O)OC1CC2(O)C=CC3C(CCC4(C)C(C(C)C5OCCO5)CCC34)C2(C)C(OC(C)=O)C1",
+          "score": -0.10267474502325058
+        },
+        {
+          "rank": 3,
+          "smiles": "CC[C@H]1CC[C@H]2[C@@H]3C=CC4(O)C[C@@H](O)C[C@H](O)[C@]4(C)[C@H]3CC[C@]12C",
+          "score": -0.10791464149951935
+        },
+        {
+          "rank": 4,
+          "smiles": "CC[C@H]1CC[C@H]2[C@@H]3C=CC4(O)C[C@@H](OC(C)=O)C[C@H](OC(C)=O)[C@]4(C)[C@H]3CC[C@]12C",
+          "score": -0.11060076206922531
+        },
+        {
+          "rank": 5,
+          "smiles": "CC[C@H]1CC[C@H]2[C@@H]3C=CC4(O)C[C@@H](OC(C)=O)C[C@H](O)[C@]4(C)[C@H]3CC[C@]12C",
+          "score": -0.13265493512153625
+        }
+      ]
+    },
+    {
+      "id": "B23",
+      "model_input": "REACTANT:CC12CC(O)C3C(CCC4CC(O)CCC43C)C1CCC2C#N.CC(=O)OC(C)=OREAGENT:Cl.c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(=O)OC1CCC2(C)C(CCC3C4CCC(C#N)C4(C)CC(O)C32)C1",
+          "score": -0.0007140184752643108
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(=O)OC1CCC2(C)C(CCC3C4CCC(C#N)C4(C)CC(OC(C)=O)C32)C1",
+          "score": -0.21531182527542114
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(=O)CC1CCC2(C)C(CCC3C4CCC(C#N)C4(C)CC(O)C32)C1",
+          "score": -0.22865170240402222
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(=O)C1CCC2(C)C(CCC3C4CCC(C#N)C4(C)CC(O)C32)C1",
+          "score": -0.23885752260684967
+        },
+        {
+          "rank": 5,
+          "smiles": "CC12CC(O)C3C(CCC4CC(O)CCC43C)C1CCC2C#N",
+          "score": -0.26059913635253906
+        }
+      ]
+    },
+    {
+      "id": "B24",
+      "model_input": "REACTANT:CC1=C2C3OC(=O)C(O)(CO)C3(O)CCC2(C)CCC1.CC(=O)OC(C)=OREAGENT:CN(C)c1ccncc1.ClCCl.c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CC(=O)OCC1(O)C(=O)OC2C3=C(C)CCCC3(C)CCC21O",
+          "score": -0.002141282195225358
+        },
+        {
+          "rank": 2,
+          "smiles": "CC(=O)OCC1(O)C(=O)OC2C3=C(C)CCC(C)(CCC3)C21O",
+          "score": -0.11408822238445282
+        },
+        {
+          "rank": 3,
+          "smiles": "CC(=O)OCC1(O)C(=O)OC2C3=C(C)CCC(C)(CCC3(C)CCC12O)C3OC(=O)C(O)(COC(C)=O)C3(O)CCC2(C)CCC12",
+          "score": -0.1583949774503708
+        },
+        {
+          "rank": 4,
+          "smiles": "CC(=O)OCC1(O)C(=O)OC2C3=C(C)CCC(C)(CCC3(C)CCC12O)C3OC(=O)C(O)(COC(C)=O)C3(O)CCC2(C)C",
+          "score": -0.15944810211658478
+        },
+        {
+          "rank": 5,
+          "smiles": "CC(=O)OCC1(O)C(=O)OC2C3=C(C)CCC(C)(CCC3(C)CCC12O)C3OC(=O)C(O)(CO)C3(O)CCC2(C)CCC12",
+          "score": -0.1681104600429535
+        }
+      ]
+    },
+    {
+      "id": "B25",
+      "model_input": "REACTANT:CCCc1cc(N2CCN(CCO)CC2)ncc1C(O)(C(F)(F)F)C(F)(F)F.CC(=O)OREAGENT:CO.ClCCl.c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCCc1cc(N2CCN(CCOC(C)=O)CC2)ncc1C(O)(C(F)(F)F)C(F)(F)F",
+          "score": -0.0023845366667956114
+        },
+        {
+          "rank": 2,
+          "smiles": "CCCc1cc(N2CCN(CCOC(=O)OC)CC2)ncc1C(O)(C(F)(F)F)C(F)(F)F",
+          "score": -0.044850949198007584
+        },
+        {
+          "rank": 3,
+          "smiles": "CCCc1cc(N2CCN(CCOC(=O)CC)CC2)ncc1C(O)(C(F)(F)F)C(F)(F)F",
+          "score": -0.11647527664899826
+        },
+        {
+          "rank": 4,
+          "smiles": "CCCc1cc(N2CCN(CCOC(=O)C)CC2)ncc1C(O)(C(F)(F)F)C(F)(F)F",
+          "score": -0.14936992526054382
+        },
+        {
+          "rank": 5,
+          "smiles": "CCCc1cc(N2CCN(CCOC(=O)C(C)O)CC2)ncc1C(O)(C(F)(F)F)C(F)(F)F",
+          "score": -0.1618252992630005
+        }
+      ]
+    },
+    {
+      "id": "B26",
+      "model_input": "REACTANT:O=C(Nc1ccn(C2CC(O)C(CO)O2)c(=O)n1)OCCc1ccc([N+](=O)[O-])cc1.O=C(Cl)OCCc1c(Cl)cccc1[N+](=O)[O-]REAGENT:CC(C)O.ClCCl.N#N.c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "O=C(Nc1ccn(C2CC(O)C(COC(=O)OCCc3c(Cl)cccc3[N+](=O)[O-])O2)c(=O)n1)OCCc1ccc([N+](=O)[O-])cc1",
+          "score": -2.1375343806084857e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "O=C(OCCc1c(Cl)cccc1[N+](=O)[O-])OC1CC(n2ccc(NC(=O)OCCc3ccc([N+](=O)[O-])cc3)nc2=O)OC1CO",
+          "score": -0.14078685641288757
+        },
+        {
+          "rank": 3,
+          "smiles": "O=C(Nc1ccn(C2CC(O)C(COOC(=O)OCCc3c(Cl)cccc3[N+](=O)[O-])O2)c(=O)n1)OCCc1ccc([N+](=O)[O-])cc1",
+          "score": -0.15257519483566284
+        },
+        {
+          "rank": 4,
+          "smiles": "O=C(Nc1ccn(C2CC(O)C(COC(=O)OCCc3c(Cl)cccc3[N+](=O)[O-])O2)c(=O)n1)OCc1ccc([N+](=O)[O-])cc1",
+          "score": -0.1527707427740097
+        },
+        {
+          "rank": 5,
+          "smiles": "O=C(OCCc1c(Cl)cccc1[N+](=O)[O-])OCC1OC(n2ccc(NC(=O)OCCc3ccc([N+](=O)[O-])cc3)nc2=O)CC1O",
+          "score": -0.1633194237947464
+        }
+      ]
+    },
+    {
+      "id": "B27",
+      "model_input": "REACTANT:O=C(c1ccccc1)c1ccc(O)cc1O.Cc1ccc(-c2nc3cc(C(=O)Cl)ccc3o2)cc1REAGENT:ClC(Cl)Cl.O.[Na+].[OH-]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "Cc1ccc(-c2nc3cc(C(=O)Oc4ccc(C(=O)c5ccccn5)c(O)c4)ccc3o2)cc1",
+          "score": -0.0072005391120910645
+        },
+        {
+          "rank": 2,
+          "smiles": "Cc1ccc(-c2nc3cc(C(=O)Oc4ccc(C(=O)c5ccccc5)c(O)c4)ccc3o2)cc1",
+          "score": -0.02825302444398403
+        },
+        {
+          "rank": 3,
+          "smiles": "Cc1ccc(-c2nc3cc(C(=O)Oc4ccc(C(=O)c5cccc6ccccc56)c(O)c4)ccc3o2)cc1",
+          "score": -0.04748928174376488
+        },
+        {
+          "rank": 4,
+          "smiles": "Cc1ccc(-c2nc3cc(C(=O)Oc4ccc(C(=O)c5cccc(O)c5)c(O)c4)ccc3o2)cc1",
+          "score": -0.1464698165655136
+        },
+        {
+          "rank": 5,
+          "smiles": "Cc1ccc(-c2nc3cc(C(=O)Oc4ccc(C(=O)c5ccccc5)c(O)c4)ccc3o2)cc1",
+          "score": -0.17580731213092804
+        }
+      ]
+    },
+    {
+      "id": "B28",
+      "model_input": "REACTANT:Oc1ccccc1C1OC2(COCc3ccccc3)COC1C2(O)Cc1ccccc1.O=C(Cl)c1ccccc1REAGENT:CCN(CC)CC.ClCCl.O",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "O=C(Oc1ccccc1C1OC2(COCc3ccccc3)COC1C2(O)Cc1ccccc1)c1ccccc1",
+          "score": -4.0581870308642465e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "O=C(Oc1ccccc1C1OC2(COCc3ccccc3)COC1C2(O)OCc1ccccc1)c1ccccc1",
+          "score": -0.345489501953125
+        },
+        {
+          "rank": 3,
+          "smiles": "O=C(c1ccccc1)c1ccccc1C1OC2(COCc3ccccc3)COC1C2(O)Cc1ccccc1",
+          "score": -0.35249805450439453
+        },
+        {
+          "rank": 4,
+          "smiles": "O=C(c1ccccc1)C1OC2(COCc3ccccc3)COC1C2(O)Cc1ccccc1",
+          "score": -0.3715887665748596
+        },
+        {
+          "rank": 5,
+          "smiles": "O=C(Oc1ccccc1C1OC2(COCc3ccccc3)COC1C2O)c1ccccc1",
+          "score": -0.39226457476615906
+        }
+      ]
+    },
+    {
+      "id": "B29",
+      "model_input": "REACTANT:CC(C)(C)c1ccc(-c2nc(-c3ccc(C(C)(C)C)cc3)nc(-c3ccc(O)cc3O)n2)cc1.CCOC(=O)CClREAGENT:CC(C)=O.O=C([O-])[O-].[I-].[K+].[K+].[K+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCOC(=O)COc1ccc(-c2nc(-c3ccc(C(C)(C)C)cc3)nc(-c3ccc(C(C)(C)C)cc3)n2)c(O)c1",
+          "score": -1.8062012996367116e-09
+        },
+        {
+          "rank": 2,
+          "smiles": "CCOC(=O)COc1ccc(C2=NC(c3ccc(C(C)(C)C)cc3)=NC(c3ccc(C(C)(C)C)cc3)=N2)c(O)c1",
+          "score": -0.2616819739341736
+        },
+        {
+          "rank": 3,
+          "smiles": "CCOC(=O)COc1ccc(Oc2nc(-c3ccc(C(C)(C)C)cc3)nc(-c3ccc(C(C)(C)C)cc3)n2)c(O)c1",
+          "score": -0.2628132700920105
+        },
+        {
+          "rank": 4,
+          "smiles": "CCOC(=O)COc1ccc(O)c(-c2nc(-c3ccc(C(C)(C)C)cc3)nc(-c3ccc(C(C)(C)C)cc3)n2)c1",
+          "score": -0.2972967028617859
+        },
+        {
+          "rank": 5,
+          "smiles": "CCOC(=O)COc1ccc(C2=NC(c3ccc(C(C)(C)C)cc3)=NC(c3ccc(C(C)(C)C)cc3)N2)c(O)c1",
+          "score": -0.3026306927204132
+        }
+      ]
+    },
+    {
+      "id": "B30",
+      "model_input": "REACTANT:CCCCCCCCCOC1C(O)C(CO)OC1n1ccc(NC(=O)c2ccccc2)nc1=O.COc1cccc(C(Cl)(c2ccccc2)c2ccccc2)c1OCREAGENT: ",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCCCCCCCCOC1C(O)C(COC(c2ccccc2)(c2ccccc2)c2cccc(OC)c2OC)OC1n1ccc(NC(=O)c2ccccc2)nc1=O",
+          "score": -4.628378519555554e-06
+        },
+        {
+          "rank": 2,
+          "smiles": "CCCCCCCCCOC1C(O)C(COC(c2cccc(C)c2)(c2ccccc2)c2cccc(OC)c2OC)OC1n1ccc(NC(=O)c2ccccc2)nc1=O",
+          "score": -0.12581779062747955
+        },
+        {
+          "rank": 3,
+          "smiles": "CCCCCCCCCOC1C(O)C(COC(c2cccc(OC)c2OC)(c2ccccc2)c2ccccc2)OC1n1ccc(NC(=O)c2ccccc2)nc1=O",
+          "score": -0.1564333140850067
+        },
+        {
+          "rank": 4,
+          "smiles": "CCCCCCCCCOC1C(O)C(COC(c2cccc(-c3ccccc3)c2OC)c2cccc(OC)c2OC)OC1n1ccc(NC(=O)c2ccccc2)nc1=O",
+          "score": -0.16465812921524048
+        },
+        {
+          "rank": 5,
+          "smiles": "CCCCCCCCCOC1C(O)C(COC(c2ccccc2)(c2cccc(OC)c2OC)c2cccc(OC)c2OC)OC1n1ccc(NC(=O)c2ccccc2)nc1=O",
+          "score": -0.1647828221321106
+        }
+      ]
+    },
+    {
+      "id": "B31",
+      "model_input": "REACTANT:COCOc1ccc(C2COc3cc(OCOC)ccc3C2(O)c2ccc(O)cc2)cc1.ClCCCCCBrREAGENT:CC(C)=O.O.[Na+].[OH-]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COCOc1ccc(C2COc3cc(OCOC)ccc3C2(O)c2ccc(OCCCCCCl)cc2)cc1",
+          "score": -2.7093010501744175e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "COCOc1ccc(C2COc3cc(OCOC)ccc3C2(O)c2ccc(OCCOCCCl)cc2)cc1",
+          "score": -0.3455716073513031
+        },
+        {
+          "rank": 3,
+          "smiles": "COCOc1ccc(C2COc3cc(OCOC)ccc3C2(O)c2ccc(O=CCCCCCl)cc2)cc1",
+          "score": -0.3489390015602112
+        },
+        {
+          "rank": 4,
+          "smiles": "COCOc1ccc(C2COc3cc(OCOC)ccc3C2(O)c2ccc(OCCCCCBr)cc2)cc1",
+          "score": -0.35827451944351196
+        },
+        {
+          "rank": 5,
+          "smiles": "COCOc1ccc(C2COc3cc(OCOC)ccc3C2(O)c2ccc(O)cc2)cc1",
+          "score": -0.3609919250011444
+        }
+      ]
+    },
+    {
+      "id": "B32",
+      "model_input": "REACTANT:N#Cc1ccc(C23OCC(CO)(O2)C(O)C(O)C3O)cc1Cc1ccc(O)cc1.CCIREAGENT:CC(C)=O.CCOC(C)=O.O=C([O-])[O-].[K+].[K+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCOc1ccc(Cc2cc(C34OCC(CO)(O3)C(O)C(O)C4O)ccc2C#N)cc1",
+          "score": -1.2681836913941424e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "CCOc1ccc(Cc2cc(C34OCC(CO)(O3)C(O)C(O)C4O)ccc2C#N)cc1.[I-]",
+          "score": -0.302295446395874
+        },
+        {
+          "rank": 3,
+          "smiles": "CCOc1ccc(Cc2cc(C34COC(CO)(O3)C(O)C(O)C4O)ccc2C#N)cc1",
+          "score": -0.3187302052974701
+        },
+        {
+          "rank": 4,
+          "smiles": "CCOc1ccc(Cc2cc(C34NCC(CO)(O3)C(O)C(O)C4O)ccc2C#N)cc1",
+          "score": -0.3446127772331238
+        },
+        {
+          "rank": 5,
+          "smiles": "CCOc1ccc(Cc2cc(C34CC(CO)(O3)C(O)C(O)C4O)ccc2C#N)cc1",
+          "score": -0.351645290851593
+        }
+      ]
+    },
+    {
+      "id": "B33",
+      "model_input": "REACTANT:O=C(C1=C(O)C2CCC(C2)C1=O)c1ccc(C(F)(F)F)nc1CO.BrCC1CO1REAGENT:CCOC(C)=O.CN(C)C=O.Cl.[H-].[Na+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "O=C(C1=C(O)C2CCC(C2)C1=O)c1ccc(C(F)(F)F)nc1COCC1CO1",
+          "score": -1.4901157641133977e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "O=C(C1=C(O)C2CCC(C2)C1=O)c1ccc(C(F)(F)F)nc1COCC1CO1.[Br-]",
+          "score": -0.26736509799957275
+        },
+        {
+          "rank": 3,
+          "smiles": "O=C(C1=C(O)C2CCC(C2)C1=O)c1ccc(C(F)(F)F)nc1COCC1CO1.[Cl-]",
+          "score": -0.32267189025878906
+        },
+        {
+          "rank": 4,
+          "smiles": "O=C(C1=C(O)C2CCC(C2)C1=O)c1ccc(C(F)(F)F)nC1COCC1CO1",
+          "score": -0.34391355514526367
+        },
+        {
+          "rank": 5,
+          "smiles": "O=C(C1=C(O)C2CCC(C2)C1=O)c1ccc(C(F)(F)F)nc1COCC1CO1.O=C1O",
+          "score": -0.3528234660625458
+        }
+      ]
+    },
+    {
+      "id": "B34",
+      "model_input": "REACTANT:OCC1(O)CCN(Cc2ccccc2)CC1.N#Cc1ccc(F)cc1REAGENT:CN(C)C=O.O.[H-].[Na+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "N#Cc1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1",
+          "score": -9.685747670573619e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "N#Cc1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1.O=C([O-])c1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1",
+          "score": -0.3047110140323639
+        },
+        {
+          "rank": 3,
+          "smiles": "N#Cc1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1.N#Cc1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1",
+          "score": -0.3129177689552307
+        },
+        {
+          "rank": 4,
+          "smiles": "N#Cc1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1.O=C([O-])C(=O)[O-]",
+          "score": -0.35331201553344727
+        },
+        {
+          "rank": 5,
+          "smiles": "N#Cc1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1.O=C([O-])c1ccc(F)cc1",
+          "score": -0.3636622726917267
+        }
+      ]
+    },
+    {
+      "id": "B35",
+      "model_input": "REACTANT:Oc1ccc(C(F)(F)C(O)(Cn2cnnn2)c2ccc(F)cc2F)nc1.N#Cc1cnc(Cl)s1REAGENT:CS(C)=O.ClCCl.O=C([O-])[O-].[K+].[K+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "N#Cc1cnc(Oc2ccc(C(F)(F)C(O)(Cn3cnnn3)c3ccc(F)cc3F)nc2)s1",
+          "score": -2.2924862008721902e-09
+        },
+        {
+          "rank": 2,
+          "smiles": "N#Cc1c[nH]c(Oc2ccc(C(F)(F)C(O)(Cn3cnnn3)c3ccc(F)cc3F)nc2)n1",
+          "score": -0.32079893350601196
+        },
+        {
+          "rank": 3,
+          "smiles": "N#Cc1ccccc1Oc1ccc(C(F)(F)C(O)(Cn2cnnn2)c2ccc(F)cc2F)nc1",
+          "score": -0.36966216564178467
+        },
+        {
+          "rank": 4,
+          "smiles": "N#Cc1ccccc1Sc1ccc(C(F)(F)C(O)(Cn2cnnn2)c2ccc(F)cc2F)nc1",
+          "score": -0.3814438581466675
+        },
+        {
+          "rank": 5,
+          "smiles": "N#Cc1cnc(Oc2ccc(C(F)(F)C(O)(Cn3cnnn3)c3ccc(F)c(F)c3F)nc2)s1",
+          "score": -0.39627352356910706
+        }
+      ]
+    },
+    {
+      "id": "B36",
+      "model_input": "REACTANT:Oc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CCC1)CC3.ClCOCClREAGENT:C[O-].[Na+].c1ccccc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COCOc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CCC1)CC3",
+          "score": -1.291430891114942e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "COCOc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CCC1)CC3.Cl",
+          "score": -0.3229943513870239
+        },
+        {
+          "rank": 3,
+          "smiles": "COCOc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CCC1)CC3)CC",
+          "score": -0.5463316440582275
+        },
+        {
+          "rank": 4,
+          "smiles": "COCOc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC2CCC2)CC3",
+          "score": -0.5677536129951477
+        },
+        {
+          "rank": 5,
+          "smiles": "COCOc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CCC1)CC5",
+          "score": -0.5950406193733215
+        }
+      ]
+    },
+    {
+      "id": "B37",
+      "model_input": "REACTANT:COc1ccc(C(C#N)=Cc2ccc(C3OC(CO)C(O)C(O)C3O)cc2)cc1OC.O=P([O-])(Cl)OCC(Cl)(Cl)ClREAGENT:c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COc1ccc(C(C#N)=Cc2ccc(C3OC(COP(=O)(O)O)C(O)C(O)C3O)cc2)cc1OC",
+          "score": -0.00038465141551569104
+        },
+        {
+          "rank": 2,
+          "smiles": "COc1ccc(C(C#N)=Cc2ccc(C3OC(COP(=O)(OCC(Cl)(Cl)Cl)OCC(Cl)(Cl)Cl)C(O)C(O)C3O)cc2)cc1OC",
+          "score": -0.05292852595448494
+        },
+        {
+          "rank": 3,
+          "smiles": "COc1ccc(C(C#N)=Cc2ccc(C3OC(COP(=O)(O)OCC(Cl)(Cl)Cl)C(O)C(O)C3O)cc2)cc1OC",
+          "score": -0.0745127722620964
+        },
+        {
+          "rank": 4,
+          "smiles": "COc1ccc(C(C#N)=Cc2ccc(C3OC(COP(=O)([O-])OCC(Cl)(Cl)Cl)C(O)C(O)C3O)cc2)cc1OC",
+          "score": -0.09616530686616898
+        },
+        {
+          "rank": 5,
+          "smiles": "CCOP(=O)(OCC(Cl)(Cl)Cl)OCC1OC(c2ccc(C=C(C#N)c3ccc(OC)c(OC)c3)cc2)C(O)C(O)C1O",
+          "score": -0.11223108321428299
+        }
+      ]
+    },
+    {
+      "id": "B38",
+      "model_input": "REACTANT:NC(=O)c1ncn(C2OC(CO)C(O)C2O)n1.COP(=O)(OC)OCREAGENT:O.O=P(Cl)(Cl)Cl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "N#Cc1ncn(C2OC(CO)C(O)C2O)n1",
+          "score": -0.0030013893265277147
+        },
+        {
+          "rank": 2,
+          "smiles": "N#Cc1ncn(C2OC(CO)C(O)C2O)n1.O=P(O)(O)O",
+          "score": -0.0948898047208786
+        },
+        {
+          "rank": 3,
+          "smiles": "NC(=O)c1ncn(C2OC(COP(=O)(O)O)C(O)C2O)n1",
+          "score": -0.12490425258874893
+        },
+        {
+          "rank": 4,
+          "smiles": "N#Cc1ncn(C2OC(COP(=O)(O)O)C(O)C2O)n1",
+          "score": -0.12633822858333588
+        },
+        {
+          "rank": 5,
+          "smiles": "COP(=O)(OC)OC.N#Cc1ncn(C2OC(CO)C(O)C2O)n1",
+          "score": -0.13358533382415771
+        }
+      ]
+    },
+    {
+      "id": "B39",
+      "model_input": "REACTANT:NN1CN=Cc2c(NC3OC(CO)C(O)C3O)ncnc21.COP(=O)(OC)OCREAGENT:O=P(Cl)(Cl)Cl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "NN1CN=Cc2c(NC3OC(COP(=O)(O)O)C(O)C3O)ncnc21",
+          "score": -0.0017736535519361496
+        },
+        {
+          "rank": 2,
+          "smiles": "NN1CN=Cc2c(NC3OC(CO)C(O)C3O)ncnc21.O=P(O)(O)O",
+          "score": -0.06366521120071411
+        },
+        {
+          "rank": 3,
+          "smiles": "NN1CN=Cc2c(NC3OC(CO)C(O)C3O)ncnc21",
+          "score": -0.14246155321598053
+        },
+        {
+          "rank": 4,
+          "smiles": "NN1CN=Cc2c(NC3OC(CO)C(O)C3OP(=O)(O)O)ncnc21",
+          "score": -0.14313505589962006
+        },
+        {
+          "rank": 5,
+          "smiles": "NN1CN=Cc2c(NC3OC(COP(=O)(O)OP(=O)(O)O)C(O)C3O)ncnc21",
+          "score": -0.1691489964723587
+        }
+      ]
+    },
+    {
+      "id": "B40",
+      "model_input": "REACTANT:Nc1nc(F)nc2c1ncn2C1OC(CO)C(O)C1O.COP(=O)(OC)OCREAGENT:CCOP(=O)(OCC)OCC.O.O=P(Cl)(Cl)Cl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCC1OC(n2cnc3c(N)nc(F)nc32)C(O)C1O",
+          "score": -0.03917935490608215
+        },
+        {
+          "rank": 2,
+          "smiles": "Nc1nc(F)nc2c1ncn2C1OC(COP(=O)(O)O)C(O)C1O",
+          "score": -0.0450010746717453
+        },
+        {
+          "rank": 3,
+          "smiles": "O=P(O)(O)O",
+          "score": -0.04963436722755432
+        },
+        {
+          "rank": 4,
+          "smiles": "COP(=O)(OC)OC.Nc1nc(F)nc2c1ncn2C1OC(CO)C(O)C1O",
+          "score": -0.12140398472547531
+        },
+        {
+          "rank": 5,
+          "smiles": "Nc1nc(F)nc2c1ncn2C1OC(CO)C(O)C1OP(=O)(O)O",
+          "score": -0.1730836182832718
+        }
+      ]
+    },
+    {
+      "id": "B41",
+      "model_input": "REACTANT:Nc1nc2c(ncn2C2OC(CO)C(O)C2O)c(=O)[nH]1.N#CCCOP(=O)(O)OREAGENT:C(=NC1CCCCC1)=NC1CCCCC1.CC(C)=O.[Cl-].[Cl-].[Li+].[OH-].[Zn+2].c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "Nc1nc2c(ncn2C2OC(COP(=O)(O)O)C(O)C2O)c(=O)[nH]1",
+          "score": -0.0013565031113103032
+        },
+        {
+          "rank": 2,
+          "smiles": "Nc1nc(=O)c2ncn(C3OC(COP(=O)(O)O)C(O)C3O)c2[nH]1",
+          "score": -0.07098249346017838
+        },
+        {
+          "rank": 3,
+          "smiles": "Nc1nc2c(ncn2C2(COP(=O)(O)O)OC(COP(=O)(O)O)C(O)C2O)c(=O)[nH]1",
+          "score": -0.08442840725183487
+        },
+        {
+          "rank": 4,
+          "smiles": "N#CCCOP(=O)(O)OC1C(O)C(CO)OC1n1cnc2c(=O)[nH]c(N)nc21",
+          "score": -0.1036786213517189
+        },
+        {
+          "rank": 5,
+          "smiles": "Nc1nc2c(ncn2C2(COP(=O)(O)O)OC(CO)C(O)C2O)c(=O)[nH]1",
+          "score": -0.1127132847905159
+        }
+      ]
+    },
+    {
+      "id": "B42",
+      "model_input": "REACTANT:O=C1OC(C(O)CO)C(O)=C1O.O=P(O)(O)OREAGENT: ",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "O=C1OC(C(O)CO)C(O)=C1OP(=O)(O)O",
+          "score": -0.0014099341351538897
+        },
+        {
+          "rank": 2,
+          "smiles": "O=C1OC(C(O)CO)C(O)=C1OP(=O)([O-])[O-]",
+          "score": -0.10052836686372757
+        },
+        {
+          "rank": 3,
+          "smiles": "O=C1OC(C(O)CO)C(O)=C1OP(=O)(O)O.O=P([O-])([O-])[O-]",
+          "score": -0.19668492674827576
+        },
+        {
+          "rank": 4,
+          "smiles": "O=CC(O)C(O)C(O)=C(O)C(=O)O",
+          "score": -0.19978532195091248
+        },
+        {
+          "rank": 5,
+          "smiles": "O=C1OC(C(O)CO)C(O)=C1OP(=O)([O-])O",
+          "score": -0.2874118983745575
+        }
+      ]
+    },
+    {
+      "id": "B43",
+      "model_input": "REACTANT:O=[N+]([O-])c1ccccc1OC1OC(CO)C(O)C(O)C1O.COP(=O)(OC)OCREAGENT:CCOC(C)=O.CO.N.O.O=P(Cl)(Cl)Cl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "O=[N+]([O-])c1ccccc1OC1OC(COP(=O)(O)O)C(O)C(O)C1O",
+          "score": -0.0006075609126128256
+        },
+        {
+          "rank": 2,
+          "smiles": "O=[N+]([O-])c1ccccc1OC1OC(CO)C(O)C(O)C1O",
+          "score": -0.11258462816476822
+        },
+        {
+          "rank": 3,
+          "smiles": "O=[N+]([O-])c1ccccc1OC1OC(COP(=O)([O-])[O-])C(O)C(O)C1O",
+          "score": -0.1607057750225067
+        },
+        {
+          "rank": 4,
+          "smiles": "O=P(O)(O)O.O=[N+]([O-])c1ccccc1OC1OC(CO)C(O)C(O)C1O",
+          "score": -0.16121558845043182
+        },
+        {
+          "rank": 5,
+          "smiles": "O=[N+]([O-])c1ccccc1OC1OC(COP(=O)([O-])O)C(O)C(O)C1O",
+          "score": -0.21598906815052032
+        }
+      ]
+    },
+    {
+      "id": "B44",
+      "model_input": "REACTANT:CC(=Nc1ccc(O)cc1C)c1ccccc1O.CN=C=OREAGENT:CC(=O)[O-].CC(=O)[O-].CCC[CH2][Sn+2][CH2]CCC.CCOC(C)=O",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CNC(=O)Oc1ccc(N=C(C)c2ccccc2O)c(C)c1",
+          "score": -9.613641083205948e-08
+        },
+        {
+          "rank": 2,
+          "smiles": "CNC(=O)Oc1ccc(N=C(C)c2ccccc2OC(=O)NC)c(C)c1",
+          "score": -0.3994191586971283
+        },
+        {
+          "rank": 3,
+          "smiles": "CNC(=O)Oc1ccc(N=C(C)c2ccccc2OC)c(C)c1",
+          "score": -0.4873076379299164
+        },
+        {
+          "rank": 4,
+          "smiles": "CCOC(=O)N(C)c1ccc(N=C(C)c2ccccc2O)c(C)c1",
+          "score": -0.5376162528991699
+        },
+        {
+          "rank": 5,
+          "smiles": "CNC(=O)Oc1ccc(N=C(C)c2ccccc2O",
+          "score": -0.5438122749328613
+        }
+      ]
+    },
+    {
+      "id": "B45",
+      "model_input": "REACTANT:CCCCCCCCCCCCCCCCCCOC1=C(O)C(C(O)CO)OC1=O.O=C=Nc1ccccc1REAGENT:ClC(Cl)Cl.O=C(O)C(Cl)(Cl)Cl",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCCCCCCCCCCCCCCCCCOC1=C(O)C(C(O)COC(=O)Nc2ccccc2)OC1=O",
+          "score": -2.9618031476275064e-05
+        },
+        {
+          "rank": 2,
+          "smiles": "CCCCCCCCCCCCCCCCCCOC1=C(O)C(C(O)COC(=O)Nc2cccc3ccccc23)OC1=O",
+          "score": -0.18098792433738708
+        },
+        {
+          "rank": 3,
+          "smiles": "CCCCCCCCCCCCCCCCCCOC1=C(O)C(C(O)COC(=O)Nc2cccc2)OC1=O",
+          "score": -0.22288283705711365
+        },
+        {
+          "rank": 4,
+          "smiles": "CCCCCCCCCCCCCCCCCCOC1=C(O)C(C(O)COC(=O)Nc2cccc(O)c2)OC1=O",
+          "score": -0.2396276742219925
+        },
+        {
+          "rank": 5,
+          "smiles": "CCCCCCCCCCCCCCCCCCOC1=C(OC(=O)Nc2ccccc2)C(C(O)CO)OC1=O",
+          "score": -0.26132842898368835
+        }
+      ]
+    },
+    {
+      "id": "B46",
+      "model_input": "REACTANT:COC(=O)c1c(-c2noc(C)n2)cc(O)c(O)c1[N+](=O)[O-].CCN(CC)C(=O)ClREAGENT:CCOC(C)=O.CN(C)c1ccncc1.Cl.c1ccncc1",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CCN(CC)C(=O)Oc1cc(-c2noc(C)n2)c(C(=O)OC)c([N+](=O)[O-])c1O",
+          "score": 0.0
+        },
+        {
+          "rank": 2,
+          "smiles": "CCN(CC)C(=O)Oc1cc(-c2noc(C)n2)c(C(=O)OC)c([N+](=O)[O-])c1O.CCN(CC)C(=O)O",
+          "score": -0.28253766894340515
+        },
+        {
+          "rank": 3,
+          "smiles": "CCN(CC)C(=O)OC1=C(O)C(c2noc(C)n2)=C(C(=O)OC)C([N+](=O)[O-])=C1O",
+          "score": -0.2985774874687195
+        },
+        {
+          "rank": 4,
+          "smiles": "CCN(CC)C(=O)Oc1cc(-c2noc(C)n2)c(C(=O)OC)c([N+](=O)[O-])c1O.Cl",
+          "score": -0.3048724830150604
+        },
+        {
+          "rank": 5,
+          "smiles": "CCN(CC)OC(=O)Oc1cc(-c2noc(C)n2)c(C(=O)OC)c([N+](=O)[O-])c1O",
+          "score": -0.31182608008384705
+        }
+      ]
+    },
+    {
+      "id": "B47",
+      "model_input": "REACTANT:COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O)C2O)(c2ccccc2)c2ccc(OC)cc2)cc1.O=C=Nc1ccccc1REAGENT:C1CCOC1.CC(C)C1COC(c2cccc(C3=NC(C(C)C)CO3)n2)=N1.COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(OC(=O)Nc3ccccc3)C2O)(c2ccccc2)c2ccc(OC)cc2)cc1.[Cl][Cu][Cl]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O)C2OC(=O)Nc2ccccc2)(c2ccccc2)c2ccc(OC)cc2)cc1",
+          "score": -1.0224771358480211e-06
+        },
+        {
+          "rank": 2,
+          "smiles": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(OC(=O)Nc3ccccc3)C2O)(c2ccccc2)c2ccc(OC)cc2)cc1",
+          "score": -0.13440662622451782
+        },
+        {
+          "rank": 3,
+          "smiles": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O(C(=O)Nc3ccccc3)c3ccccc3)C2O)(c2ccccc2)c2ccc(OC)cc2)cc1",
+          "score": -0.2120024859905243
+        },
+        {
+          "rank": 4,
+          "smiles": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)CC2OC(=O)Nc2ccccc2)(c2ccccc2)c2ccc(OC)cc2)cc1",
+          "score": -0.21211811900138855
+        },
+        {
+          "rank": 5,
+          "smiles": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O)C2OC(=O)Nc2cccc3ccccc23)(c2ccccc2)c2ccc(OC)cc2)cc1",
+          "score": -0.2249845266342163
+        }
+      ]
+    },
+    {
+      "id": "B48",
+      "model_input": "REACTANT:O=C(Nc1ccc(O)cc1)c1c(O)c2ccccc2[nH]c1=O.CN(C(=O)Cl)c1ccccc1REAGENT: ",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CN(C(=O)Oc1ccc(NC(=O)c2c(O)c3ccccc3[nH]c2=O)cc1)c1ccccc1",
+          "score": -9.064690402738051e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "CN(C(=O)Oc1ccc(NC(=O)c2c(OC(=O)N(C)c3ccccc3)c3ccccc3[nH]c2=O)cc1)c1ccccc1",
+          "score": -0.16263197362422943
+        },
+        {
+          "rank": 3,
+          "smiles": "CN(C(=O)Oc1ccc(NC(=O)c2c(=O)[nH]c3ccccc3c2O)cc1)c1ccccc1",
+          "score": -0.28397777676582336
+        },
+        {
+          "rank": 4,
+          "smiles": "CN(C(=O)Oc1ccc(NC(=O)c2c(C(=O)Nc3ccccc3)c(=O)[nH]c3ccccc23)cc1)c1ccccc1",
+          "score": -0.2907371520996094
+        },
+        {
+          "rank": 5,
+          "smiles": "CN(C(=O)c1ccc(NC(=O)c2c(O)c3ccccc3[nH]c2=O)cc1)c1ccccc1",
+          "score": -0.31763121485710144
+        }
+      ]
+    },
+    {
+      "id": "B49",
+      "model_input": "REACTANT:O=Cc1ccc(O)cc1O.CN(C)C(=O)ClREAGENT:O.[H-].[Na+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "CN(C)C(=O)Oc1ccc(C=O)c(O)c1",
+          "score": -1.335143338110356e-07
+        },
+        {
+          "rank": 2,
+          "smiles": "CN(C)C(=O)Oc1ccc(C=O)c(O)c1.CN(C)C(=O)O",
+          "score": -0.3858686685562134
+        },
+        {
+          "rank": 3,
+          "smiles": "CN(C)C(=O)Oc1ccc(C=O)c(O)c1.[Cl-]",
+          "score": -0.5395032167434692
+        },
+        {
+          "rank": 4,
+          "smiles": "O=Cc1ccc(O)cc1OC(=O)N1CCCC1",
+          "score": -0.6116135716438293
+        },
+        {
+          "rank": 5,
+          "smiles": "CN(C)C(=O)O.O=Cc1ccc(O)cc1O",
+          "score": -0.6243737936019897
+        }
+      ]
+    },
+    {
+      "id": "B50",
+      "model_input": "REACTANT:OC1CC(c2cccc(F)c2F)Cc2cccnc2C1O.O=C(N1CCC(n2c(=O)[nH]c3ncccc32)CC1)n1ccnc1REAGENT:C1CCOC1.CC(C)(C)[O-].[K+]",
+      "beams": [
+        {
+          "rank": 1,
+          "smiles": "O=C(OC1c2ncccc2CC(c2cccc(F)c2F)CC1O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1",
+          "score": -1.4202448255673517e-05
+        },
+        {
+          "rank": 2,
+          "smiles": "O=C(OC1c2ncccc2CC(c2cccc(F)c2F)CC1O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1.O=C(O)[C@H]1C[C@@H](c2cccc(F)c2F)Cc2cccnc2C1O",
+          "score": -0.12294918298721313
+        },
+        {
+          "rank": 3,
+          "smiles": "O=C(OC1CC(c2cccc(F)c2F)Cc2cccnc2C1O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1",
+          "score": -0.12905921041965485
+        },
+        {
+          "rank": 4,
+          "smiles": "O=C(OC1c2ncccc2CC(c2cccc(F)c2F)CC1O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1.O=C(O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1",
+          "score": -0.13283641636371613
+        },
+        {
+          "rank": 5,
+          "smiles": "O=C(OC1c2ncccc2CC(c2cccc(F)c2F)CC1O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1.O=C([O-])N1CCC(n2c(=O)[nH]c3ncccc32)CC1",
+          "score": -0.13439564406871796
+        }
+      ]
+    }
+  ]
+}

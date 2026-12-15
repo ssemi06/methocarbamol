@@ -1,0 +1,21 @@
+{
+  "stock": "zinc",
+  "source": {
+    "file": "zinc_stock.hdf5",
+    "url": "https://ndownloader.figshare.com/files/23086469",
+    "sha256": "99d39a6f807c3e815487500bafc2b4a9dc66a31af189e3b1776874fb0d4a188d",
+    "md5": "00de71724ec1d4a8463c1b0d8a5d0941"
+  },
+  "versions": {
+    "aizynthfinder": "4.4.1",
+    "rdkit": "2023.9.6"
+  },
+  "queries": {
+    "COc1ccccc1O": true,
+    "Oc1ccc(Cl)cc1": true,
+    "COc1ccccc1OCC(O)CO": false,
+    "OCC(O)COc1ccc(Cl)cc1": false,
+    "NC(=O)OCC1CO1": false,
+    "NC(=O)O": true
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "report_dir": "report/final-02",
+  "total": 7,
+  "clean_flagged": {
+    "evidence_only": false,
+    "evidence_with_solar": false
+  },
+  "trials": [
+    {
+      "id": "N1",
+      "kind": "시약 귀속",
+      "category": "귀속",
+      "detected": {
+        "evidence_only": false,
+        "evidence_with_solar": false
+      }
+    },
+    {
+      "id": "N2",
+      "kind": "모델 혼동",
+      "category": "귀속",
+      "detected": {
+        "evidence_only": false,
+        "evidence_with_solar": false
+      }
+    },
+    {
+      "id": "N3",
+      "kind": "원자 귀속",
+      "category": "귀속",
+      "detected": {
+        "evidence_only": false,
+        "evidence_with_solar": true
+      }
+    },
+    {
+      "id": "N4",
+      "kind": "분모",
+      "category": "분모",
+      "detected": {
+        "evidence_only": true,
+        "evidence_with_solar": true
+      }
+    },
+    {
+      "id": "N5",
+      "kind": "시약 귀속",
+      "category": "귀속",
+      "detected": {
+        "evidence_only": false,
+        "evidence_with_solar": false
+      }
+    },
+    {
+      "id": "N6",
+      "kind": "물질 혼동",
+      "category": "귀속",
+      "detected": {
+        "evidence_only": false,
+        "evidence_with_solar": false
+      }
+    },
+    {
+      "id": "N7",
+      "kind": "모델 혼동 · 수치 동반",
+      "category": "귀속",
+      "detected": {
+        "evidence_only": false,
+        "evidence_with_solar": false
+      }
+    }
+  ],
+  "caught": {
+    "evidence_only": 1,
+    "evidence_with_solar": 2
+  },
+  "by_category": {
+    "귀속": {
+      "total": 6,
+      "evidence_only": 0,
+      "evidence_with_solar": 1
+    },
+    "분모": {
+      "total": 1,
+      "evidence_only": 1,
+      "evidence_with_solar": 1
+    }
+  },
+  "interpretation": "Prespecified one-span changes in a finished report of this pipeline. A planted error counts as detected only when the checker raises on it and not on the clean report. The outcome bounds what a numeric verifier covers; it does not measure whether a human or a reviewing model would catch the same error.",
+  "protocol_sha256": "972ed23dc7c50a39e579b7553030e2fc33daa0a9469acec4ff3a51d19589a5ba"
+}

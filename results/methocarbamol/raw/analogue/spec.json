@@ -1,0 +1,68 @@
+{
+  "stock": "raw/analogue/stock.json",
+  "names": {
+    "CC#N": "아세토나이트릴",
+    "O=C(O[K])O[K]": "탄산칼륨",
+    "CCO": "에탄올",
+    "O": "물",
+    "[Na+].[OH-]": "수산화나트륨",
+    "O[Na]": "수산화나트륨",
+    "CCN(CC)CC": "트리에틸아민",
+    "CN(C)C": "트리메틸아민",
+    "CCN(C(C)C)C(C)C": "N,N-다이아이소프로필에틸아민",
+    "c1ccncc1": "피리딘",
+    "ClCCl": "디클로로메탄",
+    "C1CCOC1": "테트라하이드로푸란",
+    "CO": "메탄올",
+    "CN(C)C=O": "N,N-다이메틸폼아마이드"
+  },
+  "reference": {
+    "label": "메토카르바몰 (o-OMe)",
+    "smiles": "COc1ccccc1OCC(O)COC(N)=O",
+    "phenol": "COc1ccccc1O",
+    "diol": "COc1ccccc1OCC(O)CO",
+    "main_rank": 1,
+    "unrealistic_rank": 2,
+    "opening_id": "A2",
+    "phenol_oxygen": 9,
+    "phenol_literature": "9.93 · o-메톡시페놀",
+    "diol_terminal": 14,
+    "diol_middle": 12,
+    "forward_cases": ["X01", "X02"],
+    "runs": {
+      "aizynth": "raw/aizynth/baseline.json",
+      "askcos": "raw/predictions/askcos.json",
+      "quarc": "raw/predictions/askcos_quarc.json",
+      "parrot": "raw/predictions/parrot.json",
+      "phenol_pka": "raw/mopac/guaiacol/summary.json",
+      "diol_pka": "raw/mopac/guaifenesin/summary.json",
+      "diol_3d": "raw/physical/guaifenesin-3d/summary.json",
+      "forward": "raw/forward/assessment.json"
+    }
+  },
+  "analogue": {
+    "label": "클로르페네신 카바메이트 (p-Cl)",
+    "smiles": "NC(=O)OCC(O)COc1ccc(Cl)cc1",
+    "phenol": "Oc1ccc(Cl)cc1",
+    "diol": "OCC(O)COc1ccc(Cl)cc1",
+    "main_rank": 1,
+    "unrealistic_rank": 2,
+    "opening_id": "B2",
+    "phenol_oxygen": 1,
+    "phenol_literature": "9.38 · p-클로로페놀",
+    "diol_terminal": 1,
+    "diol_middle": 4,
+    "forward_cases": ["Y01", "Y02"],
+    "runs": {
+      "aizynth": "raw/analogue/aizynth.json",
+      "askcos": "raw/analogue/askcos.json",
+      "quarc": "raw/analogue/askcos_quarc.json",
+      "parrot": "raw/analogue/parrot.json",
+      "phenol_pka": "raw/analogue/mopac/chlorophenol/summary.json",
+      "diol_pka": "raw/analogue/mopac/chlorphenesin/summary.json",
+      "diol_3d": "raw/analogue/chlorphenesin-3d/summary.json",
+      "forward": "raw/analogue/forward-assessment.json"
+    }
+  },
+  "literature_source": "https://organicchemistrydata.org/hansreich/resources/pka/pka_data/pka-compilation-williams.pdf"
+}

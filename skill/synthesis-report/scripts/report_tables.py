@@ -19,7 +19,11 @@ def run_setting(key, run):
         config = run.get("search_settings", {})
         parts = [run.get("versions", {}).get("aizynthfinder"), config.get("expansion"), config.get("stock")]
     elif key == "synthex":
-        parts = [run.get("code_revision", "")[:8], run.get("model")]
+        # The manifest stores the model that was asked for; the service did not return an identifier.
+        served = run.get("response_model") or run.get("model_response_identifier")
+        requested = run.get("model")
+        parts = [run.get("code_revision", "")[:8],
+                 served or (f"요청 모델 {requested}" if requested else None)]
     elif key == "askcos":
         parts = [version, settings.get("configuration", "").split(",")[0]]
     elif key in ("parrot", "yieldbert"):

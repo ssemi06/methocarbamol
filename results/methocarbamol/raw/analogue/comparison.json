@@ -1,0 +1,103 @@
+{
+  "sources_sha256": {
+    "raw/aizynth/baseline.json": "7c9fbd8069eab72f334d8d8631d96cc84324177658b5a33803bdefe654ec0a0c",
+    "raw/analogue/aizynth.json": "a7a685a9062a4173ac2d4d83f68ed9ce5bd79078db39deaebee2d661e572b09d",
+    "raw/analogue/askcos.json": "361e9889042b82820f4dac9d8953981085fb404f487b7bcb524569e0ec1811f4",
+    "raw/analogue/askcos_quarc.json": "9d43807f2dee0a7e7c6321b73839b16fcf23194efa5c2baed95a9d3d92ddfa8a",
+    "raw/analogue/chlorphenesin-3d/summary.json": "da5587cf2ac97131a9fe2748b756df0e199e9153f891432bb6c3b61aea3bb364",
+    "raw/analogue/forward-assessment.json": "d4c26deb733e5aa1a98f04a3ca828123ea2b327be1bdf36230a44483ba4a404b",
+    "raw/analogue/mopac/chlorophenol/summary.json": "5086dff514b847af091308aeeb5f223b910e3b21a465d6c5a12dfca1c1a92eac",
+    "raw/analogue/mopac/chlorphenesin/summary.json": "3a365330cc258d7851d4604223ad262cb0eb8d333aad856d86e42255a55c77d9",
+    "raw/analogue/parrot.json": "b6428fcc71a11c07248ff6e57009c763ca47c490d909aa860c4611a53d119ff5",
+    "raw/analogue/stock.json": "3d5ab5815a9a2f708910a36b0288b689c9193c9ece03965cb9209ef45382989c",
+    "raw/forward/assessment.json": "d37dbf79b4f97be78460af93b36b29071ed421a34b528c853cde4cc4a24f31de",
+    "raw/mopac/guaiacol/summary.json": "b3cd9b5a7f554506b9c01ad4350b1e1864dd21757374e5ead35cfdd1ddf3b523",
+    "raw/mopac/guaifenesin/summary.json": "3db2fae4cf46e264d15e98220166ea60b46950625743cae57f0dc1f01a077a26",
+    "raw/physical/guaifenesin-3d/summary.json": "6f9546801ea6b35ee9a217470a68c4c173c50e01d96e3ee1e03fbba55415d9b1",
+    "raw/predictions/askcos.json": "ab36bc4e6623e703f662cfd553ceb5cc0cf156d5474cf1b21a13be3da684c3b8",
+    "raw/predictions/askcos_quarc.json": "c1d3883e0e297f123835b6e67b7dec6e1ae144466d462c4b819e22d42dfd5e5c",
+    "raw/predictions/parrot.json": "dfae278d8c9fac53ec21376bfb61e4018b199d4f7c18af97e004ab63066813aa"
+  },
+  "columns": [
+    "비교 항목",
+    "메토카르바몰 (o-OMe)",
+    "클로르페네신 카바메이트 (p-Cl)"
+  ],
+  "rows": [
+    [
+      "대표 경로의 마지막 단계 템플릿 · 정책 확률",
+      "31849 · 0.1143",
+      "31849 · 0.4499"
+    ],
+    [
+      "1순위와 같은 점수로 묶인 경로",
+      "2개",
+      "4개"
+    ],
+    [
+      "동점 경로의 전구체 생성 템플릿 · 정책 확률",
+      "26596 · 0.0115",
+      "26596 · 0.0115"
+    ],
+    [
+      "ZINC 재고 · 페놀 / 다이올",
+      "있음 / 없음",
+      "있음 / 없음"
+    ],
+    [
+      "ASKCOS v2 FP 1순위 · 개환 단계",
+      "아세토나이트릴 + 탄산칼륨 · 63.8 °C",
+      "아세토나이트릴 + 탄산칼륨 · 80.0 °C"
+    ],
+    [
+      "ASKCOS QUARC 1순위 · 개환 단계",
+      "트리에틸아민 + 에탄올 · 20 이상 30 미만 °C",
+      "디클로로메탄 + 트리메틸아민 · 100 이상 110 미만 °C"
+    ],
+    [
+      "Parrot 1순위 · 개환 단계",
+      "에탄올 + 수산화나트륨",
+      "에탄올 + 수산화나트륨"
+    ],
+    [
+      "PM6 페놀 O–H 지표 · 형태 3개",
+      "10.231–10.320",
+      "8.793–8.794"
+    ],
+    [
+      "같은 자리의 수용액 문헌 pKa",
+      "9.93 · o-메톡시페놀",
+      "9.38 · p-클로로페놀"
+    ],
+    [
+      "다이올 PM6 · 가운데 자리가 더 산성인 형태",
+      "3 / 3",
+      "1 / 3"
+    ],
+    [
+      "3D 접근 거리 중앙값 · 말단 / 가운데",
+      "4.96 Å / 3.82 Å",
+      "4.96 Å / 3.81 Å"
+    ],
+    [
+      "말단이 더 넓은 형태",
+      "16 / 23",
+      "14 / 26"
+    ],
+    [
+      "정방향 모델에서 약물이 나온 순위 · 개환 / 카바모일화",
+      "상위 5위 밖 / 3위",
+      "1위 / 2위"
+    ]
+  ],
+  "targets": {
+    "reference": {
+      "name": "메토카르바몰 (o-OMe)",
+      "smiles": "COc1ccccc1OCC(O)COC(N)=O"
+    },
+    "analogue": {
+      "name": "클로르페네신 카바메이트 (p-Cl)",
+      "smiles": "NC(=O)OCC(O)COc1ccc(Cl)cc1"
+    }
+  }
+}

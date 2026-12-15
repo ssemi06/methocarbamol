@@ -1,0 +1,1400 @@
+{
+  "protocol_sha256": "b6bc2750a13211aee0b2991130bccc12d017bea91e3620ed88fa735835fb78fa",
+  "scored_sha256": "e9fb2787db3c0cc2b20722e8fb75bec27894f2ce22becaefd37ba9ef5671bb8d",
+  "total": 50,
+  "top1": {
+    "count": 43,
+    "rate": 0.86,
+    "wilson95": [
+      0.7381,
+      0.9305
+    ]
+  },
+  "beats_alternatives": {
+    "count": 49,
+    "rate": 0.98,
+    "wilson95": [
+      0.895,
+      0.9965
+    ]
+  },
+  "recorded_in_five_beams": 49,
+  "site_choice": {
+    "informative": 49,
+    "correct": 49,
+    "rate": 1.0,
+    "wilson95": [
+      0.9273,
+      1.0
+    ]
+  },
+  "by_class": {
+    "기타": {
+      "total": 4,
+      "top1": 3,
+      "pairwise": 4,
+      "wilson95_top1": [
+        0.3006,
+        0.9544
+      ]
+    },
+    "설폰일화": {
+      "total": 8,
+      "top1": 7,
+      "pairwise": 8,
+      "wilson95_top1": [
+        0.5291,
+        0.9776
+      ]
+    },
+    "실릴화": {
+      "total": 8,
+      "top1": 7,
+      "pairwise": 7,
+      "wilson95_top1": [
+        0.5291,
+        0.9776
+      ]
+    },
+    "아실화": {
+      "total": 8,
+      "top1": 7,
+      "pairwise": 8,
+      "wilson95_top1": [
+        0.5291,
+        0.9776
+      ]
+    },
+    "알킬화": {
+      "total": 8,
+      "top1": 8,
+      "pairwise": 8,
+      "wilson95_top1": [
+        0.6756,
+        1.0
+      ]
+    },
+    "인산화": {
+      "total": 7,
+      "top1": 4,
+      "pairwise": 7,
+      "wilson95_top1": [
+        0.2505,
+        0.8418
+      ]
+    },
+    "카바모일화": {
+      "total": 7,
+      "top1": 7,
+      "pairwise": 7,
+      "wilson95_top1": [
+        0.6457,
+        1.0
+      ]
+    }
+  },
+  "rule_baseline": {
+    "rule": "Preference order 1차 알코올 > 페놀 > 2차 알코올 > 3차 알코올, ties broken by atom order.",
+    "scored": 50,
+    "correct": 41,
+    "rate": 0.82,
+    "wilson95": [
+      0.692,
+      0.9023
+    ],
+    "uniform_choice_expectation": 0.444,
+    "cases": [
+      {
+        "id": "B01",
+        "recorded_site": "2차 알코올",
+        "sites": [
+          [
+            "2차 알코올",
+            1
+          ],
+          [
+            "페놀",
+            1
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B02",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B03",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B04",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            2
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B05",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "3차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B06",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "3차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B07",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B08",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "3차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B09",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "페놀",
+            1
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B10",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B11",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B12",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B13",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B14",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B15",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B16",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B17",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B18",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B19",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B20",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B21",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            2
+          ],
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B22",
+        "recorded_site": "2차 알코올",
+        "sites": [
+          [
+            "2차 알코올",
+            2
+          ],
+          [
+            "3차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B23",
+        "recorded_site": "2차 알코올",
+        "sites": [
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B24",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "3차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B25",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "3차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B26",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B27",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B28",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "3차 알코올",
+            1
+          ],
+          [
+            "페놀",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B29",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B30",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B31",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "3차 알코올",
+            1
+          ],
+          [
+            "페놀",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B32",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            3
+          ],
+          [
+            "페놀",
+            1
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B33",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B34",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "3차 알코올",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B35",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "3차 알코올",
+            1
+          ],
+          [
+            "페놀",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B36",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "3차 알코올",
+            1
+          ],
+          [
+            "페놀",
+            1
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B37",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            3
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B38",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B39",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B40",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B41",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B42",
+        "recorded_site": "2차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            3
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B43",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            3
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B44",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B45",
+        "recorded_site": "1차 알코올",
+        "sites": [
+          [
+            "1차 알코올",
+            1
+          ],
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B46",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B47",
+        "recorded_site": "2차 알코올",
+        "sites": [
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": false
+      },
+      {
+        "id": "B48",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B49",
+        "recorded_site": "페놀",
+        "sites": [
+          [
+            "페놀",
+            2
+          ]
+        ],
+        "rule_correct": true
+      },
+      {
+        "id": "B50",
+        "recorded_site": "2차 알코올",
+        "sites": [
+          [
+            "2차 알코올",
+            2
+          ]
+        ],
+        "rule_correct": false
+      }
+    ]
+  },
+  "model_vs_rule": {
+    "endpoint": "recorded site ranked above the isomers the record does not report",
+    "both": 40,
+    "model_only": 9,
+    "rule_only": 1,
+    "neither": 0,
+    "mcnemar_exact_two_sided": 0.0215
+  },
+  "cases": [
+    {
+      "id": "B01",
+      "class": "기타",
+      "patent": "US05610283",
+      "observed_rank": 3,
+      "alternative_ranks": [],
+      "top1": false,
+      "beats_alternatives": true,
+      "top1_structure": "CCOc1ccc2c3c1OC1C(O)C=CC4C(C2)N(C)CCC341",
+      "valid_slots": 5
+    },
+    {
+      "id": "B02",
+      "class": "기타",
+      "patent": "US07696345B2",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        4
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COC1OC(COCc2ccccc2)(CON2C(=O)c3ccccc3C2=O)C(OCc2ccccc2)C1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B03",
+      "class": "기타",
+      "patent": "US05489677",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "Cc1cn(C2CC(O)C(CON3C(=O)c4ccccc4C3=O)O2)c(=O)[nH]c1=O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B04",
+      "class": "기타",
+      "patent": "US05086081",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "OCC(O)COB(O)O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B05",
+      "class": "설폰일화",
+      "patent": "US08536168B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(O)(COS(C)(=O)=O)c1cnc(N2CCN(c3nnc(Cc4ccccc4)c4ccccc34)CC2)cn1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B06",
+      "class": "설폰일화",
+      "patent": "US08143280B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(c1ccc(COS(C)(=O)=O)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+      "valid_slots": 5
+    },
+    {
+      "id": "B07",
+      "class": "설폰일화",
+      "patent": "US06057315",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        2
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCCc1c(OS(=O)(=O)N(C)C)cc2oc3cc(Cl)cn3c(=O)c2c1O",
+      "valid_slots": 4
+    },
+    {
+      "id": "B08",
+      "class": "설폰일화",
+      "patent": "US08551984B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COC(=O)C1CCC(O)(c2ncc(-c3cc(COS(C)(=O)=O)cc(Nc4nccc(C(F)(F)F)n4)c3)s2)CC1(C)C",
+      "valid_slots": 4
+    },
+    {
+      "id": "B09",
+      "class": "설폰일화",
+      "patent": "US09376398B2",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        2
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COc1cc(CO)ccc1Cc1c(C)nc(N)nc1OS(=O)(=O)c1c(C)cc(C)cc1C",
+      "valid_slots": 5
+    },
+    {
+      "id": "B10",
+      "class": "설폰일화",
+      "patent": "US08008307B2",
+      "observed_rank": 3,
+      "alternative_ranks": [],
+      "top1": false,
+      "beats_alternatives": true,
+      "top1_structure": "CC(C)(C)OC(=O)NS(=O)(=O)OCC1CC(Nc2cc(NC3CCc4ccccc43)ncn2)CC1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B11",
+      "class": "설폰일화",
+      "patent": "US08232294B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CS(=O)(=O)OCCCN1CC(O)C2(CC2)C1",
+      "valid_slots": 4
+    },
+    {
+      "id": "B12",
+      "class": "설폰일화",
+      "patent": "US07875715B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CS(=O)(=O)OCCN1CCC(N=[N+]=[N-])C(O)C1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B13",
+      "class": "실릴화",
+      "patent": "US09315475B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccccc2[N+](=O)[O-])OCC1CO[Si](c1ccccc1)(c1ccccc1)C(C)(C)C",
+      "valid_slots": 4
+    },
+    {
+      "id": "B14",
+      "class": "실릴화",
+      "patent": "US05296492",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC1(C)C=C(n2ccc(C(O)CCO[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)ccc2O1",
+      "valid_slots": 4
+    },
+    {
+      "id": "B15",
+      "class": "실릴화",
+      "patent": "US09238639B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COC(=O)Cc1csc2cc(O[Si](C(C)C)(C(C)C)C(C)C)cc(O)c12",
+      "valid_slots": 4
+    },
+    {
+      "id": "B16",
+      "class": "실릴화",
+      "patent": "US07019131B2",
+      "observed_rank": null,
+      "alternative_ranks": [],
+      "top1": false,
+      "beats_alternatives": false,
+      "top1_structure": "Cc1ccc(SC2OC(CO[Si](c3ccccc3)(c3ccccc3)C(C)(C)C)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3cccc4cccc2c34)cc1",
+      "valid_slots": 2
+    },
+    {
+      "id": "B17",
+      "class": "실릴화",
+      "patent": "US08207167B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(C)(C)[Si](C)(C)OCC(O)c1cccc(NC(=O)OCc2ccccc2)c1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B18",
+      "class": "실릴화",
+      "patent": "US09199949B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(C)(C)[Si](C)(C)OCC1CC2OC(=O)NC2C(O)C1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B19",
+      "class": "실릴화",
+      "patent": "US06455507B1",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(C)(C)[Si](C)(C)OCC1OCC(n2cnc3cc(Cl)c(Cl)cc32)CC1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B20",
+      "class": "실릴화",
+      "patent": "US05486611",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        5
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(C)(C)[Si](C)(C)OCCCC1c2c(Br)cccc2CCC1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B21",
+      "class": "아실화",
+      "patent": "US07393937B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCCCCCCC(=O)OCC1OC(O)C(NC(C)=O)C(O)C1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B22",
+      "class": "아실화",
+      "patent": "US05112998",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(=O)OC1CC(O)C2(C)C3CCC4(C)C(C(C)C5OCCO5)CCC4C3C=CC2(O)C1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B23",
+      "class": "아실화",
+      "patent": "US04192871",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(=O)OC1CCC2(C)C(CCC3C4CCC(C#N)C4(C)CC(O)C32)C1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B24",
+      "class": "아실화",
+      "patent": "US08981131B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CC(=O)OCC1(O)C(=O)OC2C3=C(C)CCCC3(C)CCC21O",
+      "valid_slots": 2
+    },
+    {
+      "id": "B25",
+      "class": "아실화",
+      "patent": "US08551985B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCCc1cc(N2CCN(CCOC(C)=O)CC2)ncc1C(O)(C(F)(F)F)C(F)(F)F",
+      "valid_slots": 5
+    },
+    {
+      "id": "B26",
+      "class": "아실화",
+      "patent": "US05763599",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        2
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "O=C(Nc1ccn(C2CC(O)C(COC(=O)OCCc3c(Cl)cccc3[N+](=O)[O-])O2)c(=O)n1)OCCc1ccc([N+](=O)[O-])cc1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B27",
+      "class": "아실화",
+      "patent": "US04029670",
+      "observed_rank": 2,
+      "alternative_ranks": [],
+      "top1": false,
+      "beats_alternatives": true,
+      "top1_structure": "Cc1ccc(-c2nc3cc(C(=O)Oc4ccc(C(=O)c5ccccn5)c(O)c4)ccc3o2)cc1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B28",
+      "class": "아실화",
+      "patent": "US07053199B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "O=C(Oc1ccccc1C1OC2(COCc3ccccc3)COC1C2(O)Cc1ccccc1)c1ccccc1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B29",
+      "class": "알킬화",
+      "patent": "US06239276B1",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCOC(=O)COc1ccc(-c2nc(-c3ccc(C(C)(C)C)cc3)nc(-c3ccc(C(C)(C)C)cc3)n2)c(O)c1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B30",
+      "class": "알킬화",
+      "patent": "US05646265",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCCCCCCCCOC1C(O)C(COC(c2ccccc2)(c2ccccc2)c2cccc(OC)c2OC)OC1n1ccc(NC(=O)c2ccccc2)nc1=O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B31",
+      "class": "알킬화",
+      "patent": "US06153768",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COCOc1ccc(C2COc3cc(OCOC)ccc3C2(O)c2ccc(OCCCCCCl)cc2)cc1",
+      "valid_slots": 4
+    },
+    {
+      "id": "B32",
+      "class": "알킬화",
+      "patent": "US08080580B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCOc1ccc(Cc2cc(C34OCC(CO)(O3)C(O)C(O)C4O)ccc2C#N)cc1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B33",
+      "class": "알킬화",
+      "patent": "US07378375B1",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "O=C(C1=C(O)C2CCC(C2)C1=O)c1ccc(C(F)(F)F)nc1COCC1CO1",
+      "valid_slots": 3
+    },
+    {
+      "id": "B34",
+      "class": "알킬화",
+      "patent": "US06956046B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "N#Cc1ccc(OCC2(O)CCN(Cc3ccccc3)CC2)cc1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B35",
+      "class": "알킬화",
+      "patent": "US08796001B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "N#Cc1cnc(Oc2ccc(C(F)(F)C(O)(Cn3cnnn3)c3ccc(F)cc3F)nc2)s1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B36",
+      "class": "알킬화",
+      "patent": "US03980641",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COCOc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CCC1)CC3",
+      "valid_slots": 3
+    },
+    {
+      "id": "B37",
+      "class": "인산화",
+      "patent": "US07371773B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COc1ccc(C(C#N)=Cc2ccc(C3OC(COP(=O)(O)O)C(O)C(O)C3O)cc2)cc1OC",
+      "valid_slots": 5
+    },
+    {
+      "id": "B38",
+      "class": "인산화",
+      "patent": "US05981507",
+      "observed_rank": 3,
+      "alternative_ranks": [],
+      "top1": false,
+      "beats_alternatives": true,
+      "top1_structure": "N#Cc1ncn(C2OC(CO)C(O)C2O)n1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B39",
+      "class": "인산화",
+      "patent": "US04801698",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        4
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "NN1CN=Cc2c(NC3OC(COP(=O)(O)O)C(O)C3O)ncnc21",
+      "valid_slots": 5
+    },
+    {
+      "id": "B40",
+      "class": "인산화",
+      "patent": "US05602246",
+      "observed_rank": 2,
+      "alternative_ranks": [
+        5
+      ],
+      "top1": false,
+      "beats_alternatives": true,
+      "top1_structure": "CCC1OC(n2cnc3c(N)nc(F)nc32)C(O)C1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B41",
+      "class": "인산화",
+      "patent": "US04621076",
+      "observed_rank": 2,
+      "alternative_ranks": [],
+      "top1": false,
+      "beats_alternatives": true,
+      "top1_structure": "Nc1nc2c(ncn2C2OC(COP(=O)(O)O)C(O)C2O)c(=O)[nH]1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B42",
+      "class": "인산화",
+      "patent": "US06288243B1",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "O=C1OC(C(O)CO)C(O)=C1OP(=O)(O)O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B43",
+      "class": "인산화",
+      "patent": "US07572604B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "O=[N+]([O-])c1ccccc1OC1OC(COP(=O)(O)O)C(O)C(O)C1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B44",
+      "class": "카바모일화",
+      "patent": "US04399148",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CNC(=O)Oc1ccc(N=C(C)c2ccccc2O)c(C)c1",
+      "valid_slots": 4
+    },
+    {
+      "id": "B45",
+      "class": "카바모일화",
+      "patent": "US04959362",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        5
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCCCCCCCCCCCCCCCCCOC1=C(O)C(C(O)COC(=O)Nc2ccccc2)OC1=O",
+      "valid_slots": 4
+    },
+    {
+      "id": "B46",
+      "class": "카바모일화",
+      "patent": "US07923462B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CCN(CC)C(=O)Oc1cc(-c2noc(C)n2)c(C(=O)OC)c([N+](=O)[O-])c1O",
+      "valid_slots": 5
+    },
+    {
+      "id": "B47",
+      "class": "카바모일화",
+      "patent": "US08252919B2",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        2
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O)C2OC(=O)Nc2ccccc2)(c2ccccc2)c2ccc(OC)cc2)cc1",
+      "valid_slots": 4
+    },
+    {
+      "id": "B48",
+      "class": "카바모일화",
+      "patent": "US07067517B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CN(C(=O)Oc1ccc(NC(=O)c2c(O)c3ccccc3[nH]c2=O)cc1)c1ccccc1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B49",
+      "class": "카바모일화",
+      "patent": "US07504393B2",
+      "observed_rank": 1,
+      "alternative_ranks": [],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "CN(C)C(=O)Oc1ccc(C=O)c(O)c1",
+      "valid_slots": 5
+    },
+    {
+      "id": "B50",
+      "class": "카바모일화",
+      "patent": "US08314117B2",
+      "observed_rank": 1,
+      "alternative_ranks": [
+        3
+      ],
+      "top1": true,
+      "beats_alternatives": true,
+      "top1_structure": "O=C(OC1c2ncccc2CC(c2cccc(F)c2F)CC1O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1",
+      "valid_slots": 5
+    }
+  ],
+  "interpretation": "Blind forward prediction on recorded patent reactions. Top-1 counts the exact recorded graph in the first beam; the secondary count asks only that the recorded isomer outrank the regioisomers the record does not report. The site count is read only over records for which some registered isomer came back at all; the others leave the question unanswered."
+}

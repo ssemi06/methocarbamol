@@ -36,7 +36,7 @@
       "amine"
     ],
     "C1CCOC1": [
-      "테트라히드로푸란",
+      "테트라하이드로푸란",
       "solvent"
     ],
     "CO": [
@@ -93,5 +93,15 @@
     "ionic_strength_M": 0.5,
     "observation": "염기 촉매 가수분해가 주로 가운데 카바메이트 이성질체를 거쳐 구아이페네신으로 진행",
     "scope": "Compare only the medium, the base present and the temperature of the published degradation window against the saved R5 condition candidates. This is an overlap of stated conditions, not a measured rate in either system, and it says nothing about the separate phosgene/ammonia process or about any aqueous work-up that follows the coupling."
+  },
+  "attribution_audit": {
+    "protocol": "raw/number-audit/attribution-protocol.json",
+    "assessment": "raw/number-audit/attribution-assessment.json"
+  },
+  "regio_benchmark": {
+    "protocol": "raw/regio-benchmark/protocol.json",
+    "assessment": "raw/regio-benchmark/assessment.json",
+    "consistency": "raw/regio-benchmark/consistency.json",
+    "summary": "raw/regio-benchmark/summary.json"
   }
 }

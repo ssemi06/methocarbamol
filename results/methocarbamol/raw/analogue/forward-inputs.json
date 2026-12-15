@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "id": "Y01",
+      "reactants": [
+        "NC(=O)OCC1CO1",
+        "Oc1ccc(Cl)cc1"
+      ],
+      "reagents": []
+    },
+    {
+      "id": "Y02",
+      "reactants": [
+        "O=C=NC(=O)C(Cl)(Cl)Cl",
+        "OCC(O)COc1ccc(Cl)cc1"
+      ],
+      "reagents": []
+    }
+  ]
+}

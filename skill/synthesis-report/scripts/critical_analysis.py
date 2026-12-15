@@ -167,6 +167,41 @@ def calculate(study, spec_path):
         raise ValueError("Positive-control ranks differ from the registered graph scoring.")
     positives = [v["target_ranks"]["terminal_major"] for v in scored["results"]]
     audit = load(spec["audit_dir"]+"/assessment.json")
+    attribution = None
+    if spec.get("attribution_audit"):
+        attribution = load(spec["attribution_audit"]["assessment"])
+        registered = study/spec["attribution_audit"]["protocol"]
+        paths.add(registered)
+        recorded = hashlib.sha256(json.dumps(read(registered),ensure_ascii=False,sort_keys=True)
+                                  .encode("utf-8")).hexdigest()
+        if recorded != attribution["protocol_sha256"] or any(attribution["clean_flagged"].values()):
+            raise ValueError("Wrong attribution protocol or flagged clean report.")
+    benchmark = None
+    if spec.get("regio_benchmark"):
+        files = {key: study/path for key, path in spec["regio_benchmark"].items()}
+        for path in files.values():
+            paths.add(path)
+        brief = read(files["summary"])
+        for key in ("assessment", "consistency"):
+            if hashlib.sha256(files[key].read_bytes()).hexdigest() not in brief["sources_sha256"].values():
+                raise ValueError(f"Benchmark summary does not match {key}.")
+        scores, moved = read(files["assessment"]), read(files["consistency"])
+        registered = read(files["protocol"])
+        sites = Counter(row["recorded_site"] for row in scores["rule_baseline"]["cases"])
+        benchmark = {"columns": brief["columns"], "rows": brief["rows"], "model": brief["model"],
+                     "total": scores["total"], "top1": scores["top1"]["count"],
+                     "site_informative": scores["site_choice"]["informative"],
+                     "site_correct": scores["site_choice"]["correct"],
+                     "phosphorylation": scores["by_class"].get("인산화"),
+                     "rule": {k: v for k, v in scores["rule_baseline"].items() if k != "cases"},
+                     "paired": scores["model_vs_rule"],
+                     "perturbed": {"comparable": moved["comparable"],
+                                   "kept": moved["recorded_site_first"]["after"]},
+                     "corpus_rows": registered["corpus"]["rows"],
+                     "candidates": registered["selection"]["candidates"],
+                     "class_counts": registered["selection"]["class_counts"],
+                     "site_counts": dict(sites.most_common()),
+                     "statistics": brief.get("statistics", {})}
     registration = study/spec["audit_dir"]/"protocol.json"
     paths.add(registration)
     if sha(registration)!=audit["protocol_sha256"] or any(audit["clean_flagged"].values()):
@@ -188,6 +223,9 @@ def calculate(study, spec_path):
                                 "top5_hits":sum(bool(r) for r in positives),"scores":scored["results"]},
             "condition_overlap":condition_overlap(spec,recs),
             "mutations":{k:audit[k] for k in ("total","caught","clean_flagged")},
+            **({"regio_benchmark": benchmark} if benchmark else {}),
+            **({"attribution":{k:attribution[k] for k in ("report_dir","total","caught","by_category")}}
+               if attribution else {}),
             "patents":{"rows":count_rows,"invalid_formula_candidates":sum(c["unparsed_candidate_components"] for c in patents["corpora"]),
                        "malformed_rows":sum(c["missing_or_malformed_product"] for c in patents["corpora"]),
                        "overlap":overlap}}

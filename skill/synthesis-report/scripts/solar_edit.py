@@ -3,6 +3,10 @@ import json
 import re
 
 
+# A sentence that opens with its own plate number only restates the caption.
+CAPTION_COPY = r"^\[(?:그림|표):[^\]]+\](?:은|는)\s"
+
+
 def sentences(paragraphs):
     result = []
     for paragraph_index, paragraph in enumerate(paragraphs):
@@ -24,27 +28,54 @@ def edit_request(draft, bundle, skill_text, model):
         "forward-blind": [r"글리시딜 에터",r"메토카르바몰.*(?:없|들지|빠|밖)|목표물.*(?:없|들지|밖)",
                           r"옥사졸리디논|첫 후보.*고리형", r"메토카르바몰.*3위|3위.*메토카르바몰|목표물.*3위",
                           r"(?:문헌|양성) 대조.*구아이페네신", r"선택비|생성 비율|혼합물.*(?:분율|조성)|실험.*비율"],
-        "identity": [r"NMR", r"카바모일기이고|카바모일기이며", r"표적을 선택"],
-        "route-questions": [r"1순위.*출발물질", r"5순위.*수산기",r"어느 탄소"],
-        "tie-baseline": [r"삼각형 고리", r"가상 구조", r"템플릿"],
+        "identity": [r"분자식|241\.09502", r"사슬 끝 O14|어느 산소에", r"NMR",
+                     r"0\.05", r"(?:β|불순물)[^.]*(?:경쟁|전환)|경로는 (?:둘|두)", r"포스겐",
+                     r"평가하지 않|독성"],
+        "route-questions": [r"1순위.*출발물질", r"5순위.*수산기|R5(?:에서|는|의|가)",r"어느 탄소",
+                            r"재고 기준 완결은|등재된 상태"],
+        # The R5 sentence carries the two plates of that step, so the section must keep it.
+        "tie-baseline": [r"삼각형 고리", r"구아이아콜의 산소|고리 사슬 끝 탄소", r"가상 구조", r"템플릿",
+                         r"R5(?:에서|는)|트리클로로아세틸 이소시아네이트가 반응"],
         "comparison-route": [r"벤질기", r"반응 속도.*측정"],
-        "retrotargets": [r"시드만|세 시드", r"전역 난수|회차 변동"],
+        "retrotargets": [r"\d+쌍|완결 경로.*쌍", r"시드만|세 시드", r"전역 난수|회차 변동"],
         "ranked-parrot": [r"수소 결합", r"°C.*Parrot"],
         "donor-overlap": [r"P1은.*P2",r"공급체.*\d+/\d+", r"카바모일기를",r"P1′.*P2′",r"공통 3/3|3/3으로",r"겹침.*비율"],
         "yields": [r"(?:단계별|전체).*수율.*미확정"],
-        "condition-yields": [r"미확정|미채택", r"ASKCOS.*%|Parrot.*%", r"온도.*(?:입력|제외)",r"QUARC.*최고|최고.*QUARC",r"C[–−-]N"],
+        # Prefer the sentence that compares the highest outputs with the component-free control
+        # over one that re-reads every cell of the condition table.
+        "condition-yields": [r"미확정|미채택", r"성분 없는|추가하기 전|원래 반응식", r"온도.*(?:입력|제외)",r"QUARC.*최고|최고.*QUARC",r"C[–−-]N"],
         "condition-main": [r"ASKCOS.*Parrot|Parrot.*ASKCOS", r"수소 결합"],
         "base-evidence": [r"짝산|수용액.*pKa",r"용매|에탄올"],
-        "harness-writing": [r"스킬.*모델.*(?:고정|동일)|OpenCode와 Pi가 각각",r"항목|원고.*충족",r"분자식|Pi 첫",r"두 표적|두 모델",r"시스템 지침",r"회차.*(?:구분|분리|돌릴|가를|귀속)|우열"],
-        "drfp-domain": [r"SynthEx.*검토", r"지문은.*구조", r"유사도는.*시험군"],
+        "harness-writing": [r"스킬.*모델.*(?:고정|동일)|OpenCode와 Pi가 각각",r"항목|원고.*충족",r"분자식|Pi 첫",r"두 표적|두 모델",r"시스템 지침",r"회차.*(?:구분|분리|돌릴|가를|귀속)|우열",r"미실행|실행하지 않"],
+        "drfp-domain": [r"SynthEx.*(?:검토|반려)|편집기.*턴", r"지문은.*구조", r"유사도는.*시험군"],
         "drfp-test-mae": [r"실측 수율.*계산|실제 오차.*실측", r"(?:시험 전체|전체 시험).*%p",r"MAE는 실측", r"pyarrow|설치 문서만|재현을 시험"],
-        "stage-decisions": [r"벤질.*보호",r"16개|16/23",r"(?:산성도|PM6).*(?:설명|가운데)",r"초기.*속도|시간별.*시료"],
-        "temperatures": [r"상압 끓는점", r"녹는점.*용해도",r"결합 쌍극자"],
+        "stage-decisions": [r"벤질.*보호",r"(?:산성도|PM6).*(?:설명|가운데)",r"초기.*속도|시간별.*시료",r"독립|셀 수 없"],
+        # The limit of the group-contribution estimate is only legible with the two rows behind it.
+        "states": [r"146\.3|439\.9|105\.5", r"고체인 시약|녹는 것을 전제"],
+        "temperatures": [r"상압 끓는점", r"구아이아콜 녹는점|27–29|25\.1",
+                         r"QUARC|20 °C 이상 30 °C 미만", r"그룹 기여법|EPI 추정치는",
+                         r"고체인 시약|녹는 것을 전제", r"결합 쌍극자"],
         "pka-solvent": [r"차이가 작.*경고", r"유전율은 구조 최적화",r"가운데.*(?:더 낮|낮았|낮다)",r"0\.226|0\.052",r"절대 pKa"],
         "approach": [r"중앙값.*Å",r"거리 비교는.*반응 속도"],
-        "hydroxyl": [r"배치 수는.*확률"],
-        "ds-guaifenesin-comparison": [r"가상점 거리.*배치 10",r"핵 사이 거리",r"파랑 O"],
-        "harness": [r"응답 내용이 동일", r"JSON 필드명.*\d+/\d+", r"개정 전 스킬"]
+        # The measured split between the two oxygens is the result of this section.
+        # Keeping only the caveat leaves the figure without the observation it illustrates.
+        "hydroxyl-approach": [r"개 (?:배치|형태) 중", r"말단.*가운데|가운데.*말단"],
+        "hydroxyl": [r"(?:배치|형태) 수는.*확률"],
+        "ds-guaifenesin-comparison": [r"가상점 거리.*(?:배치|형태) 10",r"핵 사이 거리",r"파랑 O"],
+        "harness": [r"응답 내용이 동일", r"JSON 필드명.*\d+/\d+", r"개정 전 스킬"],
+        # The appendix must say where the candidates it no longer prints can still be read.
+        "yields": [r"수율 회귀|적용 판정", r"evidence\.json|저장소"],
+        # A near analogue is reported so the reader sees which model moved and which did not.
+        "analogue": [r"근연|치환기(?:만|를) (?:바꾸|하나)", r"같은 템플릿|정책 확률",
+                     r"동점|비현실|재등장|다시 나왔", r"조건 모델|QUARC",
+                     r"PM6|산성도|문헌 pKa", r"기하|접근 거리|거의 (?:같|움직)", r"정방향"],
+        "regio-benchmark": [r"사전 규칙|1,808,937|50건을 가렸", r"자유 수산기가 둘|겹치지 않도록",
+                            r"기록된 자리가 1순위|완전 생성물", r"보호기를 떼|인산화가",
+                            r"R5에서 약물이 3위|고리형 카바메이트", r"단순 규칙도|무작위",
+                            r"McNemar", r"쏠려|유리한 세트", r"플루오린",
+                            r"국소 불변성|문자열을 통째로", r"코퍼스 밖"],
+        "attribution-audit": [r"숫자를 (?:그대로|건드리지)|귀속 오류", r"이름이 아니라|정수가 달라",
+                              r"화학적 귀속은 그 범위 밖|화학 검토가 서로 다른"],
     }
     if "regio-control" in bundle["tables"]:
         coverage.update({
@@ -54,15 +85,31 @@ def edit_request(draft, bundle, skill_text, model):
             "number-audit":[r"사전 지정",r"하나만",r"10/20|10개",r"원본 한 편|경고 0건",r"59개",r"전사 오류|저자"],
             "pka-solvent":[r"말단.*가운데.*뺀",r"0\.43",r"상관|불확실|통계적|오차 한계",r"0\.052|0\.226",r"정지 경고|종료 경고",r"78\.4"],
             "drfp-neighbours":[r"0\.381",r"0\.781|0\.947",r"오차 막대|구간.*추정|관측 범위"],
-            "stage-decisions":[r"벤질기로 보호",r"16개.*말단",r"독립",r"열역학적",r"초기 생성 속도|시간별 HPLC"],
-            "harness-writing":[r"동일한 Solar|스킬.*고정",r"분자식",r"두 표적.*교차",r"Pi 두 편|Pi.*두 모델",r"시스템 지침.*달라|우열"],
+            "stage-decisions":[r"벤질기로 보호",r"독립|셀 수 없",r"열역학적",r"초기 생성 속도|시간별 HPLC"],
+            # Both facts must survive as separate sentences: that the four system prompts
+            # differed, and why they differed (or that the raw records do not say).
+            "harness-writing":[r"동일한 Solar|스킬.*고정",r"분자식",r"두 표적.*교차",r"Pi 두 편|Pi.*두 모델",
+                               r"지침.*해시.*(?:달라|다르|모두 다)|해시가 모두 다",
+                               r"분리할 수 없|가를 수 없|구분할 수 없|우열",
+                               r"미확인|확인되지 않|자동으로 넣는|타임스탬프|세션",
+                               r"미실행|실행하지 않"],
             "r5-degradation":[r"Pouli|완충 수용액",r"이미 있어야|카바모일화 단계와 그 이후",r"수성.*0개|수산화물.*0개",r"70 °C|40 °C",r"속도.*측정하지|후처리.*들어 있지"],
         })
     manuscript = {}
     for section_id, slot in bundle["section_layout"].items():
         candidates = sentences(draft["paragraphs_by_section"][section_id])
         assets = slot["figures"] + slot["tables"]
-        boilerplate = r"그림·표 ID|설명해야 하며|그림 캡션에 밝혔다|두 지표의 거리 크기를 서로 순위|ASCOS|^첫째, 하네스를|^둘째, 모델이 요청한 출력 형식|형식 판정 표에는 무엇을|이 비교의 결론은 두 가지|관찰과 제안은 다음과 같다[.]"
+        # Sentences that report the act of writing, or repeat an instruction from this skill,
+        # tell the reader nothing about the chemistry and take the place of the section's answer.
+        boilerplate = (CAPTION_COPY+r"|그림·표 ID|설명해야 하며|그림 캡션에 밝혔다|두 지표의 거리 크기를 서로 순위|ASCOS"
+                       r"|^첫째, 하네스를|^둘째, 모델이 요청한 출력 형식|형식 판정 표에는 무엇을"
+                       r"|이 비교의 결론은 두 가지|관찰과 제안은 다음과 같다[.]"
+                       r"|구분했고|구별했고|적용 범위를 밝혔다|유리한지와 .*밝혔다"
+                       r"|앞 단계의 검증된 구조|후보로 보고할 수 있다|각각의 근거를 적는다"
+                       r"|요청 모델 <|체크포인트를 확인했다고|저장소 링크는 모델 표에"
+                       r"|^(?:그림|표) \d+[^.]*?(?:보여준다|정리한다|나타낸다|실린다)[.]$"
+                       r"|^(?:그림|표) \d+(?:은|는)\s"
+                       r"|(?:그림|표) \d+에 (?:함께 )?(?:실린다|실었다|정리했다)[.]$")
         available = {i:s for i,(_,s) in enumerate(candidates,1) if not re.search(boilerplate,s)}
         if not available:
             available = {i:s for i,(_,s) in enumerate(candidates,1)}
@@ -73,7 +120,8 @@ def edit_request(draft, bundle, skill_text, model):
                 if choice is not None and choice not in required:
                     required.append(choice)
         if slot["heading"] == "요약":
-            for pattern in [r"대표 경로", r"용매", r"실측 수율|수율.*미확정",
+            # The draft may write "대표 합성 경로"; the summary must keep that sentence either way.
+            for pattern in [r"대표 (?:합성 )?경로", r"용매", r"실측 수율|수율.*미확정",
                             r"0/2|10/20|20/20|분포 밖|오차 막대|같은 템플릿"]:
                 match = next((i for i,s in available.items() if re.search(pattern,s)),None)
                 if match and match not in required:
@@ -90,7 +138,14 @@ def edit_request(draft, bundle, skill_text, model):
                 required.append(first)
         refs = ["[그림:"+a+"]" for a in slot["figures"]]+["[표:"+a+"]" for a in slot["tables"]]
         opening = next((i for i in required if "미확정" in available[i]),None) if "condition-yields" in assets or "yields" in assets else None
-        limit = 6 if set(assets) & {"drfp-test-mae","condition-yields","harness-writing"} else (5 if "pka-solvent" in assets else
+        if slot["heading"] == "모델의 성능과 한계":
+            # The route model's own failure opens this section; the yield models follow it.
+            route_failure = r"SynthEx|편집기|경로 모델|템플릿"
+            opening = next((i for i in required if re.search(route_failure, available[i])),
+                           next((i for i,s in available.items() if re.search(route_failure,s)),None))
+            if opening is not None and opening not in required:
+                required.insert(0, opening)
+        limit = 6 if set(assets) & {"drfp-test-mae","condition-yields","harness-writing"} else (7 if "identity" in assets else 5) if set(assets) & {"pka-solvent","states","identity"} else (
                 (4 if set(assets) & {"identity","stage-decisions","donor-overlap","tie-baseline"} else 3))
         if slot["heading"] == "요약":
             limit = 4
@@ -155,10 +210,22 @@ def apply_selection(draft, choices, plan=None):
                     ids.insert(pos,i)
             if "한도" in spec:
                 ids.sort()  # Preserve each paragraph's argument after the editor prioritises its contents.
+            # A subheading left with a single sentence states a measurement without interpreting it.
+            # Restore the next eligible sentence so every section carries at least two.
+            if len(ids) < 2:
+                for i in sorted(int(number) for number in spec["문장"]):
+                    if i not in ids:
+                        ids.append(i)
+                        ids.sort()
+                        break
             opening = spec.get("첫문장")
             if opening is not None and opening in ids:
                 ids.remove(opening)
                 ids.insert(0,opening)
+        # Requests saved before this rule can still mark a caption copy as required.
+        kept = [i for i in ids if not re.search(CAPTION_COPY, source[i-1][1])]
+        if len(kept) >= 2:
+            ids = kept
         cite = entry.get("cite",[]) if isinstance(entry,dict) else []
         if not isinstance(cite,list):
             raise ValueError(f"Invalid editorial references in {key}.")
@@ -195,9 +262,9 @@ def apply_selection(draft, choices, plan=None):
             "[표:stage-decisions]":r"용매 추천.*일치",
             "[그림:drfp-neighbours]":r"유사도.*시험군","[표:drfp-test-mae]":r"시험 전체.*%p",
             "[그림:temperature-boiling]":r"끓는점.*NIST",
-            "[표:pka-solvent]":r"기체.*유전율.*차이가","[그림:pka-guaifenesin]":r"세 분자 배치.*유전율",
-            "[그림:approach]":r"중앙값.*Å","[그림:hydroxyl-approach]":r"개 배치 중",
-            "[그림:ds-guaifenesin-comparison]":r"가상점 거리.*배치 10","[표:harness]":r"JSON.*\d+/\d+"
+            "[표:pka-solvent]":r"기체.*유전율.*차이가","[그림:pka-guaifenesin]":r"세 분자 (?:배치|형태).*유전율",
+            "[그림:approach]":r"중앙값.*Å","[그림:hydroxyl-approach]":r"개 (?:배치|형태) 중",
+            "[그림:ds-guaifenesin-comparison]":r"가상점 거리.*(?:배치|형태) 10","[표:harness]":r"JSON.*\d+/\d+"
         }
         anchored = {}
         for ref in spec.get("근거",[]):
@@ -215,24 +282,41 @@ def apply_selection(draft, choices, plan=None):
                 "[표:route-questions]":r"5순위.*수산기", "[표:tie-baseline]":r"템플릿.*(?:아세톤|재고)",
                 "[표:retrotargets]":r"완결 경로.*쌍", "[그림:comparison-route]":r"벤질.*보호",
                 "[그림:alternatives]":r"가상 구조","[그림:step-2]":r"구아이아콜의 산소.*탄소",
-                "[표:donor-overlap]":r"공통.*\d+/\d+", "[표:stage-decisions]":r"A1.*용매.*일치",
+                # Each step drawing belongs beside the sentence that names its reaction.
+                "[그림:step-1]":r"A1(?:에서|은|의|\()","[그림:step-3]":r"R5(?:에서|는|의|\()",
+                "[그림:tree-baseline]":r"1순위|대표 경로","[그림:tree-baseline-rank-5]":r"5순위|R5",
+                "[그림:tree-synthex]":r"SynthEx",
+                # A reference belongs to the sentence that discusses the same object, so each
+                # pattern names what that asset is about rather than one exact phrasing.
+                "[표:donor-overlap]":r"공통.*\d+/\d+|공급체|P1|P2",
+                "[표:stage-decisions]":r"A1.*용매.*일치|제안했다|초기 생성 속도|보호한 기질",
+                "[표:tie-baseline]":r"템플릿.*(?:아세톤|재고)|동점|26596",
+                "[표:r5-degradation]":r"Pouli|가수분해|수성 매질|70 °C",
+                "[표:controls]":r"홀드아웃|대조 반응 \d|평균 기준|(?:시험 전체|전체 시험).*%p",
+                "[표:temperatures]":r"추천(?:한)? (?:온도|구간)|끓는점|녹는점",
+                "[표:states]":r"146\.3|439\.9|105\.5|고체인 시약|녹는 것을 전제|그룹 기여법",
+                "[표:hydroxyl]":r"중앙값.*Å|형태 수는|\d+개 중 \d+개",
                 "[표:condition-yields]":r"ASKCOS.*%.*Parrot|성분을 넣은.*시험 최솟값",
                 "[그림:condition-yield-outputs]":r"최고.*QUARC|원래 반응식.*DRFP.*%",
                 "[표:drfp-test-mae]":r"(시험 전체|전체 시험).*%p", "[그림:drfp-neighbours]":r"유사도.*시험군",
                 "[표:model-settings]":r"SynthEx.*최종 검토|AiZynthFinder.*USPTO",
                 "[표:pka-solvent]":r"기체 구조.*차이가 작|PM6.*가운데.*낮",
                 "[표:base-evidence]":r"수용액.*10\.7|물에서.*짝산|트리에틸암모늄.*수용액",
-                "[그림:hydroxyl-approach]":r"개 배치 중.*말단|개 중.*말단",
+                "[그림:hydroxyl-approach]":r"개 (?:배치|형태) 중.*말단|개 중.*말단",
                 "[표:harness-writing]":r"사후.*분자식","[표:harness]":r"0/4",
             })
             if critical:
                 reading_sources.update({
                     "[표:r5-bases]":r"강염기.*(?:0개|없)",
                     "[표:evidence-independence]":r"22404", "[표:regio-control]":r"0/2",
-                    "[그림:regio-products]":r"2위.*5위", "[표:number-audit]":r"10/20",
+                    "[그림:regio-products]":r"2위.*5위|첫 후보|벤조산 무수물", "[표:number-audit]":r"10/20",
                     "[표:pka-solvent]":r"0\.226|말단.*가운데.*뺀", "[그림:pka-guaifenesin]":r"0\.052",
                     "[그림:drfp-neighbours]":r"0\.381", "[표:drfp-domain]":r"0\.0526",
-                    "[표:stage-decisions]":r"아직 실측|용매.*갈렸", "[표:harness-writing]":r"두 표적.*교차|Pi 두 편",
+                    "[표:stage-decisions]":r"아직 실측|용매.*갈렸|초기 생성 속도",
+                    "[표:regio-benchmark]":r"기록된 자리|McNemar|플루오린",
+                    "[표:attribution-audit]":r"귀속 오류|숫자를 (?:그대로|건드리지)",
+                    "[표:analogue]":r"31849|클로르페네신|근연",
+                    "[표:harness-writing]":r"두 표적.*교차|Pi 두 편",
                 })
             citations = {}
             for ref in spec["근거"]+spec.get("다른 절의 근거",[]):
@@ -240,13 +324,34 @@ def apply_selection(draft, choices, plan=None):
                 index = next((i for i in ids if pattern and re.search(pattern,source[i-1][1])),None)
                 if index is not None:
                     citations.setdefault(index,[]).append(ref)
+            # Every figure and table printed in a section must be referred to at least once.
+            # An asset whose reading sentence was not selected is cited after the last
+            # sentence of the section, so the reader is never left with an unmentioned plate.
+            # Only a sentence that reads an asset may carry its number: a reference added to
+            # make up a count sends the reader to a table the sentence never interprets.
+            # An appendix prints the listings themselves, so announce them once at its start.
+            if ids:
+                cited = {ref for refs in citations.values() for ref in refs}
+                pending = [ref for ref in spec["근거"] if ref not in cited]
+                if pending:
+                    # An appendix prints the listings themselves, so announce them at its start;
+                    # elsewhere a plate whose reading sentence was dropped is still named once at
+                    # the end of its section, because an unmentioned plate leaves the reader with
+                    # no way back into the argument it belongs to.
+                    anchor = ids[0] if spec.get("주제","").startswith("부록") else ids[-1]
+                    citations.setdefault(anchor,[]).extend(pending)
         groups = []
         previous = None
         for i in ids:
             index, text = source[i-1]
             if spec.get("도표 대조"):
                 text = re.sub(r"\[(?:그림|표):[^\]]+\](?![가-힣])", "", text)
-                text = re.sub(r"\(\s*\)|[ \t]+(?=[.,])","",text)
+                text = re.sub(r"\(\s*(?:[,;·]\s*)*\)|[ \t]+(?=[.,])","",text)
+                # Separators that only joined removed references must not survive on their own.
+                text = re.sub(r"([.!?])\s*(?:[,;·]\s*)+", r"\1 ", text)
+                text = re.sub(r"\s*(?:[,;·]\s*)+(?=[.!?]|$)", "", text)
+                text = re.sub(r"\s*,(?:\s*,)+", ",", text)
+                text = re.sub(r"^\s*[,;·]+\s*", "", text)
                 text = re.sub(r"[ \t]+"," ",text).strip()
             for ref in citations.get(i,[]):
                 if ref not in text:
@@ -255,5 +360,6 @@ def apply_selection(draft, choices, plan=None):
                 groups.append([])
             groups[-1].append(text)
             previous = index
-        final[key] = [" ".join(group) for group in groups]
+        # The line break keeps a closing citation apart from one that opens the next sentence.
+        final[key] = ["\n".join(group) for group in groups]
     return {**draft,"paragraphs_by_section":final}

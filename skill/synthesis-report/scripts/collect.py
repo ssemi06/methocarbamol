@@ -199,7 +199,7 @@ def collect(study):
                              step["reactant_formula"] + " → " + step["product_formula"]]
                             for route, step in first_steps]
                     table(key, f"AiZynthFinder {tag} 공동 최고점 경로의 첫 단계 · 기재된 성분의 분자식 합",
-                          ["저장 순위", "템플릿", "반응물 → 생성물", "반응물 합 → 생성물"], rows)
+                          ["경로 순위", "템플릿", "반응물 → 생성물", "반응물 합 → 생성물"], rows)
                     tables[key]["widths"] = [.12, .12, .47, .29]
                     tables[key]["keep_together"] = True
                     route_tables.append(key)
@@ -397,12 +397,13 @@ def collect(study):
                 yields.append([row["id"],name,f"{row['raw_output_percent']:.2f}%",
                                f"{number:.2f}%" if number is not None else "적용 범위 밖"])
             cfg = run["settings"]
+            shown = {"yieldbert":"Yield-BERT","drfp":"DRFP 회귀"}[model]
             if "test_mae_percentage_points" in cfg:
-                checks.append([model,f"{cfg['test_rows']}개 시험",f"MAE {cfg['test_mae_percentage_points']:.2f} %p",
+                checks.append([shown,f"{cfg['test_rows']}개 시험",f"MAE {cfg['test_mae_percentage_points']:.2f} %p",
                                f"평균 기준 {cfg['constant_mean_baseline_mae']:.2f} %p",
                                f"{cfg['constant_mean_baseline_mae']-cfg['test_mae_percentage_points']:.2f} %p 개선"])
             for ix,c in enumerate(cfg.get("holdout_controls",[]),1):
-                checks.append([model,c.get("id",f"대조 반응 {ix}"),f"예측 {c['predicted_percent']:.2f}%",
+                checks.append([shown,c.get("id",f"대조 반응 {ix}"),f"예측 {c['predicted_percent']:.2f}%",
                                f"실측 {c['observed_percent']:.2f}%",f"절대 오차 {abs(c['predicted_percent']-c['observed_percent']):.2f} %p"])
     for other in ("askcos","askcos_quarc"):
         if other not in model_ranks or "parrot" not in model_ranks:
@@ -596,11 +597,11 @@ def collect(study):
             data=[]
             for i,conf in enumerate(item["conformers"],1):
                 vals={s["oxygen"]:s["pKa"] for s in conf["sites"]}
-                data.append([f"배치 {i}", *[vals[k] for k in order]])
+                data.append([f"형태 {i}", *[vals[k] for k in order]])
             plots["pka-"+path.parent.name]={"axis":"PM6 pKa","labels":options["labels"],
                                             "caption":options["caption"],"rows":data}
     if pka_rows:
-        table("pka","MOPAC PM6 · 최적화 배치별 O–H 산성도",["물질","시작 배치","산소 번호와 pKa"],pka_rows)
+        table("pka","MOPAC PM6 · 최적화 형태별 O–H 산성도",["물질","시작 형태","산소 번호와 pKa"],pka_rows)
         pka_keys=["pka"]
         if "pka_solvent" in notes:
             cfg=notes["pka_solvent"]
@@ -625,14 +626,14 @@ def collect(study):
                 gas_gap=gas[terminal]-gas[middle]
                 regular_gap=regular[terminal]-regular[middle]
                 extra=solvent["extended"]
-                gaps.append([f'배치 {pair["conformer"]}',gas_gap,regular_gap])
+                gaps.append([f'형태 {pair["conformer"]}',gas_gap,regular_gap])
                 rows.append([str(pair["conformer"]),f"{gas[middle]:.3f}",f"{regular[middle]:.3f}",
                              f"{gas[terminal]:.3f}",f"{regular[terminal]:.3f}",
                              f"{gas_gap:+.3f} → {regular_gap:+.3f}",f'{extra[terminal]-extra[middle]:+.3f}'])
             sources.extend((path.parent/(job+suffix)).relative_to(study).as_posix()
                            for job in jobs for suffix in (".mop",".out"))
             table("pka-solvent",f'기체와 COSMO(ε={data["epsilon"]:g}) 구조의 PKA 지표 · Δ는 말단 값에서 가운데 값을 뺀 차이',
-                  ["배치",f"기체 O{middle}",f"COSMO O{middle}",f"기체 O{terminal}",f"COSMO O{terminal}",
+                  ["형태(conformer)",f"기체 O{middle}",f"COSMO O{middle}",f"기체 O{terminal}",f"COSMO O{terminal}",
                    "Δ 기체 → COSMO","Δ 추가 최적화"],rows)
             tables["pka-solvent"]["widths"]=[.07,.13,.14,.13,.14,.23,.16]
             pka_keys.append("pka-solvent")
@@ -640,7 +641,7 @@ def collect(study):
                 "axis":f"산성도 지표 차이 (말단 O{terminal} 값에서 가운데 O{middle} 값을 뺌)",
                 "labels":["기체에서 최적화한 구조",f'용매 유전율 {data["epsilon"]:g}에서 최적화한 구조'],
                 "rows":gaps,"zero":True,"colors":["#465A67","#765192"],"markers":["s","D"],
-                "caption":f"같은 분자 배치에서 두 O–H의 계산 지표를 뺐다. 0의 오른쪽이면 가운데 O{middle}의 지표가 더 낮아 수소를 더 쉽게 내놓는 방향이다. 지정한 용매 유전율은 구조 최적화에만 적용했다. 각 자리의 값은 표에 실었다."}
+                "caption":f"같은 분자 형태에서 두 O–H의 계산 지표를 뺐다. 0의 오른쪽이면 가운데 O{middle}의 지표가 더 낮아 수소를 더 쉽게 내놓는 방향이다. 지정한 용매 유전율은 구조 최적화에만 적용했다. 각 자리의 값은 표에 실었다."}
         section("어느 O–H에서 수소가 더 쉽게 떨어지는가",notes.get("pka",[]),pka_keys,chapter=8,tool="MOPAC PM6")
     if acid_base := notes.get("acid_base_evidence"):
         sources_by_url = {ref["url"] for ref in target.get("references",[])}
@@ -661,8 +662,17 @@ def collect(study):
             geo=use(study/item["hydroxyl_summary"])
             rows=[[f"O{site}",f"{data['median_A']:.2f}",f"{data['min_A']:.2f}–{data['max_A']:.2f}",
                    f"{data['larger_in_paired_conformers']} / {geo['retained']}"] for site,data in geo["sites"].items()]
-            table("hydroxyl","각 배치에서 두 접근 방향 중 더 넓은 쪽을 선택",["산소","중앙값 (Å)","범위 (Å)","상대 자리보다 넓은 배치"],rows)
+            table("hydroxyl","각 형태(conformer)에서 두 접근 방향 중 더 넓은 쪽을 선택",["산소","중앙값 (Å)","범위 (Å)","상대 자리보다 넓은 형태"],rows)
             keys.append("hydroxyl")
+        if "analogue_run" in item:
+            data=use(study/item["analogue_run"])
+            for rel,recorded in data["sources_sha256"].items():
+                if hashlib.sha256((study/rel).read_bytes()).hexdigest()!=recorded:
+                    raise ValueError(f"Recompute the analogue comparison for the changed run: {rel}")
+            table("analogue",item.get("analogue_title","같은 골격의 근연 물질과 지표별 대조"),
+                  data["columns"],data["rows"])
+            tables["analogue"].update(widths=[.34,.33,.33],keep_together=True)
+            keys.append("analogue")
         if "harness_run" in item:
             run=use(study/item["harness_run"])
             headers=list(run["results"])
@@ -692,10 +702,13 @@ def collect(study):
                     raise ValueError(f"Different manuscript or prompt for {path.name}")
                 sources.append(path.relative_to(study).as_posix())
                 review=audit["manuscripts"][path.name]
-                rows.append([record["harness"],str(record["repeat"]),record["system_sha256"][:8],str(record["characters"]),
+                # The printed table stays readable at seven columns. Full model and response
+                # identifiers and the input/answer hashes remain in the raw run records.
+                rows.append([record["harness"],str(record["repeat"]),record["system_sha256"][:8],
+                             str(record["characters"]),
                              f"{sum(record['tests'].values())}/{len(writing['criteria'])}",review["formula"],review["pair_comparison"]])
             table("harness-writing",f"Solar Pro 4 요약 원고 {len(rows)}편 · 사전 채점과 구조 대조 · 시스템 지침은 네 실행이 서로 달랐다",["하네스","회차","시스템 지침 해시 앞 8자","글자 수 (공백 제외)","항목 충족","분자식 비교 대상","경로 쌍의 비교 대상"],rows)
-            tables["harness-writing"]["widths"]=[.11,.06,.14,.13,.10,.23,.23]
+            tables["harness-writing"]["widths"]=[.10,.07,.17,.13,.11,.21,.21]
             keys.insert(0,"harness-writing")
         section(item["heading"],item["findings"],keys,chapter=item.get("chapter",8),tool=item.get("tool"))
         if "figure" in item:
@@ -727,10 +740,12 @@ def collect(study):
                       + ". 순수 표준에서 시간이 지나 β가 증가하면 생성 후 변화가 가능하다는 관측 근거.",
                       "제안한 HPLC 관측 대상: " + design["analytes"] + ". " + design["readout"],
                       "실제 최종 약물 단계의 수율·자리별 속도·β 생성 시점은 미확정. 후처리에서 β가 증가하면 분리·농축과 화학적 변화를 구별해야 한다."])
+        # Name only the examples drawn in the figure; the source title also covers isolated yields.
+        plotted = ", ".join(row[0].split(" · ")[0] for row in rows)
         plots["literature-yields"] = {"type":"literature_yields","rows":rows,
-              "caption":f"{spec['source_title']}. {spec['substrate_names']}에서 {spec['product_name']}을 만드는 단계의 분석 수율과 모델 출력을 비교했다. 촉매를 바꾼 두 실시예에서 모델에는 온도와 시간을 입력하지 않았다."}
+              "caption":f"{spec['source_title'].split(',')[0]}, {plotted}. {spec['substrate_names']}에서 {spec['product_name']}을 만드는 단계의 분석 수율과 모델 출력을 비교했다. 촉매를 바꾼 두 실시예에서 모델에는 온도와 시간을 입력하지 않았다."}
         section(spec["heading"],facts,["impurity-timing"],chapter=5)
-        observations[-1].update(figure_keys=["literature-yields"], start_page=True)
+        observations[-1].update(figure_keys=["literature-yields"])
     if spec := notes.get("forward_check"):
         from external_evidence import forward_results
         rows, facts, run, panels = forward_results(study, spec, use)

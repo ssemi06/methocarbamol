@@ -1,0 +1,30 @@
+{
+  "registered_utc": "2026-12-13T06:53:07.724283+00:00",
+  "blinding": "Not a blind pre-registration. The two target structures of each stage follow mechanically from the route edge (terminal opening versus the middle position isomer), transposed from the registered methocarbamol protocol with o-OMe replaced by p-Cl, and were written after the run.",
+  "blinded_input_sha256": "ed83cd440ead7ac9cb4674958cc44bc3381e96ee9092b8d5c9736645a5149cc8",
+  "route_source_sha256": "a7a685a9062a4173ac2d4d83f68ed9ce5bd79078db39deaebee2d661e572b09d",
+  "prediction_inputs_sha256": "4dce8d7b30fe6bc8930e5edcce8c22eb2c519609b389002bee804e870ab13d27",
+  "models": [
+    "ReactionT5v2-forward-USPTO_MIT at 260cf4aa7e6f55b1a9db1e328f48701cd3fd7cfc using the author-released checkpoint and tokenizer"
+  ],
+  "ranking": "First five raw beam hypotheses in native order; leave invalid or duplicate slots in place. Exact whole-product graph after RDKit canonical non-isomeric SMILES conversion. An N-trichloroacetyl adduct is a separate candidate, not a free carbamate. No top-k rank is a yield or a minor-product fraction.",
+  "inputs": "Only the two substrates in the recorded B2 and B7 edges; no product, label, temperature or work-up in the predictive input.",
+  "predefined_targets": {
+    "Y01": {
+      "stage": "B2",
+      "targets": {
+        "drug": "NC(=O)OCC(O)COc1ccc(Cl)cc1",
+        "aryl_middle": "NC(=O)OCC(CO)Oc1ccc(Cl)cc1"
+      }
+    },
+    "Y02": {
+      "stage": "B7",
+      "targets": {
+        "drug": "NC(=O)OCC(O)COc1ccc(Cl)cc1",
+        "beta": "OCC(OC(N)=O)COc1ccc(Cl)cc1",
+        "terminal_N_trichloroacetyl": "O=C(NC(=O)OCC(O)COc1ccc(Cl)cc1)C(Cl)(Cl)Cl",
+        "middle_N_trichloroacetyl": "OCC(OC(=O)NC(=O)C(Cl)(Cl)Cl)COc1ccc(Cl)cc1"
+      }
+    }
+  }
+}

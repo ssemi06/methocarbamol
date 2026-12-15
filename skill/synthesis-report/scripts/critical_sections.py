@@ -42,7 +42,7 @@ def attach(study, config, use, section, table, tables, plots, observations):
           ["근거","대상과 관찰","공유하는 정보와 한계"],[
               ["AiZynthFinder",f"R5는 자유 다이올, β는 말단 벤질 보호 기질. 두 도입 단계의 템플릿 {donor}.","같은 정책·변환 규칙을 사용. 두 산소의 반응 속도는 미측정."],
               ["Nemala 등, 그림 2","구아이페네신·포스겐·암모니아 공정에서 약물과 β를 확인.","R5와 기질이 겹친다. 카바메이트 공급 시약과 공정이 다르다."],
-              ["RDKit·Discovery Studio","같은 구아이페네신의 고립 배치 23개 중 16개에서 말단 쪽 공간이 더 큼.","공통 분자 구조에 대한 기하학적 설명. 활성화 장벽과 초기 속도는 미측정."]])
+              ["RDKit·Discovery Studio","같은 구아이페네신의 고립 분자 형태 23개 중 16개에서 말단 쪽 공간이 더 큼.","공통 분자 구조에 대한 기하학적 설명. 활성화 장벽과 초기 속도는 미측정."]])
     tables["evidence-independence"].update(widths=[.20,.42,.38],keep_together=True)
     products = {k:v["product_mentions"] for k,v in counts_by_product.items()}
     exact = {k:v["complete_precursor_mentions"] for k,v in counts_by_product.items()}
@@ -118,6 +118,25 @@ def attach(study, config, use, section, table, tables, plots, observations):
     plots["regio-products"]={"type":"structure_ranks","panels":panels,
                             "caption":"같은 줄의 두 모노벤조에이트는 벤조일기가 붙은 산소의 위치가 다르다. 파랑은 문헌 주생성물의 말단 산소, 주황은 비교 구조의 가운데 산소다. 순위는 생성물을 가린 모델의 제안 순서다."}
     observations[-1]["figure_keys"]=["regio-products"]
+    if bench := analysis.get("regio_benchmark"):
+        table("regio-benchmark","특허에 기록된 위치선택적 반응 50건으로 넓힌 정방향 시험",
+              bench["columns"],bench["rows"])
+        tables["regio-benchmark"].update(widths=[.40,.15,.23,.22],keep_together=True)
+        rule, paired, moved = bench["rule"], bench["paired"], bench["perturbed"]
+        phosphorus = bench["phosphorylation"]
+        section("기록이 있는 반응 50건으로 넓히면 어떻게 되는가",[
+            f'같은 모델에 USPTO 등록특허 추출 반응 {bench["corpus_rows"]:,}건에서 사전 규칙으로 고른 {bench["total"]}건을 가렸다. '
+            f'자유 수산기가 둘 이상인 기질이 그중 하나만 치환된 기록 {bench["candidates"]:,}건을 모은 뒤, 골격과 반응 유형이 겹치지 않도록 {len(bench["class_counts"])}가지 유형에 걸쳐 뽑았다.',
+            f'등록 이성질체가 한 번이라도 돌아온 {bench["site_informative"]}건에서는 모두 기록된 자리가 1순위였지만, 완전 생성물 기준 1순위 적중은 {bench["top1"]}/{bench["total"]}이었다. '
+            f'빗나간 {bench["total"]-bench["top1"]}건은 자리를 바꾼 것이 아니라 보호기를 떼거나 투입 시약을 그대로 되돌린 출력이었고, 인산화가 {phosphorus["top1"]}/{phosphorus["total"]}으로 가장 약했다. '
+            f'메토카르바몰 R5에서 약물이 3위였고 1순위가 고리형 카바메이트였던 것과 같은 실패 방식이다.',
+            f'자리만 보면 단순 규칙도 {rule["correct"]}/{rule["scored"]}을 맞히고 무작위로 고를 때의 기댓값은 {rule["uniform_choice_expectation"]:.1%}다. '
+            f'짝지은 McNemar 정확검정에서 모델만 맞힌 {paired["model_only"]}건, 규칙만 맞힌 {paired["rule_only"]}건으로 p = {paired["mcnemar_exact_two_sided"]:.3f}, 자리 선택에서는 모델이 규칙을 앞선다. '
+            f'다만 기록된 자리가 {" · ".join(f"{k} {v}건" for k, v in bench["site_counts"].items())}으로 쏠려 있어, 규칙이 쉬운 쪽에 유리한 세트다.',
+            f'두 자리에서 네 결합 이상 떨어진 탄소에 플루오린 하나를 붙여 기록에 없는 기질로 바꾸어도 판정은 {moved["kept"]}/{moved["comparable"]}건 그대로였다. '
+            f'이는 문자열을 통째로 외워 되돌린 것이 아니라 먼 치환기 변화에 흔들리지 않는 국소 불변성을 확인한 결과이고, 분포 밖 일반화와는 구별된다. '
+            f'코퍼스 밖 문헌 반응 2건에서는 한 건의 자리까지 틀렸기 때문이다.',
+        ],["regio-benchmark"],chapter=6)
     test = analysis["mutations"]
     c = test["caught"]
     states=tables["states"]
@@ -129,11 +148,29 @@ def attach(study, config, use, section, table, tables, plots, observations):
               ["개선한 원자료 검사",f'{c["revised_evidence"]}/{test["total"]}',"추가로 모델·시험 집단과 수치 연결"],
               ["개선 검사 + Solar 원문",f'{c["revised_with_solar"]}/{test["total"]}',"작성 이후 숫자·단위·분모·순위의 변화"]])
     tables["number-audit"].update(widths=[.36,.20,.44],keep_together=True)
+    audit_keys = ["number-audit"]
+    audit_facts = []
+    if attribution := analysis.get("attribution"):
+        by = attribution["by_category"]
+        rows = [[spec_label, f'{data["total"]}건', str(data["evidence_only"]), str(data["evidence_with_solar"])]
+                for spec_label, data in (("시약·물질·원자·모델 이름만 바꾼 오류", by.get("귀속")),
+                                         ("비율의 분모만 바꾼 오류", by.get("분모"))) if data]
+        table("attribution-audit","숫자를 그대로 둔 귀속 오류를 같은 검증기로 다시 시험",
+              ["주입한 오류 유형","주입","원자료 검사","원자료 + Solar 원문"],rows)
+        tables["attribution-audit"].update(widths=[.46,.14,.20,.20],keep_together=True)
+        audit_keys.append("attribution-audit")
+        caught = attribution["caught"]
+        audit_facts = [
+            f'같은 검증기에 숫자를 건드리지 않은 오류 {attribution["total"]}개를 따로 주입했다. 시약·물질·원자·모델 이름만 바꾼 {by["귀속"]["total"]}개 중 원자료 검사는 {by["귀속"]["evidence_only"]}개, Solar 원문까지 대조해도 {by["귀속"]["evidence_with_solar"]}개를 찾았고, 분모를 바꾼 1개는 두 방식 모두 찾았다.',
+            f'잡힌 한 건은 원자 번호를 C7에서 C6으로 바꾼 오류로, 이름이 아니라 함께 인쇄된 정수가 달라져 걸렸다. 탄산칼륨을 수산화칼륨으로, 구아이페네신을 구아이아콜로, 추천 모델을 바꾼 오류는 숫자가 그대로여서 {caught["evidence_with_solar"]}/{attribution["total"]}이라는 결과에 들어오지 못했다.',
+            '수치 검증기는 값·단위·분모를 지키는 장치이고 화학적 귀속은 그 범위 밖이다. 두 시험을 함께 보면 자동 검증과 사람·모델의 화학 검토가 서로 다른 오류를 맡는다는 뜻이다.',
+        ]
     section("숫자가 틀린 원고를 검증기가 얼마나 찾아내는가",[
         f'기존 제출 Word 본문에서 서로 다른 오류 {test["total"]}개를 사전 지정했다. 각 문서에 오류 하나만 넣어 재저장한 뒤 세 방식으로 검사했다. 원자료만으로 기존 {c["original_evidence"]}/{test["total"]}, 개선 후 {c["revised_evidence"]}/{test["total"]}, 저장한 Solar 원문까지 대조하면 {c["revised_with_solar"]}/{test["total"]}를 찾았다. 원본 한 편은 세 방식 모두 경고 0건.',
         f'물성표의 온도 자료 {len(cells)}셀을 다시 읽자 슬래시로 구분한 값과 결측 기호를 처리해 실제 온도 수치 {temperature_count}개를 단위와 함께 확인했다. 시험에서 원자료 검사만으로 놓친 {test["total"]-c["revised_evidence"]}개도 기록했다.',
-        'Solar 원문 대조는 집필 후 들어간 전사 오류를 잡는다. 저자가 처음부터 잘못 쓴 화학 해석이나 새 문서의 모든 오류에 대한 민감도는 이 시험으로 알 수 없다.'
-    ],["number-audit"],chapter=6)
+        'Solar 원문 대조는 집필 후 들어간 전사 오류를 잡는다. 저자가 처음부터 잘못 쓴 화학 해석이나 새 문서의 모든 오류에 대한 민감도는 이 시험으로 알 수 없다.',
+        *audit_facts
+    ],audit_keys,chapter=6)
 
     drfp=analysis["drfp"]
     domain=use(study/spec["drfp_domain"])
@@ -147,7 +184,7 @@ def attach(study, config, use, section, table, tables, plots, observations):
     wider, retained = (x.strip() for x in space.split("/"))
     section("지금 자료로 말할 수 있는 것",[
         '이 보고서의 답은 선택성이 정해지는 단계가 두 경로에서 다르다는 것으로, A1 → A2는 알릴 카바메이트를 고르는 순간 카바메이트 자리가 함께 정해지고 R5는 마지막 카바모일화에서 정해진다.',
-        f'R5가 말단 O14로 간다는 판단을 지금 받치는 근거는, 고립 배치 {retained}개 중 {wider}개에서 말단 쪽 공간이 더 넓다는 구조 사실과 문헌 공정이 메토카르바몰을 주생성물로 내고 β를 분리 가능한 부생성물로 낸다는 관찰 둘뿐이다.',
+        f'R5가 말단 O14로 간다는 판단을 지금 받치는 근거는, 8절 추가 분석에서 확인한 고립 분자 형태 {retained}개 중 {wider}개에서 말단 쪽 공간이 더 넓다는 구조 사실과 문헌 공정이 메토카르바몰을 주생성물로 내고 β를 분리 가능한 부생성물로 낸다는 관찰 둘뿐이다.',
         f'검토에서 뺀 근거는 셋으로, 역합성의 보호기 전략은 β 도입과 템플릿 {donor}를 공유해 독립이 아니고, pKa는 O–H 해리 평형이라 중성 알코올의 부가 자리를 판정하지 못하며, 정방향 모델은 사전 기준 1위 적중 {control["rank1_hits"]}/{control["n"]}로 자리 판정에 쓰지 않는다.',
         '남은 두 근거도 자리별 초기 속도를 측정한 것은 아니므로, 이 결론은 구조와 공정 관찰이 받치는 범위까지다.'
     ],chapter=5)

@@ -58,7 +58,7 @@
     {
       "title": "MOPAC · PM6 pKa 모델의 적용 범위",
       "url": "https://openmopac.net/Manual/pka.html",
-      "finding": "O–H 결합 길이와 수소의 모델 전하로 pKa를 추정한다. 분자 내 수소 결합에 가까운 배치는 계산값에 영향을 줄 수 있다."
+      "finding": "O–H 결합 길이와 수소의 모델 전하로 pKa를 추정한다. 분자 내 수소 결합에 가까운 형태는 계산값에 영향을 줄 수 있다."
     },
     {
       "title": "OpenMOPAC 23.2.5 · PKA와 EPS를 함께 입력할 때의 유전율 설정",
@@ -81,6 +81,11 @@
       "title": "Frontiers in Chemistry (2023) · 수용액 구아이아콜 pKa, 표 1",
       "url": "https://doi.org/10.3389/fchem.2023.1211061",
       "finding": "수용액의 구아이아콜 pKa 10.0과 수용액 스케일의 염기 짝산 pKa를 비교한다."
+    },
+    {
+      "title": "Williams pKa 자료집 (ACS 유기화학 분과) · 수용액 pKa 표",
+      "url": "https://organicchemistrydata.org/hansreich/resources/pka/pka_data/pka-compilation-williams.pdf",
+      "finding": "무기산 표의 탄산수소 이온 10.33, 산소산 표의 물 14.0*(괄호값 15.74), 치환 피리딘 표의 피리디늄 5.17을 추천 염기 짝산의 수용액 pKa로 인용했다."
     },
     {
       "title": "NIST 평가 자료 · 수용액의 트리에틸암모늄 산 해리",

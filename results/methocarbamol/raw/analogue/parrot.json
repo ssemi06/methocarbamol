@@ -1,0 +1,184 @@
+{
+  "model": "parrot",
+  "inputs": [
+    {
+      "id": "B2",
+      "kind": "aizynth_route",
+      "source": "../analogue/aizynth.json, top ranked solved tree, forward_steps[1]",
+      "reaction_smiles": "NC(=O)OCC1CO1.Oc1ccc(Cl)cc1>>NC(=O)OCC(O)COc1ccc(Cl)cc1",
+      "reaction_class": "phenolic opening of an epoxide",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    },
+    {
+      "id": "B7",
+      "kind": "aizynth_comparator",
+      "source": "../analogue/aizynth.json, solved rank 7, final forward step",
+      "reaction_smiles": "O=C=NC(=O)C(Cl)(Cl)Cl.OCC(O)COc1ccc(Cl)cc1>>NC(=O)OCC(O)COc1ccc(Cl)cc1",
+      "reaction_class": "chlorphenesin carbamoylation with trichloroacetyl isocyanate; workup unspecified in model edge",
+      "matches_buchwald_hartwig": false,
+      "contains_training_conditions": false
+    }
+  ],
+  "python": "3.11.16",
+  "versions": {
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.1",
+    "rdkit": "2026.9.3"
+  },
+  "settings": {
+    "repository": "https://github.com/wangxr0526/Parrot",
+    "revision": "0fb2325567e21011589641544e32427c8244e2a9",
+    "checkpoint": "Parrot_train_in_USPTO_Condition_enhance",
+    "weights_sha256": "f226fcea2f9bbb510e9a2053991f50374fd3a2427391bdc0b4c7e0b59974f816",
+    "config_sha256": "8c5bf2b88086ae435cfb6fe276eaf1802bdd46fe97da18310abcd85f94101091",
+    "use_temperature": false,
+    "inference": "Batch-one CPU port of USPTO inference, slotwise branching [2,3,1,3,1]",
+    "course_reference_check": {
+      "canonical_model_input": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "top3": [
+        {
+          "rank": 1,
+          "catalyst1": "",
+          "solvent1": "O",
+          "solvent2": "",
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": "",
+          "components": [
+            "O",
+            "[Na+].[OH-]"
+          ],
+          "score": -1.5777877282816917
+        },
+        {
+          "rank": 2,
+          "catalyst1": "",
+          "solvent1": "CC(C)=O",
+          "solvent2": "",
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": "",
+          "components": [
+            "CC(C)=O",
+            "O=C([O-])[O-].[K+].[K+]"
+          ],
+          "score": -2.1181051117455354
+        },
+        {
+          "rank": 3,
+          "catalyst1": "",
+          "solvent1": "CCC(C)=O",
+          "solvent2": "",
+          "reagent1": "O=C([O-])[O-].[K+].[K+]",
+          "reagent2": "",
+          "components": [
+            "CCC(C)=O",
+            "O=C([O-])[O-].[K+].[K+]"
+          ],
+          "score": -2.4582427724890294
+        }
+      ],
+      "reference_reaction": "ClCC1CO1.Oc1cccc2ccccc12>>c1ccc2c(OCC3CO3)cccc2c1",
+      "expected_top3_scores": [
+        -1.586,
+        -2.1142,
+        -2.4628
+      ],
+      "expected_solvents": [
+        "O",
+        "CC(C)=O",
+        "CCC(C)=O"
+      ],
+      "max_abs_score_difference": 0.008212271718308406
+    }
+  },
+  "results": [
+    {
+      "id": "B2",
+      "canonical_model_input": "NC(=O)OCC1CO1.Oc1ccc(Cl)cc1>>NC(=O)OCC(O)COc1ccc(Cl)cc1",
+      "top3": [
+        {
+          "rank": 1,
+          "catalyst1": "",
+          "solvent1": "CCO",
+          "solvent2": "",
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": "",
+          "components": [
+            "CCO",
+            "[Na+].[OH-]"
+          ],
+          "score": -2.8120188489556313
+        },
+        {
+          "rank": 2,
+          "catalyst1": "",
+          "solvent1": "O",
+          "solvent2": "",
+          "reagent1": "[Na+].[OH-]",
+          "reagent2": "",
+          "components": [
+            "O",
+            "[Na+].[OH-]"
+          ],
+          "score": -3.092921132221818
+        },
+        {
+          "rank": 3,
+          "catalyst1": "",
+          "solvent1": "CCO",
+          "solvent2": "",
+          "reagent1": "c1ccncc1",
+          "reagent2": "",
+          "components": [
+            "CCO",
+            "c1ccncc1"
+          ],
+          "score": -3.26816188916564
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "canonical_model_input": "O=C=NC(=O)C(Cl)(Cl)Cl.OCC(O)COc1ccc(Cl)cc1>>NC(=O)OCC(O)COc1ccc(Cl)cc1",
+      "top3": [
+        {
+          "rank": 1,
+          "catalyst1": "",
+          "solvent1": "CO",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "CO"
+          ],
+          "score": -1.5699842032991
+        },
+        {
+          "rank": 2,
+          "catalyst1": "",
+          "solvent1": "C1CCOC1",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "C1CCOC1"
+          ],
+          "score": -2.2151772151337354
+        },
+        {
+          "rank": 3,
+          "catalyst1": "",
+          "solvent1": "CC#N",
+          "solvent2": "",
+          "reagent1": "",
+          "reagent2": "",
+          "components": [
+            "CC#N"
+          ],
+          "score": -2.7687687947054656
+        }
+      ]
+    }
+  ],
+  "status": "completed"
+}

@@ -1,0 +1,24 @@
+{
+  "authentication": "chatgpt",
+  "model_requested": "gpt-6-luna",
+  "model_response_identifier": null,
+  "thread_id": "01a26dfe-eac6-7be2-a76c-7b00d9642acf",
+  "turn_id": "01a26dfe-eb1f-7720-87af-3565bc44e9e5",
+  "status": "completed",
+  "final_response": "{\"text\":\"\",\"tool_calls\":[{\"name\":\"read_plan\",\"arguments_json\":\"{}\"}]}",
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 10368,
+    "input_tokens": 10567,
+    "output_tokens": 66,
+    "reasoning_output_tokens": 36,
+    "total_tokens": 10633
+  },
+  "duration_seconds": 4.797000000005937,
+  "error": null,
+  "item_types": [
+    "functionCallOutput",
+    "reasoning",
+    "agentMessage"
+  ]
+}

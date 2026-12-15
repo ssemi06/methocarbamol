@@ -1,0 +1,609 @@
+{
+  "protocol_sha256": "643e168071dd73424717182d7b7a0ec82905f63739f0fe910add07bc10ba1334",
+  "predictions_sha256": "f53a75bd3bca1d19740369d9d1e60f43b29fa0ddf3b04bd3bea64d5da4481591",
+  "results": [
+    {
+      "id": "B01",
+      "stage": "CN1CCC23c4c5ccc(O)c4OC2C(O)C=CC3C1C5F",
+      "top1": "CCOc1ccc2c3c1OC1C(O)C=CC4C(C2)N(C)CCC341",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": []
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B02",
+      "stage": "COC1OC(CO)(COCc2ccc(F)cc2)C(OCc2ccccc2)C1O",
+      "top1": "COC1OC(COCc2ccc(F)cc2)(CON2C(=O)c3ccccc3C2=O)C(OCc2ccccc2)C1O",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B03",
+      "stage": "Cc1c(F)n(C2CC(O)C(CO)O2)c(=O)[nH]c1=O",
+      "top1": "Cc1c(F)n(C2CC(O)C(CON3C(=O)c4ccccc4C3=O)O2)c(=O)[nH]c1=O",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B05",
+      "stage": "CC(O)(CO)c1cnc(N2CCN(c3nnc(Cc4ccc(F)cc4)c4ccccc34)CC2)cn1",
+      "top1": "CC(O)(COS(C)(=O)=O)c1cnc(N2CCN(c3nnc(Cc4ccc(F)cc4)c4ccccc34)CC2)cn1",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B06",
+      "stage": "CC(c1c(F)cc(CO)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+      "top1": "CC(c1c(F)cc(COS(C)(=O)=O)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B07",
+      "stage": "CCCc1c(O)cc2oc3c(F)c(Cl)cn3c(=O)c2c1O",
+      "top1": "CCCc1c(OS(=O)(=O)N(C)C)cc2oc3c(F)c(Cl)cn3c(=O)c2c1O",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B08",
+      "stage": "COC(=O)C1CCC(O)(c2ncc(-c3cc(CO)cc(Nc4ncc(F)c(C(F)(F)F)n4)c3)s2)CC1(C)C",
+      "top1": "COC(=O)C1CCC(O)(c2ncc(-c3cc(COS(C)(=O)=O)cc(Nc4ncc(F)c(C(F)(F)F)n4)c3)s2)CC1(C)C",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B09",
+      "stage": "COc1cc(CO)cc(F)c1Cc1c(C)nc(N)nc1O",
+      "top1": "COc1cc(CO)cc(F)c1Cc1c(C)nc(N)nc1OS(=O)(=O)c1c(C)cc(C)cc1C",
+      "target_ranks": {
+        "alt_0": [
+          3
+        ],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B10",
+      "stage": "OCC1CC(Nc2cc(NC3CCc4cc(F)ccc43)ncn2)CC1O",
+      "top1": "CC(C)(C)OC(=O)NS(=O)(=O)OCC1CC(Nc2cc(NC3CCc4cc(F)ccc43)ncn2)CC1O",
+      "target_ranks": {
+        "observed_site": [
+          2
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B13",
+      "stage": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccc(F)cc2[N+](=O)[O-])OCC1CO",
+      "top1": "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccc(F)cc2[N+](=O)[O-])OCC1CO[Si](c1ccccc1)(c1ccccc1)C(C)(C)C",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 3,
+      "distinct_valid_graphs": 3
+    },
+    {
+      "id": "B14",
+      "stage": "CC1(C)C=C(n2ccc(C(O)CCO)cc2=O)c2cc(C#N)c(F)cc2O1",
+      "top1": "CC1(C)C=C(n2ccc(C(O)CCO[Si](C)(C)C(C)(C)C)cc2=O)c2cc(C#N)c(F)cc2O1",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B15",
+      "stage": "COC(=O)Cc1c(F)sc2cc(O)cc(O)c12",
+      "top1": "COC(=O)Cc1c(F)sc2cc(O[Si](C(C)C)(C(C)C)C(C)C)cc(O)c12",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B16",
+      "stage": "Cc1ccc(SC2OC(CO)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3ccccc3C2=O)cc1F",
+      "top1": "Cc1ccc(SC2OC(CO[Si](c3ccccc3)(c3ccccc3)C(C)(C)C)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3cccc4cccc2c34)cc1F",
+      "target_ranks": {
+        "observed_site": [],
+        "alt_1": []
+      },
+      "valid_slots": 2,
+      "distinct_valid_graphs": 2
+    },
+    {
+      "id": "B17",
+      "stage": "O=C(Nc1cccc(C(O)CO)c1)OCc1ccc(F)cc1",
+      "top1": "CC(C)(C)[Si](C)(C)OCC(O)c1cccc(NC(=O)OCc2ccc(F)cc2)c1",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B19",
+      "stage": "OCC1OCC(n2cnc3c(F)c(Cl)c(Cl)cc32)CC1O",
+      "top1": "CC(C)(C)[Si](C)(C)OCC1OCC(n2cnc3c(F)c(Cl)c(Cl)cc32)CC1O",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B20",
+      "stage": "OCCCC1c2c(Br)cc(F)cc2CCC1O",
+      "top1": "CC(C)(C)[Si](C)(C)OCCCC1c2c(Br)cc(F)cc2CCC1O",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": [
+          5
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B21",
+      "stage": "O=C(CF)NC1C(O)OC(CO)C(O)C1O",
+      "top1": "CCCCCCCC(=O)OCC1OC(O)C(NC(=O)CF)C(O)C1O",
+      "target_ranks": {
+        "alt_0": [
+          3
+        ],
+        "observed_site": [
+          1
+        ],
+        "alt_2": [],
+        "alt_3": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B22",
+      "stage": "CC12CCC3C(C=CC4(O)CC(O)CC(O)C34C)C1CCC2C(CF)C1OCCO1",
+      "top1": "CC(=O)OC1CC2=CC=C3C4CCC(C(CF)C5OCCO5)C4(C)CCC3C2(C)C(O)C1",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [],
+        "alt_2": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B23",
+      "stage": "CC12CC(O)C3C(CCC4CC(O)CCC43C)C1C(F)CC2C#N",
+      "top1": "CC(=O)OC1CCC2(C)C(CCC3C4C(F)CC(C#N)C4(C)CC(O)C32)C1",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B24",
+      "stage": "CC1=C2C3OC(=O)C(O)(CO)C3(O)CCC2(C)CC(F)C1",
+      "top1": "CC(=O)OCC1(O)C(=O)OC2C3=C(C)CC(F)CC3(C)CCC21O",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ],
+        "alt_2": []
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B25",
+      "stage": "CCCc1c(C(O)(C(F)(F)F)C(F)(F)F)cnc(N2CCN(CCO)CC2)c1F",
+      "top1": "CCCc1c(C(O)(C(F)(F)F)C(F)(F)F)cnc(N2CCN(CCOC(C)=O)CC2)c1F",
+      "target_ranks": {
+        "observed_site": [
+          1,
+          4
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B26",
+      "stage": "O=C(Nc1ccn(C2CC(O)C(CO)O2)c(=O)n1)OCCc1ccc([N+](=O)[O-])c(F)c1",
+      "top1": "O=C(Nc1ccn(C2CC(O)C(COC(=O)OCCc3c(Cl)cccc3[N+](=O)[O-])O2)c(=O)n1)OCCc1ccc([N+](=O)[O-])c(F)c1",
+      "target_ranks": {
+        "alt_0": [
+          4
+        ],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B27",
+      "stage": "O=C(c1ccc(F)cc1)c1ccc(O)cc1O",
+      "top1": "Cc1ccc(-c2nc3cc(C(=O)Oc4ccc(C(=O)c5ccc(F)cc5)c(O)c4)ccc3o2)cc1",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B28",
+      "stage": "Oc1ccccc1C1OC2(COCc3ccc(F)cc3)COC1C2(O)Cc1ccccc1",
+      "top1": "O=C(Oc1ccccc1C1OC2(COCc3ccc(F)cc3)COC1C2(O)Cc1ccccc1)c1ccccc1",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B29",
+      "stage": "CC(C)(C)c1ccc(-c2nc(-c3ccc(C(C)(C)C)c(F)c3)nc(-c3ccc(O)cc3O)n2)cc1",
+      "top1": "CCOC(=O)COc1ccc(-c2nc(-c3ccc(C(C)(C)C)cc3)nc(-c3ccc(C(C)(C)C)c(F)c3)n2)c(O)c1",
+      "target_ranks": {
+        "observed_site": [
+          1,
+          3
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 3
+    },
+    {
+      "id": "B30",
+      "stage": "CCCCCCCCCOC1C(O)C(CO)OC1n1ccc(NC(=O)c2ccc(F)cc2)nc1=O",
+      "top1": "CCCCCCCCCOC1C(O)C(COC(c2ccccc2)(c2ccccc2)c2cccc(OC)c2OC)OC1n1ccc(NC(=O)c2ccc(F)cc2)nc1=O",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1,
+          3
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B31",
+      "stage": "COCOc1ccc2c(c1)OCC(c1ccc(OCOC)c(F)c1)C2(O)c1ccc(O)cc1",
+      "top1": "COCOc1ccc2c(c1)OCC(c1ccc(OCOC)c(F)c1)C2(O)c1ccc(OCCCCCCl)cc1",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B32",
+      "stage": "N#Cc1c(F)cc(C23OCC(CO)(O2)C(O)C(O)C3O)cc1Cc1ccc(O)cc1",
+      "top1": "CCOc1ccc(Cc2cc(C34OCC(CO)(O3)C(O)C(O)C4O)cc(F)c2C#N)cc1",
+      "target_ranks": {
+        "alt_0": [],
+        "alt_1": [],
+        "alt_2": [],
+        "alt_3": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B33",
+      "stage": "O=C(C1=C(O)C2CCC(C2)C1=O)c1cc(F)c(C(F)(F)F)nc1CO",
+      "top1": "O=C(C1=C(O)C2CCC(C2)C1=O)c1cc(F)c(C(F)(F)F)nc1COCC1CO1",
+      "target_ranks": {
+        "alt_0": [],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B34",
+      "stage": "OCC1(O)CCN(Cc2ccc(F)cc2)CC1",
+      "top1": "N#Cc1ccc(OCC2(O)CCN(Cc3ccc(F)cc3)CC2)cc1",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B35",
+      "stage": "Oc1ccc(C(F)(F)C(O)(Cn2nnnc2F)c2ccc(F)cc2F)nc1",
+      "top1": "N#Cc1cnc(Oc2ccc(C(F)(F)C(O)(Cn3nnnc3F)c3ccc(F)cc3F)nc2)s1",
+      "target_ranks": {
+        "observed_site": [
+          1,
+          5
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B36",
+      "stage": "Oc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CC(F)C1)CC3",
+      "top1": "COCOc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CC(F)C1)CC3",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B37",
+      "stage": "COc1cc(C(C#N)=Cc2ccc(C3OC(CO)C(O)C(O)C3O)cc2)cc(F)c1OC",
+      "top1": "COc1cc(C(C#N)=Cc2ccc(C3OC(COP(=O)(O)O)C(O)C(O)C3O)cc2)cc(F)c1OC",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": [],
+        "alt_2": [],
+        "alt_3": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B38",
+      "stage": "NC(=O)c1nc(F)n(C2OC(CO)C(O)C2O)n1",
+      "top1": "N#Cc1nc(F)n(C2OC(CO)C(O)C2O)n1",
+      "target_ranks": {
+        "observed_site": [
+          3
+        ],
+        "alt_1": [],
+        "alt_2": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B39",
+      "stage": "NN1CN=Cc2c(NC3OC(CO)C(O)C3O)nc(F)nc21",
+      "top1": "NN1CN=Cc2c(NC3OC(COP(=O)(O)O)C(O)C3O)nc(F)nc21",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": [],
+        "alt_2": [
+          3
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B40",
+      "stage": "Nc1nc(F)nc2c1nc(F)n2C1OC(CO)C(O)C1O",
+      "top1": "CCC1OC(n2c(F)nc3c(N)nc(F)nc32)C(O)C1O",
+      "target_ranks": {
+        "observed_site": [
+          2
+        ],
+        "alt_1": [],
+        "alt_2": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B41",
+      "stage": "Nc1nc2c(nc(F)n2C2OC(CO)C(O)C2O)c(=O)[nH]1",
+      "top1": "Nc1nc2c(nc(F)n2C2OC(COP(=O)(O)O)C(O)C2O)c(=O)[nH]1",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": [],
+        "alt_2": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B43",
+      "stage": "O=[N+]([O-])c1cc(F)ccc1OC1OC(CO)C(O)C(O)C1O",
+      "top1": "O=[N+]([O-])c1cc(F)ccc1OC1OC(COP(=O)(O)O)C(O)C(O)C1O",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": [],
+        "alt_2": [],
+        "alt_3": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B44",
+      "stage": "CC(=Nc1ccc(O)cc1C)c1cc(F)ccc1O",
+      "top1": "CNC(=O)Oc1ccc(N=C(C)c2cc(F)ccc2O)c(C)c1",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B45",
+      "stage": "O=C1OC(C(O)CO)C(O)=C1OCCCCCCCCCCCCCCCCCCF",
+      "top1": "O=C(Nc1ccccc1)OCC(O)C1OC(=O)C(OCCCCCCCCCCCCCCCCCCF)=C1O",
+      "target_ranks": {
+        "alt_0": [],
+        "alt_1": [
+          3
+        ],
+        "observed_site": [
+          1,
+          2
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B46",
+      "stage": "COC(=O)c1c(-c2noc(CF)n2)cc(O)c(O)c1[N+](=O)[O-]",
+      "top1": "CCN(CC)C(=O)Oc1cc(-c2noc(CF)n2)c(C(=O)OC)c([N+](=O)[O-])c1O",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B47",
+      "stage": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O)C2O)(c2ccc(F)cc2)c2ccc(OC)cc2)cc1",
+      "top1": "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O)C2OC(=O)Nc2ccccc2)(c2ccc(F)cc2)c2ccc(OC)cc2)cc1",
+      "target_ranks": {
+        "alt_0": [
+          2
+        ],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 4,
+      "distinct_valid_graphs": 4
+    },
+    {
+      "id": "B48",
+      "stage": "O=C(Nc1ccc(O)cc1)c1c(O)c2ccc(F)cc2[nH]c1=O",
+      "top1": "CN(C(=O)Oc1ccc(NC(=O)c2c(O)c3ccc(F)cc3[nH]c2=O)cc1)c1ccccc1",
+      "target_ranks": {
+        "observed_site": [
+          1
+        ],
+        "alt_1": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "B50",
+      "stage": "OC1CC(c2ccc(F)c(F)c2F)Cc2cccnc2C1O",
+      "top1": "O=C(OC1c2ncccc2CC(c2ccc(F)c(F)c2F)CC1O)N1CCC(n2c(=O)[nH]c3ncccc32)CC1",
+      "target_ranks": {
+        "alt_0": [
+          5
+        ],
+        "observed_site": [
+          1
+        ]
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    }
+  ]
+}

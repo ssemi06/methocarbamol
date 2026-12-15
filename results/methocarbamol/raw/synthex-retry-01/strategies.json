@@ -1,0 +1,6 @@
+{
+  "origin": "generated",
+  "strategies": [
+    "Construct the 1,3-dioxypropanol scaffold by opening glycidol with o-methoxyphenol, then convert the remaining terminal alcohol to the O-carbamate; the epoxide opening sets the secondary alcohol stereocenter, so use enantiopure glycidol for the desired configuration."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "protocol_sha256": "454a736903f22fa522967c9633a1d13e38bcb41ad023f270998d92b7523fce9a",
+  "predictions_sha256": "3c8701965d6005cdb838789d60ae3bbc1938d627f6858094419ded79f28bc3ee",
+  "results": [
+    {
+      "id": "Y01",
+      "stage": "B2",
+      "top1": "NC(=O)OCC(O)COc1ccc(Cl)cc1",
+      "target_ranks": {
+        "drug": [
+          1
+        ],
+        "aryl_middle": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    },
+    {
+      "id": "Y02",
+      "stage": "B7",
+      "top1": "O=C1NC(=O)C(C(Cl)(Cl)Cl)O1",
+      "target_ranks": {
+        "drug": [
+          2
+        ],
+        "beta": [],
+        "terminal_N_trichloroacetyl": [],
+        "middle_N_trichloroacetyl": []
+      },
+      "valid_slots": 5,
+      "distinct_valid_graphs": 5
+    }
+  ]
+}

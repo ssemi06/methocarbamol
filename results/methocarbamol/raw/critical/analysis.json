@@ -1,7 +1,7 @@
 {
   "sources_sha256": {
     "raw/critical/patent-overlap.json": "b6bc680a77074d7f4182ef9d1a4115cf270621deddb92b4f5e9ee78edee454b0",
-    "raw/critical/spec.json": "37be16067b1e4a8e85e6cea74bf8463c31d6d6d0129d4089d6acd981b4baabf2",
+    "raw/critical/spec.json": "973aa898b80bf05a9abbf4b9b87f5f53ce83b5487a11bdfb8440017ad2373936",
     "raw/mopac/guaifenesin/conf-1.out": "73db7cc93445706e930830944151e3d545aced6e9672455a828bdba6db37a517",
     "raw/mopac/guaifenesin/conf-2.out": "99d05cbb29e851b8fd04f88f40d83dd966266372a51b239191d51676ac9eae0c",
     "raw/mopac/guaifenesin/conf-3.out": "f9dead464a2848af51c70d366958f4ed821dbbc9bd3e93d80b48189af05068a3",
@@ -13,11 +13,17 @@
     "raw/mopac/guaifenesin/ethanol/conf-3-extended-pka.out": "796a515ebf3b4bd51dcd00366195439da0b9cea7341141ee5b788d754babee9e",
     "raw/mopac/guaifenesin/ethanol/conf-3-standard-pka.out": "fff57c2edff59a491e4afdf87a91ce0bba553a52dddbfef418ed2d2a4f7d7856",
     "raw/number-audit/assessment.json": "e805a5e4d5d60628f2b0e315cc65dfe092b1ff48b3af4be099bd3f9b0115a910",
+    "raw/number-audit/attribution-assessment.json": "d90c598712e9cdd32a21362386668d2395bb646b254e5ccb26026572569384f9",
+    "raw/number-audit/attribution-protocol.json": "57b1b63d140b2d54f45b9f1a980763e954f9740b8cc1884249848b1dbd90ca70",
     "raw/number-audit/protocol.json": "712f1c27625a5d713bec2f334df1cc2334331d674831a7c6cfafd74b78181b5e",
     "raw/predictions/askcos.json": "ab36bc4e6623e703f662cfd553ceb5cc0cf156d5474cf1b21a13be3da684c3b8",
     "raw/predictions/askcos_quarc.json": "c1d3883e0e297f123835b6e67b7dec6e1ae144466d462c4b819e22d42dfd5e5c",
     "raw/predictions/drfp-domain.json": "267a3fb13548d13acbb99f730c0151effa8456a9b6826ecd9db18005c5c9e3b5",
     "raw/predictions/parrot.json": "dfae278d8c9fac53ec21376bfb61e4018b199d4f7c18af97e004ab63066813aa",
+    "raw/regio-benchmark/assessment.json": "3a698a99be43b69ccde0b5253d48a87a9102cf6dd5f79d7db5b0e3b302f66049",
+    "raw/regio-benchmark/consistency.json": "c87dbf3caba6df53791f1b7b58f0ebf80bdead705215cbe084fdae71c18ed6e0",
+    "raw/regio-benchmark/protocol.json": "b6bc2750a13211aee0b2991130bccc12d017bea91e3620ed88fa735835fb78fa",
+    "raw/regio-benchmark/summary.json": "645a4a012ea128ce3bce3ebce1532401cc0b8814421ae843f5f6d706ae51f6e0",
     "raw/regio-control/assessment.json": "608688e508214a11ddaf52d236603463429307723ccb27a620a0a34530aeedb3",
     "raw/regio-control/inputs.json": "309dcf490c221ecb065249cc27e70a563b69f68dfcf268227926838edcae5d59",
     "raw/regio-control/predictions.json": "548a2bb1364f6f79ce3f8ba98515dfbdbb2316fc2ad60e5b322540d019f6d778",
@@ -219,7 +225,7 @@
           "C1CCOC1"
         ],
         "names": [
-          "테트라히드로푸란"
+          "테트라하이드로푸란"
         ],
         "category": "solvent_only",
         "medium": "aprotic_nonaqueous",
@@ -411,6 +417,140 @@
       "original_evidence": false,
       "revised_evidence": false,
       "revised_with_solar": false
+    }
+  },
+  "regio_benchmark": {
+    "columns": [
+      "시험 세트",
+      "대조한 사례",
+      "기록된 자리를 1순위로",
+      "완전 구조 1순위"
+    ],
+    "rows": [
+      [
+        "특허 기록 반응 50건",
+        "50건",
+        "49건 (98%)",
+        "43건 (86%)"
+      ],
+      [
+        "같은 기질에 먼 플루오린 하나",
+        "41건",
+        "41건 (100%)",
+        "대조 없음"
+      ],
+      [
+        "규칙 기준선 · 1차>페놀>2차>3차",
+        "50건",
+        "41건 (82%)",
+        "해당 없음"
+      ],
+      [
+        "코퍼스 밖 문헌 반응",
+        "2건",
+        "1건",
+        "0건"
+      ]
+    ],
+    "model": "sagawa/ReactionT5v2-forward-USPTO_MIT",
+    "total": 50,
+    "top1": 43,
+    "site_informative": 49,
+    "site_correct": 49,
+    "phosphorylation": {
+      "total": 7,
+      "top1": 4,
+      "pairwise": 7,
+      "wilson95_top1": [
+        0.2505,
+        0.8418
+      ]
+    },
+    "rule": {
+      "rule": "Preference order 1차 알코올 > 페놀 > 2차 알코올 > 3차 알코올, ties broken by atom order.",
+      "scored": 50,
+      "correct": 41,
+      "rate": 0.82,
+      "wilson95": [
+        0.692,
+        0.9023
+      ],
+      "uniform_choice_expectation": 0.444
+    },
+    "paired": {
+      "endpoint": "recorded site ranked above the isomers the record does not report",
+      "both": 40,
+      "model_only": 9,
+      "rule_only": 1,
+      "neither": 0,
+      "mcnemar_exact_two_sided": 0.0215
+    },
+    "perturbed": {
+      "comparable": 41,
+      "kept": 41
+    },
+    "corpus_rows": 1808937,
+    "candidates": 5958,
+    "class_counts": {
+      "기타": 4,
+      "설폰일화": 8,
+      "실릴화": 8,
+      "아실화": 8,
+      "알킬화": 8,
+      "인산화": 7,
+      "카바모일화": 7
+    },
+    "site_counts": {
+      "1차 알코올": 30,
+      "페놀": 14,
+      "2차 알코올": 6
+    },
+    "statistics": {
+      "top1_wilson95": [
+        0.7381,
+        0.9305
+      ],
+      "site_wilson95": [
+        0.895,
+        0.9965
+      ],
+      "perturbed_wilson95": [
+        0.9143,
+        1.0
+      ],
+      "rule_wilson95": [
+        0.692,
+        0.9023
+      ],
+      "uniform_choice": 0.444,
+      "model_vs_rule": {
+        "endpoint": "recorded site ranked above the isomers the record does not report",
+        "both": 40,
+        "model_only": 9,
+        "rule_only": 1,
+        "neither": 0,
+        "mcnemar_exact_two_sided": 0.0215
+      }
+    }
+  },
+  "attribution": {
+    "report_dir": "report/final-02",
+    "total": 7,
+    "caught": {
+      "evidence_only": 1,
+      "evidence_with_solar": 2
+    },
+    "by_category": {
+      "귀속": {
+        "total": 6,
+        "evidence_only": 0,
+        "evidence_with_solar": 1
+      },
+      "분모": {
+        "total": 1,
+        "evidence_only": 1,
+        "evidence_with_solar": 1
+      }
     }
   },
   "patents": {

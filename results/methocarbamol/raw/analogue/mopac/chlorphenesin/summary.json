@@ -1,0 +1,60 @@
+{
+  "smiles": "OCC(O)COc1ccc(Cl)cc1",
+  "method": "PM6 PKA PRECISE CHARGE=0, no COSMO in geometry optimization",
+  "rdkit": "2025.09.6",
+  "seed": 3261,
+  "version": "**                              MOPAC v23.2.5                                **",
+  "origin": "MOPAC local predictions; starting conformers are sensitivity checks, not a statistical sample",
+  "atom_numbers": "one-based RDKit input order after adding H",
+  "conformers": [
+    {
+      "input": "conf-1.mop",
+      "output": "conf-1.out",
+      "sites": [
+        {
+          "oxygen": 1,
+          "hydrogen": 14,
+          "pKa": 13.131
+        },
+        {
+          "oxygen": 4,
+          "hydrogen": 18,
+          "pKa": 13.601
+        }
+      ]
+    },
+    {
+      "input": "conf-2.mop",
+      "output": "conf-2.out",
+      "sites": [
+        {
+          "oxygen": 1,
+          "hydrogen": 14,
+          "pKa": 12.986
+        },
+        {
+          "oxygen": 4,
+          "hydrogen": 18,
+          "pKa": 10.905
+        }
+      ]
+    },
+    {
+      "input": "conf-3.mop",
+      "output": "conf-3.out",
+      "sites": [
+        {
+          "oxygen": 1,
+          "hydrogen": 14,
+          "pKa": 13.479
+        },
+        {
+          "oxygen": 4,
+          "hydrogen": 18,
+          "pKa": 13.561
+        }
+      ]
+    }
+  ],
+  "source": "https://openmopac.net/Manual/pka.html"
+}

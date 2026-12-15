@@ -1,0 +1,537 @@
+{
+  "cases": [
+    {
+      "id": "B01",
+      "reactants": [
+        "CN1CCC23c4c5ccc(O)c4OC2C(O)C=CC3C1C5F",
+        "C1CCOC1"
+      ],
+      "reagents": [
+        "O",
+        "[H-]",
+        "[K+]",
+        "CCI",
+        "Cl",
+        "O"
+      ]
+    },
+    {
+      "id": "B02",
+      "reactants": [
+        "COC1OC(CO)(COCc2ccc(F)cc2)C(OCc2ccccc2)C1O",
+        "O=C1c2ccccc2C(=O)N1O"
+      ],
+      "reagents": [
+        "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+        "CCOC(=O)N=NC(=O)OCC",
+        "C1CCOC1"
+      ]
+    },
+    {
+      "id": "B03",
+      "reactants": [
+        "Cc1c(F)n(C2CC(O)C(CO)O2)c(=O)[nH]c1=O",
+        "O=C1c2ccccc2C(=O)N1O"
+      ],
+      "reagents": [
+        "c1ccc(P(c2ccccc2)c2ccccc2)cc1",
+        "CC(C)OC(=O)N=NC(=O)OC(C)C",
+        "CN(C)C=O"
+      ]
+    },
+    {
+      "id": "B05",
+      "reactants": [
+        "CC(O)(CO)c1cnc(N2CCN(c3nnc(Cc4ccc(F)cc4)c4ccccc34)CC2)cn1",
+        "CS(=O)(=O)Cl"
+      ],
+      "reagents": [
+        "CCN(CC)CC",
+        "C1CCOC1"
+      ]
+    },
+    {
+      "id": "B06",
+      "reactants": [
+        "CC(c1c(F)cc(CO)cc1Cl)C(O)(c1ccnc(Cl)c1)C(F)(F)F",
+        "CS(=O)(=O)Cl"
+      ],
+      "reagents": [
+        "CCN(CC)CC",
+        "C1CCOC1",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B07",
+      "reactants": [
+        "CCCc1c(O)cc2oc3c(F)c(Cl)cn3c(=O)c2c1O",
+        "CN(C)S(=O)(=O)Cl"
+      ],
+      "reagents": [
+        "Cc1ccccc1",
+        "CN(C)c1ccncc1",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B08",
+      "reactants": [
+        "COC(=O)C1CCC(O)(c2ncc(-c3cc(CO)cc(Nc4ncc(F)c(C(F)(F)F)n4)c3)s2)CC1(C)C",
+        "CS(=O)(=O)Cl"
+      ],
+      "reagents": [
+        "CCN(CC)CC",
+        "ClCCl"
+      ]
+    },
+    {
+      "id": "B09",
+      "reactants": [
+        "COc1cc(CO)cc(F)c1Cc1c(C)nc(N)nc1O",
+        "Cc1cc(C)c(S(=O)(=O)Cl)c(C)c1"
+      ],
+      "reagents": [
+        "CCN(C(C)C)C(C)C",
+        "C1CCOC1",
+        "O"
+      ]
+    },
+    {
+      "id": "B10",
+      "reactants": [
+        "OCC1CC(Nc2cc(NC3CCc4cc(F)ccc43)ncn2)CC1O",
+        "CC(C)(C)OC(=O)NS(=O)(=O)Cl"
+      ],
+      "reagents": [
+        "Cc1cc(C(C)(C)C)nc(C(C)(C)C)c1",
+        "CC#N"
+      ]
+    },
+    {
+      "id": "B13",
+      "reactants": [
+        "CC(C)(C)OC(=O)N1CC(C(O)Cc2ccc(F)cc2[N+](=O)[O-])OCC1CO",
+        "CC(C)(C)[Si](Cl)(c1ccccc1)c1ccccc1"
+      ],
+      "reagents": [
+        "c1c[nH]cn1",
+        "CN(C)C=O",
+        "ClCCl",
+        "CCCCCCC"
+      ]
+    },
+    {
+      "id": "B14",
+      "reactants": [
+        "CC1(C)C=C(n2ccc(C(O)CCO)cc2=O)c2cc(C#N)c(F)cc2O1",
+        "CC(C)(C)[Si](C)(C)Cl"
+      ],
+      "reagents": [
+        "CCN(CC)CC",
+        "O=P([O-])([O-])[O-]",
+        "ClCCl"
+      ]
+    },
+    {
+      "id": "B15",
+      "reactants": [
+        "COC(=O)Cc1c(F)sc2cc(O)cc(O)c12",
+        "CC(C)[Si](Cl)(C(C)C)C(C)C"
+      ],
+      "reagents": [
+        "CN(C)C=O",
+        "c1c[nH]cn1",
+        "O"
+      ]
+    },
+    {
+      "id": "B16",
+      "reactants": [
+        "Cc1ccc(SC2OC(CO)C(O)C(OC(=O)c3ccccc3)C2N2C(=O)c3ccccc3C2=O)cc1F",
+        "CC(C)(C)[Si](Cl)(c1ccccc1)c1ccccc1"
+      ],
+      "reagents": [
+        "c1c[nH]cn1",
+        "CN(C)C=O",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B17",
+      "reactants": [
+        "O=C(Nc1cccc(C(O)CO)c1)OCc1ccc(F)cc1",
+        "CC(C)(C)[Si](C)(C)Cl"
+      ],
+      "reagents": [
+        "c1c[nH]cn1",
+        "CN(C)C=O"
+      ]
+    },
+    {
+      "id": "B19",
+      "reactants": [
+        "OCC1OCC(n2cnc3c(F)c(Cl)c(Cl)cc32)CC1O",
+        "CC(C)(C)[Si](C)(C)Cl"
+      ],
+      "reagents": [
+        "CN(C)C=O",
+        "c1c[nH]cn1",
+        "O"
+      ]
+    },
+    {
+      "id": "B20",
+      "reactants": [
+        "OCCCC1c2c(Br)cc(F)cc2CCC1O",
+        "CC(C)(C)[Si](C)(C)Cl"
+      ],
+      "reagents": [
+        "c1c[nH]cn1",
+        "CN(C)C=O",
+        "O"
+      ]
+    },
+    {
+      "id": "B21",
+      "reactants": [
+        "O=C(CF)NC1C(O)OC(CO)C(O)C1O",
+        "CCCCCCCC(=O)Cl"
+      ],
+      "reagents": [
+        "c1ccncc1",
+        "CN(C)C=O"
+      ]
+    },
+    {
+      "id": "B22",
+      "reactants": [
+        "CC12CCC3C(C=CC4(O)CC(O)CC(O)C34C)C1CCC2C(CF)C1OCCO1",
+        "CC(=O)OC(C)=O"
+      ],
+      "reagents": [
+        "c1ccncc1"
+      ]
+    },
+    {
+      "id": "B23",
+      "reactants": [
+        "CC12CC(O)C3C(CCC4CC(O)CCC43C)C1C(F)CC2C#N",
+        "CC(=O)OC(C)=O"
+      ],
+      "reagents": [
+        "c1ccncc1",
+        "Cl"
+      ]
+    },
+    {
+      "id": "B24",
+      "reactants": [
+        "CC1=C2C3OC(=O)C(O)(CO)C3(O)CCC2(C)CC(F)C1",
+        "CC(=O)OC(C)=O"
+      ],
+      "reagents": [
+        "c1ccncc1",
+        "ClCCl",
+        "CN(C)c1ccncc1"
+      ]
+    },
+    {
+      "id": "B25",
+      "reactants": [
+        "CCCc1c(C(O)(C(F)(F)F)C(F)(F)F)cnc(N2CCN(CCO)CC2)c1F",
+        "CC(=O)O"
+      ],
+      "reagents": [
+        "c1ccncc1",
+        "CO",
+        "ClCCl"
+      ]
+    },
+    {
+      "id": "B26",
+      "reactants": [
+        "O=C(Nc1ccn(C2CC(O)C(CO)O2)c(=O)n1)OCCc1ccc([N+](=O)[O-])c(F)c1",
+        "O=C(Cl)OCCc1c(Cl)cccc1[N+](=O)[O-]"
+      ],
+      "reagents": [
+        "c1ccncc1",
+        "CC(C)O",
+        "N#N",
+        "ClCCl"
+      ]
+    },
+    {
+      "id": "B27",
+      "reactants": [
+        "O=C(c1ccc(F)cc1)c1ccc(O)cc1O",
+        "Cc1ccc(-c2nc3cc(C(=O)Cl)ccc3o2)cc1"
+      ],
+      "reagents": [
+        "[OH-]",
+        "[Na+]",
+        "ClC(Cl)Cl",
+        "O"
+      ]
+    },
+    {
+      "id": "B28",
+      "reactants": [
+        "Oc1ccccc1C1OC2(COCc3ccc(F)cc3)COC1C2(O)Cc1ccccc1",
+        "O=C(Cl)c1ccccc1"
+      ],
+      "reagents": [
+        "CCN(CC)CC",
+        "ClCCl",
+        "O"
+      ]
+    },
+    {
+      "id": "B29",
+      "reactants": [
+        "CC(C)(C)c1ccc(-c2nc(-c3ccc(C(C)(C)C)c(F)c3)nc(-c3ccc(O)cc3O)n2)cc1",
+        "CCOC(=O)CCl"
+      ],
+      "reagents": [
+        "O=C([O-])[O-]",
+        "[K+]",
+        "[K+]",
+        "[I-]",
+        "[K+]",
+        "CC(C)=O"
+      ]
+    },
+    {
+      "id": "B30",
+      "reactants": [
+        "CCCCCCCCCOC1C(O)C(CO)OC1n1ccc(NC(=O)c2ccc(F)cc2)nc1=O",
+        "COc1cccc(C(Cl)(c2ccccc2)c2ccccc2)c1OC"
+      ],
+      "reagents": []
+    },
+    {
+      "id": "B31",
+      "reactants": [
+        "COCOc1ccc2c(c1)OCC(c1ccc(OCOC)c(F)c1)C2(O)c1ccc(O)cc1",
+        "ClCCCCCBr"
+      ],
+      "reagents": [
+        "[OH-]",
+        "[Na+]",
+        "O",
+        "CC(C)=O"
+      ]
+    },
+    {
+      "id": "B32",
+      "reactants": [
+        "N#Cc1c(F)cc(C23OCC(CO)(O2)C(O)C(O)C3O)cc1Cc1ccc(O)cc1",
+        "CCI"
+      ],
+      "reagents": [
+        "O=C([O-])[O-]",
+        "[K+]",
+        "[K+]",
+        "CC(C)=O",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B33",
+      "reactants": [
+        "O=C(C1=C(O)C2CCC(C2)C1=O)c1cc(F)c(C(F)(F)F)nc1CO",
+        "BrCC1CO1"
+      ],
+      "reagents": [
+        "[H-]",
+        "[Na+]",
+        "Cl",
+        "CN(C)C=O",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B34",
+      "reactants": [
+        "OCC1(O)CCN(Cc2ccc(F)cc2)CC1",
+        "N#Cc1ccc(F)cc1"
+      ],
+      "reagents": [
+        "[H-]",
+        "[Na+]",
+        "O",
+        "CN(C)C=O"
+      ]
+    },
+    {
+      "id": "B35",
+      "reactants": [
+        "Oc1ccc(C(F)(F)C(O)(Cn2nnnc2F)c2ccc(F)cc2F)nc1",
+        "N#Cc1cnc(Cl)s1"
+      ],
+      "reagents": [
+        "O=C([O-])[O-]",
+        "[K+]",
+        "[K+]",
+        "CS(C)=O",
+        "ClCCl"
+      ]
+    },
+    {
+      "id": "B36",
+      "reactants": [
+        "Oc1ccc2c(c1)C13CCCCC1(O)C(C2)N(CC1CC(F)C1)CC3",
+        "ClCOCCl"
+      ],
+      "reagents": [
+        "C[O-]",
+        "[Na+]",
+        "c1ccccc1"
+      ]
+    },
+    {
+      "id": "B37",
+      "reactants": [
+        "COc1cc(C(C#N)=Cc2ccc(C3OC(CO)C(O)C(O)C3O)cc2)cc(F)c1OC",
+        "O=P([O-])(Cl)OCC(Cl)(Cl)Cl"
+      ],
+      "reagents": [
+        "c1ccncc1"
+      ]
+    },
+    {
+      "id": "B38",
+      "reactants": [
+        "NC(=O)c1nc(F)n(C2OC(CO)C(O)C2O)n1",
+        "COP(=O)(OC)OC"
+      ],
+      "reagents": [
+        "O",
+        "O=P(Cl)(Cl)Cl"
+      ]
+    },
+    {
+      "id": "B39",
+      "reactants": [
+        "NN1CN=Cc2c(NC3OC(CO)C(O)C3O)nc(F)nc21",
+        "COP(=O)(OC)OC"
+      ],
+      "reagents": [
+        "O=P(Cl)(Cl)Cl"
+      ]
+    },
+    {
+      "id": "B40",
+      "reactants": [
+        "Nc1nc(F)nc2c1nc(F)n2C1OC(CO)C(O)C1O",
+        "COP(=O)(OC)OC"
+      ],
+      "reagents": [
+        "O=P(Cl)(Cl)Cl",
+        "CCOP(=O)(OCC)OCC",
+        "O"
+      ]
+    },
+    {
+      "id": "B41",
+      "reactants": [
+        "Nc1nc2c(nc(F)n2C2OC(CO)C(O)C2O)c(=O)[nH]1",
+        "N#CCCOP(=O)(O)O"
+      ],
+      "reagents": [
+        "C(=NC1CCCCC1)=NC1CCCCC1",
+        "[OH-]",
+        "[Li+]",
+        "CC(C)=O",
+        "c1ccncc1",
+        "[Cl-]",
+        "[Zn+2]",
+        "[Cl-]"
+      ]
+    },
+    {
+      "id": "B43",
+      "reactants": [
+        "O=[N+]([O-])c1cc(F)ccc1OC1OC(CO)C(O)C(O)C1O",
+        "COP(=O)(OC)OC"
+      ],
+      "reagents": [
+        "O",
+        "O=P(Cl)(Cl)Cl",
+        "N",
+        "CO",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B44",
+      "reactants": [
+        "CC(=Nc1ccc(O)cc1C)c1cc(F)ccc1O",
+        "CN=C=O"
+      ],
+      "reagents": [
+        "CC(=O)[O-]",
+        "CC(=O)[O-]",
+        "CCC[CH2][Sn+2][CH2]CCC",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B45",
+      "reactants": [
+        "O=C1OC(C(O)CO)C(O)=C1OCCCCCCCCCCCCCCCCCCF",
+        "O=C=Nc1ccccc1"
+      ],
+      "reagents": [
+        "O=C(O)C(Cl)(Cl)Cl",
+        "ClC(Cl)Cl"
+      ]
+    },
+    {
+      "id": "B46",
+      "reactants": [
+        "COC(=O)c1c(-c2noc(CF)n2)cc(O)c(O)c1[N+](=O)[O-]",
+        "CCN(CC)C(=O)Cl"
+      ],
+      "reagents": [
+        "c1ccncc1",
+        "Cl",
+        "CN(C)c1ccncc1",
+        "CCOC(C)=O"
+      ]
+    },
+    {
+      "id": "B47",
+      "reactants": [
+        "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(O)C2O)(c2ccc(F)cc2)c2ccc(OC)cc2)cc1",
+        "O=C=Nc1ccccc1"
+      ],
+      "reagents": [
+        "CC(C)C1COC(c2cccc(C3=NC(C(C)C)CO3)n2)=N1",
+        "COc1ccc(C(OCC2OC(n3ccc(=O)[nH]c3=O)C(OC(=O)Nc3ccccc3)C2O)(c2ccccc2)c2ccc(OC)cc2)cc1",
+        "[Cl][Cu][Cl]",
+        "C1CCOC1"
+      ]
+    },
+    {
+      "id": "B48",
+      "reactants": [
+        "O=C(Nc1ccc(O)cc1)c1c(O)c2ccc(F)cc2[nH]c1=O",
+        "CN(C(=O)Cl)c1ccccc1"
+      ],
+      "reagents": []
+    },
+    {
+      "id": "B50",
+      "reactants": [
+        "OC1CC(c2ccc(F)c(F)c2F)Cc2cccnc2C1O",
+        "O=C(N1CCC(n2c(=O)[nH]c3ncccc32)CC1)n1ccnc1"
+      ],
+      "reagents": [
+        "CC(C)(C)[O-]",
+        "[K+]",
+        "C1CCOC1"
+      ]
+    }
+  ]
+}

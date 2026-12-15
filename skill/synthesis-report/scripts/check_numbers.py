@@ -14,14 +14,26 @@ NUMBER = r"[+−-]?\d+(?:\.\d+)?"
 UNIT = r"%\s*p|%|°\s*C|Å|Da|kcal/mol|K|건|개|쌍|회|단계|턴"
 TOKEN = re.compile(rf"(?<![0-9A-Za-z_.+−-])({NUMBER})(?!\d|\.\d)(?:\s*({UNIT})(?![A-Za-z]))?")
 RANGE = re.compile(rf"({NUMBER})\s*[–~]\s*({NUMBER})\s*({UNIT})(?![A-Za-z])")
+# Two measured values joined by 와/과 share the unit printed once after the pair:
+# "가운데는 3.82와 3.81 Å다". Both values are still checked against the evidence.
+PAIR = re.compile(rf"({NUMBER})\s*(?:와|과)\s*({NUMBER})\s*({UNIT})(?![A-Za-z])")
+# A bracketed range right after a measured value carries that value's unit:
+# "중앙값은 4.96 Å(범위 3.62–5.00)". Both ends are still checked against the evidence.
+BRACKET_RANGE = re.compile(rf"({NUMBER})\s*({UNIT})(?![A-Za-z])\s*[(（]\s*([^()（）0-9]{{0,8}})({NUMBER})\s*[–~]\s*({NUMBER})\s*[)）]")
 HEADER_UNIT = re.compile(rf"\(({UNIT})\)")
+# A heading can name the counting word itself instead of putting a unit in brackets.
+# The manuscript then writes the same figure with that unit ("2회차"), so the cells
+# under such a column belong in the evidence bank with the unit the heading names.
+HEADER_WORDS = {"회차": "회", "단계": "단계", "건수": "건", "개수": "개", "쌍수": "쌍", "턴": "턴"}
 CAPTION = re.compile(r"표 \d+\. (.+)")
 
 
 def quantities(text):
     text = re.sub(r"https?://\S+|\[(?:표|그림):[^\]]+\]", " ", str(text))
     text = re.sub(r"(?<=\d),(?=\d{3}(?:,|[^\d]|$))", "", text)
+    text = BRACKET_RANGE.sub(lambda m: f"{m[1]} {m[2]} ({m[3]}{m[4]} {m[2]} – {m[5]} {m[2]})", text)
     text = RANGE.sub(lambda m: f"{m[1]} {m[3]} / {m[2]} {m[3]}", text)
+    text = PAIR.sub(lambda m: f"{m[1]} {m[3]} / {m[2]} {m[3]}", text)
     for match in TOKEN.finditer(text):
         value, unit = match.groups()
         if unit or "." in value:
@@ -32,12 +44,13 @@ def quantities(text):
 
 def quantity_cell(value, column):
     unit = HEADER_UNIT.search(column)
+    label = unit[1] if unit else HEADER_WORDS.get(str(column).strip())
     parts = str(value).split("/")
-    if unit and all(part.strip() in ("—", "") or
-                    re.fullmatch(rf"{NUMBER}(?:\s*[–~]\s*{NUMBER})?", part.strip()) for part in parts):
+    if label and all(part.strip() in ("—", "") or
+                     re.fullmatch(rf"{NUMBER}(?:\s*[–~]\s*{NUMBER})?", part.strip()) for part in parts):
         for part in parts:
             if part.strip() not in ("—", ""):
-                yield from quantities(f"{part.strip()} {unit[1]}")
+                yield from quantities(f"{part.strip()} {label}")
     else:
         yield from quantities(str(value))
 
@@ -172,10 +185,11 @@ if __name__ == "__main__":
     args = parser.parse_args()
     path = args.bundle or args.docx.with_name("evidence-bundle.json")
     approved = None
+    bundle = json.loads(path.read_text(encoding="utf-8-sig"))
     if (path.parent / "solar-response.json").is_file() and path.name == "evidence-bundle.json":
         from publish import saved_content
         from report_layout import manuscript_paragraphs
-        content, _, _ = saved_content(path.parent)
+        content, bundle, _ = saved_content(path.parent)
         approved = manuscript_paragraphs(content)
-    result = audit_document(Document(args.docx), json.loads(path.read_text(encoding="utf-8-sig")), approved)
+    result = audit_document(Document(args.docx), bundle, approved)
     print(f"본문 수치 {result['prose_values']}회, 표 {result['table_cells']}셀 대조 · 불일치 0건")

@@ -268,7 +268,7 @@ def figures(target, evidence, out):
         drawing.save(out / (key+".png"))
         caption=step["label"]
         if changes:
-            caption+=". 양쪽에 남는 원자의 결합을 비교했다. "
+            caption+=". 반응 전후 유지되는 원자 사이의 결합 변화를 표시했다. "
             legend=[name for color,name in [(BLUE,"파랑은 새 결합"),(GOLD,"주황은 끊어진 결합"),((0.78,0.62,0.86),"보라는 결합 차수 변화")] if color in changes.values()]
             caption+=", ".join(legend)+"에 해당한다."
         inventory[key] = {"file":"figures/"+key+".png","caption":caption}

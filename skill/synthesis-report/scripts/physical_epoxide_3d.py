@@ -62,7 +62,7 @@ def draw_figure(mol, conf, rows, carbons, output, korean_font=None):
             position = '말단' if mol.GetAtomWithIdx(int(c)).GetTotalNumHs(includeNeighbors=True)==2 else '치환'
             label = f'{position} {label}'
         chart.plot(ranks, values, marker=marker, markersize=7, linewidth=0, color=color, label=label)
-    chart.set_xlabel('분자 배치 (에너지가 낮은 순)' if korean_font else 'Conformer (ascending energy)',fontproperties=face)
+    chart.set_xlabel('분자 형태 (에너지가 낮은 순)' if korean_font else 'Conformer (ascending energy)',fontproperties=face)
     chart.set_ylabel('가까운 중원자까지의 거리 (Å)' if korean_font else 'Distance to nearest heavy atom (Å)',fontproperties=face)
     chart.set_xticks(range(1, len(values) + 1))
     chart.set_ylim(0, max(row['nearest_distance_A'] for row in rows) + 0.65)

@@ -51,7 +51,7 @@ def draw(pairs, sites, path):
     ax.vlines(x, values.min(axis=1), values.max(axis=1), color='#b6bdc4', linewidth=1.3)
     for j, site in enumerate(sites):
         ax.scatter(x, values[:, j], color=colors[j], marker=('o', 'D')[j], label=f'O{site}', s=30, zorder=3)
-    ax.set_xlabel('배치 번호 (상대 에너지가 낮은 순)', fontproperties=font)
+    ax.set_xlabel('형태 번호 (상대 에너지가 낮은 순)', fontproperties=font)
     ax.set_ylabel('주변 중원자까지의 거리 (Å)', fontproperties=font)
     ax.grid(axis='y', alpha=.22)
     ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=12))

@@ -3,14 +3,14 @@
   "endpoint": "https://api.upstage.ai/v1/chat/completions",
   "model": "solar-pro4-260806",
   "requested_model": "solar-pro4",
-  "id": "219e2e84-be48-46d3-b202-ff70eab359f0",
+  "id": "3b9f60c0-e8aa-4339-97f7-8c896d4e94c6",
   "finish_reason": "stop",
   "usage": {
-    "prompt_tokens": 14699,
-    "completion_tokens": 1133,
-    "total_tokens": 15832,
+    "prompt_tokens": 16876,
+    "completion_tokens": 996,
+    "total_tokens": 17872,
     "prompt_tokens_details": {
-      "cached_tokens": 3360,
+      "cached_tokens": 0,
       "audio_tokens": 0
     },
     "completion_tokens_details": {
@@ -20,8 +20,8 @@
       "rejected_prediction_tokens": 0
     }
   },
-  "content": "```json\n{\n  \"s01\": {\"select\": [1, 2, 3, 4], \"cite\": []},\n  \"s02\": {\"select\": [1, 3, 4], \"cite\": []},\n  \"s03\": {\"select\": [1, 3, 4], \"cite\": [\"[그림:tree-baseline]\", \"[표:route-questions]\"]},\n  \"s04\": {\"select\": [1, 2, 3, 4], \"cite\": [\"[그림:tree-baseline-rank-5]\", \"[그림:tree-synthex]\", \"[그림:step-1]\", \"[그림:step-2]\", \"[표:tie-baseline]\"]},\n  \"s05\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [\"[그림:comparison-route]\", \"[표:retrotargets]\"]},\n  \"s06\": {\"select\": [1, 2, 3, 4, 5, 6, 7, 8, 9], \"cite\": [\"[그림:forward-products]\", \"[표:forward-blind]\"]},\n  \"s07\": {\"select\": [1, 2, 3, 4], \"cite\": [\"[표:condition-main]\"]},\n  \"s08\": {\"select\": [1, 2, 3], \"cite\": [\"[표:donor-overlap]\"]},\n  \"s09\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [\"[그림:condition-yield-outputs]\", \"[표:condition-yields]\"]},\n  \"s10\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [\"[표:stage-decisions]\", \"[그림:hydroxyl-approach]\", \"[표:pka-solvent]\"]},\n  \"s11\": {\"select\": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], \"cite\": [\"[그림:literature-yields]\", \"[표:impurity-timing]\"]},\n  \"s12\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [\"[표:r5-bases]\"]},\n  \"s13\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [\"[표:evidence-independence]\"]},\n  \"s14\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [\"[표:r5-degradation]\"]},\n  \"s15\": {\"select\": [1, 2, 3, 4], \"cite\": []},\n  \"s16\": {\"select\": [1, 2, 3, 4, 5, 6, 7, 8], \"cite\": [\"[그림:drfp-neighbours]\", \"[표:controls]\", \"[표:drfp-test-mae]\", \"[표:drfp-domain]\", \"[표:condition-yields]\", \"[표:tie-baseline]\", \"[표:model-settings]\"]},\n  \"s17\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [\"[그림:regio-products]\", \"[표:regio-control]\"]},\n  \"s18\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [\"[표:number-audit]\"]},\n  \"s19\": {\"select\": [1, 2, 3, 4], \"cite\": [\"[표:model-settings]\"]},\n  \"s20\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [\"[그림:temperature-boiling]\", \"[표:temperatures]\", \"[표:states]\"]},\n  \"s21\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [\"[그림:pka-guaifenesin]\", \"[표:pka-solvent]\"]},\n  \"s22\": {\"select\": [1, 2, 3], \"cite\": [\"[표:base-evidence]\"]},\n  \"s23\": {\"select\": [1, 2], \"cite\": [\"[그림:approach]\"]},\n  \"s24\": {\"select\": [1, 2, 3], \"cite\": [\"[그림:hydroxyl-approach]\", \"[표:hydroxyl]\"]},\n  \"s25\": {\"select\": [1, 2, 3], \"cite\": [\"[그림:ds-guaifenesin-comparison]\"]},\n  \"s26\": {\"select\": [1, 2, 3, 4, 5, 6, 7, 8], \"cite\": [\"[표:harness-writing]\"]},\n  \"s27\": {\"select\": [1, 2], \"cite\": [\"[표:ranked-askcos]\", \"[표:ranked-askcos_quarc]\", \"[표:ranked-parrot]\", \"[표:yields]\"]}\n}\n```",
-  "request_sha256": "da9dc474974b4a1f059a806e5ea9bbd05711a08eeeea15d61e162968add79e64",
-  "evidence_sha256": "f56e05d44ae24511d903c50e26f0e95e803674b20da9a32b9f91cf7609af58c4",
-  "draft_sha256": "86289a28b4915d6d518156a47b44c0dce97250e753420ec142a01a92ec74ac8a"
+  "content": "{\n  \"s01\": {\"select\": [1, 2, 3, 4], \"cite\": []},\n  \"s02\": {\"select\": [1, 2, 3, 4, 5], \"cite\": []},\n  \"s03\": {\"select\": [1, 2, 3], \"cite\": [3, \"[그림:tree-baseline]\"]},\n  \"s04\": {\"select\": [1, 2, 3], \"cite\": [1, \"[그림:step-1]\"]},\n  \"s05\": {\"select\": [2, 1, 3, 4], \"cite\": [2, \"[그림:comparison-route]\"]},\n  \"s06\": {\"select\": [1, 2, 3, 4], \"cite\": [1, \"[표:forward-blind]\"]},\n  \"s07\": {\"select\": [1, 3], \"cite\": [1, \"[표:condition-main]\"]},\n  \"s08\": {\"select\": [1, 2], \"cite\": [2, \"[표:donor-overlap]\"]},\n  \"s09\": {\"select\": [1, 3, 4, 2], \"cite\": [4, \"[표:condition-yields]\"]},\n  \"s10\": {\"select\": [2, 3, 4], \"cite\": [4, \"[표:stage-decisions]\"]},\n  \"s11\": {\"select\": [9, 1, 2, 3, 5, 4, 6], \"cite\": [9, \"[그림:literature-yields]\"]},\n  \"s12\": {\"select\": [1, 2], \"cite\": [1, \"[표:r5-bases]\"]},\n  \"s13\": {\"select\": [1, 2, 3, 5], \"cite\": [1, \"[표:evidence-independence]\"]},\n  \"s14\": {\"select\": [1, 2, 3, 4], \"cite\": [3, \"[표:r5-degradation]\"]},\n  \"s15\": {\"select\": [1, 2, 3, 4], \"cite\": []},\n  \"s16\": {\"select\": [7, 8, 5, 6, 9, 1, 4], \"cite\": [7, \"[표:drfp-domain]\"]},\n  \"s17\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [5, \"[표:regio-control]\"]},\n  \"s18\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [2, \"[표:regio-benchmark]\"]},\n  \"s19\": {\"select\": [1, 2, 3, 4, 5, 6, 7], \"cite\": [2, \"[표:number-audit]\"]},\n  \"s20\": {\"select\": [1, 2, 3], \"cite\": [1, \"[표:model-settings]\"]},\n  \"s21\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [1, \"[표:temperatures]\"]},\n  \"s22\": {\"select\": [1, 3, 4, 2, 5], \"cite\": [1, \"[표:pka-solvent]\"]},\n  \"s23\": {\"select\": [3, 1], \"cite\": [3, \"[표:base-evidence]\"]},\n  \"s24\": {\"select\": [2], \"cite\": [2, \"[그림:approach]\"]},\n  \"s25\": {\"select\": [2], \"cite\": [2, \"[표:hydroxyl]\"]},\n  \"s26\": {\"select\": [2, 3, 1], \"cite\": [2, \"[그림:ds-guaifenesin-comparison]\"]},\n  \"s27\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": [3, \"[표:analogue]\"]},\n  \"s28\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [4, \"[표:harness-writing]\"]},\n  \"s29\": {\"select\": [2, 3, 1], \"cite\": [2, \"[표:yields]\"]}\n}",
+  "request_sha256": "17a5661dc98b8b5034a3f2422ee3d0a9b39027e53b6dbef68fc19a9ba75c6a07",
+  "evidence_sha256": "1ac8f16f65701f88649b0612db6f9461fb1b43fc2719a37039b1bf35067820b2",
+  "draft_sha256": "7fe3db28572166ddeb22dd927e293105ff015fe87c9996062daca5a3b9671e31"
 }
