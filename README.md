@@ -89,7 +89,7 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 ## 파일과 재현 방법
 
-교수자가 새 물질을 입력할 때는 저장소 루트에서 `skill/synthesis-report/SKILL.md`를 하네스에 읽힌 뒤 물질명 또는 SMILES를 지정한다. 사용 예시는 아래에 있다. 이미 제출된 메토카르바몰 원고는 인증 없이 다시 조판할 수 있다. 먼저 `python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt`를 실행한 뒤, 새 출력 폴더를 지정한다.
+교수자가 새 물질을 입력할 때는 저장소 루트에서 `skill/synthesis-report/SKILL.md`를 하네스에 읽힌 뒤 물질명 또는 SMILES를 지정한다. 사용 예시는 아래에 있다. 이미 제출된 메토카르바몰 원고는 인증 없이 다시 조판할 수 있다. 먼저 `python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt`를 실행한 뒤, 새 출력 폴더를 지정한다. 이 조판 환경은 모델 추론 환경과 분리한다. 저장소를 새로 받아 빈 가상환경(Python 3.14.6, 윈도)에서 아래 세 줄만 따라갔을 때 18쪽과 `불일치 0건`이 그대로 나오는 것을 확인했다.
 
 ```powershell
 Copy-Item -LiteralPath report/final -Destination runs-final-replay -Recurse

@@ -6,6 +6,9 @@ __pycache__/
 .work/
 aizynth-data/
 runs/
+runs-final-replay/
+report/review-new/
+report/final-new/
 ~$*
 BIOVIA_DS2025Client.exe
 *.exe

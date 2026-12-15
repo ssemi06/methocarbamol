@@ -17,7 +17,7 @@ python skill/synthesis-report/scripts/predict_assets.py --model parrot --cache <
 python skill/synthesis-report/scripts/predict_models.py --model parrot --cache <cache> --input <inputs.json> --out <predictions/parrot.json>
 ```
 
-`--model`을 `askcos`, `parrot`, `yieldbert`, `drfp`로 각각 바꾸어 실행한다. 다운로드 스크립트에는 `requests`가 필요하다. 추론용 Python 환경은 서로 분리할 수 있다.
+`--model`을 `askcos`, `parrot`, `yieldbert`, `drfp`로 각각 바꾸어 실행한다. 다운로드 스크립트에는 `requests`가 필요하다. 추론용 Python 환경은 보고서 조판 환경과 분리한다. AiZynthFinder 환경은 `numpy==1.26.4`로 고정하지만 `report-requirements.txt`의 rdkit 2025.9.6은 NumPy 2.x를 함께 설치하므로, 한 가상환경에 둘을 같이 넣으면 한쪽이 적재되지 않는다.
 
 | 실행기 | Python 패키지 |
 |---|---|

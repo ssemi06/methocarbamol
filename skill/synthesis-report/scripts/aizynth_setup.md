@@ -1,6 +1,6 @@
 # AiZynthFinder 실행
 
-Python 3.11 가상환경에서 실행한다. 공개 USPTO 확장 정책, USPTO 가능성 필터, ZINC 재고를 사용한다. 모델과 재고는 로컬 데이터 폴더에 보관한다.
+Python 3.11 가상환경에서 실행한다. 아래 NumPy 1.x 고정이 보고서 조판 환경의 rdkit과 충돌하므로, `report-requirements.txt`를 설치한 환경과는 분리한다. 공개 USPTO 확장 정책, USPTO 가능성 필터, ZINC 재고를 사용한다. 모델과 재고는 로컬 데이터 폴더에 보관한다.
 
 ```text
 python -m pip install "aizynthfinder==4.4.1" "reaction-utils==1.9.3" "boto3==1.42.5" "botocore==1.42.5" "numpy==1.26.4" "onnxruntime==1.23.2" "tables==3.10.1" "pyarrow==17.0.0"
