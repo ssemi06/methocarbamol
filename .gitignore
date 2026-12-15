@@ -1,14 +1,21 @@
 과제 설명/
 __pycache__/
+*.pyc
+.ruff_cache/
 .env
 .env.*
 .venv*/
 .work/
 aizynth-data/
+model-cache/
 runs/
+runs-*/
 runs-final-replay/
+report/review/
 report/review-new/
 report/final-new/
 ~$*
+.DS_Store
+Thumbs.db
 BIOVIA_DS2025Client.exe
 *.exe

@@ -1,18 +1,74 @@
 # 같은 분자량, 다른 결합 위치 — 메토카르바몰의 위치선택성은 AI 경로마다 어느 단계에서 정해지는가
 
-[최종 보고서 PDF · 18쪽](report/final/report.pdf) · [최종 보고서 Word · 18쪽](report/final/report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md)
+[최종 보고서 PDF · 18쪽](report/final/methocarbamol-synthesis-report.pdf) · [최종 보고서 Word · 18쪽](report/final/methocarbamol-synthesis-report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md) · [아스피린 재현 보고서 PDF · 5쪽](report/aspirin-reproduction/aspirin-synthesis-report.pdf)
 
 ### 이 저장소를 처음 여는 사람에게
 
 | 보려는 것 | 위치 |
 |---|---|
-| 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — Solar Pro 4가 아래 스킬을 읽고 작성했다 |
+| 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — `methocarbamol-synthesis-report.pdf` / `.docx` (Solar Pro 4가 아래 스킬을 읽고 작성) |
 | 교수자가 호출할 스킬 | [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md) — 필수 모델 6종과 추가 정방향 모델의 저장소·실행 지침 |
-| **다른 물질에서도 되는지** | [`report/reproduction/aspirin/`](report/reproduction/aspirin) — 아스피린을 새로 입력해 경로·조건·수율·보고서까지 생성한 결과 |
-| 모델 원본 출력 | [`results/methocarbamol/raw/`](results/methocarbamol/raw) — 실행한 모든 모델의 입출력, 버전, 실패 기록 |
-| 재현 절차 | 아래 "파일과 재현 방법" |
+| **다른 물질 재현 결과 (아스피린)** | [`report/aspirin-reproduction/`](report/aspirin-reproduction) · [`results/aspirin-reproduction/`](results/aspirin-reproduction) — 아스피린을 새로 입력해 경로·조건·수율·보고서까지 생성한 결과 |
+| 모델 원본 출력 (메토카르바몰) | [`results/methocarbamol/raw/`](results/methocarbamol/raw) — 실행한 모든 모델의 입출력, 버전, 실패 기록 |
 
-아스피린 재현에는 경로·조건·수율 모델만 적용했다. MOPAC·EPI Suite·3차원 구조·하네스 비교는 메토카르바몰에만 수행한 추가 분석이다.
+아스피린 재현에는 경로·조건·수율 모델만 적용했다. MOPAC·EPI Suite·3차원 구조·근연 물질 대조·하네스 비교는 메토카르바몰에만 수행한 추가 분석이다.
+
+## 교수자 빠른 재현 (3단계)
+
+> **환경 분리 주의:** AiZynthFinder 추론 환경(`Python 3.11`, `numpy==1.26.4`, `pyarrow==17.0.0`)과 보고서 조판·검증 환경(`report-requirements.txt`, `rdkit 2025.9.6` / `numpy 2.x`)은 NumPy 버전이 충돌하므로 **반드시 별도 가상환경**으로 분리한다.
+
+### 1단계 · 조판·검증 환경 설치 및 최종 보고서 무인증 재현 (API 키 불필요)
+
+저장된 Solar Pro 4 응답과 근거 묶음의 SHA-256 해시를 검증한 뒤, 18쪽 Word/PDF를 그대로 다시 조판하고 본문 수치·표 셀 불일치 0건을 확인한다.
+
+```powershell
+python -m venv .venv-report
+.\.venv-report\Scripts\Activate.ps1
+python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt
+Copy-Item -LiteralPath report/final -Destination runs-final-replay -Recurse
+python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs-final-replay
+python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final-replay/methocarbamol-synthesis-report.docx
+```
+
+### 2단계 · `UPSTAGE_API_KEY` 설정 및 메토카르바몰 `solar-pro4` 직접 재실행
+
+Upstage 콘솔 키(`UPSTAGE_API_KEY`)를 설정하면 저장소 루트에서 `solar-pro4`가 `SKILL.md`와 실행 근거를 읽어 새 폴더에 보고서를 처음부터 작성한다. 덕성여대 AIMY 게이트웨이 키를 쓸 때는 `AIMY_API_KEY`와 `--provider aimy`를 사용한다.
+
+```powershell
+$env:UPSTAGE_API_KEY = "<발급받은_Upstage_API_키>"
+python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/methocarbamol --out runs/methocarbamol-solar
+python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/methocarbamol-solar/methocarbamol-synthesis-report.docx
+```
+
+### 3단계 · 새 물질 입력 및 재현 실행 (아스피린 및 임의 표적)
+
+저장된 아스피린 근거로 `solar-pro4` 보고서 생성만 바로 시험할 수도 있고, 별도 Python 3.11 환경에서 임의의 새 물질 SMILES를 처음부터 탐색·예측해 보고서를 만들 수도 있다. (`publish.py`의 표적 가드가 메토카르바몰 전용 지시를 자동 차단한다.)
+
+```powershell
+# (A) 저장된 아스피린 실행 근거로 solar-pro4 보고서 바로 생성
+python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/aspirin-reproduction --out runs/aspirin-solar
+python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/aspirin-solar/report.docx
+
+# (B) 임의의 새 물질을 처음부터 초기화·탐색·조판 (AiZynthFinder는 별도 Python 3.11 환경에서 실행)
+python -X utf8 skill/synthesis-report/scripts/study.py init --study results/ibuprofen --name "이부프로펜" --smiles "CC(C)Cc1ccc(C(C)C(=O)O)cc1" --source "PubChem CID 3672"
+# -> Python 3.11(.venv-aizynth, numpy==1.26.4, pyarrow==17.0.0)에서 aizynth_run.py 실행 후:
+python -X utf8 skill/synthesis-report/scripts/study.py steps --study results/ibuprofen --out results/ibuprofen/raw/predictions/inputs.json
+# -> 조건·수율 모델 실행(predict_models.py, condition_yields.py) 후 조판 환경(.venv-report)에서:
+python -X utf8 skill/synthesis-report/scripts/collect.py --study results/ibuprofen
+python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/ibuprofen --out runs/ibuprofen-solar
+```
+
+### 과제 필수 모델 6종 및 주요 도구 공식 저장소
+
+| 역할 | 모델 | 공식 저장소 | 실행 안내 |
+|---|---|---|---|
+| 역합성 경로 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder | [설치·실행 안내](skill/synthesis-report/scripts/aizynth_setup.md) |
+| 역합성 경로 | SynthEx | https://github.com/schwallergroup/synthex/tree/submission | [설치·실행 안내](skill/synthesis-report/scripts/synthex/USAGE.md) |
+| 합성 조건 | ASKCOS v2 Context Recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
+| 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
+| 수율 예측 | Yield-BERT (`rxn_yields`) | https://github.com/rxn4chemistry/rxn_yields | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
+| 수율 지문·회귀 | DRFP | https://github.com/reymond-group/drfp | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
+| 정방향 검증 (추가) | ReactionT5v2 | https://github.com/sagawatatsuya/ReactionT5v2 | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
 
 이 아래는 메토카르바몰에서 얻은 결과와 그 해석이다.
 
@@ -89,23 +145,19 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 ## 파일과 재현 방법
 
-교수자가 새 물질을 입력할 때는 저장소 루트에서 `skill/synthesis-report/SKILL.md`를 하네스에 읽힌 뒤 물질명 또는 SMILES를 지정한다. 사용 예시는 아래에 있다. 이미 제출된 메토카르바몰 원고는 인증 없이 다시 조판할 수 있다. 먼저 `python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt`를 실행한 뒤, 새 출력 폴더를 지정한다. 이 조판 환경은 모델 추론 환경과 분리한다. 저장소를 새로 받아 빈 가상환경(Python 3.14.6, 윈도)에서 아래 세 줄만 따라갔을 때 18쪽과 `불일치 0건`이 그대로 나오는 것을 확인했다.
+교수자가 새 물질을 입력할 때는 저장소 루트에서 `skill/synthesis-report/SKILL.md`를 하네스에 읽힌 뒤 물질명 또는 SMILES를 지정한다. 이미 제출된 메토카르바몰 원고는 인증 없이 다시 조판할 수 있다. 먼저 `python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt`를 실행한 뒤, 새 출력 폴더를 지정한다. 이 조판 환경은 모델 추론 환경과 분리한다. 저장소를 새로 받아 빈 가상환경(Python 3.14.6, 윈도)에서 아래 세 줄만 따라갔을 때 18쪽과 `불일치 0건`이 그대로 나오는 것을 확인했다.
 
 ```powershell
 Copy-Item -LiteralPath report/final -Destination runs-final-replay -Recurse
 python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs-final-replay
-python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final-replay/report.docx
+python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final-replay/methocarbamol-synthesis-report.docx
 ```
 
-[Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
+[Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 요청](report/final/solar-edit-request.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
 Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF와 Microsoft Word에서 나눈 DOCX 모두 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9–10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조·특허 50건 정방향 시험(표 18)·검증기 오류 주입 시험(표 19–20), 13–14쪽은 PM6의 공표 오차와 두 자리 차이, 16–17쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 186회와 표 641셀을 검사해 **불일치 0건**을 확인했다. Solar 응답 원문과 해시는 그대로 두고, 문헌 표 번호 앞의 저자 이름 2곳, 그림 12 캡션의 실시예 번호, 표 14의 모델명은 조판할 때 [표기 교정 목록](report/final/corrections.json)으로 고쳤다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json)
 
-첫 Word 메모를 반영해 수율 판정을 절 앞에 놓고 가상 개환 생성물과 약전 불순물의 구조를 나란히 제시했다. 첫 Solar 응답에서 구조 그림 다섯 개가 빠져 스킬에서 절별 그림과 표를 배정했다. 두 번째 응답에서 수율·모델 설정 절에 집필 지시가 섞인 점을 수정해 세 번째 원고를 만들었다. [Word 검토 메모](report/feedback/round1.docx) · [첫 Solar 응답](report/feedback/solar-01/solar-response.json) · [두 번째 Solar 응답](report/feedback/solar-02/solar-response.json) · [초기 Word 검토본](report/review/review.docx) · [세 번째 원고](report/feedback/solar-03/report.docx)
-
-네 번째 원고에서는 공동 최고 경로의 정방향 타당성과 β 경로의 보호기 해석을 보강했다. 다섯 번째 원고에서는 하네스가 같은 내용을 답했다는 점과 요청 형식을 놓쳤다는 점을 각각 설명했다. [네 번째 원고](report/feedback/solar-04/report.docx) · [다섯 번째 원고](report/feedback/solar-05/report.docx)
-
-다섯 번째 원고의 가독성 메모에 따라 β 경로를 두 줄로 나누고 추천 온도와 용매 끓는점을 한 축에 표시했다. 다음 검토에서는 실제 추천 성분을 두 수율 모델에 넣고, 첫쪽의 카바모일기 명칭과 추천 염기의 수용액 근거를 보강했다. 스킬을 수정한 뒤 Solar가 다시 쓴 문장에서 본문을 구성하고 근거 표지를 실제 표·그림 번호로 바꿨다. [가독성 메모](report/feedback/readability.docx) · [제출 전 검토 메모](report/feedback/professor-review.docx) · [직전 원고](report/feedback/solar-09/report.docx) · [Solar 편집 요청](report/final/solar-edit-request.json)
+초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
 
 보고서 작성 지침은 AAAlab Research Manuscript Harness의 원자료·조판 대조, Claude Scientific Writer의 주장과 출처 연결, Scientific Agent Skills의 동료검토·그림 가독성 원칙을 참고했다. 본문의 근거 표시는 Word와 PDF에서 같은 그림·표 번호로 바뀐다. 참고한 원문과 버전은 스킬의 작성 지침에 있다. [Solar Pro 4 작성 지침과 참고 출처](skill/synthesis-report/SKILL.md#solar-pro-4-작성-지침)
 
@@ -116,16 +168,15 @@ Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽�
 ```powershell
 python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt
 python -X utf8 skill/synthesis-report/scripts/collect.py --study results/methocarbamol
-python -X utf8 skill/synthesis-report/scripts/publish.py review --study results/methocarbamol --out report/review-new
-python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx report/review-new/review.docx
-python -X utf8 skill/synthesis-report/scripts/publish.py comments report/feedback/round1.docx
+python -X utf8 skill/synthesis-report/scripts/publish.py review --study results/methocarbamol --out runs/methocarbamol-review
+python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/methocarbamol-review/review.docx
 ```
 
 새 물질은 스킬을 호출한 뒤 물질명 또는 SMILES를 입력한다. 스킬에는 원본 모델 실행부터 보고서 생성까지 필요한 지침이 있다. 모델 파일은 용량이 크므로 각 모형의 공식 배포처에서 내려받는다. [AiZynthFinder](skill/synthesis-report/scripts/aizynth_setup.md) · [SynthEx](skill/synthesis-report/scripts/synthex/USAGE.md) · [조건과 수율](skill/synthesis-report/scripts/predict_usage.md) · [물성과 3D](skill/synthesis-report/scripts/physical.md)
 
 스킬을 등록한 하네스에서는 `$synthesis-report 메토카르바몰. 저장된 모델 결과로 합성 경로·조건·수율을 비교하고, Upstage 콘솔의 Solar Pro 4로 최종 Word와 PDF를 작성해 줘.`라고 입력한다. 파일을 직접 읽는 하네스에서는 같은 요청에 `skill/synthesis-report/SKILL.md` 경로를 지정한다.
 
-메토카르바몰 경로 탐색을 독립적으로 반복해 저장된 6개 경로의 구조·순서·점수가 일치했다. 별도 작업 폴더에서 아스피린 SMILES로 새 연구를 시작해 AiZynthFinder, ASKCOS v2 FP, Parrot, Yield-BERT, DRFP와 조건별 수율 입력을 실행했다. 같은 스킬을 받은 Solar Pro 4가 아스피린의 정방향 경로와 모델 한계를 담은 PDF 5쪽과 Word 6쪽을 생성했다. 재현 시험에는 이 PC에 설치한 모델과 캐시를 사용했다. [아스피린 모델 실행 원본](results/reproduction/aspirin) · [아스피린 PDF](report/reproduction/aspirin/report.pdf) · [Solar 요청·응답과 Word](report/reproduction/aspirin) · [메토카르바몰 경로 독립 재실행](results/methocarbamol/raw/aizynth/baseline_replay.json)
+메토카르바몰 경로 탐색을 독립적으로 반복해 저장된 6개 경로의 구조·순서·점수가 일치했다. 별도 작업 폴더에서 아스피린 SMILES로 새 연구를 시작해 AiZynthFinder, ASKCOS v2 FP, Parrot, Yield-BERT, DRFP와 조건별 수율 입력을 실행했다. 같은 스킬을 받은 Solar Pro 4가 아스피린의 정방향 경로와 모델 한계를 담은 PDF 5쪽과 Word 6쪽을 생성했다. 재현 시험에는 이 PC에 설치한 모델과 캐시를 사용했다. [아스피린 모델 실행 원본](results/aspirin-reproduction) · [아스피린 PDF](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 Solar 요청·응답과 Word](report/aspirin-reproduction) · [메토카르바몰 경로 독립 재실행](results/methocarbamol/raw/aizynth/baseline_replay.json)
 
 ## 실제 실행에서 확인한 점
 
@@ -318,7 +369,7 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 
 ![구아이페네신 배치 1과 10의 공간채움 구조, 두 산소의 가상점 거리와 다섯 원자 쌍의 DS 측정값](report/final/figures/ds-guaifenesin-comparison.png)
 
-배치 1에서는 말단 O4 쪽 가상점에서 가장 가까운 중원자까지 **4.97 Å**, 가운데 O3 쪽에서는 **3.41 Å**였다. 배치 10에서는 **가운데 3.93 Å**, **말단 3.62 Å**로 순서가 바뀌었다. 가상점은 각 산소에서 2.8 Å 떨어진 두 후보 중 주변 중원자와 더 멀리 떨어진 쪽을 택했다. 이 거리로 비교할 수 있는 것은 선택한 방향의 빈 공간까지다. [배치 1 원본 PNG](report/review/figures/ds-guaifenesin-conf01.png) · [배치 10 원본 PNG](report/review/figures/ds-guaifenesin-conf10.png) · [23개 배치의 RDKit 좌표와 거리](results/methocarbamol/raw/physical/guaifenesin-3d/rays.csv)
+배치 1에서는 말단 O4 쪽 가상점에서 가장 가까운 중원자까지 **4.97 Å**, 가운데 O3 쪽에서는 **3.41 Å**였다. 배치 10에서는 **가운데 3.93 Å**, **말단 3.62 Å**로 순서가 바뀌었다. 가상점은 각 산소에서 2.8 Å 떨어진 두 후보 중 주변 중원자와 더 멀리 떨어진 쪽을 택했다. 이 거리로 비교할 수 있는 것은 선택한 방향의 빈 공간까지다. [배치 1 원본 PNG](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.png) · [배치 10 원본 PNG](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.png) · [23개 배치의 RDKit 좌표와 거리](results/methocarbamol/raw/physical/guaifenesin-3d/rays.csv)
 
 DS의 거리 모니터는 원자핵 사이의 거리를 잰다. 배치 1에서 O3의 3.0 Å 안에는 직접 결합하지 않은 중원자가 **5개** 있다. C10·C8·O4와 더불어 두 에터 산소 O1(2.897 Å)과 O2(2.899 Å)도 이 범위에 든다. O4에서는 C9(2.413 Å)와 O3(2.766 Å) 두 개다. O4에서 그다음 가까운 **탄소** C8은 3.774 Å에 있다. 배치 10에서 O3–O1은 6.096 Å, O3–O2는 3.663 Å로 늘어난다. [DS 원자 쌍별 측정 원본](results/methocarbamol/raw/physical/guaifenesin-3d/ds-monitor-distances.csv)
 
@@ -335,12 +386,12 @@ DS로 SDF를 처음 열면 가운데·말단 산소의 이름은 O12·O14다. �
 **그림 재현.** Windows의 저장소 루트에서 다음 명령을 실행하면 Visualizer가 임시 폴더에서 두 SDF를 열어 다시 측정한다. PNG·DSV 두 쌍과 거리 CSV가 생기고, 비교판은 기존 `rays.csv`의 가상점 거리와 새 측정값을 사용한다. 이미 저장된 DS 그림으로 비교판만 만들 때는 `--render-with`와 실행 파일 경로를 생략한다. [두 SDF와 DS 스크립트](results/methocarbamol/raw/physical/guaifenesin-3d/)
 
 ```powershell
-python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.py --render-with "C:\Program Files\BIOVIA\Discovery Studio 2025\bin\DiscoveryStudio2025.exe" --review-figures report/review/figures
+python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.py --render-with "C:\Program Files\BIOVIA\Discovery Studio 2025\bin\DiscoveryStudio2025.exe" --review-figures runs/ds-figures
 ```
 
 ### OpenCode와 Pi 비교
 
-최신 제출 스킬과 동일한 근거로 OpenCode와 Pi에서 Solar Pro 4 원고를 두 번씩 작성했다. 네 원고 모두 사전 항목 6/6을 충족했다. 두 하네스 모두 1회차에는 분자식이 같은 물질을 β-이성질체로 맞혔고 2회차에는 전구체 구아이페네신으로 잘못 썼다. Pi 두 원고는 같은 역합성 모델이 두 표적에 낸 경로 12쌍을 모델 간 비교라고 했고, OpenCode 두 원고도 두 표적을 명시하지 않았다. 네 실행의 시스템 지침 해시도 모두 달라 하네스와 회차 효과를 분리할 수 없다. [네 원고·API 응답](results/methocarbamol/raw/harness/solar-writing-critical/) · [원문별 판정](results/methocarbamol/raw/harness/solar-writing-critical/reading-audit.json) · [직전 스킬의 비교](results/methocarbamol/raw/harness/solar-writing-dec/)
+최신 제출 스킬과 동일한 근거로 OpenCode와 Pi에서 Solar Pro 4 원고를 두 번씩 작성했다. 네 원고 모두 사전 항목 6/6을 충족했다. 두 하네스 모두 1회차에는 분자식이 같은 물질을 β-이성질체로 맞혔고 2회차에는 전구체 구아이페네신으로 잘못 썼다. Pi 두 원고는 같은 역합성 모델이 두 표적에 낸 경로 12쌍을 모델 간 비교라고 했고, OpenCode 두 원고도 두 표적을 명시하지 않았다. 네 실행의 시스템 지침 해시도 모두 달라 하네스와 회차 효과를 분리할 수 없다. [네 원고·API 응답](results/methocarbamol/raw/harness/solar-writing-critical/) · [원문별 판정](results/methocarbamol/raw/harness/solar-writing-critical/reading-audit.json)
 
 이전 스킬(커밋 `89c715c`)로는 로컬 Qwen2.5-1.5B-Instruct를 사용해 두 하네스의 자료 판독 결과를 비교했다. OpenCode 1.2.10과 Pi 0.73.1은 서로 다른 시스템 지침을 받았고 응답 해시는 일치했다. 두 답은 근거값을 포함했다.
 
@@ -357,7 +408,7 @@ python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.p
 Upstage 콘솔에서 발급한 키를 환경 변수 `UPSTAGE_API_KEY`에 설정한 뒤 저장소 루트에서 아래 명령을 실행한다. 학교 AIMY 발급 키를 사용하는 경우에는 `AIMY_API_KEY`와 `--provider aimy`를 사용한다. 새 출력 폴더에는 작성 요청, Solar Pro 4의 응답·모델 ID, Word와 PDF가 함께 저장된다. [AIMY 키 관리](https://aimy.duksung.ac.kr/dashboard/developers?tab=keys) · [보고서 스킬](skill/synthesis-report/SKILL.md)
 
 ```powershell
-python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/methocarbamol --out report/final-new
+python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/methocarbamol --out runs/methocarbamol-solar
 ```
 
 같은 원고를 다시 조판할 때는 `report/final` 폴더 전체를 새 폴더에 복사한 뒤 `python -X utf8 skill/synthesis-report/scripts/publish.py render --out <복사한 폴더>`를 실행한다. 저장된 집필·편집 응답과 그림의 해시를 확인한 뒤 Word와 PDF를 다시 만든다. 이 과정은 API 키 없이 실행할 수 있다.

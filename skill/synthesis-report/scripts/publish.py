@@ -477,12 +477,25 @@ def saved_content(out):
     return content, bundle, receipt
 
 
-def render_saved(out):
+def report_stem(bundle, out):
+    target = bundle.get("target", {})
+    for candidate in (target.get("english_name"), target.get("name")):
+        if isinstance(candidate, str) and candidate.isascii():
+            slug = re.sub(r"[^a-z0-9]+", "-", candidate.strip().lower()).strip("-")
+            if slug:
+                return f"{slug}-synthesis-report"
+    existing = sorted(out.glob("*-synthesis-report.docx"))
+    if len(existing) == 1:
+        return existing[0].stem
+    return "report"
+
+
+def render_saved(out, stem=None):
     content, bundle, receipt = saved_content(out)
     for asset in bundle["figures"].values():
         if asset["sha256"] != digest(out/asset["file"]):
             raise ValueError("Figure digest mismatch: "+asset["file"])
-    return render(content,bundle,out,receipt["model"],"report")
+    return render(content, bundle, out, receipt["model"], stem or report_stem(bundle, out))
 
 
 def comments(path):

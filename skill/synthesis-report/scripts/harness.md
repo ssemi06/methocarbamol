@@ -8,7 +8,7 @@
 python -X utf8 skill/synthesis-report/scripts/harness_writing.py --opencode <opencode.exe> --pi-cli <cli.js> --study results/methocarbamol --task results/methocarbamol/raw/harness/solar-task.json --out runs/solar-harness --repeats 2
 ```
 
-로컬 중계기는 실제 CLI가 보낸 사용자 텍스트가 등록한 입력과 같은지 확인하고 각 CLI의 시스템 메시지를 유지한다. API가 반환한 원고와 화면에 출력된 원고의 해시도 대조한다. 여섯 항목의 조건은 실행 전 과제 파일에 기록되어 있다. 글자 수는 공백을 뺀 원본 Markdown 문자 수다. 구조·문맥에 대한 사후 평가는 원고와 대조해 별도로 보관했다. [과제와 채점 기준](../../../results/methocarbamol/raw/harness/solar-task.json) · [최신 스킬의 네 원고·API 응답·원문 대조](../../../results/methocarbamol/raw/harness/solar-writing-critical/) · [직전 스킬의 네 원고](../../../results/methocarbamol/raw/harness/solar-writing-dec/)
+로컬 중계기는 실제 CLI가 보낸 사용자 텍스트가 등록한 입력과 같은지 확인하고 각 CLI의 시스템 메시지를 유지한다. API가 반환한 원고와 화면에 출력된 원고의 해시도 대조한다. 여섯 항목의 조건은 실행 전 과제 파일에 기록되어 있다. 글자 수는 공백을 뺀 원본 Markdown 문자 수다. 구조·문맥에 대한 사후 평가는 원고와 대조해 별도로 보관했다. [과제와 채점 기준](../../../results/methocarbamol/raw/harness/solar-task.json) · [제출 스킬의 네 원고·API 응답·원문 대조](../../../results/methocarbamol/raw/harness/solar-writing-critical/)
 
 ## 이전 스킬의 로컬 자료 판독 시험
 

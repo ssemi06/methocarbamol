@@ -8,8 +8,8 @@
 $runner = './skill/synthesis-report/scripts/synthex/run.ps1'
 & $runner setup
 codex login status
-& $runner plan -Smiles 'COc1ccccc1OCC(O)COC(N)=O' -TargetId methocarbamol -Output './runs/methocarbamol-synthex-01'
-& $runner validate -Output './runs/methocarbamol-synthex-01'
+& $runner plan -Smiles 'COc1ccccc1OCC(O)COC(N)=O' -TargetId methocarbamol -Output './runs/methocarbamol-synthex'
+& $runner validate -Output './runs/methocarbamol-synthex'
 ```
 
 다른 물질에는 검증한 SMILES, 해당 물질의 식별자, 새 출력 디렉터리를 지정한다. 이미 설치한 동일 버전의 실습 환경은 `plan` 및 `validate`의 `-Python`으로 해당 가상환경의 Python 실행 파일을 지정한다. `validate`에는 모델 로그인이나 새 추론이 필요하지 않다. 제출된 체크포인트를 검증하려면 다음을 실행한다.

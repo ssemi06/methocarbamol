@@ -24,12 +24,17 @@ def sha(data):
 
 def test(protocol, repo):
     root = repo / protocol["report_dir"]
-    for name, field in (("report.docx", "docx_sha256"), ("evidence-bundle.json", "bundle_sha256")):
-        if sha((root / name).read_bytes()) != protocol[field]:
-            raise ValueError(f"{name} is not the registered baseline report.")
+    docx_path = root / "report.docx"
+    if not docx_path.is_file():
+        candidates = sorted(root.glob("*-synthesis-report.docx"))
+        if len(candidates) == 1:
+            docx_path = candidates[0]
+    for path, field in ((docx_path, "docx_sha256"), (root / "evidence-bundle.json", "bundle_sha256")):
+        if sha(path.read_bytes()) != protocol[field]:
+            raise ValueError(f"{path.name} is not the registered baseline report.")
     content, bundle, _ = saved_content(root)
     paragraphs = manuscript_paragraphs(content)
-    docx = (root / "report.docx").read_bytes()
+    docx = docx_path.read_bytes()
     checks = {"evidence_only": lambda doc, b: audit_document(doc, b),
               "evidence_with_solar": lambda doc, b: audit_document(doc, b, paragraphs)}
 
