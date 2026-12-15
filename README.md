@@ -1,21 +1,21 @@
 # 같은 분자량, 다른 결합 위치 — 메토카르바몰의 위치선택성은 AI 경로마다 어느 단계에서 정해지는가
 
-[최종 보고서 PDF · 18쪽](report/final/methocarbamol-synthesis-report.pdf) · [최종 보고서 Word · 18쪽](report/final/methocarbamol-synthesis-report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md) · [아스피린 재현 보고서 PDF · 5쪽](report/aspirin-reproduction/aspirin-synthesis-report.pdf)
+[최종 보고서 PDF · 18쪽](report/final/methocarbamol-synthesis-report.pdf) · [최종 보고서 Word · 18쪽](report/final/methocarbamol-synthesis-report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md) · [아스피린 재현 PDF · 5쪽](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 재현 Word · 6쪽](report/aspirin-reproduction/aspirin-synthesis-report.docx)
 
-### 이 저장소를 처음 여는 사람에게
+## 저장소 한눈에 보기
 
 | 보려는 것 | 위치 |
 |---|---|
-| 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — `methocarbamol-synthesis-report.pdf` / `.docx` (Solar Pro 4가 아래 스킬을 읽고 작성) |
+| 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — `methocarbamol-synthesis-report.pdf` / `.docx` (18쪽, Solar Pro 4가 아래 스킬을 읽고 작성) |
 | 교수자가 호출할 스킬 | [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md) — 필수 모델 6종과 추가 정방향 모델의 저장소·실행 지침 |
-| **다른 물질 재현 결과 (아스피린)** | [`report/aspirin-reproduction/`](report/aspirin-reproduction) · [`results/aspirin-reproduction/`](results/aspirin-reproduction) — 아스피린을 새로 입력해 경로·조건·수율·보고서까지 생성한 결과 |
+| **다른 물질 재현 결과 (아스피린)** | [`report/aspirin-reproduction/`](report/aspirin-reproduction) (`aspirin-synthesis-report.pdf` 5쪽 / `.docx` 6쪽) · [`results/aspirin-reproduction/`](results/aspirin-reproduction) |
 | 모델 원본 출력 (메토카르바몰) | [`results/methocarbamol/raw/`](results/methocarbamol/raw) — 실행한 모든 모델의 입출력, 버전, 실패 기록 |
 
 아스피린 재현에는 경로·조건·수율 모델만 적용했다. MOPAC·EPI Suite·3차원 구조·근연 물질 대조·하네스 비교는 메토카르바몰에만 수행한 추가 분석이다.
 
 ## 교수자 빠른 재현 (3단계)
 
-> **환경 분리 주의:** AiZynthFinder 추론 환경(`Python 3.11`, `numpy==1.26.4`, `pyarrow==17.0.0`)과 보고서 조판·검증 환경(`report-requirements.txt`, `rdkit 2025.9.6` / `numpy 2.x`)은 NumPy 버전이 충돌하므로 **반드시 별도 가상환경**으로 분리한다.
+> **환경 분리 주의:** AiZynthFinder 추론 환경(`.venv-aizynth`, Python 3.11, `numpy==1.26.4`, `pyarrow==17.0.0`)과 보고서 조판·검증 환경(`.venv-report`, `report-requirements.txt`, `rdkit 2025.9.6` / `numpy 2.x`)은 NumPy 버전이 충돌하므로 **반드시 별도 가상환경**으로 분리한다.
 
 ### 1단계 · 조판·검증 환경 설치 및 최종 보고서 무인증 재현 (API 키 불필요)
 
@@ -32,7 +32,7 @@ python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final
 
 ### 2단계 · `UPSTAGE_API_KEY` 설정 및 메토카르바몰 `solar-pro4` 직접 재실행
 
-Upstage 콘솔 키(`UPSTAGE_API_KEY`)를 설정하면 저장소 루트에서 `solar-pro4`가 `SKILL.md`와 실행 근거를 읽어 새 폴더에 보고서를 처음부터 작성한다. 덕성여대 AIMY 게이트웨이 키를 쓸 때는 `AIMY_API_KEY`와 `--provider aimy`를 사용한다.
+Upstage 콘솔 키(`UPSTAGE_API_KEY`)를 설정하면 저장소 루트에서 `solar-pro4`가 `SKILL.md`와 실행 근거를 읽어 새 폴더에 보고서를 처음부터 작성한다. 덕성여대 AIMY 게이트웨이 키를 쓸 때는 `AIMY_API_KEY`와 `--provider aimy`를 사용한다. [Upstage API](https://console.upstage.ai/api/chat) · [AIMY 키 관리](https://aimy.duksung.ac.kr/dashboard/developers?tab=keys)
 
 ```powershell
 $env:UPSTAGE_API_KEY = "<발급받은_Upstage_API_키>"
@@ -42,20 +42,28 @@ python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/metho
 
 ### 3단계 · 새 물질 입력 및 재현 실행 (아스피린 및 임의 표적)
 
-저장된 아스피린 근거로 `solar-pro4` 보고서 생성만 바로 시험할 수도 있고, 별도 Python 3.11 환경에서 임의의 새 물질 SMILES를 처음부터 탐색·예측해 보고서를 만들 수도 있다. (`publish.py`의 표적 가드가 메토카르바몰 전용 지시를 자동 차단한다.)
+저장된 아스피린 근거로 `solar-pro4` 보고서 생성만 바로 시험할 수도 있고, 임의의 새 물질 SMILES를 처음부터 탐색·예측해 보고서를 만들 수도 있다. (`publish.py`의 표적 가드가 메토카르바몰 전용 지시를 자동 차단한다.)
+
+> **출력 파일명 규칙:** `publish.py`는 연구 폴더 `input.json`에 영문 표적명(`english_name` 또는 ASCII `name`)이 있으면 `<slug>-synthesis-report.{docx,pdf}`로, 한글 이름만 있으면 `report.{docx,pdf}`로 저장한다. 따라서 `english_name`이 있는 메토카르바몰은 `methocarbamol-synthesis-report.docx`, 한글명만 기록된 `results/aspirin-reproduction`이나 아래 이부프로펜 예시는 새 생성 시 `report.docx`가 출력된다.
 
 ```powershell
-# (A) 저장된 아스피린 실행 근거로 solar-pro4 보고서 바로 생성
+# (A) [.venv-report] 저장된 아스피린 실행 근거로 solar-pro4 보고서 바로 생성
 python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/aspirin-reproduction --out runs/aspirin-solar
 python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/aspirin-solar/report.docx
 
-# (B) 임의의 새 물질을 처음부터 초기화·탐색·조판 (AiZynthFinder는 별도 Python 3.11 환경에서 실행)
+# (B) 임의의 새 물질을 처음부터 초기화·탐색·조판
+# 1) [.venv-report] 연구 폴더 초기화 (RDKit 사용)
 python -X utf8 skill/synthesis-report/scripts/study.py init --study results/ibuprofen --name "이부프로펜" --smiles "CC(C)Cc1ccc(C(C)C(=O)O)cc1" --source "PubChem CID 3672"
-# -> Python 3.11(.venv-aizynth, numpy==1.26.4, pyarrow==17.0.0)에서 aizynth_run.py 실행 후:
+# 2) [.venv-aizynth] Python 3.11(numpy==1.26.4, pyarrow==17.0.0)에서 aizynth_run.py 실행
+#    (세부 명령은 skill/synthesis-report/scripts/aizynth_setup.md 참조)
+# 3) [.venv-report] 탐색 결과에서 정방향 단계 추출 (RDKit 사용)
 python -X utf8 skill/synthesis-report/scripts/study.py steps --study results/ibuprofen --out results/ibuprofen/raw/predictions/inputs.json
-# -> 조건·수율 모델 실행(predict_models.py, condition_yields.py) 후 조판 환경(.venv-report)에서:
+# 4) [각 조건·수율 추론 환경] predict_models.py, condition_yields.py 실행
+#    (세부 명령은 skill/synthesis-report/scripts/predict_usage.md 참조)
+# 5) [.venv-report] 근거 수집 → Solar Pro 4 조판 → 수치 검증
 python -X utf8 skill/synthesis-report/scripts/collect.py --study results/ibuprofen
 python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/ibuprofen --out runs/ibuprofen-solar
+python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/ibuprofen-solar/report.docx
 ```
 
 ### 과제 필수 모델 6종 및 주요 도구 공식 저장소
@@ -69,6 +77,8 @@ python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstag
 | 수율 예측 | Yield-BERT (`rxn_yields`) | https://github.com/rxn4chemistry/rxn_yields | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
 | 수율 지문·회귀 | DRFP | https://github.com/reymond-group/drfp | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
 | 정방향 검증 (추가) | ReactionT5v2 | https://github.com/sagawatatsuya/ReactionT5v2 | [조건·수율 실행 안내](skill/synthesis-report/scripts/predict_usage.md) |
+
+## 메토카르바몰 핵심 결과
 
 이 아래는 메토카르바몰에서 얻은 결과와 그 해석이다.
 
@@ -141,32 +151,25 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 구아이페네신으로 메토카르바몰을 제조한 공정에서 Nemala 등은 β-이성질체를 분리해 구조를 확인했다. Pouli 등은 **이미 합성된 메토카르바몰**을 pH 8–10, 70–80 °C의 완충 수용액에 두고 HPLC로 시간별 농도를 측정했다. 그 조건에서는 가수분해가 주로 β-이성질체를 거쳐 구아이페네신으로 진행했다. **그 분해 경로가 카바모일화 조건에서도 열리는지 따로 대조했다.** 저장한 R5 조건 후보 9개를 분해 관찰과 같은 세 축으로 읽으면, 수성 매질 **0/9**, 수산화물 **0/9**이고 온도를 출력한 6개는 모두 **30 °C 미만**으로 분해가 관찰된 하한 70 °C보다 40 °C 이상 낮다. 세 축을 함께 만족하는 후보는 **0개**다. 즉 모델이 추천한 조건에서는 보고된 분해 경로가 열리지 않는다. 다만 이는 적어 둔 조건끼리의 비교이고 어느 쪽의 속도도 측정하지 않았으며, Nemala의 포스겐·암모니아 공정과 결합 이후의 수성 후처리는 이 비교에 들어 있지 않다. 그래서 공정 시료에서 분리한 β의 생성 시점은 여전히 이 자료로 가릴 수 없다. 보고서에는 반응 직후 시료, 같은 시료의 후처리 전후, 순수 메토카르바몰 표준을 비교하는 측정 설계를 실었다. [공정의 불순물 분리](https://japsonline.com/admin/php/uploads/3121_pdf.pdf) · [시간별 분해 실험](https://pubmed.ncbi.nlm.nih.gov/8046603/) · [시료 채취 설계와 문헌 근거](results/methocarbamol/raw/literature/crosscheck.json)
 
-**5순위 경로 두 번째 단계**인 글리시돌·구아이아콜의 구아이페네신 합성은 US4390732A의 실시예와 반응물·생성물이 일치한다. NaOH를 사용한 실시예 1의 분석 수율은 93.8%였고, 같은 성분을 넣은 Yield-BERT와 DRFP 회귀 출력은 각각 17.30%, 42.28%였다. KOCN을 사용한 실시예 2는 같은 순서로 94.2%, 18.72%, 37.90%였다. 실측값과 모델 출력의 차이는 이 두 실시예에서 51.5~76.5%p였다. 실험 온도 90 °C는 회귀기 입력에 포함되지 않는다. 실시예 5의 82%는 첫 결정화 후의 분리 수율이다. 최종 약물 단계 A2와 R5의 실측 수율은 미확정이다. [특허 실시예 1·2·5](https://patents.google.com/patent/US4390732A/en) · [실제 모델 입출력](results/methocarbamol/raw/literature/guai-patent/) · [수율 대조 그림](report/final/figures/literature-yields.png)
+**5순위 경로 두 번째 단계**인 글리시돌·구아이아콜의 구아이페네신 합성은 US4390732A의 실시예와 반응물·생성물이 일치한다. NaOH를 사용한 실시예 1의 분석 수율은 93.8%였고, 같은 성분을 넣은 Yield-BERT와 DRFP 회귀 출력은 각각 17.30%, 42.28%였다. KOCN을 사용한 실시예 2는 같은 순서로 94.2%, 18.72%, 37.90%였다. 실측값과 모델 출력의 차이는 이 두 실시예에서 51.5–76.5%p였다. 실험 온도 90 °C는 회귀기 입력에 포함되지 않는다. 실시예 5의 82%는 첫 결정화 후의 분리 수율이다. 최종 약물 단계 A2와 R5의 실측 수율은 미확정이다. [특허 실시예 1·2·5](https://patents.google.com/patent/US4390732A/en) · [실제 모델 입출력](results/methocarbamol/raw/literature/guai-patent/) · [수율 대조 그림](report/final/figures/literature-yields.png)
 
 ## 파일과 재현 방법
 
-교수자가 새 물질을 입력할 때는 저장소 루트에서 `skill/synthesis-report/SKILL.md`를 하네스에 읽힌 뒤 물질명 또는 SMILES를 지정한다. 이미 제출된 메토카르바몰 원고는 인증 없이 다시 조판할 수 있다. 먼저 `python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt`를 실행한 뒤, 새 출력 폴더를 지정한다. 이 조판 환경은 모델 추론 환경과 분리한다. 저장소를 새로 받아 빈 가상환경(Python 3.14.6, 윈도)에서 아래 세 줄만 따라갔을 때 18쪽과 `불일치 0건`이 그대로 나오는 것을 확인했다.
-
-```powershell
-Copy-Item -LiteralPath report/final -Destination runs-final-replay -Recurse
-python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs-final-replay
-python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final-replay/methocarbamol-synthesis-report.docx
-```
+제출본 무인증 재조판, `UPSTAGE_API_KEY` 기반 `solar-pro4` 직접 재실행, 아스피린 및 임의 물질 재현 명령은 상단 [교수자 빠른 재현 (3단계)](#교수자-빠른-재현-3단계)에 정리했다. 저장소를 새로 받아 빈 가상환경(Python 3.14.6, 윈도)에서 1단계 명령만 따라갔을 때 18쪽과 `불일치 0건`이 그대로 나오는 것을 확인했다.
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 요청](report/final/solar-edit-request.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
 Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF와 Microsoft Word에서 나눈 DOCX 모두 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9–10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조·특허 50건 정방향 시험(표 18)·검증기 오류 주입 시험(표 19–20), 13–14쪽은 PM6의 공표 오차와 두 자리 차이, 16–17쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 186회와 표 641셀을 검사해 **불일치 0건**을 확인했다. Solar 응답 원문과 해시는 그대로 두고, 문헌 표 번호 앞의 저자 이름 2곳, 그림 12 캡션의 실시예 번호, 표 14의 모델명은 조판할 때 [표기 교정 목록](report/final/corrections.json)으로 고쳤다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json)
 
-초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
+초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 본문을 손으로 고치는 대신 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
 
-보고서 작성 지침은 AAAlab Research Manuscript Harness의 원자료·조판 대조, Claude Scientific Writer의 주장과 출처 연결, Scientific Agent Skills의 동료검토·그림 가독성 원칙을 참고했다. 본문의 근거 표시는 Word와 PDF에서 같은 그림·표 번호로 바뀐다. 참고한 원문과 버전은 스킬의 작성 지침에 있다. [Solar Pro 4 작성 지침과 참고 출처](skill/synthesis-report/SKILL.md#solar-pro-4-작성-지침)
+보고서 작성 지침은 AAAlab Research Manuscript Harness의 원자료·조판 대조, Claude Scientific Writer의 주장과 출처 연결, Scientific Agent Skills의 동료검토·그림 가독성 원칙을 참고했다. 본문의 근거 표시는 Word와 PDF에서 같은 그림·표 번호로 바뀐다. 첫 그림은 구아이페네신의 **말단과 가운데 –OH를 서로 다른 색으로 표시한 두 갈래 구조도**로 구성하고, 실제 역합성 모델이 찾은 경로는 별도 그림으로 제시했다. 결론에서는 ① 약전·문헌으로 확인한 사실, ② 모델이 실제로 출력한 결과, ③ 실험 없이는 결정할 수 없는 선택성과 불순물 함량을 구분했다. 참고한 원문과 버전은 스킬의 작성 지침에 있다. [Solar Pro 4 작성 지침과 참고 출처](skill/synthesis-report/SKILL.md#solar-pro-4-작성-지침)
 
 수업의 프로프라놀롤 예시 스킬을 따라 첫쪽에 경로·조건·수율을 요약했다. 5절에서는 같은 반응 단계의 조건 후보와 보고 가능한 수율을 한 행에서 읽을 수 있다. 6절은 모델의 실패와 시험 오차, 7절은 저장소 링크·버전·실행 결과를 담고 있다. 메토카르바몰의 물성과 3D 구조 등 추가 분석은 8절에 모았다.
 
-다른 컴퓨터에서 저장된 근거로 검토본을 재생성하려면 저장소 루트에서 아래를 실행한다. 그림과 PDF에는 한글 글꼴이 필요하다. Windows의 맑은 고딕을 자동 인식하며, 다른 환경에서는 그림용 `SYNTHESIS_FONT`와 PDF용 TrueType 글꼴 `SYNTHESIS_PDF_FONT`를 지정할 수 있다.
+다른 컴퓨터에서 저장된 근거로 Word 메모용 검토본(`review`)을 재생성하려면 조판 환경(`.venv-report`)에서 아래를 실행한다. 그림과 PDF에는 한글 글꼴이 필요하다. Windows의 맑은 고딕을 자동 인식하며, 다른 환경에서는 그림용 `SYNTHESIS_FONT`와 PDF용 TrueType 글꼴 `SYNTHESIS_PDF_FONT`를 지정할 수 있다.
 
 ```powershell
-python -m pip install -r skill/synthesis-report/scripts/report-requirements.txt
 python -X utf8 skill/synthesis-report/scripts/collect.py --study results/methocarbamol
 python -X utf8 skill/synthesis-report/scripts/publish.py review --study results/methocarbamol --out runs/methocarbamol-review
 python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/methocarbamol-review/review.docx
@@ -176,19 +179,19 @@ python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/metho
 
 스킬을 등록한 하네스에서는 `$synthesis-report 메토카르바몰. 저장된 모델 결과로 합성 경로·조건·수율을 비교하고, Upstage 콘솔의 Solar Pro 4로 최종 Word와 PDF를 작성해 줘.`라고 입력한다. 파일을 직접 읽는 하네스에서는 같은 요청에 `skill/synthesis-report/SKILL.md` 경로를 지정한다.
 
-메토카르바몰 경로 탐색을 독립적으로 반복해 저장된 6개 경로의 구조·순서·점수가 일치했다. 별도 작업 폴더에서 아스피린 SMILES로 새 연구를 시작해 AiZynthFinder, ASKCOS v2 FP, Parrot, Yield-BERT, DRFP와 조건별 수율 입력을 실행했다. 같은 스킬을 받은 Solar Pro 4가 아스피린의 정방향 경로와 모델 한계를 담은 PDF 5쪽과 Word 6쪽을 생성했다. 재현 시험에는 이 PC에 설치한 모델과 캐시를 사용했다. [아스피린 모델 실행 원본](results/aspirin-reproduction) · [아스피린 PDF](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 Solar 요청·응답과 Word](report/aspirin-reproduction) · [메토카르바몰 경로 독립 재실행](results/methocarbamol/raw/aizynth/baseline_replay.json)
+메토카르바몰 경로 탐색을 독립적으로 반복해 저장된 6개 경로의 구조·순서·점수가 일치했다. 별도 작업 폴더에서 아스피린 SMILES로 새 연구를 시작해 AiZynthFinder, ASKCOS v2 FP, Parrot, Yield-BERT, DRFP와 조건별 수율 입력을 실행했다. 같은 스킬을 받은 Solar Pro 4가 아스피린의 정방향 경로와 모델 한계를 담은 PDF 5쪽과 Word 6쪽을 생성했다. 재현 시험에는 이 PC에 설치한 모델과 캐시를 사용했다. [아스피린 모델 실행 원본](results/aspirin-reproduction) · [아스피린 PDF](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 Word](report/aspirin-reproduction/aspirin-synthesis-report.docx) · [아스피린 Solar 요청·응답 폴더](report/aspirin-reproduction) · [메토카르바몰 경로 독립 재실행](results/methocarbamol/raw/aizynth/baseline_replay.json)
 
 ## 실제 실행에서 확인한 점
 
 - **AiZynthFinder**는 기본 USPTO 정책·ZINC 재고로 찾은 120개 경로 중 13개를 재고 기준으로 완결했다. 저장된 1순위는 **알릴 카바메이트 → 글리시딜 카바메이트 → 메토카르바몰**의 2단계이며, 두 번째 단계는 아래 SynthEx 후보와 같다. 5순위는 구아이페네신을 거쳐 마지막에 카바메이트를 형성하는 3단계 비교 경로다. 원래 재고에 표적과 구아이페네신이 모두 없어 구아이페네신을 제외한 재탐색은 필요하지 않았다. **동점 2순위는 정방향 실험 후보에서 제외했다.** 첫 단계인 템플릿 26596은 아세톤과 자유 카바민산에서 글리시딜 카바메이트가 생긴다고 기록했다. 기재된 성분의 분자식 합은 C₄H₉NO₃ → C₄H₇NO₃이다. 중원자 수는 맞지만 단순 축합으로는 에폭사이드 형성과 수소 두 개의 차이를 설명하기 어렵다. 저온 얼음에서 자유 카바민산을 관측한 연구는 있어도 이 경로에 쓸 분리 시약의 조달·사용은 확인되지 않았다. 1·2순위의 `state score`는 똑같이 0.994039853898894였다. [기본 탐색 원본](results/methocarbamol/raw/aizynth/baseline.json) · [카바민산 관측 실험](https://doi.org/10.1021/acscentsci.3c01108)
 - **SynthEx**는 글리시딜 카바메이트와 구아이아콜로부터 메토카르바몰로 이어지는 에폭사이드 개환 한 단계를 제안했다. 이 단계에서 생기는 결합은 아릴 에터다. 두 전구체의 재고가 확인되지 않았고 편집기가 6턴 안에 수정안을 내지 않아 최종 검토가 종료됐다. [예측 구조](results/methocarbamol/raw/synthex/routes.tree.json) · [체크포인트](results/methocarbamol/raw/synthex/manifest.json)
 - **조건 모델**에서 개환 단계의 1순위는 수업용 ASKCOS v2 FP가 아세토나이트릴·탄산칼륨(63.8 °C), Parrot이 에탄올·수산화나트륨(온도 미제공), 공개 ASKCOS QUARC가 에탄올·트리에틸아민(20 °C 이상 30 °C 미만)이었다. 두 구조 시험 P1·P2의 상위 성분 조합 중 공통/전체는 v2 FP가 2/4, Parrot이 0/6, QUARC가 1/3이었다. 분모는 두 입력을 합쳐 중복을 제거한 조합 수다. [ASKCOS v2 FP](results/methocarbamol/raw/predictions/askcos.json) · [Parrot](results/methocarbamol/raw/predictions/parrot.json) · [QUARC](results/methocarbamol/raw/predictions/askcos_quarc.json) · [비교 원본](results/methocarbamol/raw/predictions/probe_overlap.json)
-- **조건별 수율 모델 출력**은 같은 A2 반응식에 실제 1순위 성분을 추가해 얻었다. Yield-BERT와 DRFP 순서로, 추가 성분 없는 대조는 14.99%와 40.55%, ASKCOS v2 FP는 18.71%와 39.73%, QUARC는 21.98%와 40.39%, Parrot은 20.77%와 41.20%였다. 두 회귀기는 C–N 커플링으로 학습했다. A2는 에폭사이드 고리 열림이며 세 조건을 넣은 최대 지문 유사도도 0.0710~0.0909로 시험 최솟값 0.2192보다 낮다. 온도는 수율 회귀 입력에 쓰지 않았다. 세 단계와 전체 경로의 수율은 미확정이다. [조건별 입력·두 모델 응답·지문 대조](results/methocarbamol/raw/predictions/condition-yields) · [재실행 방법](skill/synthesis-report/scripts/predict_usage.md)
-- **DRFP 시험 오차**는 학습 반응과 지문이 같은 80건에서 평균 15.87 %p, 일치하는 학습 지문이 없는 145건에서 평균 23.32 %p였다. **이 시험에서는 지문이 다른 그룹의 평균 절대 오차(MAE)가 7.45 %p 더 컸다.** 전체 225건의 MAE는 20.67 %p로, 학습 세트의 평균 수율을 모든 시험 반응에 적용한 기준선(26.28 %p)보다 5.61 %p 작았다. [시험별 유사도·실측 수율·예측 오차](results/methocarbamol/raw/predictions/drfp-domain.json)
+- **조건별 수율 모델 출력**은 같은 A2 반응식에 실제 1순위 성분을 추가해 얻었다. Yield-BERT와 DRFP 순서로, 추가 성분 없는 대조는 14.99%와 40.55%, ASKCOS v2 FP는 18.71%와 39.73%, QUARC는 21.98%와 40.39%, Parrot은 20.77%와 41.20%였다. 두 회귀기는 C–N 커플링으로 학습했다. A2는 에폭사이드 고리 열림이며 세 조건을 넣은 최대 지문 유사도도 0.0710–0.0909로 시험 최솟값 0.2192보다 낮다. 온도는 수율 회귀 입력에 쓰지 않았다. 세 단계와 전체 경로의 수율은 미확정이다. [조건별 입력·두 모델 응답·지문 대조](results/methocarbamol/raw/predictions/condition-yields) · [재실행 방법](skill/synthesis-report/scripts/predict_usage.md)
+- **DRFP 시험 오차**는 학습 반응과 지문이 같은 80건에서 평균 15.87%p, 일치하는 학습 지문이 없는 145건에서 평균 23.32%p였다. **이 시험에서는 지문이 다른 그룹의 평균 절대 오차(MAE)가 7.45%p 더 컸다.** 전체 225건의 MAE는 20.67%p로, 학습 세트의 평균 수율을 모든 시험 반응에 적용한 기준선(26.28%p)보다 5.61%p 작았다. [시험별 유사도·실측 수율·예측 오차](results/methocarbamol/raw/predictions/drfp-domain.json)
 - **MOPAC PM6**에서 pKa(O14)−pKa(O12)는 세 시작 배치에서 0.226, 2.245, 0.186이었다. 가운데 O12의 계산 pKa가 모두 더 작았고, 이 산소에 카바메이트가 붙으면 β-이성질체가 된다. R5의 후보에는 알콕사이드를 미리 형성할 강염기가 없어 이 산성도 순서로 중성 산소의 공격 속도 순위를 매길 수 없다. A2에서 염기와 비교할 산성 자리는 다른 분자인 구아이아콜의 페놀성 O–H다. [구아이페네신](results/methocarbamol/raw/mopac/guaifenesin/summary.json) · [구아이아콜](results/methocarbamol/raw/mopac/guaiacol/summary.json)
 - **EPI Suite**에서 메토카르바몰의 추정 녹는점은 120.5 °C, DB 수록값은 92 °C다. 용매에서는 추정값의 오차가 더 크고 **방향도 일정하지 않다.** 디클로로메탄은 추정 끓는점 105.5 °C에 수록값 40.0 °C로 추정값이 65.5 °C 높고, 메탄올은 추정 39.4 °C에 수록값 64.7 °C로 25.3 °C 낮다. 그래서 A1의 추천 온도 26.8 °C에서 디클로로메탄의 끓는점 여유는 추정값으로 약 79 °C, 수록값으로 13 °C가 된다. 메탄올은 R5의 Parrot 2순위이고 Parrot은 온도를 내지 않아 같은 대조를 할 수 없다. **추정값만으로 "추천 온도에서 끓는가"를 판단하면 두 용매에서 서로 반대 방향으로 틀린다.** 아세토나이트릴은 A2의 63.8 °C가 EPI의 압력 불명 수록값 59.6 °C를 넘지만 NIST 상압 끓는점 81.65 °C보다 낮다. [EPI 원본 요약](results/methocarbamol/raw/physical/summary.csv) · [NIST 아세토나이트릴](https://webbook.nist.gov/cgi/cbook.cgi?ID=C75058&Mask=4)
 - **3D 접근 공간**에서 A2의 에폭사이드 말단 C7이 치환 C6보다 여섯 배치 모두 넓었다(중앙값 3.81 Å와 1.74 Å). R5의 구아이페네신은 말단 O14가 23개 배치 중 16개에서 더 넓었고, 나머지 7개에서는 가운데 O12가 더 넓었다(각 자리 중앙값 4.96 Å와 3.82 Å). **이 16:7은 에너지 순서와 부분적으로만 갈린다.** 2.20 kcal/mol 아래의 아홉 배치(0.00–1.54 kcal/mol)는 예외 없이 말단이 넓었고, 가운데가 넓은 일곱 배치는 모두 2.20 kcal/mol 이상이다. 그러나 그 위에서는 두 무리가 섞인다. 말단이 넓은 배치는 0.00–4.95 kcal/mol, 가운데가 넓은 배치는 2.20–4.68 kcal/mol에 걸쳐 있어 2.20–4.68 구간이 겹치고, 이 구간의 열네 배치 중 일곱은 여전히 말단이 넓다. 즉 에너지가 낮은 쪽에서만 분리되고 전체가 에너지로 나뉘지는 않는다. 볼츠만 가중은 하지 않았으므로 이 경향을 배치 분율로 환산하지 않는다. 탄소의 뒷면 접근과 중성 알코올 산소의 열린 방향을 각각 RDKit로 측정했다.
-  - **왜 겹치는지는 DS로 잰 거리에 나타난다.** 최저 에너지 배치 1에서 가운데 O12의 수소는 메톡시 산소 O2를 향해 H⋯O 2.00 Å, O–H⋯O 150°에 있다. 분자 내 수소 결합의 기하 조건을 만족하는 접촉이며, 이 접힘이 배치를 안정화하는 동시에 가운데 산소를 고리 쪽으로 끌어당겨 접근 방향을 막는다. 가운데가 더 열린 배치 10에서는 같은 쌍의 O⋯O가 6.10 Å로 끊어져 있다. 같은 배치에서 측정된 나머지 접촉(O–H⋯O 110°, 114°, 115°)은 결합한 원자들의 기하에서 비롯한 근접이므로 수소 결합으로 세지 않았다. 이 계산은 MMFF94s 고립 분자 배치이고 추천 용매 중 에탄올·물은 수소 결합 주개이므로, 용액에서 이 접힘이 유지된다고 보지 않는다. [DS 측정 거리](results/methocarbamol/raw/physical/guaifenesin-3d/ds-monitor-distances.csv) [에폭사이드 거리](results/methocarbamol/raw/physical/epoxide-approach.csv) · [구아이페네신 배치별 거리](results/methocarbamol/raw/physical/guaifenesin-3d/rays.csv) · [구아이페네신 3D 구조](results/methocarbamol/raw/physical/guaifenesin-3d/conformers.sdf)
+  - **왜 겹치는지는 DS로 잰 거리에 나타난다.** 최저 에너지 배치 1에서 가운데 O12의 수소는 메톡시 산소 O2(DS 장면 번호 O1)를 향해 H⋯O 2.00 Å, O–H⋯O 150°에 있다. 분자 내 수소 결합의 기하 조건을 만족하는 접촉이며, 이 접힘이 배치를 안정화하는 동시에 가운데 산소를 고리 쪽으로 끌어당겨 접근 방향을 막는다. 가운데가 더 열린 배치 10에서는 같은 쌍의 O⋯O가 6.10 Å로 끊어져 있다. 같은 배치에서 측정된 나머지 접촉(O–H⋯O 110°, 114°, 115°)은 결합한 원자들의 기하에서 비롯한 근접이므로 수소 결합으로 세지 않았다. 이 계산은 MMFF94s 고립 분자 배치이고 추천 용매 중 에탄올·물은 수소 결합 주개이므로, 용액에서 이 접힘이 유지된다고 보지 않는다. [DS 측정 거리](results/methocarbamol/raw/physical/guaifenesin-3d/ds-monitor-distances.csv) · [에폭사이드 거리](results/methocarbamol/raw/physical/epoxide-approach.csv) · [구아이페네신 배치별 거리](results/methocarbamol/raw/physical/guaifenesin-3d/rays.csv) · [구아이페네신 3D 구조](results/methocarbamol/raw/physical/guaifenesin-3d/conformers.sdf)
 
 ### 구아이페네신의 두 산소에 대해 각 근거가 보여 주는 것
 
@@ -270,7 +273,47 @@ python -X utf8 skill/synthesis-report/scripts/forward_check.py score --protocol 
 python -X utf8 skill/synthesis-report/scripts/patent_overlap.py --study results/methocarbamol --library <템플릿.csv.gz> --corpus-dir <특허_자료_폴더> --out runs/patent-overlap.json
 ```
 
-## 왜 메토카르바몰인가?
+## 추가 분석 상세
+
+### Discovery Studio Visualizer · 구아이페네신 두 배치의 공간채움 모형
+
+위 본문에서는 SDF·RDKit 기준 번호(`O12` 가운데 2차 –OH, `O14` 말단 1차 –OH, `O2` 메톡시 산소)를 사용했다. 반면 저장한 Discovery Studio(DS) 장면에서는 그림 가독성을 위해 원소별 번호를 다시 붙여 **`O3`가 가운데 산소(SDF O12), `O4`가 말단 산소(SDF O14), `O1`이 메톡시 산소(SDF O2), `O2`가 아릴에터 산소(SDF O9)**를 가리킨다. (특히 `O2`는 SDF에서 메톡시 산소, DS 장면에서 아릴에터 산소이므로 아래 대응표를 기준으로 읽는다.)
+
+| 자리 | SDF·`rays.csv` 번호 | 저장한 DS 장면의 이름 |
+|---|---|---|
+| 가운데 2차 –OH 산소 | O12 | **O3** |
+| 말단 1차 –OH 산소 | O14 | **O4** |
+| 가운데 탄소 · 말단 탄소 | C11 · C13 | C9 · C10 |
+| 아릴에터 쪽 CH₂ | C10 | C8 |
+| 메톡시 산소 · 아릴에터 산소 | O2 · O9 | O1 · O2 |
+
+DS 장면에서 가운데 2차 알코올 산소는 **주황 O3(SDF O12)**, 말단 1차 알코올 산소는 **파랑 O4(SDF O14)**로 표시했다. 두 그림은 C8–C9–C10 골격을 기준으로 시선과 배율을 맞췄다. 왼쪽은 최저 에너지 배치 1, 오른쪽은 에너지순으로 처음 가운데 산소 쪽 접근 공간이 더 넓어진 배치 10이다.
+
+![구아이페네신 배치 1과 10의 공간채움 구조, 두 산소의 가상점 거리와 다섯 원자 쌍의 DS 측정값](report/final/figures/ds-guaifenesin-comparison.png)
+
+배치 1에서는 말단 O4(SDF O14) 쪽 가상점에서 가장 가까운 중원자까지 **4.97 Å**, 가운데 O3(SDF O12) 쪽에서는 **3.41 Å**였다. 배치 10에서는 **가운데 3.93 Å**, **말단 3.62 Å**로 순서가 바뀌었다. 가상점은 각 산소에서 2.8 Å 떨어진 두 후보 중 주변 중원자와 더 멀리 떨어진 쪽을 택했다. 이 거리로 비교할 수 있는 것은 선택한 방향의 빈 공간까지다. [배치 1 원본 PNG](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.png) · [배치 10 원본 PNG](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.png) · [23개 배치의 RDKit 좌표와 거리](results/methocarbamol/raw/physical/guaifenesin-3d/rays.csv)
+
+DS의 거리 모니터는 원자핵 사이의 거리를 잰다. 배치 1에서 O3(SDF O12)의 3.0 Å 안에는 직접 결합하지 않은 중원자가 **5개** 있다. C10·C8·O4와 더불어 메톡시 산소 O1(SDF O2, 2.897 Å)과 아릴에터 산소 O2(SDF O9, 2.899 Å)도 이 범위에 든다. O4(SDF O14)에서는 C9(2.413 Å)와 O3(2.766 Å) 두 개다. O4에서 그다음 가까운 **탄소** C8은 3.774 Å에 있다. 배치 10에서 O3–O1(메톡시)은 6.096 Å, O3–O2(아릴에터)는 3.663 Å로 늘어난다. 저장한 두 DS 장면에는 거리 모니터가 각각 7개씩 들어 있다. [DS 원자 쌍별 측정 원본](results/methocarbamol/raw/physical/guaifenesin-3d/ds-monitor-distances.csv) · [배치 1 DS 장면](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.dsv) · [배치 10 DS 장면](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.dsv)
+
+**그림 재현.** Windows의 저장소 루트에서 다음 명령을 실행하면 Visualizer가 임시 폴더에서 두 SDF를 열어 다시 측정한다. PNG·DSV 두 쌍과 거리 CSV가 생기고, 비교판은 기존 `rays.csv`의 가상점 거리와 새 측정값을 사용한다. 이미 저장된 DS 그림으로 비교판만 만들 때는 `--render-with`와 실행 파일 경로를 생략한다. [두 SDF와 DS 스크립트](results/methocarbamol/raw/physical/guaifenesin-3d/)
+
+```powershell
+python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.py --render-with "C:\Program Files\BIOVIA\Discovery Studio 2025\bin\DiscoveryStudio2025.exe" --review-figures runs/ds-figures
+```
+
+### 하네스 비교 · OpenCode와 Pi
+
+최신 제출 스킬과 동일한 근거로 OpenCode와 Pi에서 Solar Pro 4 원고를 두 번씩 작성했다. 네 원고 모두 사전 항목 6/6을 충족했다. 두 하네스 모두 1회차에는 분자식이 같은 물질을 β-이성질체로 맞혔고 2회차에는 전구체 구아이페네신으로 잘못 썼다. Pi 두 원고는 같은 역합성 모델이 두 표적에 낸 경로 12쌍을 모델 간 비교라고 했고, OpenCode 두 원고도 두 표적을 명시하지 않았다. 네 실행의 시스템 지침 해시도 모두 달라 하네스와 회차 효과를 분리할 수 없다. [네 원고·API 응답](results/methocarbamol/raw/harness/solar-writing-critical/) · [원문별 판정](results/methocarbamol/raw/harness/solar-writing-critical/reading-audit.json)
+
+이전 스킬(커밋 `89c715c`)로는 로컬 Qwen2.5-1.5B-Instruct를 사용해 두 하네스의 자료 판독 결과를 비교했다. OpenCode 1.2.10과 Pi 0.73.1은 서로 다른 시스템 지침을 받았고 응답 해시는 일치했다. 두 답은 근거값을 포함했다.
+
+별개로 **형식 준수에는 실패했다.** 요청한 네 필드의 정확 일치는 양쪽 모두 0/4다. 두 답이 지정한 키(`A2_carbon` 등) 대신 근거 자료의 구조를 그대로 복사했고 해석 문장도 생성하지 않았다. 정해진 형식을 놓친 원인은 이 단회 비교만으로 특정할 수 없다.
+
+`comparison.json`의 요청 기록은 4건이다. OpenCode의 첫 요청이 CPU에서 응답 대기 240초에 도달해 자동 재요청됐고(두 요청의 사용자·시스템 해시는 각각 일치), 나머지 한 건은 Pi의 내부 추가 요청으로 `exact_shared_input`이 `false`다. 채점 대상은 각 CLI가 반환한 응답 한 건씩이다. 이 비교는 로컬 모델의 근거 판독 한 건을 다루며 일반적인 하네스 성능으로 확대하지 않는다. [OpenCode 응답](results/methocarbamol/raw/harness/opencode.txt) · [Pi 응답](results/methocarbamol/raw/harness/pi.txt) · [요청·판정 기록](results/methocarbamol/raw/harness/comparison.json) · [비교 재현 방법](skill/synthesis-report/scripts/harness.md)
+
+## 연구 배경과 비교 설계
+
+### 왜 메토카르바몰인가?
 
 [구아이페네신](https://pubchem.ncbi.nlm.nih.gov/compound/3516)의 말단 1차 –OH를 카바메이트로 바꾸면 근육이완제 [메토카르바몰](https://pubchem.ncbi.nlm.nih.gov/compound/4107)이 된다. 반면 가운데 2차 –OH가 바뀌면 분자식과 분자량은 같지만 연결 위치가 다른 물질이 된다. 따라서 목표 분자량과 일치한다는 사실만으로 원하는 자리가 반응했다고 판단할 수 없다.
 
@@ -283,7 +326,7 @@ python -X utf8 skill/synthesis-report/scripts/patent_overlap.py --study results/
 
 실제 제조 공정에서 β-위치이성질체가 분리됐고 NMR로 결합 위치가 확인됐다. 또 다른 문헌 경로에서는 두 –OH가 모두 고리형 탄산에스터 생성에 참여한다. 최종 카바메이트의 위치와 처음 반응하는 산소를 구별해야 하는 이유다. [공정 불순물 연구, 그림 2·3](https://japsonline.com/admin/php/uploads/3121_pdf.pdf) · [고리형 중간체를 이용한 합성 연구](https://doi.org/10.1016/j.tetasy.2007.05.019)
 
-## 세 후보 비교
+### 세 후보 비교
 
 | 후보 | 보고서의 핵심 질문 | 선정 판단 |
 |---|---|---|
@@ -291,7 +334,7 @@ python -X utf8 skill/synthesis-report/scripts/patent_overlap.py --study results/
 | 에텐자미드 | 에터와 아마이드 중 어느 것을 먼저 형성하는 경로가 유리한가? | 구조와 경로 그림이 간결하다. 모델이 한 경로만 찾으면 나머지는 모델 결과가 아닌 문헌 비교안으로 제시해야 한다. |
 | 덱스판테놀 | 합성 경로가 목표물의 입체배치까지 보존하는가? | 입체화학을 시각화하기 좋다. 다만 출력에서 입체 표기가 누락된 것과 실제 반응에서 입체배치가 소실된 것은 구별해야 한다. |
 
-## 비교 설계: 두 생성물을 각각 입력한다
+### 비교 설계: 두 생성물을 각각 입력한다
 
 조건 모델은 생성물을 입력받아 조건을 추천하므로, 목표물만 넣으면 위치선택성에 관한 질문 자체를 할 수 없다. 대신 **같은 반응물에서 출발하는 두 반응 SMILES를 따로 만들어** 같은 모델·같은 설정에 넣고 출력을 비교한다.
 
@@ -317,28 +360,31 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 | ASKCOS 공개 QUARC | 1/3 | 2/4 | 0/5 | 0/5 |
 | Parrot | 0/6 | 3/3 | 0/6 | 0/6 |
 
-각 분수는 **상위 세 후보 중 공통 성분 조합 수 / 전체 고유 조합 수**다. 공급체를 넣었을 때 Parrot은 두 생성물에 테트라하이드로푸란, 메탄올, 디클로로메탄을 같은 순서로 냈다. ASKCOS v2 FP의 1순위는 목표물에서 디클로로메탄, β에서 테트라하이드로푸란으로 갈렸다. P1′은 R5와 같은 입력으로 세 모델 모두 R5의 조합 순위와 제공된 온도를 재현했다. 이 비교는 조건 추천의 입력 민감도를 측정하며 실험 생성물비는 미확정이다. [세 모델의 재실행 원본](results/methocarbamol/raw/predictions/donor) · [네 쌍의 비교](results/methocarbamol/raw/predictions/donor/comparison.json)
+각 분수는 **상위 세 후보 중 공통 성분 조합 수 / 전체 고유 조합 수**다. 공급체를 넣었을 때 Parrot은 두 생성물에 테트라히드로푸란, 메탄올, 디클로로메탄을 같은 순서로 냈다. ASKCOS v2 FP의 1순위는 목표물에서 디클로로메탄, β에서 테트라히드로푸란으로 갈렸다. P1′은 R5와 같은 입력으로 세 모델 모두 R5의 조합 순위와 제공된 온도를 재현했다. 이 비교는 조건 추천의 입력 민감도를 측정하며 실험 생성물비는 미확정이다. [세 모델의 재실행 원본](results/methocarbamol/raw/predictions/donor) · [네 쌍의 비교](results/methocarbamol/raw/predictions/donor/comparison.json)
 
-## 주제 선정 당시의 모델별 분석 계획
+## 설계 계획 및 검증 이력
+
+### 주제 선정 당시의 모델별 분석 계획
 
 | 단계 | 도구 | 기록하고 비교할 내용 |
 |---|---|---|
-| 합성 경로 | [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) · [SynThex](https://github.com/schwallergroup/synthex/tree/submission) | **먼저 `target_in_original_stock`과 기본 설정(USPTO 정책, ZINC 재고)의 경로 깊이를 기록한다.** 구아이페네신이 재고에 있으면 최상위 경로가 1단계로 끝날 수 있다. 그때는 구아이페네신을 재고에서 빼고 재탐색해 구아이아콜 + 에피클로로히드린·글리시딜 계열의 다단계 경로가 나오는지 확인하고, 바꾼 설정을 그대로 적는다. 기본 설정 결과와 변경 설정 결과를 **둘 다** 남긴다. |
+| 합성 경로 | [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) · [SynthEx](https://github.com/schwallergroup/synthex/tree/submission) | **먼저 `target_in_original_stock`과 기본 설정(USPTO 정책, ZINC 재고)의 경로 깊이를 기록한다.** 구아이페네신이 재고에 있으면 최상위 경로가 1단계로 끝날 수 있다. 그때는 구아이페네신을 재고에서 빼고 재탐색해 구아이아콜 + 에피클로로히드린·글리시딜 계열의 다단계 경로가 나오는지 확인하고, 바꾼 설정을 그대로 적는다. 기본 설정 결과와 변경 설정 결과를 **둘 다** 남긴다. |
 | 합성 조건 | [ASKCOS](https://gitlab.com/mlpds_mit/askcosv2/context_recommender) · [Parrot](https://github.com/wangxr0526/Parrot) | 두 모델에 같은 반응 SMILES를 입력해 상위 3개 용매·시약 조합을 비교한다. v2 FP의 온도는 원본 K와 변환한 °C, 공개 QUARC의 온도는 °C 구간으로 기록한다. Parrot 공개 USPTO 설정은 온도를 제공하지 않는다. |
 | 수율 | [Yield-BERT](https://github.com/rxn4chemistry/rxn_yields) · [DRFP](https://github.com/reymond-group/drfp) 기반 회귀 | 대상 반응과 학습 반응군을 먼저 비교한다. 카바모일화는 두 모델의 학습 범위 밖일 가능성이 높으므로, **학습 범위 안의 대조 반응을 같은 설정으로 함께 실행해** 범위 안에서의 오차와 나란히 제시한다. 그래야 "범위 밖"이 추정이 아니라 측정한 비교가 된다. DRFP 자체는 지문이므로 사용한 회귀 모델을 함께 명시하고, 학습 범위 밖의 숫자를 검증된 수율로 제시하지 않는다. |
 
-**실패도 결과로 남긴다.** SynThex를 포함해 시도한 모델별로 버전, 입력, 실행 설정, 원본 출력 또는 오류 메시지를 남긴다. `실행 오류`, `정상 종료했으나 경로 미발견`, `출력은 있으나 학습 범위 밖`을 구분하고, 로그로 확인하지 못한 원인은 추정이라고 표시한다.
+**실패도 결과로 남긴다.** SynthEx를 포함해 시도한 모델별로 버전, 입력, 실행 설정, 원본 출력 또는 오류 메시지를 남긴다. `실행 오류`, `정상 종료했으나 경로 미발견`, `출력은 있으나 학습 범위 밖`을 구분하고, 로그로 확인하지 못한 원인은 추정이라고 표시한다.
 
 **목표물 선택 결과.** 처음에는 다단계 경로가 없을 경우 구아이페네신으로 전환하는 방안도 검토했다. 실제로는 메토카르바몰까지 이어지는 기본 재고 경로와 구아이페네신을 거치는 비교 경로가 모두 나와 메토카르바몰을 유지했다.
 
-## 가산점 분석에서 확인할 질문
+### 가산점 분석에서 확인한 질문
 
 - **EPI Suite — 추천 온도에서 물질은 어떤 상태인가?** 반응물의 녹는점과 용매의 상압 끓는점을 실제 추천 온도 옆에 놓고, 수록값과 추정값을 구분한다. 녹는점 아래의 고체도 용매에 녹을 수 있다. 추천 온도가 순수 용매의 상압 끓는점을 넘으면 압력·혼합물 조성·환류 조건을 확인해야 액상의 실제 온도를 판단할 수 있다. 구아이페네신의 –OH와 에터 산소는 용매와 수소 결합할 수 있으나, 용해도 판정에는 별도 자료가 필요하다.
 - **MOPAC — 어느 O–H의 수소가 더 쉽게 떨어질 수 있는가?** 같은 PM6 설정에서 산성도의 방향과 초기 배치에 따른 변화를 확인한다. 3D 거리와 pKa는 서로 다른 성질을 측정하므로 두 값으로 지배적인 반응 요인이나 생성물비를 확정할 수 없다. 염기를 검토할 때는 같은 용매 척도에서 짝산의 pKa와 비교한다.
 - **Discovery Studio Visualizer — 어느 산소 주변에 접근 공간이 더 많은가?** 배치 1과 10을 같은 방향에서 보고 말단 산소를 파랑, 가운데 산소를 주황으로 표시했다. 각 산소와 주변 중원자 사이의 거리를 DS에서 측정하고, 같은 배치에서 RDKit로 계산한 접근 방향의 빈 공간과 함께 제시했다.
 - **하네스 비교(선택) — 실행 환경만 바꿔도 결과가 같은가?** 동일한 skill 파일, 모델, 입력, 설정을 유지하고 OpenCode·Pi·Feynman 등에서 하네스만 바꾼다. 경로와 수치가 달라졌는지, 같은 결과의 서술만 달라졌는지 나누어 비교한다.
 
-## 피드백 반영 현황
+<details>
+<summary><strong>피드백 반영 및 검증 이력 전체 보기 (20개 항목 완료)</strong></summary>
 
 | 할 일 | 이유 | 상태 |
 |---|---|---|
@@ -363,52 +409,4 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 | **클로르페네신 카바메이트 근연 대조(표 27)** | *o*-OMe를 *p*-Cl로 바꾼 근연 약물에 전 스택을 재실행해 모델별 치환기 민감도와 공통 결함을 구분했다 | 완료, 8절 표 27 반영 |
 | **Solar Pro 4 본문 생성** | Upstage의 실제 응답과 입력 해시를 보관했다. Word·PDF 18쪽, 그림 19개·표 29개, 불일치 0건을 확인했다 | 완료 |
 
-### 구아이페네신 두 배치의 공간채움 모형
-
-가운데 2차 알코올의 산소는 **주황 O3**, 말단 1차 알코올의 산소는 **파랑 O4**다. 두 그림은 C8–C9–C10 골격을 기준으로 시선과 배율을 맞췄다. 왼쪽은 최저 에너지 배치, 오른쪽은 에너지순으로 처음 가운데 산소 쪽의 접근 공간이 더 넓어진 배치다.
-
-![구아이페네신 배치 1과 10의 공간채움 구조, 두 산소의 가상점 거리와 다섯 원자 쌍의 DS 측정값](report/final/figures/ds-guaifenesin-comparison.png)
-
-배치 1에서는 말단 O4 쪽 가상점에서 가장 가까운 중원자까지 **4.97 Å**, 가운데 O3 쪽에서는 **3.41 Å**였다. 배치 10에서는 **가운데 3.93 Å**, **말단 3.62 Å**로 순서가 바뀌었다. 가상점은 각 산소에서 2.8 Å 떨어진 두 후보 중 주변 중원자와 더 멀리 떨어진 쪽을 택했다. 이 거리로 비교할 수 있는 것은 선택한 방향의 빈 공간까지다. [배치 1 원본 PNG](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.png) · [배치 10 원본 PNG](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.png) · [23개 배치의 RDKit 좌표와 거리](results/methocarbamol/raw/physical/guaifenesin-3d/rays.csv)
-
-DS의 거리 모니터는 원자핵 사이의 거리를 잰다. 배치 1에서 O3의 3.0 Å 안에는 직접 결합하지 않은 중원자가 **5개** 있다. C10·C8·O4와 더불어 두 에터 산소 O1(2.897 Å)과 O2(2.899 Å)도 이 범위에 든다. O4에서는 C9(2.413 Å)와 O3(2.766 Å) 두 개다. O4에서 그다음 가까운 **탄소** C8은 3.774 Å에 있다. 배치 10에서 O3–O1은 6.096 Å, O3–O2는 3.663 Å로 늘어난다. [DS 원자 쌍별 측정 원본](results/methocarbamol/raw/physical/guaifenesin-3d/ds-monitor-distances.csv)
-
-DS로 SDF를 처음 열면 가운데·말단 산소의 이름은 O12·O14다. 저장한 DS 장면에서는 그림에 맞춰 원소별로 번호를 붙였다. 두 장면에는 거리 모니터가 각각 7개씩 들어 있다. [배치 1 DS 장면](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.dsv) · [배치 10 DS 장면](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.dsv)
-
-| 자리 | SDF·`rays.csv` 번호 | 저장한 DS 장면의 이름 |
-|---|---|---|
-| 가운데 2차 –OH 산소 | O12 | **O3** |
-| 말단 1차 –OH 산소 | O14 | **O4** |
-| 가운데 탄소 · 말단 탄소 | C11 · C13 | C9 · C10 |
-| 아릴에터 쪽 CH₂ | C10 | C8 |
-| 메톡시 산소 · 아릴에터 산소 | O2 · O9 | O1 · O2 |
-
-**그림 재현.** Windows의 저장소 루트에서 다음 명령을 실행하면 Visualizer가 임시 폴더에서 두 SDF를 열어 다시 측정한다. PNG·DSV 두 쌍과 거리 CSV가 생기고, 비교판은 기존 `rays.csv`의 가상점 거리와 새 측정값을 사용한다. 이미 저장된 DS 그림으로 비교판만 만들 때는 `--render-with`와 실행 파일 경로를 생략한다. [두 SDF와 DS 스크립트](results/methocarbamol/raw/physical/guaifenesin-3d/)
-
-```powershell
-python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.py --render-with "C:\Program Files\BIOVIA\Discovery Studio 2025\bin\DiscoveryStudio2025.exe" --review-figures runs/ds-figures
-```
-
-### OpenCode와 Pi 비교
-
-최신 제출 스킬과 동일한 근거로 OpenCode와 Pi에서 Solar Pro 4 원고를 두 번씩 작성했다. 네 원고 모두 사전 항목 6/6을 충족했다. 두 하네스 모두 1회차에는 분자식이 같은 물질을 β-이성질체로 맞혔고 2회차에는 전구체 구아이페네신으로 잘못 썼다. Pi 두 원고는 같은 역합성 모델이 두 표적에 낸 경로 12쌍을 모델 간 비교라고 했고, OpenCode 두 원고도 두 표적을 명시하지 않았다. 네 실행의 시스템 지침 해시도 모두 달라 하네스와 회차 효과를 분리할 수 없다. [네 원고·API 응답](results/methocarbamol/raw/harness/solar-writing-critical/) · [원문별 판정](results/methocarbamol/raw/harness/solar-writing-critical/reading-audit.json)
-
-이전 스킬(커밋 `89c715c`)로는 로컬 Qwen2.5-1.5B-Instruct를 사용해 두 하네스의 자료 판독 결과를 비교했다. OpenCode 1.2.10과 Pi 0.73.1은 서로 다른 시스템 지침을 받았고 응답 해시는 일치했다. 두 답은 근거값을 포함했다.
-
-별개로 **형식 준수에는 실패했다.** 요청한 네 필드의 정확 일치는 양쪽 모두 0/4다. 두 답이 지정한 키(`A2_carbon` 등) 대신 근거 자료의 구조를 그대로 복사했고 해석 문장도 생성하지 않았다. 정해진 형식을 놓친 원인은 이 단회 비교만으로 특정할 수 없다.
-
-`comparison.json`의 요청 기록은 4건이다. OpenCode의 첫 요청이 CPU에서 응답 대기 240초에 도달해 자동 재요청됐고(두 요청의 사용자·시스템 해시는 각각 일치), 나머지 한 건은 Pi의 내부 추가 요청으로 `exact_shared_input`이 `false`다. 채점 대상은 각 CLI가 반환한 응답 한 건씩이다. 이 비교는 로컬 모델의 근거 판독 한 건을 다루며 일반적인 하네스 성능으로 확대하지 않는다. [OpenCode 응답](results/methocarbamol/raw/harness/opencode.txt) · [Pi 응답](results/methocarbamol/raw/harness/pi.txt) · [요청·판정 기록](results/methocarbamol/raw/harness/comparison.json) · [비교 재현 방법](skill/synthesis-report/scripts/harness.md)
-
-## 보고서 구성과 재현성
-
-첫 그림은 구아이페네신의 **말단과 가운데 –OH를 서로 다른 색으로 표시한 두 갈래 구조도**로 구성한다. 실제 역합성 모델이 찾은 경로는 별도 그림으로 제시한다. 결론에서는 ① 약전·문헌으로 확인한 사실, ② 모델이 실제로 출력한 결과, ③ 실험 없이는 결정할 수 없는 선택성과 불순물 함량을 구분한다.
-
-최종 제출물은 모델 출처와 재실행 방법을 포함한 **GitHub skill** 및 **최대 20쪽의 DOCX 또는 PDF 보고서**다. 최종 보고서는 **Solar Pro 4**가 skill을 읽어 생성한다. Word 메모에 남긴 그림·표·문체 피드백은 본문을 손으로 고치는 대신 skill 프롬프트에 반영한 뒤 보고서를 다시 생성한다.
-
-Upstage 콘솔에서 발급한 키를 환경 변수 `UPSTAGE_API_KEY`에 설정한 뒤 저장소 루트에서 아래 명령을 실행한다. 학교 AIMY 발급 키를 사용하는 경우에는 `AIMY_API_KEY`와 `--provider aimy`를 사용한다. 새 출력 폴더에는 작성 요청, Solar Pro 4의 응답·모델 ID, Word와 PDF가 함께 저장된다. [AIMY 키 관리](https://aimy.duksung.ac.kr/dashboard/developers?tab=keys) · [보고서 스킬](skill/synthesis-report/SKILL.md)
-
-```powershell
-python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/methocarbamol --out runs/methocarbamol-solar
-```
-
-같은 원고를 다시 조판할 때는 `report/final` 폴더 전체를 새 폴더에 복사한 뒤 `python -X utf8 skill/synthesis-report/scripts/publish.py render --out <복사한 폴더>`를 실행한다. 저장된 집필·편집 응답과 그림의 해시를 확인한 뒤 Word와 PDF를 다시 만든다. 이 과정은 API 키 없이 실행할 수 있다.
+</details>
