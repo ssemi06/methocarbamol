@@ -1,0 +1,11 @@
+{
+  "note": "Solar 응답과 근거 묶음은 그대로 두고 조판할 때만 바꿔 넣는 다시 그린 그림. bundle_sha256은 근거 묶음에 기록된 원래 그림의 해시다.",
+  "figures": {
+    "temperature-boiling": {
+      "file": "figures/temperature-boiling.png",
+      "bundle_sha256": "e2693f82aa2a360a140804f7e7f1e261c9cb75014193d002e0b595dd9910f920",
+      "sha256": "93a56f32175ecece2b1d3d29a93b75a06d8b840d8db507657de45022dffa9093",
+      "reason": "참고 끓는점 라벨을 막대 하단에서 떼어 온도 라벨과 대칭 여백을 둠"
+    }
+  }
+}

@@ -492,12 +492,28 @@ def report_stem(bundle, out):
     return "report"
 
 
+def figure_revisions(out, bundle):
+    """Redrawn figures recorded in figure-revisions.json; the bundle keeps the digest the writer saw."""
+    path = out/"figure-revisions.json"
+    if not path.is_file():
+        return {}
+    revisions = load(path)["figures"]
+    for key, rev in revisions.items():
+        asset = bundle["figures"].get(key)
+        if asset is None or rev["file"] != asset["file"] or rev["bundle_sha256"] != asset["sha256"]:
+            raise ValueError("Figure revision does not match the evidence bundle: "+key)
+        print(f"안내: 그림 {asset['file']}은 figure-revisions.json에 기록된 개정본으로 조판합니다({rev['reason']}).")
+    return revisions
+
+
 def render_saved(out, stem=None):
     content, bundle, receipt = saved_content(out)
     if bundle.get("skill_sha256") != digest(SKILL):
         print("안내: 저장된 응답은 현재와 다른 SKILL.md 판본으로 작성됐습니다(skill_sha256 불일치). 조판은 계속합니다.")
-    for asset in bundle["figures"].values():
-        if asset["sha256"] != digest(out/asset["file"]):
+    revisions = figure_revisions(out, bundle)
+    for key, asset in bundle["figures"].items():
+        expected = revisions[key]["sha256"] if key in revisions else asset["sha256"]
+        if expected != digest(out/asset["file"]):
             raise ValueError("Figure digest mismatch: "+asset["file"])
     return render(content, bundle, out, receipt["model"], stem or report_stem(bundle, out))
 

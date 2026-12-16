@@ -432,16 +432,19 @@ def figures(target, evidence, out):
                 ax.set_xlabel("가장 닮은 학습 반응과의 지문 유사도",fontproperties=face)
             else:
                 labels = []
+                # Labels sit the same gap outside each marker: the dot's top edge, the bar's bottom end.
+                dot_area, bar_size, gap = 58, 16, 4
+                dot_radius = dot_area**.5/2
                 for pos,row in enumerate(plot["rows"]):
                     temp, boiling = row["temperature"], row["boiling"]
                     labels.append(f'{row["stage"]} · {row["solvent"]}\n{row["model"]}')
                     ax.hlines(pos,temp,boiling,color="#8DA6AA",linewidth=2)
-                    ax.scatter(temp,pos,s=58,color="#12677E",zorder=3)
-                    ax.plot(boiling,pos,marker="|",color="#A55320",markersize=16,markeredgewidth=3)
-                    ax.annotate(f"{temp:g}",(temp,pos),xytext=(0,7),textcoords="offset points",
-                                ha="center",color="#085870",fontsize=10)
-                    ax.annotate(f'{boiling:g} ({row["source"]})',(boiling,pos),xytext=(4,-13),
-                                textcoords="offset points",ha="center",fontproperties=face,color="#803F13")
+                    ax.scatter(temp,pos,s=dot_area,color="#12677E",zorder=3)
+                    ax.plot(boiling,pos,marker="|",color="#A55320",markersize=bar_size,markeredgewidth=3)
+                    ax.annotate(f"{temp:g}",(temp,pos),xytext=(0,dot_radius+gap),textcoords="offset points",
+                                ha="center",va="bottom",color="#085870",fontsize=10)
+                    ax.annotate(f'{boiling:g} ({row["source"]})',(boiling,pos),xytext=(0,-(bar_size/2+gap)),
+                                textcoords="offset points",ha="center",va="top",fontproperties=face,color="#803F13")
                 endpoints = [r[k] for r in plot["rows"] for k in ("temperature","boiling")]
                 margin = max((max(endpoints)-min(endpoints))*.14,3)
                 ax.set(xlim=(min(min(endpoints)-margin,0),max(endpoints)+margin),ylim=(n-.41,-.53))
