@@ -10,6 +10,7 @@ from rdkit.Chem.Draw import rdMolDraw2D
 
 INK = "#183746"
 BLUE, GOLD = (0.40, 0.79, 0.94), (1.0, 0.73, 0.35)
+STEP_INK, STEP_ACCENT = "#43606B", "#14698C"
 
 
 def font(size):
@@ -49,6 +50,36 @@ def molecule(smiles, width, height, colors=None, scaffold=None, changed=None, at
 
 def centered(draw, point, text, size):
     draw.text(point, text, font=font(size), fill=INK, anchor="mm")
+
+
+def step_badges(evidence):
+    """Map each forward step to the short ID the report cites it by (A1, A2, R5 ...).
+
+    The key is the reaction itself — product name plus the set of reactant names — so a tree
+    drawn for any target picks up the same IDs its tables use, with no per-target branch here.
+    """
+    badges = {}
+    for step in evidence.get("steps", []):
+        marker = step["label"].split("·")[0].strip()
+        if not marker:
+            continue
+        for product in step["products"]:
+            badges[(product, tuple(sorted(step["reactants"])))] = marker
+    return badges
+
+
+def reaction_key(node):
+    return (node["label"] or "", tuple(sorted(child["label"] or "" for child in node["children"])))
+
+
+def draw_step_badge(pen, point, text, accent):
+    """A reaction ID that sits on its arrow, on an opaque plate so no stroke shows through."""
+    face = font(26)
+    half = face.getlength(text)/2 + 15
+    x, y = point
+    pen.rounded_rectangle((x-half, y-22, x+half, y+22), radius=11,
+                          fill="white", outline=accent, width=3)
+    pen.text((x, y), text, font=face, fill=accent, anchor="mm")
 
 
 def linear_sequence(root):
@@ -115,11 +146,12 @@ def draw_folded_route(sequence, path):
     canvas.save(path)
 
 
-def draw_tree(tree,path):
+def draw_tree(tree,path,badges=None,overrides=None):
     sequence = linear_sequence(tree)
     if len(sequence) >= 5:
         draw_folded_route(sequence, path)
         return
+    badges, overrides = badges or {}, overrides or {}
     nodes,edges=[],[]
     next_row=0
     def assign(node,depth):
@@ -159,6 +191,14 @@ def draw_tree(tree,path):
         centered(pen,(x,y+58),name,size)
         status=("표적" if pos[0]==0 else ("재고 확인" if node["stock"] else ("중간체" if node["children"] else "재고 미확인")))
         centered(pen,(x,y+91),status,18)
+    for node,pos in nodes:
+        if not node["children"]:
+            continue
+        marker = overrides.get(node["label"]) or badges.get(reaction_key(node))
+        if not marker:
+            continue
+        x,y=center(pos)
+        draw_step_badge(pen,(x-210,y-40),marker,STEP_ACCENT if pos[0]==0 else STEP_INK)
     canvas.save(path)
 
 
@@ -220,8 +260,9 @@ def figures(target, evidence, out):
             centered(pen,(i*w+w//2,338),item["detail"],24)
         card.save(out/"alternatives.png")
         inventory["alternatives"]={"file":"figures/alternatives.png","caption":legend["caption"]}
+    badges = step_badges(evidence)
     for key,tree in evidence.get("trees",{}).items():
-        draw_tree(tree["root"],out/(key+".png"))
+        draw_tree(tree["root"],out/(key+".png"),badges,tree.get("step_labels"))
         inventory[key]={"file":"figures/"+key+".png","caption":tree["caption"]}
     for index, step in enumerate(evidence.get("steps", []), 1):
         mapped = step.get("mapped_reaction_smiles")
