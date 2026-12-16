@@ -15,6 +15,11 @@
 
 ## 교수자 빠른 재현 (3단계)
 
+```powershell
+git clone https://github.com/seeum0121-debug/methocarbamol.git
+cd methocarbamol
+```
+
 > **환경 분리 주의:** AiZynthFinder 추론 환경(`.venv-aizynth`, Python 3.11, `numpy==1.26.4`, `pyarrow==17.0.0`)과 보고서 조판·검증 환경(`.venv-report`, `report-requirements.txt`, `rdkit 2025.9.6` / `numpy 2.x`)은 NumPy 버전이 충돌하므로 **반드시 별도 가상환경**으로 분리한다.
 
 ### 1단계 · 조판·검증 환경 설치 및 최종 보고서 무인증 재현 (API 키 불필요)
@@ -159,7 +164,7 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 요청](report/final/solar-edit-request.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
-Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF와 Microsoft Word에서 나눈 DOCX 모두 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9–10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 11쪽은 검증기 오류 주입 시험(표 19–20), 13–14쪽은 PM6의 공표 오차와 두 자리 차이, 17쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 169회와 표 662셀을 검사해 **불일치 0건**을 확인했다. 조판된 `.docx`는 [`check_style.py`](skill/synthesis-report/scripts/check_style.py)로 문장 호흡도 함께 잰다. 현행 판본은 문장 길이 중앙값 `77`자, 문단은 대부분 3~5문장이며, 남은 문체 게이트 위반 `48`건은 모두 값을 셋 이상 담은 문장이다. Solar 응답 원문과 해시는 그대로 두고, 문헌 표 번호 앞의 저자 이름 2곳과 본문·표의 평문 분자식, 띄어 쓴 `%p`는 조판할 때 [표기 교정 목록](report/final/corrections.json)으로 고쳤다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
+Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF와 Microsoft Word에서 나눈 DOCX 모두 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9–10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 11쪽은 검증기 오류 주입 시험(표 19–20), 13–14쪽은 PM6의 공표 오차와 두 자리 차이, 17쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 169회와 표 662셀을 검사해 **불일치 0건**을 확인했다. 조판된 `.docx`는 [`check_style.py`](skill/synthesis-report/scripts/check_style.py)로 문장 호흡도 함께 잰다. 현행 판본은 문장 길이 중앙값 `77`자, 문단은 대부분 3~5문장이며, 남은 문체 게이트 위반 `48`건은 모두 값을 셋 이상 담은 문장이다. Solar 응답 원문과 해시는 그대로 두고, 본문·표의 평문 분자식 5곳과 띄어 쓴 `%p` 7곳만 조판할 때 [표기 교정 목록](report/final/corrections.json)으로 고쳤다. 문헌 표 번호 앞에 저자 이름을 넣던 교정 두 건은 Solar가 이미 `Zhang 등의 표 2·3`으로 썼음을 확인하고 규칙에서 지웠다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
 
 초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 본문을 손으로 고치는 대신 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
 
@@ -384,7 +389,7 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 - **하네스 비교(선택) — 실행 환경만 바꿔도 결과가 같은가?** 동일한 skill 파일, 모델, 입력, 설정을 유지하고 OpenCode·Pi·Feynman에서 하네스만 바꾼다. 경로와 수치가 달라졌는지, 같은 결과의 서술만 달라졌는지 나누어 비교한다.
 
 <details>
-<summary><strong>피드백 반영 및 검증 이력 전체 보기 (20개 항목 완료)</strong></summary>
+<summary><strong>피드백 반영 및 검증 이력 전체 보기 (21개 항목 완료)</strong></summary>
 
 | 할 일 | 이유 | 상태 |
 |---|---|---|
@@ -408,5 +413,6 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 | **검증기 민감도 및 귀속 오류 시험(표 19–20)** | 수치 오류 20건과 숫자를 그대로 둔 귀속·분모 오류 7건을 분리 주입해 검출 경계를 측정했다 | 완료, 수치 20/20 · 귀속/분모 2/7 |
 | **클로르페네신 카바메이트 근연 대조(표 27)** | *o*-OMe를 *p*-Cl로 바꾼 근연 약물에 전 스택을 재실행해 모델별 치환기 민감도와 공통 결함을 구분했다 | 완료, 8절 표 27 반영 |
 | **Solar Pro 4 본문 생성** | Upstage의 실제 응답과 입력 해시를 보관했다. Word·PDF 18쪽, 그림 19개·표 29개, 불일치 0건을 확인했다 | 완료 |
+| **표기 교정 규칙의 중복 치환** | 인쇄본 10쪽에 `Zhang 등의 Zhang 등의`가 나와 원인을 추적했다. Solar 원문이 이미 저자 이름을 붙여 써서 교정 규칙이 접두어를 한 번 더 얹고 있었다. 규칙을 지우고 저장된 응답으로 다시 조판했다. 숫자를 바꾸지 않는 오류라 `check_numbers.py`는 잡지 못했고, 이는 보고서 6절이 밝힌 수치 검증기의 적용 범위와 같은 사례다 | 재조판 완료 · 불일치 0건 유지 |
 
 </details>
