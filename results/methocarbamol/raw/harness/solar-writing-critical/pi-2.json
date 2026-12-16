@@ -1,19 +1,19 @@
 {
   "model": "solar-pro4-260806",
-  "id": "3321ec9d-75e7-45b5-a677-cbcda1f699e5",
-  "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
-  "system_sha256": "f26d8c2ea6e48bfee1968b7c0db4825955b59adafd36bbfda7dbdb8cea5daf42",
-  "answer_sha256": "f74d4157061fb74143571be7c0e7d856ec5256fc52df86ef79c4cda3c526362f",
+  "id": "5971a7f7-6caf-4afb-a6e7-2c05c8a8c160",
+  "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+  "system_sha256": "62ff746c67d10f69d4312e8b4c7cb927c054acdc10814959f7e7526c387629cb",
+  "answer_sha256": "1ba41c341b0e912cb672606b749a44ec073755db2ff8035323c895ab74cacf7b",
   "usage": {
-    "prompt_tokens": 6108,
-    "completion_tokens": 1829,
-    "total_tokens": 7937,
+    "prompt_tokens": 6092,
+    "completion_tokens": 4022,
+    "total_tokens": 10114,
     "prompt_tokens_details": {
       "cached_tokens": 0,
       "audio_tokens": 0
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 360,
+      "reasoning_tokens": 2988,
       "audio_tokens": 0,
       "accepted_prediction_tokens": 0,
       "rejected_prediction_tokens": 0
@@ -23,7 +23,7 @@
   "tool_count": 0,
   "harness": "Pi",
   "repeat": 2,
-  "characters": 2511,
+  "characters": 1761,
   "tests": {
     "두 단계 연결": true,
     "β 경로의 두 자리": true,

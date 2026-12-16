@@ -1,14 +1,16 @@
-# 같은 스킬을 OpenCode와 Pi로 읽기
+# 같은 스킬을 OpenCode·Pi·Feynman으로 읽기
 
 ## 제출 스킬로 Solar Pro 4 원고 비교
 
-두 CLI가 동일한 스킬·근거·집필 과제를 입력받고 Upstage의 같은 모델로 독립적인 한국어 요약 보고서를 작성한다. `UPSTAGE_API_KEY`는 실행 프로세스 환경에 설정한다. 메토카르바몰 시험은 OpenCode → Pi → Pi → OpenCode 순서로 진행했다. 공통 생성 설정은 온도 0과 낮은 추론 강도다. 실제 API 호출이 발생한다.
+세 CLI가 동일한 스킬·근거·집필 과제를 입력받고 Upstage의 같은 모델로 독립적인 한국어 요약 보고서를 작성한다. `UPSTAGE_API_KEY`는 실행 프로세스 환경에 설정한다. 메토카르바몰 시험은 OpenCode → Pi → Feynman → Feynman → Pi → OpenCode 순서로 진행했다. 공통 생성 설정은 온도 0과 낮은 추론 강도다. 실제 API 호출이 발생한다.
+
+OpenCode와 Pi는 도구 정의를 모두 끈 상태로 실행하지만 **Feynman은 연구용 시스템 지침과 도구 21개를 명령줄에서 끌 수 없다.** 같은 질문에도 모델이 받는 입력이 달라지므로 중계기는 도구 정의를 거부하지 않고 그 개수를 실행 기록의 `tool_count`에 남긴다. 사용자 메시지가 등록한 과제와 한 글자라도 다르면 거부하는 규칙은 세 하네스에 그대로 적용한다. Feynman은 `FEYNMAN_HOME` 아래 `.feynman/agent`를 Pi의 설정 폴더로 쓰므로 같은 `models.json`을 복사해 둔다.
 
 ```powershell
-python -X utf8 skill/synthesis-report/scripts/harness_writing.py --opencode <opencode.exe> --pi-cli <cli.js> --study results/methocarbamol --task results/methocarbamol/raw/harness/solar-task.json --out runs/solar-harness --repeats 2
+python -X utf8 skill/synthesis-report/scripts/harness_writing.py --opencode <opencode.exe> --pi-cli <cli.js> --feynman <bin/feynman.js> --study results/methocarbamol --task results/methocarbamol/raw/harness/solar-task.json --out runs/solar-harness --repeats 2
 ```
 
-로컬 중계기는 실제 CLI가 보낸 사용자 텍스트가 등록한 입력과 같은지 확인하고 각 CLI의 시스템 메시지를 유지한다. API가 반환한 원고와 화면에 출력된 원고의 해시도 대조한다. 여섯 항목의 조건은 실행 전 과제 파일에 기록되어 있다. 글자 수는 공백을 뺀 원본 Markdown 문자 수다. 구조·문맥에 대한 사후 평가는 원고와 대조해 별도로 보관했다. [과제와 채점 기준](../../../results/methocarbamol/raw/harness/solar-task.json) · [제출 스킬의 네 원고·API 응답·원문 대조](../../../results/methocarbamol/raw/harness/solar-writing-critical/)
+로컬 중계기는 실제 CLI가 보낸 사용자 텍스트가 등록한 입력과 같은지 확인하고 각 CLI의 시스템 메시지를 유지한다. API가 반환한 원고와 화면에 출력된 원고의 해시도 대조한다. 여섯 항목의 조건은 실행 전 과제 파일에 기록되어 있다. `--feynman`을 빼면 OpenCode와 Pi만 비교한다. 글자 수는 공백을 뺀 원본 Markdown 문자 수다. 구조·문맥에 대한 사후 평가는 원고와 대조해 별도로 보관했다. [과제와 채점 기준](../../../results/methocarbamol/raw/harness/solar-task.json) · [제출 스킬의 네 원고·API 응답·원문 대조](../../../results/methocarbamol/raw/harness/solar-writing-critical/)
 
 ## 이전 스킬의 로컬 자료 판독 시험
 
@@ -18,7 +20,7 @@ python -X utf8 skill/synthesis-report/scripts/harness_writing.py --opencode <ope
 
 ## 준비
 
-1. Node.js와 Python 3.11 이상, Python 패키지 `requests`를 준비한다. 예제에서는 OpenCode 1.2.10과 Pi 0.73.1을 썼다. 빈 폴더에 `npm install --prefix <폴더> opencode-ai@1.2.10 @mariozechner/pi-coding-agent@0.73.1`로 설치할 수 있다. [OpenCode CLI](https://opencode.ai/docs/cli/) · [Pi 코딩 에이전트](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent)
+1. Node.js와 Python 3.11 이상, Python 패키지 `requests`를 준비한다. 예제에서는 OpenCode 1.2.10, Pi 0.73.1, Feynman 0.5.85를 썼다. 빈 폴더에 `npm install --prefix <폴더> opencode-ai@1.2.10 @mariozechner/pi-coding-agent@0.73.1 @companion-ai/feynman@0.5.85`로 설치할 수 있다. Windows에서 `--feynman`에는 `node_modules/@companion-ai/feynman/bin/feynman.js`를 전달한다. [OpenCode CLI](https://opencode.ai/docs/cli/) · [Pi 코딩 에이전트](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) · [Feynman CLI](https://github.com/companion-inc/feynman)
 2. llama.cpp b6500의 CPU 서버와 Qwen2.5-1.5B-Instruct GGUF Q4_K_M을 내려받는다. 모델 리비전은 `91cad51170dc346986eccefdc2dd33a9da36ead9`다. 비교 실행기는 `task.json`의 SHA-256으로 파일을 확인한다. [llama.cpp b6500](https://github.com/ggml-org/llama.cpp/releases/tag/b6500) · [Qwen 모델 파일](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf)
 
 ## 실행

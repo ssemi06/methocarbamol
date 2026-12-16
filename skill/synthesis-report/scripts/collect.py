@@ -706,9 +706,12 @@ def collect(study):
                 # identifiers and the input/answer hashes remain in the raw run records.
                 rows.append([record["harness"],str(record["repeat"]),record["system_sha256"][:8],
                              str(record["characters"]),
-                             f"{sum(record['tests'].values())}/{len(writing['criteria'])}",review["formula"],review["pair_comparison"]])
-            table("harness-writing",f"Solar Pro 4 요약 원고 {len(rows)}편 · 사전 채점과 구조 대조 · 시스템 지침은 네 실행이 서로 달랐다",["하네스","회차","시스템 지침 해시 앞 8자","글자 수 (공백 제외)","항목 충족","분자식 비교 대상","경로 쌍의 비교 대상"],rows)
-            tables["harness-writing"]["widths"]=[.10,.07,.17,.13,.11,.21,.21]
+                             f"{sum(record['tests'].values())}/{len(writing['criteria'])}",
+                             str(record.get("tool_count",0)),review["formula"],review["pair_comparison"]])
+            distinct=len({record["system_sha256"] for record in writing["runs"]})
+            spread="모두 서로 달랐다" if distinct==len(rows) else f"{distinct}가지였다"
+            table("harness-writing",f"Solar Pro 4 요약 원고 {len(rows)}편 · 사전 채점과 구조 대조 · 시스템 지침은 {len(rows)}개 실행에서 {spread}",["하네스","회차","시스템 지침 해시 앞 8자","글자 수 (공백 제외)","항목 충족","도구 정의 수","분자식 비교 대상","경로 쌍의 비교 대상"],rows)
+            tables["harness-writing"]["widths"]=[.10,.06,.14,.12,.09,.09,.20,.20]
             keys.insert(0,"harness-writing")
         section(item["heading"],item["findings"],keys,chapter=item.get("chapter",8),tool=item.get("tool"))
         if "figure" in item:

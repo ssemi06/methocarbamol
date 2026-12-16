@@ -2,21 +2,6 @@
   "note": "Solar 응답과 근거 묶음은 그대로 두고 조판할 때만 적용하는 표기 교정",
   "text": [
     {
-      "from": "트리올이고 표 3의",
-      "to": "트리올이고 Zhang 등의 표 3의",
-      "reason": "본 보고서의 표 3과 혼동"
-    },
-    {
-      "from": "표 2의 3-알릴옥시",
-      "to": "Zhang 등의 표 2의 3-알릴옥시",
-      "reason": "본 보고서의 표 2와 혼동"
-    },
-    {
-      "from": "같은 분자식 C11H15NO5로",
-      "to": "같은 분자식 C₁₁H₁₅NO₅로",
-      "reason": "평문 분자식을 아래첨자로 통일"
-    },
-    {
       "from": "같은 분자식 C11H15NO5와",
       "to": "같은 분자식 C₁₁H₁₅NO₅와",
       "reason": "평문 분자식을 아래첨자로 통일"
@@ -27,27 +12,8 @@
       "reason": "%p 붙여 쓰기 통일"
     }
   ],
-  "captions": [
-    {
-      "figure": "literature-yields",
-      "from": "US4390732A, 실시예 1·2·5.",
-      "to": "US4390732A, 실시예 1, 실시예 2.",
-      "reason": "그림에는 실시예 1과 2만 있음"
-    }
-  ],
+  "captions": [],
   "cells": [
-    {
-      "table": "controls",
-      "column": 1,
-      "from": "yieldbert",
-      "to": "Yield-BERT"
-    },
-    {
-      "table": "controls",
-      "column": 1,
-      "from": "drfp",
-      "to": "DRFP 회귀"
-    },
     {
       "table": "identity",
       "column": 2,

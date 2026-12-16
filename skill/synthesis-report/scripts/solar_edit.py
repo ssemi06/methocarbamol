@@ -86,10 +86,12 @@ def edit_request(draft, bundle, skill_text, model):
             "pka-solvent":[r"말단.*가운데.*뺀",r"0\.43",r"상관|불확실|통계적|오차 한계",r"0\.052|0\.226",r"정지 경고|종료 경고",r"78\.4"],
             "drfp-neighbours":[r"0\.381",r"0\.781|0\.947",r"오차 막대|구간.*추정|관측 범위"],
             "stage-decisions":[r"벤질기로 보호",r"독립|셀 수 없",r"열역학적",r"초기 생성 속도|시간별 HPLC"],
-            # Both facts must survive as separate sentences: that the four system prompts
-            # differed, and why they differed (or that the raw records do not say).
+            # Three facts must survive as separate sentences: that the system prompts
+            # differed, why they differed (or that the raw records do not say), and what a
+            # harness adds to the model's input before the question reaches it.
             "harness-writing":[r"동일한 Solar|스킬.*고정",r"분자식",r"두 표적.*교차",r"Pi 두 편|Pi.*두 모델",
                                r"지침.*해시.*(?:달라|다르|모두 다)|해시가 모두 다",
+                               r"도구 정의|끌 수 없|입력 토큰|입력 자체가",
                                r"분리할 수 없|가를 수 없|구분할 수 없|우열",
                                r"미확인|확인되지 않|자동으로 넣는|타임스탬프|세션",
                                r"미실행|실행하지 않"],
@@ -145,7 +147,7 @@ def edit_request(draft, bundle, skill_text, model):
                            next((i for i,s in available.items() if re.search(route_failure,s)),None))
             if opening is not None and opening not in required:
                 required.insert(0, opening)
-        limit = 6 if set(assets) & {"drfp-test-mae","condition-yields","harness-writing"} else (7 if "identity" in assets else 5) if set(assets) & {"pka-solvent","states","identity"} else (
+        limit = 7 if "harness-writing" in set(assets) else 6 if set(assets) & {"drfp-test-mae","condition-yields"} else (7 if "identity" in assets else 5) if set(assets) & {"pka-solvent","states","identity"} else (
                 (4 if set(assets) & {"identity","stage-decisions","donor-overlap","tie-baseline"} else 3))
         if slot["heading"] == "요약":
             limit = 4
@@ -229,6 +231,12 @@ def apply_selection(draft, choices, plan=None):
         cite = entry.get("cite",[]) if isinstance(entry,dict) else []
         if not isinstance(cite,list):
             raise ValueError(f"Invalid editorial references in {key}.")
+        # The editor sometimes groups each citation as [sentence, asset] instead of one flat
+        # list. Flatten those pairs; the order inside a pair already matches the flat form.
+        if any(isinstance(ref,list) for ref in cite):
+            if not all(isinstance(ref,list) for ref in cite):
+                raise ValueError(f"Invalid editorial references in {key}.")
+            cite = [value for pair in cite for value in pair]
         citations = {}
         index = None
         for ref in cite:
@@ -361,5 +369,29 @@ def apply_selection(draft, choices, plan=None):
             groups[-1].append(text)
             previous = index
         # The line break keeps a closing citation apart from one that opens the next sentence.
-        final[key] = ["\n".join(group) for group in groups]
+        final[key] = ["\n".join(group) for group in regroup(groups)]
     return {**draft,"paragraphs_by_section":final}
+
+
+def regroup(groups, low=3, high=5):
+    """Hold a paragraph to 3-5 sentences.
+
+    Short sentences are the goal, short paragraphs are not: a draft that answers the
+    breath rule by putting every sentence on its own line would break the paragraph
+    gate instead. Paragraph boundaries are typesetting, so they are set here rather
+    than left to the writing model.
+    """
+    flat = [sentence for group in groups for sentence in group]
+    if len(flat) <= high:
+        return [flat] if flat else []
+    count = max(1, round(len(flat)/((low+high)/2)))
+    while count > 1 and len(flat)/count < low:
+        count -= 1
+    while len(flat)/count > high:
+        count += 1
+    sizes = [len(flat)//count + (1 if i < len(flat) % count else 0) for i in range(count)]
+    chunks, start = [], 0
+    for size in sizes:
+        chunks.append(flat[start:start+size])
+        start += size
+    return chunks

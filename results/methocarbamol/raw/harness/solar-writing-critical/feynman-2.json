@@ -1,0 +1,36 @@
+{
+  "model": "solar-pro4-260806",
+  "id": "a41ac216-1dbc-49fe-89ee-a5c2667219a8",
+  "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+  "system_sha256": "7ffc478d7f3cad976dc839d6b26f8f911c3f26968e7bb8f948fffa22bae68aaf",
+  "answer_sha256": "0ae89045ef1f573f56bb6085776e775fb4cecd80479b9c6d488b81b96f9e3272",
+  "usage": {
+    "prompt_tokens": 9395,
+    "completion_tokens": 6982,
+    "total_tokens": 16377,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4095,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "tool_count": 21,
+  "harness": "Feynman",
+  "repeat": 2,
+  "characters": 5518,
+  "tests": {
+    "두 단계 연결": true,
+    "β 경로의 두 자리": true,
+    "ASKCOS 조건 수율 두 값": true,
+    "Parrot 조건 수율 두 값": true,
+    "학습 반응군과 적용 한계": true,
+    "실험 검증 질문": true
+  },
+  "manuscript": "feynman-2.md"
+}

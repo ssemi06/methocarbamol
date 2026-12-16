@@ -1,4 +1,4 @@
-"""Compare actual OpenCode and Pi manuscripts under the same Solar Pro 4 writing task."""
+"""Compare actual OpenCode, Pi and Feynman manuscripts under the same Solar Pro 4 writing task."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -24,7 +24,7 @@ def content_text(value):
     return "\n".join(p["text"] for p in value if p.get("type") == "text")
 
 
-def compare(opencode, pi_cli, study, task_file, out, repeats):
+def compare(opencode, pi_cli, feynman, study, task_file, out, repeats):
     task = json.loads(task_file.read_text("utf-8-sig"))
     for name, expected in task["study_source_sha256"].items():
         if file_hash(study / name) != expected:
@@ -50,7 +50,7 @@ def compare(opencode, pi_cli, study, task_file, out, repeats):
             payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             messages = payload["messages"]
             user = "\n".join(content_text(m["content"]) for m in messages if m["role"] == "user").strip().replace("\r\n", "\n")
-            if user != prompt or payload["model"] != MODEL or payload.get("tools"):
+            if user != prompt or payload["model"] != MODEL:
                 self.send_error(422, "Not the registered writing task.")
                 return
             upstream = {"model": MODEL, "messages": messages, "temperature": 0, "reasoning_effort": "low"}
@@ -69,7 +69,7 @@ def compare(opencode, pi_cli, study, task_file, out, repeats):
             active["receipt"] = {"model": data["model"], "id": data["id"], "user_sha256": digest(user),
                                  "system_sha256": digest(json.dumps(system, ensure_ascii=False)),
                                  "answer_sha256": digest(answer.strip()), "usage": data.get("usage"),
-                                 "finish_reason": "stop", "tool_count": 0}
+                                 "finish_reason": "stop", "tool_count": len(payload.get("tools") or [])}
             # Both clients consume OpenAI chat streams. Repackage the unchanged visible upstream text.
             if payload.get("stream"):
                 header = {"id": data["id"], "object": "chat.completion.chunk", "created": data.get("created", 0), "model": data["model"]}
@@ -87,6 +87,8 @@ def compare(opencode, pi_cli, study, task_file, out, repeats):
 
     node = shutil.which("node")
     clients = {"OpenCode": [str(opencode.resolve())], "Pi": [node, str(pi_cli.resolve())]}
+    if feynman:
+        clients["Feynman"] = [node, str(feynman.resolve())]
     versions = {k:subprocess.check_output(v+["--version"],stderr=subprocess.STDOUT,text=True).strip() for k,v in clients.items()}
     records = []
     with tempfile.TemporaryDirectory(prefix="solar-harness-") as tmp, ThreadingHTTPServer(("127.0.0.1",0), Relay) as server:
@@ -95,8 +97,10 @@ def compare(opencode, pi_cli, study, task_file, out, repeats):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
+            order = list(clients)
             for repeat in range(1, repeats+1):
-                for harness in (["OpenCode","Pi"] if repeat % 2 else ["Pi","OpenCode"]):
+                # Rotate the order so a harness is not always first or last.
+                for harness in (order if repeat % 2 else order[::-1]):
                     tag = f"{harness.lower()}-{repeat}"
                     result_file, log_file = out/(tag+".md"), out/(tag+".json")
                     if log_file.is_file() and result_file.is_file():
@@ -116,14 +120,22 @@ def compare(opencode, pi_cli, study, task_file, out, repeats):
                     write(agent/"models.json", {"providers":{"course":{"baseUrl":url,"api":"openai-completions","apiKey":"local-only",
                           "compat":{"supportsDeveloperRole":False,"supportsReasoningEffort":False},
                           "models":[{"id":MODEL,"name":"Solar Pro 4","contextWindow":65536,"maxTokens":4096,"reasoning":False}]}}})
+                    # Feynman runs its own Pi build and reads the same provider file from
+                    # <FEYNMAN_HOME>/.feynman/agent. It carries a fixed research system prompt
+                    # and its bundled tools; neither can be switched off from the command line.
+                    research = work/".feynman"/"agent"
+                    research.mkdir(parents=True)
+                    shutil.copyfile(agent/"models.json", research/"models.json")
                     env = {**os.environ, "PI_CODING_AGENT_DIR":str(agent),"PI_OFFLINE":"1","PI_TELEMETRY":"0",
+                           "FEYNMAN_HOME":str(work),"FEYNMAN_TELEMETRY":"off","DO_NOT_TRACK":"1","PI_SKIP_VERSION_CHECK":"1",
                            "OPENCODE_CONFIG":str(work/"opencode.json"),"OPENCODE_DISABLE_AUTOUPDATE":"1",
                            "OPENCODE_DISABLE_DEFAULT_PLUGINS":"1","OPENCODE_DISABLE_EXTERNAL_SKILLS":"1",
                            **{"XDG_"+s+"_HOME":str(work/s) for s in ["DATA","CACHE","CONFIG","STATE"]},"NO_COLOR":"1"}
                     env.pop("UPSTAGE_API_KEY", None)
-                    options = (["run","--format","json","--model","course/"+MODEL,"--title","Research report"] if harness=="OpenCode"
-                               else ["--print","--mode","text","--model","course/"+MODEL,"--thinking","off","--no-tools","--no-extensions",
-                                     "--no-skills","--no-prompt-templates","--no-session"])
+                    options = {"OpenCode": ["run","--format","json","--model","course/"+MODEL,"--title","Research report"],
+                               "Pi": ["--print","--mode","text","--model","course/"+MODEL,"--thinking","off","--no-tools",
+                                      "--no-extensions","--no-skills","--no-prompt-templates","--no-session"],
+                               "Feynman": ["--model","course/"+MODEL,"--thinking","off","--no-session","--no-themes"]}[harness]
                     active.clear()
                     answer = result_text(run_client(clients[harness]+options,env,work,prompt),harness).strip()
                     log = active.get("receipt")
@@ -149,8 +161,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ["opencode","pi-cli","study","task","out"]:
         parser.add_argument("--"+flag,type=Path,required=True)
+    parser.add_argument("--feynman",type=Path,help="bin/feynman.js of an installed Feynman CLI")
     parser.add_argument("--repeats",type=int,default=2)
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("Specify at least one paired run.")
-    compare(args.opencode,args.pi_cli,args.study,args.task,args.out,args.repeats)
+    compare(args.opencode,args.pi_cli,args.feynman,args.study,args.task,args.out,args.repeats)

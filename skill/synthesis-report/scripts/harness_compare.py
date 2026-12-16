@@ -119,7 +119,8 @@ def run_client(command, env, work, shared):
 
 
 def result_text(output, harness):
-    if harness == 'Pi':
+    # Pi and Feynman (which runs Pi) print the visible answer as plain text.
+    if harness in ('Pi', 'Feynman'):
         return output
     events = [json.loads(line) for line in output.splitlines() if line.startswith('{')]
     text = '\n'.join(e['part']['text'] for e in events if e.get('type') == 'text')

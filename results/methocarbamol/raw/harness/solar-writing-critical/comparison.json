@@ -1,12 +1,13 @@
 {
-  "skill_sha256": "2f0bde2d63e3518bed95f366b28908baf312485533b37f6ce91542dbd14027c9",
-  "shared_input_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
+  "skill_sha256": "5b37eb0ae6be9a24b38727b9a6a826342f0f6d226f9855ff68fa60ca03b95199",
+  "shared_input_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
   "task_sha256": "a5ea9ecce9efaa3f104a2ffc64905460c1a40b4f5a67ef9c8c5a056abcecc040",
   "model": "solar-pro4",
   "endpoint": "https://api.upstage.ai/v1/chat/completions",
   "versions": {
     "OpenCode": "1.2.10",
-    "Pi": "0.73.1"
+    "Pi": "0.73.1",
+    "Feynman": "0.5.85"
   },
   "sampling": {
     "temperature": 0,
@@ -23,20 +24,20 @@
   "runs": [
     {
       "model": "solar-pro4-260806",
-      "id": "5e547dee-2d9b-4d8f-b984-9fa8bec4ae82",
-      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
-      "system_sha256": "25a08b422096251a987a01e92e35d8f1741180031c40e3185578707e533cd9f0",
-      "answer_sha256": "9e86efff61709ede444393cee11429a76e91bad4b55eecb6c61fa91d278bf4f2",
+      "id": "4e26a628-f95c-4a15-ac9f-53c7802c677b",
+      "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+      "system_sha256": "eb84715f131b6a1873d82e833201efa38ad3bfc990a0f72170fe378a86d61606",
+      "answer_sha256": "5b5106ac0c82330c1d9027a6b6d00ef8c8151de0431c20dfd6a1bfe72df9766f",
       "usage": {
-        "prompt_tokens": 7891,
-        "completion_tokens": 1425,
-        "total_tokens": 9316,
+        "prompt_tokens": 7878,
+        "completion_tokens": 1879,
+        "total_tokens": 9757,
         "prompt_tokens_details": {
           "cached_tokens": 0,
           "audio_tokens": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 339,
+          "reasoning_tokens": 345,
           "audio_tokens": 0,
           "accepted_prediction_tokens": 0,
           "rejected_prediction_tokens": 0
@@ -46,7 +47,7 @@
       "tool_count": 0,
       "harness": "OpenCode",
       "repeat": 1,
-      "characters": 1841,
+      "characters": 2618,
       "tests": {
         "두 단계 연결": true,
         "β 경로의 두 자리": true,
@@ -59,20 +60,20 @@
     },
     {
       "model": "solar-pro4-260806",
-      "id": "893cd98a-f1a2-45e0-adb8-ee170a340d82",
-      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
-      "system_sha256": "3fe46d7ed64180e25a4cda9718ddd4b4b5d070558f942826f9845564fc9618d0",
-      "answer_sha256": "897462990e9bd3ed5c76a9bbbe3e61b7048d322dbbad04b54513693c48ecb018",
+      "id": "52ac4bd5-0a63-433e-bf88-198c693ffeaa",
+      "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+      "system_sha256": "b4a240691b7fe11a8c1c867535800e8f78482fdfebf8b19952410f9f7d6f840e",
+      "answer_sha256": "e10c9321b9a01666add9dc98396273bb26bcef3d5f0a633c1225698bd36d6dbf",
       "usage": {
-        "prompt_tokens": 6108,
-        "completion_tokens": 1113,
-        "total_tokens": 7221,
+        "prompt_tokens": 6092,
+        "completion_tokens": 2719,
+        "total_tokens": 8811,
         "prompt_tokens_details": {
           "cached_tokens": 0,
           "audio_tokens": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 315,
+          "reasoning_tokens": 356,
           "audio_tokens": 0,
           "accepted_prediction_tokens": 0,
           "rejected_prediction_tokens": 0
@@ -82,7 +83,7 @@
       "tool_count": 0,
       "harness": "Pi",
       "repeat": 1,
-      "characters": 1368,
+      "characters": 4135,
       "tests": {
         "두 단계 연결": true,
         "β 경로의 두 자리": true,
@@ -95,20 +96,92 @@
     },
     {
       "model": "solar-pro4-260806",
-      "id": "3321ec9d-75e7-45b5-a677-cbcda1f699e5",
-      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
-      "system_sha256": "f26d8c2ea6e48bfee1968b7c0db4825955b59adafd36bbfda7dbdb8cea5daf42",
-      "answer_sha256": "f74d4157061fb74143571be7c0e7d856ec5256fc52df86ef79c4cda3c526362f",
+      "id": "4e37d2bc-c39c-4630-8b10-fe4d9514cafe",
+      "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+      "system_sha256": "5c4e9022b2c2edc7dddec420fffcbbc324230cb9d4da69ca6faec10e9f18423d",
+      "answer_sha256": "9fb63134a2871922fb0b52962a4073ba4f0895991f94306dbd4985eecf6375b5",
       "usage": {
-        "prompt_tokens": 6108,
-        "completion_tokens": 1829,
-        "total_tokens": 7937,
+        "prompt_tokens": 9395,
+        "completion_tokens": 5797,
+        "total_tokens": 15192,
         "prompt_tokens_details": {
           "cached_tokens": 0,
           "audio_tokens": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 360,
+          "reasoning_tokens": 4095,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "tool_count": 21,
+      "harness": "Feynman",
+      "repeat": 1,
+      "characters": 3001,
+      "tests": {
+        "두 단계 연결": true,
+        "β 경로의 두 자리": true,
+        "ASKCOS 조건 수율 두 값": false,
+        "Parrot 조건 수율 두 값": true,
+        "학습 반응군과 적용 한계": true,
+        "실험 검증 질문": true
+      },
+      "manuscript": "feynman-1.md"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "id": "a41ac216-1dbc-49fe-89ee-a5c2667219a8",
+      "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+      "system_sha256": "7ffc478d7f3cad976dc839d6b26f8f911c3f26968e7bb8f948fffa22bae68aaf",
+      "answer_sha256": "0ae89045ef1f573f56bb6085776e775fb4cecd80479b9c6d488b81b96f9e3272",
+      "usage": {
+        "prompt_tokens": 9395,
+        "completion_tokens": 6982,
+        "total_tokens": 16377,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4095,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "finish_reason": "stop",
+      "tool_count": 21,
+      "harness": "Feynman",
+      "repeat": 2,
+      "characters": 5518,
+      "tests": {
+        "두 단계 연결": true,
+        "β 경로의 두 자리": true,
+        "ASKCOS 조건 수율 두 값": true,
+        "Parrot 조건 수율 두 값": true,
+        "학습 반응군과 적용 한계": true,
+        "실험 검증 질문": true
+      },
+      "manuscript": "feynman-2.md"
+    },
+    {
+      "model": "solar-pro4-260806",
+      "id": "5971a7f7-6caf-4afb-a6e7-2c05c8a8c160",
+      "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+      "system_sha256": "62ff746c67d10f69d4312e8b4c7cb927c054acdc10814959f7e7526c387629cb",
+      "answer_sha256": "1ba41c341b0e912cb672606b749a44ec073755db2ff8035323c895ab74cacf7b",
+      "usage": {
+        "prompt_tokens": 6092,
+        "completion_tokens": 4022,
+        "total_tokens": 10114,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2988,
           "audio_tokens": 0,
           "accepted_prediction_tokens": 0,
           "rejected_prediction_tokens": 0
@@ -118,7 +191,7 @@
       "tool_count": 0,
       "harness": "Pi",
       "repeat": 2,
-      "characters": 2511,
+      "characters": 1761,
       "tests": {
         "두 단계 연결": true,
         "β 경로의 두 자리": true,
@@ -131,20 +204,20 @@
     },
     {
       "model": "solar-pro4-260806",
-      "id": "a6cba68d-e1cf-4147-8c2b-d5c305e7eff5",
-      "user_sha256": "983416dd80a057ae800e751cd702f13d700ccc37282ce932061dabf9cff1bbd4",
-      "system_sha256": "471a1ba12e904f3a0357513e5e6dd6cd38bf3e19d287f4a98e9eff9b276b5970",
-      "answer_sha256": "c60c0880313482d780d1857d90121ca90a1effa08e0d29fc8be0329c3c7bc7b7",
+      "id": "2295805e-27a6-4c82-b935-308df55eb24a",
+      "user_sha256": "ba49df76eed90ee6a5083ec02c7dbe627789366d820176f68f8cb3c85d1a125a",
+      "system_sha256": "fd3cc1adc8878a1cbc7c03b76ecbe885d3827609d2c489645be2a9c805bdcd98",
+      "answer_sha256": "c30c78a7b351e4200faac527b1dadd4b9dba7f355c8791a0dfdc6ad4e8fec656",
       "usage": {
-        "prompt_tokens": 7891,
-        "completion_tokens": 1397,
-        "total_tokens": 9288,
+        "prompt_tokens": 7878,
+        "completion_tokens": 2083,
+        "total_tokens": 9961,
         "prompt_tokens_details": {
           "cached_tokens": 0,
           "audio_tokens": 0
         },
         "completion_tokens_details": {
-          "reasoning_tokens": 339,
+          "reasoning_tokens": 341,
           "audio_tokens": 0,
           "accepted_prediction_tokens": 0,
           "rejected_prediction_tokens": 0
@@ -154,7 +227,7 @@
       "tool_count": 0,
       "harness": "OpenCode",
       "repeat": 2,
-      "characters": 1811,
+      "characters": 3056,
       "tests": {
         "두 단계 연결": true,
         "β 경로의 두 자리": true,

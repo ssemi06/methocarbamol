@@ -1,28 +1,37 @@
 {
-  "comparison_sha256": "b5ff38381733c7490d7e713b115ed0eeee46c9d83c11af6d28263e975d73913f",
-  "method": "실행 전 등록한 공통 질문의 여섯 내용 항목을 채점한 뒤, 직전 하네스 비교와 같은 기준으로 첫 구조 설명과 12쌍의 비교 대상을 대조했다. 작용기 명칭과 구조식은 사후에 별도로 확인했다.",
-  "benchmarks": {
-    "formula": "약물과 β-이성질체의 분자식이 같다. 약물은 말단, β는 가운데 산소에 카바메이트가 있다.",
-    "pair_comparison": "동일한 AiZynthFinder의 두 표적에서 얻은 저장 완결 경로 교차비교 12쌍."
+ "comparison_sha256": "6f86b5cfd23cfa33128d5106e93f8bb6eb7b3410b2b48145466c0c4a1da70098",
+ "method": "실행 전 등록한 공통 질문의 여섯 내용 항목을 채점한 뒤, 직전 하네스 비교와 같은 기준으로 첫 구조 설명과 12쌍의 비교 대상을 대조했다. 작용기 명칭과 구조식은 사후에 별도로 확인했다.",
+ "benchmarks": {
+  "formula": "약물과 β-이성질체의 분자식이 같다. 약물은 말단, β는 가운데 산소에 카바메이트가 있다.",
+  "pair_comparison": "동일한 AiZynthFinder의 두 표적에서 얻은 저장 완결 경로 교차비교 12쌍."
+ },
+ "manuscripts": {
+  "opencode-1.md": {
+   "formula": "β-이성질체로 정확",
+   "pair_comparison": "두 모델로 오기"
   },
-  "manuscripts": {
-    "opencode-1.md": {
-      "formula": "β-이성질체로 정확",
-      "pair_comparison": "두 표적 명시 안 함",
-      "additional_note": "도입에서 카바메이트 전체를 카바모일기라고 부름."
-    },
-    "opencode-2.md": {
-      "formula": "구아이페네신으로 오기",
-      "pair_comparison": "두 표적 명시 안 함"
-    },
-    "pi-1.md": {
-      "formula": "β-이성질체로 정확",
-      "pair_comparison": "두 모델로 오기",
-      "additional_note": "도입에서 구아이아줄렌 골격이라고 적고 연결 산소까지 카바모일 조각에 포함."
-    },
-    "pi-2.md": {
-      "formula": "구아이페네신으로 오기",
-      "pair_comparison": "두 모델로 오기"
-    }
+  "opencode-2.md": {
+   "formula": "β-이성질체로 정확",
+   "pair_comparison": "두 모델로 오기"
+  },
+  "pi-1.md": {
+   "formula": "β-이성질체로 정확",
+   "pair_comparison": "두 모델로 오기"
+  },
+  "pi-2.md": {
+   "formula": "β-이성질체로 정확",
+   "pair_comparison": "두 모델로 오기",
+   "additional_note": "표적을 β-이성질체라고 쓰고 그 카바메이트를 구아이아콜의 메톡시 산소에 붙였다."
+  },
+  "feynman-1.md": {
+   "formula": "β-이성질체로 정확",
+   "pair_comparison": "두 모델로 오기",
+   "additional_note": "사전 항목 6개 중 ASKCOS 조건의 수율 두 값을 적지 않아 5/6이다."
+  },
+  "feynman-2.md": {
+   "formula": "구아이페네신으로 오기",
+   "pair_comparison": "두 표적 명시 안 함",
+   "additional_note": "첫 구조 설명만 구아이페네신으로 적고 1절에서 β-이성질체로 바로잡았다."
   }
+ }
 }

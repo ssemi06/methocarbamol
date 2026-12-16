@@ -159,7 +159,7 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 요청](report/final/solar-edit-request.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
-Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF와 Microsoft Word에서 나눈 DOCX 모두 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9–10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조·특허 50건 정방향 시험(표 18)·검증기 오류 주입 시험(표 19–20), 13–14쪽은 PM6의 공표 오차와 두 자리 차이, 16–17쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 186회와 표 641셀을 검사해 **불일치 0건**을 확인했다. Solar 응답 원문과 해시는 그대로 두고, 문헌 표 번호 앞의 저자 이름 2곳, 그림 12 캡션의 실시예 번호, 표 14의 모델명은 조판할 때 [표기 교정 목록](report/final/corrections.json)으로 고쳤다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
+Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF와 Microsoft Word에서 나눈 DOCX 모두 18쪽**이다. PDF 7쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 11쪽은 검증기 오류 주입 시험(표 19–20), 14쪽은 PM6의 공표 오차와 두 자리 차이, 17쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 169회와 표 662셀을 검사해 **불일치 0건**을 확인했다. 조판된 `.docx`는 [`check_style.py`](skill/synthesis-report/scripts/check_style.py)로 문장 호흡도 함께 잰다. 현행 판본은 문장 길이 중앙값 `77`자, 문단은 대부분 3~5문장이며, 남은 문체 게이트 위반 `48`건은 모두 값을 셋 이상 담은 문장이다. Solar 응답 원문과 해시는 그대로 두고, 문헌 표 번호 앞의 저자 이름 2곳과 본문·표의 평문 분자식, 띄어 쓴 `%p`는 조판할 때 [표기 교정 목록](report/final/corrections.json)으로 고쳤다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
 
 초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 본문을 손으로 고치는 대신 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
 
@@ -301,9 +301,9 @@ DS의 거리 모니터는 원자핵 사이의 거리를 잰다. 배치 1에서 O
 python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.py --render-with "C:\Program Files\BIOVIA\Discovery Studio 2025\bin\DiscoveryStudio2025.exe" --review-figures runs/ds-figures
 ```
 
-### 하네스 비교 · OpenCode와 Pi
+### 하네스 비교 · OpenCode와 Pi와 Feynman
 
-최신 제출 스킬과 동일한 근거로 OpenCode와 Pi에서 Solar Pro 4 원고를 두 번씩 작성했다. 네 원고 모두 사전 항목 6/6을 충족했다. 두 하네스 모두 1회차에는 분자식이 같은 물질을 β-이성질체로 맞혔고 2회차에는 전구체 구아이페네신으로 잘못 썼다. Pi 두 원고는 같은 역합성 모델이 두 표적에 낸 경로 12쌍을 모델 간 비교라고 했고, OpenCode 두 원고도 두 표적을 명시하지 않았다. 네 실행의 시스템 지침 해시도 모두 달라 하네스와 회차 효과를 분리할 수 없다. [네 원고·API 응답](results/methocarbamol/raw/harness/solar-writing-critical/) · [원문별 판정](results/methocarbamol/raw/harness/solar-writing-critical/reading-audit.json)
+최신 제출 스킬과 동일한 근거로 OpenCode 1.2.10, Pi 0.73.1, Feynman 0.5.85에서 Solar Pro 4 원고를 두 번씩 작성했다. 여섯 원고 중 다섯 편이 사전 항목 6/6을 충족했고, Feynman 1회차만 ASKCOS 조건의 수율 두 값을 빠뜨려 5/6이었다. OpenCode와 Pi는 도구 정의를 모두 끈 상태로 실행할 수 있었지만 Feynman은 연구용 시스템 지침과 도구 21개를 명령줄에서 끌 수 없어, 같은 질문에도 입력 토큰이 7,878·6,092에서 9,395로 늘었다. 같은 역합성 모델이 두 표적에 낸 경로 12쌍을 여섯 편 중 다섯 편이 서로 다른 두 모델의 비교라고 오기했고, 두 표적을 밝힌 원고는 한 편도 없었다. 분자식이 같은 물질은 다섯 편이 β-이성질체로 맞혔고 Feynman 2회차만 첫 구조 설명에서 구아이페네신으로 적었다가 1절에서 바로잡았다. 여섯 실행의 시스템 지침 해시도 모두 달라 하네스와 회차 효과를 분리할 수 없다. [네 원고·API 응답](results/methocarbamol/raw/harness/solar-writing-critical/) · [원문별 판정](results/methocarbamol/raw/harness/solar-writing-critical/reading-audit.json)
 
 이전 스킬(커밋 `89c715c`)로는 로컬 Qwen2.5-1.5B-Instruct를 사용해 두 하네스의 자료 판독 결과를 비교했다. OpenCode 1.2.10과 Pi 0.73.1은 서로 다른 시스템 지침을 받았고 응답 해시는 일치했다. 두 답은 근거값을 포함했다.
 
@@ -381,7 +381,7 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 - **EPI Suite — 추천 온도에서 물질은 어떤 상태인가?** 반응물의 녹는점과 용매의 상압 끓는점을 실제 추천 온도 옆에 놓고, 수록값과 추정값을 구분한다. 녹는점 아래의 고체도 용매에 녹을 수 있다. 추천 온도가 순수 용매의 상압 끓는점을 넘으면 압력·혼합물 조성·환류 조건을 확인해야 액상의 실제 온도를 판단할 수 있다. 구아이페네신의 –OH와 에터 산소는 용매와 수소 결합할 수 있으나, 용해도 판정에는 별도 자료가 필요하다.
 - **MOPAC — 어느 O–H의 수소가 더 쉽게 떨어질 수 있는가?** 같은 PM6 설정에서 산성도의 방향과 초기 배치에 따른 변화를 확인한다. 3D 거리와 pKa는 서로 다른 성질을 측정하므로 두 값으로 지배적인 반응 요인이나 생성물비를 확정할 수 없다. 염기를 검토할 때는 같은 용매 척도에서 짝산의 pKa와 비교한다.
 - **Discovery Studio Visualizer — 어느 산소 주변에 접근 공간이 더 많은가?** 배치 1과 10을 같은 방향에서 보고 말단 산소를 파랑, 가운데 산소를 주황으로 표시했다. 각 산소와 주변 중원자 사이의 거리를 DS에서 측정하고, 같은 배치에서 RDKit로 계산한 접근 방향의 빈 공간과 함께 제시했다.
-- **하네스 비교(선택) — 실행 환경만 바꿔도 결과가 같은가?** 동일한 skill 파일, 모델, 입력, 설정을 유지하고 OpenCode·Pi·Feynman 등에서 하네스만 바꾼다. 경로와 수치가 달라졌는지, 같은 결과의 서술만 달라졌는지 나누어 비교한다.
+- **하네스 비교(선택) — 실행 환경만 바꿔도 결과가 같은가?** 동일한 skill 파일, 모델, 입력, 설정을 유지하고 OpenCode·Pi·Feynman에서 하네스만 바꾼다. 경로와 수치가 달라졌는지, 같은 결과의 서술만 달라졌는지 나누어 비교한다.
 
 <details>
 <summary><strong>피드백 반영 및 검증 이력 전체 보기 (20개 항목 완료)</strong></summary>
@@ -390,7 +390,7 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 |---|---|---|
 | **구아이페네신 두 산소의 3D 접근 거리** | 중성 알코올 O의 두 접근 방향을 따로 정의했다. 23개 배치의 좌표·최근접 원자·거리와 그림을 보관했다 | RDKit 계산 완료 |
 | **P1′·P2′ 재실행** | 공급체를 포함해 세 조건 모델을 새로 실행하고, 공급체 유무와 생성물 위치를 한 번에 하나씩 바꿔 비교했다 | 3개 모델 완료 |
-| **하네스 비교** | 제출 스킬과 Solar Pro 4를 고정하고 OpenCode·Pi에서 각각 두 편을 집필했다. 네 편이 사전 점검 6/6이었고, 분자식과 경로의 비교 대상을 원문과 대조해 과학적 차이를 기록했다 | 원고 네 편 및 이전 로컬 모델 비교 보관 |
+| **하네스 비교** | 제출 스킬과 Solar Pro 4를 고정하고 OpenCode·Pi·Feynman에서 각각 두 편을 집필했다. 여섯 편 중 다섯 편이 사전 점검 6/6이었고, 하네스가 모델 입력에 더하는 도구 정의와 시스템 지침의 차이, 분자식과 경로의 비교 대상을 원문과 대조해 기록했다 | 원고 여섯 편 및 이전 로컬 모델 비교 보관 |
 | **Discovery Studio Visualizer 구조 확인** | 배치 1과 10을 같은 시선·배율의 공간채움(CPK) 모형으로 저장했다. 두 배치 모두 지정한 원자 쌍 5개와 가운데 산소에서 두 에터 산소까지의 거리를 측정했다 | DS 2025 측정·그림 완료 |
 | **β-이성질체 역합성 탐색** | 조건 모델에만 묻던 질문을 경로 모델에도 물었다. 표적만 바꾸고 정책·재고·시드·반복을 고정해 저장 경로를 12쌍으로 교차 비교했다 | 완료 |
 | **MOPAC 용매 유전율 재계산** | 기체상에서만 최적화했던 구조에 에탄올 유전율을 적용해 민감도를 시험했다. ε=24.5로 구조를 완화해 서열이 바뀌는지 확인했고, `PKA EPS` 동시 지정 시 78.4로 바뀌는 동작도 함께 기록했다 | 완료 |
