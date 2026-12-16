@@ -116,7 +116,7 @@ def draw_folded_route(sequence, path):
         pen.rounded_rectangle((x,y,x+card_w,y+card_h),radius=15,outline="#A3BAB9",width=3)
         tag = "출발물질" if index == 0 else f"{index}단계"
         status = "재고 등재" if node["stock"] else ("표적" if index == len(sequence)-1 else
-                                                  ("중간체" if node["children"] else "재고 미확인"))
+                                                  ("중간체" if node["children"] else "재고 미등재"))
         pen.text((x+18,y+10),tag,font=font(27),fill="#195B65")
         pen.text((x+card_w-16,y+12),status,font=font(23),anchor="ra",fill="#4B5D64")
         canvas.paste(molecule(node["smiles"],card_w-16,161),(x+8,y+55))
@@ -126,7 +126,7 @@ def draw_folded_route(sequence, path):
             size -= 1
         centered(pen,(x+card_w//2,y+237),name,size)
         if reagent:
-            caption = "+ " + reagent["label"] + (" · 재고 등재" if reagent["stock"] else " · 재고 미확인")
+            caption = "+ " + reagent["label"] + (" · 재고 등재" if reagent["stock"] else " · 재고 미등재")
             size = 25
             while size > 17 and font(size).getlength(caption) > card_w-20:
                 size -= 1
@@ -189,7 +189,7 @@ def draw_tree(tree,path,badges=None,overrides=None):
         while size>12 and font(size).getlength(name)>276:
             size-=1
         centered(pen,(x,y+58),name,size)
-        status=("표적" if pos[0]==0 else ("재고 확인" if node["stock"] else ("중간체" if node["children"] else "재고 미확인")))
+        status=("표적" if pos[0]==0 else ("재고 확인" if node["stock"] else ("중간체" if node["children"] else "재고 미등재")))
         centered(pen,(x,y+91),status,18)
     for node,pos in nodes:
         if not node["children"]:
