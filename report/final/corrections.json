@@ -10,6 +10,21 @@
       "from": "표 2의 3-알릴옥시",
       "to": "Zhang 등의 표 2의 3-알릴옥시",
       "reason": "본 보고서의 표 2와 혼동"
+    },
+    {
+      "from": "같은 분자식 C11H15NO5로",
+      "to": "같은 분자식 C₁₁H₁₅NO₅로",
+      "reason": "평문 분자식을 아래첨자로 통일"
+    },
+    {
+      "from": "같은 분자식 C11H15NO5와",
+      "to": "같은 분자식 C₁₁H₁₅NO₅와",
+      "reason": "평문 분자식을 아래첨자로 통일"
+    },
+    {
+      "from": "51.5–76.5 %p",
+      "to": "51.5–76.5%p",
+      "reason": "%p 붙여 쓰기 통일"
     }
   ],
   "captions": [
@@ -32,6 +47,76 @@
       "column": 1,
       "from": "drfp",
       "to": "DRFP 회귀"
+    },
+    {
+      "table": "identity",
+      "column": 2,
+      "from": "C10H14O4",
+      "to": "C₁₀H₁₄O₄",
+      "reason": "평문 분자식을 아래첨자로 통일"
+    },
+    {
+      "table": "identity",
+      "column": 2,
+      "from": "C11H15NO5",
+      "to": "C₁₁H₁₅NO₅",
+      "reason": "평문 분자식을 아래첨자로 통일"
+    },
+    {
+      "table": "tie-baseline",
+      "column": 4,
+      "from": "C11H12ClNO5 → C4H7NO3",
+      "to": "C₁₁H₁₂ClNO₅ → C₄H₇NO₃",
+      "reason": "평문 분자식을 아래첨자로 통일"
+    },
+    {
+      "table": "tie-baseline",
+      "column": 4,
+      "from": "C4H9NO3 → C4H7NO3",
+      "to": "C₄H₉NO₃ → C₄H₇NO₃",
+      "reason": "평문 분자식을 아래첨자로 통일"
+    },
+    {
+      "table": "controls",
+      "column": 5,
+      "from": "절대 오차 10.39 %p",
+      "to": "절대 오차 10.39%p",
+      "reason": "%p 붙여 쓰기 통일"
+    },
+    {
+      "table": "controls",
+      "column": 5,
+      "from": "절대 오차 5.11 %p",
+      "to": "절대 오차 5.11%p",
+      "reason": "%p 붙여 쓰기 통일"
+    },
+    {
+      "table": "controls",
+      "column": 5,
+      "from": "절대 오차 29.66 %p",
+      "to": "절대 오차 29.66%p",
+      "reason": "%p 붙여 쓰기 통일"
+    },
+    {
+      "table": "controls",
+      "column": 3,
+      "from": "MAE 20.67 %p",
+      "to": "MAE 20.67%p",
+      "reason": "%p 붙여 쓰기 통일"
+    },
+    {
+      "table": "controls",
+      "column": 4,
+      "from": "평균 기준 26.28 %p",
+      "to": "평균 기준 26.28%p",
+      "reason": "%p 붙여 쓰기 통일"
+    },
+    {
+      "table": "controls",
+      "column": 5,
+      "from": "5.61 %p 개선",
+      "to": "5.61%p 개선",
+      "reason": "%p 붙여 쓰기 통일"
     }
   ]
 }

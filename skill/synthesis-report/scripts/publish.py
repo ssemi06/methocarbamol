@@ -422,11 +422,13 @@ def apply_corrections(out, content, bundle):
         return
     fixes = load(path)
     for fix in fixes.get("text", []):
-        places = [(part, i) for part in content["sections"] for i, p in enumerate(part["paragraphs"]) if fix["from"] in p]
-        if len(places) != 1 or places[0][0]["paragraphs"][places[0][1]].count(fix["from"]) != 1:
+        slots = [(content, "lead")] + [(part["paragraphs"], i) for part in content["sections"]
+                                       for i in range(len(part["paragraphs"]))]
+        places = [(holder, key) for holder, key in slots if fix["from"] in holder[key]]
+        if len(places) != 1 or places[0][0][places[0][1]].count(fix["from"]) != 1:
             raise ValueError("A text correction must match exactly once: "+fix["from"])
-        part, i = places[0]
-        part["paragraphs"][i] = part["paragraphs"][i].replace(fix["from"], fix["to"])
+        holder, key = places[0]
+        holder[key] = holder[key].replace(fix["from"], fix["to"])
     for fix in fixes.get("captions", []):
         figure = bundle["figures"][fix["figure"]]
         if figure["caption"].count(fix["from"]) != 1:
@@ -492,6 +494,8 @@ def report_stem(bundle, out):
 
 def render_saved(out, stem=None):
     content, bundle, receipt = saved_content(out)
+    if bundle.get("skill_sha256") != digest(SKILL):
+        print("안내: 저장된 응답은 현재와 다른 SKILL.md 판본으로 작성됐습니다(skill_sha256 불일치). 조판은 계속합니다.")
     for asset in bundle["figures"].values():
         if asset["sha256"] != digest(out/asset["file"]):
             raise ValueError("Figure digest mismatch: "+asset["file"])

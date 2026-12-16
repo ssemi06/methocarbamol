@@ -16,7 +16,7 @@ description: 물질명 또는 SMILES를 받아 약물의 합성 경로·반응�
 - 본문·표·캡션은 **한국어**로 쓴다. 문장은 평서형 종결(`~다`)로 맺는다.
 - 모델명, 저장소명, 체크포인트 ID, 소프트웨어명, SMILES, 반응 SMILES, 파일 키는 **원문 영문·기호 그대로** 둔다. 번역하거나 음차하지 않는다.
 - 화합물명은 한글을 기본으로 쓰되, 첫 등장에서 영문명을 괄호로 병기한다(예: 메토카르바몰(Methocarbamol)). 같은 물질의 한글 표기는 **해당 연구 폴더의 `names.json`을 유일한 기준**으로 삼아 보고서 전체에서 한 가지로 고정한다.
-- 단위 기호(°C, %, %p, Å, kcal/mol)는 수치와 한 칸 띄우되 `%`·`%p`는 붙여 쓴다.
+- 단위 기호(°C, Å, kcal/mol)는 수치와 한 칸 띄운다. 단, `%`는 수치에 붙여 쓰고(`93.8%`), `%p`도 보고서 전체(본문·표·캡션)에서 붙여 쓰는 것으로 통일한다(`15.87%p`, `15.87 %p` 금지).
 
 ### 1.3 무수정 재생성 루프
 
@@ -34,7 +34,7 @@ description: 물질명 또는 SMILES를 받아 약물의 합성 경로·반응�
 
 본문은 Upstage **Solar Pro 4**(`solar-pro4-260806`)가 이 파일 전문과 해당 물질의 `evidence-bundle.json`을 읽고 작성하며, 같은 모델이 편집 단계를 수행한다. 모든 호출에서 **요청 원문과 응답 원문을 그대로 저장**하고, 모델 ID·호출 서비스·타임스탬프를 함께 남긴다.
 
-`evidence-bundle.json`은 보고서가 참조하는 모든 원자료의 **SHA-256**을 `source_sha256`에, 집필 시점 `SKILL.md`의 SHA-256을 `skill_sha256`에 담는다. 저장된 응답으로 다시 조판할 때 `skill_sha256`이 현재 파일과 어긋나면 조판을 중단한다. 즉 **본문은 항상 특정 판본의 이 파일로부터 나왔음이 해시로 증명된다.**
+`evidence-bundle.json`은 보고서가 참조하는 모든 원자료의 **SHA-256**을 `source_sha256`에, 집필 시점 `SKILL.md`의 SHA-256을 `skill_sha256`에 담는다. 저장된 응답으로 `publish.py render` 재조판을 할 때 `evidence_sha256`이나 `request_sha256`이 저장 파일과 어긋나면 조판을 중단한다. 반면 `skill_sha256`이 현재 `SKILL.md`와 다르면 불일치 안내만 출력하고 조판은 그대로 진행한다(집필 이후 이 파일의 문구를 보완해도 저장된 응답을 다시 조판할 수 있게 하기 위함이다). 따라서 **본문이 어느 판본의 이 파일로부터 나왔는지는 근거 묶음의 `skill_sha256`으로 확인한다.**
 
 ### 1.5 표적 범용성
 
@@ -216,8 +216,10 @@ python -X utf8 skill/synthesis-report/scripts/publish.py review --study results/
 ```powershell
 python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/<물질> --out runs/<물질>-report
 python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs/<물질>-report
-python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/<물질>-report/report.docx
+python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/<물질>-report/<출력파일명>.docx
 ```
+
+(출력 파일명은 근거 묶음에 영문 물질명 `english_name`이 있으면 `<slug>-synthesis-report.{docx,pdf}`, 없으면 `report.{docx,pdf}`로 저장된다.)
 
 Upstage 키는 환경 변수 `UPSTAGE_API_KEY`에 넣는다. 덕성여대 AIMY 게이트웨이를 쓸 때는 `--provider aimy`와 `AIMY_API_KEY`를 쓴다. 새 출력 폴더에서 요청·응답 원문, 모델 ID, 호출 서비스, 해시, `.docx`·`.pdf`를 확인한다. `render`는 저장된 응답만으로 다시 조판하므로 네트워크 없이 재현할 수 있다.
 
