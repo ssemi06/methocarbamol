@@ -470,6 +470,17 @@ def collect(study):
     yield_keys=[]
     performance_keys=[]
     if yields:
+        # An input id that names the same reaction as a numbered step is printed with that
+        # step beside it, so a lone "S1" row is not read as a separate stage (SKILL 3.3).
+        step_ids = {step["label"].split(" · ",1)[0] for step in steps}
+        twins = {}
+        for rid, rxn in planned.items():
+            twins.setdefault(reaction_key(rxn),[]).append(rid)
+        for row in yields:
+            named = [x for x in twins.get(reaction_key(planned[row[0]]),[]) if x in step_ids] \
+                    if row[0] in planned else []
+            if row[0] not in step_ids and len(named) == 1:
+                row[0] = f"{row[0]} (= {named[0]})"
         table("yields","조건 성분을 추가하기 전의 수율 회귀 출력과 적용 판정",["단계","모델","원시 출력","보고 가능 수율"],yields)
         (appendix if paired_file.is_file() else yield_keys).append("yields")
     if paired_file.is_file():
@@ -546,7 +557,8 @@ def collect(study):
 
     physical = raw/"physical"/"summary.json"
     if physical.exists():
-        rows,matched=[],{}
+        normal_bp={canonical(key):ref for key,ref in notes.get("normal_boiling_points",{}).items()}
+        rows,matched,gaps=[],{},[]
         for item in use(physical)["compounds"]:
             get = lambda key: item[key]["estimate_C"]
             db=[]
@@ -556,11 +568,24 @@ def collect(study):
                 value=(selected.get("value") if selected.get("valueType")=="EVIDENCE" else
                        values[0]["value"] if values else None)
                 db.append(f"{value:g}" if value is not None else "—")
-            matched[canonical(item["smiles"])]=db
-            rows.append([label(item["smiles"]),f"{get('melting'):.1f}",f"{get('boiling'):.1f}"," / ".join(db)])
+            key=canonical(item["smiles"])
+            matched[key]=db
+            recorded=" / ".join(db)
+            ref=normal_bp.get(key)
+            # An external atmospheric measurement that disagrees with the built-in database
+            # belongs in the cell itself, not only in the temperature table (SKILL 4.1).
+            if ref and db[1] not in ("—", f"{ref['celsius']:g}"):
+                recorded+=f" ({ref['source']} 상압 {ref['celsius']:g})"
+            rows.append([label(item["smiles"]),f"{get('melting'):.1f}",f"{get('boiling'):.1f}",recorded])
+            if db[1]!="—":
+                gaps.append((abs(get("boiling")-float(db[1])),label(item["smiles"]),
+                             f"{get('melting'):.1f} / {get('boiling'):.1f}"," / ".join(db)))
         table("states","순물질 물성",["물질","EPI 녹는점 (°C)","EPI 끓는점 (°C)","DB 녹는점 / 끓는점 (°C)"],rows)
+        if gaps:
+            _,name,estimate,stored=max(gaps)
+            tables["states"]["note"]=("주: EPI 추정 모듈값은 DB 수록값과 크게 어긋날 수 있다"
+                                     f" (예: {name} {estimate} °C, DB {stored} °C).")
         keys=["states"]
-        normal_bp={canonical(key):ref for key,ref in notes.get("normal_boiling_points",{}).items()}
         compared,thermal_points=[],[]
         for rid,model,smi,temperature in thermal_inputs:
             if smi in matched:
@@ -772,7 +797,7 @@ def collect(study):
     missing_sections = {
         2: ("합성 경로", "이 물질에 대해 기록된 합성 경로가 없다."),
         3: ("합성 조건", "정방향 단계에 연결되는 조건 후보가 기록되지 않았다."),
-        4: ("산출율(수율)", "이 자료에서 채택할 수 있는 단계별 수율이 기록되지 않았다."),
+        4: ("예측 수율 및 실측 수율 비교", "이 자료에서 채택할 수 있는 단계별 수율이 기록되지 않았다."),
         5: ("합성 실험에 대한 결론", "반응 단계를 특정할 근거가 부족해 실험 조건과 수율은 미확정이다."),
         6: ("모델의 성능과 한계", "이 실행에는 성능을 정량 비교할 대조 반응이나 시험 오차가 기록되지 않았다."),
     }

@@ -1,12 +1,46 @@
 # 같은 분자량, 다른 결합 위치 — 메토카르바몰의 위치선택성은 AI 경로마다 어느 단계에서 정해지는가
 
-[최종 보고서 PDF · 18쪽](report/final/methocarbamol-synthesis-report.pdf) · [최종 보고서 Word · 18쪽](report/final/methocarbamol-synthesis-report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md) · [아스피린 재현 PDF · 5쪽](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 재현 Word · 6쪽](report/aspirin-reproduction/aspirin-synthesis-report.docx)
+> ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
+>
+> 여기서 **보고서 작성은 새 원고를 쓰는 일이 아니라, 저장된 Solar Pro 4 집필 응답을 다시 조판하는 일**이다. 아래 두 줄이면 API 키 없이 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
+>
+> ```powershell
+> Copy-Item -LiteralPath report/final -Destination runs-final-replay -Recurse
+> python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs-final-replay
+> ```
+>
+> 근거 묶음을 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체 게이트를 거치지 않아 제출본과 다른 문서가 된다. 저장소 주소는 `https://github.com/ssemi06/methocarbamol`이다.
+
+> ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
+>
+> | 항목 | 값 | 박혀 있는 자리 |
+> |---|---|---|
+> | 집필 모델 | **`solar-pro4`** (Upstage 응답 ID `solar-pro4-260806`) | `skill/synthesis-report/scripts/publish.py`의 `MODEL` |
+> | `reasoning_effort` | **`max`** | 같은 파일의 `REASONING_EFFORT` |
+> | `temperature` | **`0`** | 요청 조립부 |
+> | `max_tokens` | **생략** — 모델 기본 최대값 | 요청 조립 직후 제거 |
+> | 컨텍스트 | 모델 최대 | 위 설정의 귀결 |
+>
+> `solar-mini-4-5`는 이 보고서의 채택 모델이 **아니다.** 같은 스킬로 돌릴 수는 있으나 분량과 게이트 통과를 보장하지 않으므로, 제출본과 나란히 두지 말고 별도 실행으로 구분해 보고한다. 추론 강도를 바꿔 볼 때는 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`를 주되 그 실행 역시 제출 설정이 아니다.
+>
+> ```powershell
+> $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
+> python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/methocarbamol --out runs/재현테스트
+> python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/재현테스트/methocarbamol-synthesis-report.docx
+> python -X utf8 skill/synthesis-report/scripts/check_style.py --docx runs/재현테스트/methocarbamol-synthesis-report.docx
+> ```
+>
+> 집필과 조판이 한 번에 끝나므로 `solar` 뒤에 `render`를 다시 부를 필요는 없다. 출력은 `runs/재현테스트/`에 생기고 제출본(`report/final/`)은 덮어쓰지 않는다.
+>
+> **제출본과 새 원고를 비교하는 기준.** 표 29개와 그림 19개의 구성, 본문 수치와 그 귀속 단계·모델, `check_numbers.py` 불일치 0건과 `check_style.py` 위반 0건은 **같아야 한다 — 다르면 결함이다.** 반면 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
+
+[최종 보고서 PDF · 17쪽](report/final/methocarbamol-synthesis-report.pdf) · [최종 보고서 Word · 18쪽](report/final/methocarbamol-synthesis-report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md) · [아스피린 재현 PDF · 5쪽](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 재현 Word · 6쪽](report/aspirin-reproduction/aspirin-synthesis-report.docx)
 
 ## 저장소 한눈에 보기
 
 | 보려는 것 | 위치 |
 |---|---|
-| 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — `methocarbamol-synthesis-report.pdf` / `.docx` (18쪽, Solar Pro 4가 아래 스킬을 읽고 작성) |
+| 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — `methocarbamol-synthesis-report.pdf` (17쪽) / `.docx` (Word 기준 18쪽) · Solar Pro 4가 아래 스킬을 읽고 작성 |
 | 교수자가 호출할 스킬 | [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md) — 필수 모델 6종과 추가 정방향 모델의 저장소·실행 지침 |
 | **다른 물질 재현 결과 (아스피린)** | [`report/aspirin-reproduction/`](report/aspirin-reproduction) (`aspirin-synthesis-report.pdf` 5쪽 / `.docx` 6쪽) · [`results/aspirin-reproduction/`](results/aspirin-reproduction) |
 | 모델 원본 출력 (메토카르바몰) | [`results/methocarbamol/raw/`](results/methocarbamol/raw) — 실행한 모든 모델의 입출력, 버전, 실패 기록 |
@@ -16,7 +50,7 @@
 ## 교수자 빠른 재현 (3단계)
 
 ```powershell
-git clone https://github.com/seeum0121-debug/methocarbamol.git
+git clone https://github.com/ssemi06/methocarbamol.git
 cd methocarbamol
 ```
 
@@ -24,7 +58,7 @@ cd methocarbamol
 
 ### 1단계 · 조판·검증 환경 설치 및 최종 보고서 무인증 재현 (API 키 불필요)
 
-저장된 Solar Pro 4 응답과 근거 묶음의 SHA-256 해시를 검증한 뒤, 18쪽 Word/PDF를 그대로 다시 조판하고 본문 수치·표 셀 불일치 0건을 확인한다.
+저장된 Solar Pro 4 응답과 근거 묶음의 SHA-256 해시를 검증한 뒤, PDF 17쪽·Word 18쪽을 그대로 다시 조판하고 본문 수치 114회·표 662셀 대조에서 불일치 0건을 확인한다.
 
 ```powershell
 python -m venv .venv-report
@@ -160,11 +194,11 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 ## 파일과 재현 방법
 
-제출본 무인증 재조판, `UPSTAGE_API_KEY` 기반 `solar-pro4` 직접 재실행, 아스피린 및 임의 물질 재현 명령은 상단 [교수자 빠른 재현 (3단계)](#교수자-빠른-재현-3단계)에 정리했다. 저장소를 새로 받아 빈 가상환경(Python 3.14.6, 윈도)에서 1단계 명령만 따라갔을 때 18쪽과 `불일치 0건`이 그대로 나오는 것을 확인했다.
+제출본 무인증 재조판, `UPSTAGE_API_KEY` 기반 `solar-pro4` 직접 재실행, 아스피린 및 임의 물질 재현 명령은 상단 [교수자 빠른 재현 (3단계)](#교수자-빠른-재현-3단계)에 정리했다. 저장소를 새로 받아 빈 가상환경(Python 3.14.6, 윈도)에서 1단계 명령만 따라갔을 때 PDF 17쪽·Word 18쪽과 `불일치 0건`이 그대로 나오는 것을 확인했다.
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 요청](report/final/solar-edit-request.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
-Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF와 Microsoft Word에서 나눈 DOCX 모두 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9–10쪽은 학습 거리와 수율 오차, 10–11쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 11쪽은 검증기 오류 주입 시험(표 19–20), 13–14쪽은 PM6의 공표 오차와 두 자리 차이, 17쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 169회와 표 662셀을 검사해 **불일치 0건**을 확인했다. 조판된 `.docx`는 [`check_style.py`](skill/synthesis-report/scripts/check_style.py)로 문장 호흡도 함께 잰다. 현행 판본은 문장 길이 중앙값 `77`자, 문단은 대부분 3~5문장이며, 남은 문체 게이트 위반 `48`건은 모두 값을 셋 이상 담은 문장이다. Solar 응답 원문과 해시는 그대로 두고, 본문·표의 평문 분자식 5곳과 띄어 쓴 `%p` 7곳만 조판할 때 [표기 교정 목록](report/final/corrections.json)으로 고쳤다. 그림 15는 라벨 여백만 고쳐 다시 그렸고, 근거 묶음의 해시는 두고 [그림 개정 목록](report/final/figure-revisions.json)에 새 해시를 적어 조판한다. 문헌 표 번호 앞에 저자 이름을 넣던 교정 두 건은 Solar가 이미 `Zhang 등의 표 2·3`으로 썼음을 확인하고 규칙에서 지웠다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
+Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF는 17쪽, Microsoft Word에서 나눈 DOCX는 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9쪽은 학습 거리와 수율 오차, 10쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 11쪽은 검증기 오류 주입 시험(표 19–20), 12–13쪽은 PM6의 공표 오차와 두 자리 차이, 16쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 114회와 표 662셀을 검사해 **불일치 0건**을 확인했다. 조판된 `.docx`는 [`check_style.py`](skill/synthesis-report/scripts/check_style.py)로 문장 호흡도 함께 잰다. 현행 판본은 문장 길이 중앙값 `50`자, 문단은 대부분 3~5문장이며, 게이트 기준인 위반 0건에는 아직 이르지 못했다. 남은 문체 게이트 위반 `25`건은 모두 값을 셋 이상 담았거나 140자를 넘긴 문장이다. Solar 응답 원문과 해시는 그대로 두고, 본문 문구 23건·그림 캡션 2건·표 셀 15건과 절 제목 1건·표 주석 1건을 조판할 때만 [표기 교정 목록](report/final/corrections.json)으로 적용한다(평문 분자식, 띄어 쓴 `%p`, 단계 별칭 `A2(S1)` 병기, 거리 값의 기준 시점 명시 등). 그림 15의 라벨 여백 수정은 근거 묶음을 다시 만들 때 함께 반영돼 해시가 일치하므로 개정 목록에서 빠졌다. 현재 [그림 개정 목록](report/final/figure-revisions.json)에는 단계 별칭을 병기해 다시 그린 **그림 8**(`alternatives.png`)과 본문 기준 원자 번호를 병기한 **그림 19**(`ds-guaifenesin-comparison.png`) 두 개만 들어 있고, 근거 묶음의 해시는 집필 시점 값 그대로 두고 이 목록의 새 해시로 검증해 조판한다. 문헌 표 번호 앞에 저자 이름을 넣던 교정 두 건은 Solar가 이미 `Zhang 등의 표 2·3`으로 썼음을 확인하고 규칙에서 지웠다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
 
 초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 본문을 손으로 고치는 대신 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
 
@@ -412,7 +446,7 @@ P1′·P2′에는 R5 경로의 시약인 트리클로로아세틸 이소시아�
 | **특허 위치선택성 50건 벤치마크(표 18)** | 등록특허 180만 건에서 7개 유형 50건을 사전 등록해 단순 규칙·원거리 F 섭동과 대조했다 | 완료, 자리 49/50 · 완전구조 43/50 · F 섭동 41/41 |
 | **검증기 민감도 및 귀속 오류 시험(표 19–20)** | 수치 오류 20건과 숫자를 그대로 둔 귀속·분모 오류 7건을 분리 주입해 검출 경계를 측정했다 | 완료, 수치 20/20 · 귀속/분모 2/7 |
 | **클로르페네신 카바메이트 근연 대조(표 27)** | *o*-OMe를 *p*-Cl로 바꾼 근연 약물에 전 스택을 재실행해 모델별 치환기 민감도와 공통 결함을 구분했다 | 완료, 8절 표 27 반영 |
-| **Solar Pro 4 본문 생성** | Upstage의 실제 응답과 입력 해시를 보관했다. Word·PDF 18쪽, 그림 19개·표 29개, 불일치 0건을 확인했다 | 완료 |
+| **Solar Pro 4 본문 생성** | Upstage의 실제 응답과 입력 해시를 보관했다. PDF 17쪽·Word 18쪽, 그림 19개·표 29개, 불일치 0건을 확인했다 | 완료 |
 | **표기 교정 규칙의 중복 치환** | 인쇄본 10쪽에 `Zhang 등의 Zhang 등의`가 나와 원인을 추적했다. Solar 원문이 이미 저자 이름을 붙여 써서 교정 규칙이 접두어를 한 번 더 얹고 있었다. 규칙을 지우고 저장된 응답으로 다시 조판했다. 숫자를 바꾸지 않는 오류라 `check_numbers.py`는 잡지 못했고, 이는 보고서 6절이 밝힌 수치 검증기의 적용 범위와 같은 사례다 | 재조판 완료 · 불일치 0건 유지 |
 
 </details>

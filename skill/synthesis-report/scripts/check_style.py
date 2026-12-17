@@ -45,8 +45,9 @@ COMPOUND = re.compile(r"\d+(?:[.,]\d+)*\s*(?:/|[–~]|\s-\s|\s?이상\s)\s*\d+(?
 def count_numbers(sentence):
     # A figure or table reference is a pointer, not a reported value.
     text = LABEL.sub("", ASSET.sub("", sentence))
-    text = COMPOUND.sub("Q", text)
-    return len(NUMBER.findall(text)) + len(re.findall("Q", text))
+    # Count the substitutions themselves: a marker letter would also match names such as QUARC.
+    text, compounds = COMPOUND.subn(" ", text)
+    return len(NUMBER.findall(text)) + compounds
 
 
 def audit(path):

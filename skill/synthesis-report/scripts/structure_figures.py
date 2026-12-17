@@ -1,6 +1,7 @@
 """Draw chemically defined comparison panels and the forward steps in an evidence index."""
 import io
 import os
+import re
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -50,6 +51,36 @@ def molecule(smiles, width, height, colors=None, scaffold=None, changed=None, at
 
 def centered(draw, point, text, size):
     draw.text(point, text, font=font(size), fill=INK, anchor="mm")
+
+
+STEP_ID = re.compile(r"[A-Z][A-Za-z]?\d+")
+
+
+def step_aliases(evidence):
+    """Second names of a step, taken from the tables that print both ids for one reaction.
+
+    A row whose first cell joins two ids ("A2 / S1") is the record that the two names mean
+    the same stage, so a drawing can write the lone alias as A2(S1) without a per-target
+    branch here. Only an id that no numbered step uses is treated as the alias.
+    """
+    primary = {step["label"].split(" · ",1)[0] for step in evidence.get("steps",[])}
+    aliases = {}
+    for table in evidence.get("tables",{}).values():
+        for row in table["rows"]:
+            ids = [piece.strip() for piece in str(row[0]).split("/")]
+            if len(ids) != 2 or not all(STEP_ID.fullmatch(i) for i in ids):
+                continue
+            named = [i for i in ids if i in primary]
+            other = [i for i in ids if i not in primary]
+            if len(named) == 1 and len(other) == 1:
+                aliases[other[0]] = f"{named[0]}({other[0]})"
+    return aliases
+
+
+def with_aliases(text, aliases):
+    for alias, combined in aliases.items():
+        text = re.sub(rf"(?<![A-Za-z0-9(]){re.escape(alias)}(?![A-Za-z0-9)])", combined, text)
+    return text
 
 
 def step_badges(evidence):
@@ -243,6 +274,7 @@ def figures(target, evidence, out):
     page.save(out / "structures.png")
     inventory = {"structures":{"file":"figures/structures.png","caption":target.get("comparison_caption","표적 분자 구조")}}
     alternatives=evidence.get("alternatives",[])
+    aliases=step_aliases(evidence)
     if alternatives:
         w=650
         card=Image.new("RGB",(w*len(alternatives),385),"white")
@@ -256,10 +288,11 @@ def figures(target, evidence, out):
                 if match:
                     highlights[match[offset]]=color
             card.paste(molecule(item["smiles"],w,250,highlights),(i*w,57))
-            centered(pen,(i*w+w//2,30),item["name"],32)
-            centered(pen,(i*w+w//2,338),item["detail"],24)
+            centered(pen,(i*w+w//2,30),with_aliases(item["name"],aliases),32)
+            centered(pen,(i*w+w//2,338),with_aliases(item["detail"],aliases),24)
         card.save(out/"alternatives.png")
-        inventory["alternatives"]={"file":"figures/alternatives.png","caption":legend["caption"]}
+        inventory["alternatives"]={"file":"figures/alternatives.png",
+                                   "caption":with_aliases(legend["caption"],aliases)}
     badges = step_badges(evidence)
     for key,tree in evidence.get("trees",{}).items():
         draw_tree(tree["root"],out/(key+".png"),badges,tree.get("step_labels"))

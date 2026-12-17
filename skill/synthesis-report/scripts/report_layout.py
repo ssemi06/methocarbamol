@@ -19,7 +19,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether, Image as PDFImage
-from check_numbers import audit_document
+from check_numbers import audit_document, cell_text
 
 
 # Word sets Malgun Gothic looser than ReportLab, so compact reports need tighter Word-only values.
@@ -120,6 +120,23 @@ def manuscript_paragraphs(content):
     numbers = asset_numbers(content)
     values = [content["lead"]]+[p for part in content["sections"] for p in part["paragraphs"]]
     return [format_references(p, numbers) for p in values]
+
+
+def reference_text(ref):
+    """Print the locator next to the title.
+
+    A Word hyperlink hides the address inside the file, so a reader of the PDF or of
+    extracted text never sees which paper or patent a line points at. Only what the raw
+    record holds is printed: no author, journal or year is invented here.
+    """
+    title = ref.get("title") or ref["url"]
+    url = ref["url"]
+    locator = re.sub(r"^https?://(?:dx\.)?doi\.org/", "DOI ", url)
+    if locator == url:
+        locator = re.sub(r"^https?://(?:www\.)?", "", url).rstrip("/")
+    if locator in title:
+        return title
+    return f"{title} · {locator}"
 
 
 def render(content, bundle, out, author, stem):
@@ -252,7 +269,7 @@ def render(content, bundle, out, author, stem):
             word.paragraphs[-1].paragraph_format.keep_with_next=True
             flow.pop()  # Keep the PDF caption attached to the first table row.
             flow[-1].keepWithNext=True
-            rows = [data["columns"], *data["rows"]]
+            rows = [[cell_text(value) for value in row] for row in (data["columns"], *data["rows"])]
             wt = word.add_table(rows=0,cols=len(rows[0]))
             wt.style = "Light Shading Accent 1"
             if compact:
@@ -323,6 +340,9 @@ def render(content, bundle, out, author, stem):
                 leading_heading.clear()
             else:
                 flow.append(table)
+            if data.get("note"):
+                paragraph(data["note"], "caption")
+                word.paragraphs[-1].paragraph_format.space_before = Pt(2)
             flow.append(Spacer(1,5 if compact else 8))
         if evidence_first:
             for value in part["paragraphs"]:
@@ -331,8 +351,8 @@ def render(content, bundle, out, author, stem):
     if refs:
         paragraph("참고 자료","heading")
         for ref in refs:
-            title=ref.get("title",ref["url"])
             url=ref["url"]
+            title=reference_text(ref)
             par=word.add_paragraph(style="Caption")
             word_link(par,title,url,WORD_COMPACT["reference"] if compact else 9)
             if compact:

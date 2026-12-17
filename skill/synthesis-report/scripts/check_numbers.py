@@ -28,6 +28,17 @@ HEADER_WORDS = {"회차": "회", "단계": "단계", "건수": "건", "개수": 
 CAPTION = re.compile(r"표 \d+\. (.+)")
 
 
+def cell_text(value):
+    """A cell whose items are split by line breaks keeps a visible separator.
+
+    Word and the PDF both print the break, but extracted text joins the lines: without a
+    separator two items read as one word. The typesetter and this audit share the rule so
+    the printed cell still matches the evidence it came from.
+    """
+    lines = str(value).split("\n")
+    return "\n· ".join(lines) if len(lines) > 1 else lines[0]
+
+
 def quantities(text):
     text = re.sub(r"https?://\S+|\[(?:표|그림):[^\]]+\]", " ", str(text))
     text = re.sub(r"(?<=\d),(?=\d{3}(?:,|[^\d]|$))", "", text)
@@ -149,7 +160,7 @@ def audit_document(document, bundle, approved_paragraphs=None):
                     problems.append(f"{title}: {i}행 열 수 불일치")
                 for j, (cell, value) in enumerate(zip(actual.cells, source), 1):
                     checks["table_cells"] += 1
-                    if cell.text != str(value):
+                    if cell.text != cell_text(value):
                         problems.append(f"{title} {i}행 {j}열: {cell.text!r} / 근거 {value!r}")
             title = None
         elif match := CAPTION.fullmatch(block.text.strip()):

@@ -21,7 +21,9 @@ SOLAR_PROVIDERS = {
     "upstage": ("https://api.upstage.ai/v1/chat/completions", "UPSTAGE_API_KEY"),
 }
 MODEL = "solar-pro4"
-CHAPTER_TITLES = ("요약", "1. 선택한 물질과 이유", "2. 합성 경로", "3. 합성 조건", "4. 산출율(수율)",
+REASONING_EFFORT = "max"
+REASONING_EFFORT_CHOICES = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "off")
+CHAPTER_TITLES = ("요약", "1. 선택한 물질과 이유", "2. 합성 경로", "3. 합성 조건", "4. 예측 수율 및 실측 수율 비교",
                   "5. 합성 실험에 대한 결론", "6. 모델의 성능과 한계", "7. 사용한 모델과 설정", "8. 추가 분석",
                   "부록 · 조건 후보와 수율 원본 대조")
 
@@ -179,7 +181,7 @@ def check_report(content,bundle):
     check_assets(sections, bundle)
 
 
-def solar_request(bundle, provider="upstage"):
+def solar_request(bundle, provider="upstage", reasoning_effort=REASONING_EFFORT):
     layout = bundle["section_layout"]
     target = bundle["target"]
     highlights = bundle.get("reader_points", {})
@@ -214,13 +216,18 @@ def solar_request(bundle, provider="upstage"):
         "\n각 절에서 독자가 가져갈 답을 먼저 쓰고, 가장 잘 보여 주는 수치나 구조에 그림·표 ID를 붙이세요. "
         "표와 그림의 데이터는 본문에 함께 인쇄됩니다. 자료 항목마다 새 문단을 만들지 마세요. "
         "각 절의 JSON 배열에는 결과와 해석을 묶은 짧은 문단을 한 개 또는 두 개의 문자열로 담으세요. "
-        "각 물질의 실행 자료에 있는 사실만 씁니다. 조건별 수율 표는 원래 입력과 성분을 더한 입력을 구별하고 두 모델 이름과 숫자를 정확하게 짝지으세요. "
+        "각 물질의 실행 자료에 있는 사실만 씁니다. 조건별 수율 표는 원래 입력과 성분을 더한 입력을 구별하고, 본문에 값을 쓸 때는 그 값을 낸 모델의 이름을 붙이세요. "
+        "행별 값은 표와 그림에 맡기고, 본문은 비교마다 결론과 그것을 받치는 대표값 하나 이하만 쓰세요. "
+        "요약은 네 문장으로 쓰고, 보고서 제목의 첫 질문에 대한 답이 그 안에서 한 문장으로 맺히지 않으면 다섯째 문장으로 그 결론만 덧붙이세요. "
+        "같은 반응을 두 이름으로 부르는 단계는 A2(S1)처럼 두 이름을 함께 쓰고, 조건 성분 추가 전후로 값이 달라지는 거리·유사도에는 계산 시점을 밝히세요. "
+        "완결 경로를 교차한 쌍의 수를 쓸 때는 어느 쪽을 곱한 수인지 밝히고, 숫자가 셋이 되면 문장을 끊으세요. "
+        "템플릿을 평가할 때는 비현실 같은 평가어 대신 반응물과 생성물 사이의 어떤 차이를 설명하지 못하는지 근거로 쓰세요. "
         "pKa 비교 자료가 있으면 추천 염기·기질을 지목하고 용매에 따른 해석 범위를 밝히세요. "
         "이때 '무엇을 구분했다·밝혔다'로 쓰지 말고, 어느 평형 방향이 유리한지를 결론 문장으로 직접 쓰세요. "
         "스킬에 적힌 작성 규칙 문장(예: 검토가 실패해도 앞 단계 구조는 후보로 보고할 수 있다)을 본문에 옮기지 마세요. "
         "보고서 제목과 도입을 포함해 작용기 전체와 결합 조각의 이름을 구별하세요. "
-        "조건 수율 표가 있으면 대표 단계에서 두 추천 조건 각각의 두 출력을 숫자로 짝지으세요. "
-        "학습 지문별 오차 자료가 있으면 일치·불일치·전체 시험의 건수와 MAE 숫자를 세 쌍 모두 본문에 넣으세요. "
+        "조건 수율 표가 있으면 추천 성분을 더했을 때 두 모델의 출력이 움직였는지를 결론으로 쓰고 조건별 출력은 표로 넘기세요. "
+        "학습 지문별 오차 자료가 있으면 같은 지문이 학습 자료에 없을 때 오차가 어떻게 달라지는지를 결론으로 쓰세요. 집단별 건수와 MAE는 표로 넘기세요. "
         "근거 표시는 반드시 [표:개별ID] [그림:개별ID] 형식입니다. 하네스별 집필 비교와 모델 실패는 자료가 있을 때만 쓰세요. "
         "출판된 보고서 본문만 담은 아래 형식의 JSON 객체를 반환하세요. 절 ID를 그대로 쓰고 한 절의 두 문단은 같은 배열 안에 넣으세요.\n" + json.dumps(shape, ensure_ascii=False)
     )
@@ -235,27 +242,26 @@ def solar_request(bundle, provider="upstage"):
         request["messages"][1]["content"] += (
             "\n문헌 실험 절에는 두 개의 문단 문자열을 반환하세요. 첫 문단은 구아이페네신을 만드는 중간 단계의 "
             "수율 비교, 둘째는 β가 언제 생기는지에 관한 문헌 관찰과 제안입니다. 저자 이름이면 충분하며 학술지·쪽수는 참고자료에 둡니다. 특허의 단계와 분석·분리 수율의 차이, "
-            "두 모델과 실측값의 차이 범위를 짚습니다. 제조 공정에서 불순물을 분리한 연구와 완성 약물을 가열한 연구를 "
+            "두 모델이 실측값보다 높은지 낮은지를 결론으로 짚습니다. 제조 공정에서 불순물을 분리한 연구와 완성 약물을 가열한 연구를 "
             "각각 출발 시료와 함께 설명하세요. β를 한 번 검출해서는 생성 시점을 특정할 수 없는 이유, 순수 표준·후처리 전후의 HPLC에서 무엇이 바뀌면 어느 설명을 지지할지 쓰세요. 인용한 완충 수용액 조건은 실험한 범위에서 설명하세요. "
             "저자마다 시료와 관찰을 짧은 한 문장으로 연결하고 장소나 같은 명사를 되풀이하지 마세요. "
             "세 시료가 실린 표는 다시 나열하지 말고, 순수 표준에서 새로 생긴 β와 후처리 전후 β 양의 변화가 각각 어떤 해석을 지지하는지 짧게 풀어 쓰세요.")
     if "forward-blind" in bundle["tables"]:
         request["messages"][1]["content"] += (
-            "\n정방향 검증에서는 각 단계의 이름·첫 후보·목표물의 순위를 한 문장에 묶으세요. 문헌 대조 결과를 함께 쓰세요. "
+            "\n정방향 검증에서는 단계마다 문장을 나누어 첫 후보가 무엇이고 목표물이 후보에 들었는지를 쓰세요. 후보별 순위는 표로 넘기고 문헌 대조 결과를 함께 쓰세요. "
             "순위는 수율이나 혼합물 분율을 주지 않는다는 점을 마지막에 한 문장으로 정리하세요. 같은 뜻을 두 번 반복하는 '첫 후보였고 1위'는 '1위'로 쓰세요.")
-    if "regio-control" in bundle["tables"] or len(layout) > 12:
-        request["max_tokens"] = 16384
     if is_methocarbamol and "regio-control" in bundle["tables"]:
         request["messages"][1]["content"] += (
-            "\n재검증 결과를 생략하지 마세요. pKa에서 개발자의 단일 자리 평균 절대 오차 0.31·RMSE 0.43과 Δ의 불확실성을 구분하세요. "
-            "R5 절에서는 9개 후보의 세 가지 분류와 중성 알코올의 친핵성 부가를 쓰세요. 결론에서 세 관찰은 독립적인 속도 측정이 아니라는 이유를 쓰세요. "
-            "공개 특허 원자료 검색 건수·구조 일치와 특정 정책의 학습 여부를 구분하고 숫자는 원자료 그대로 씁니다. "
-            "위치선택성 대조에서는 글리세롤과 다이올의 주생성물 순위 및 사전 1위 기준 결과를 제시하세요. "
+            "\n재검증 결과를 생략하지 마세요. pKa에서 개발자가 보고한 단일 자리 적합 오차와 두 자리 차이(Δ)의 불확실성을 구분하고 오차값은 나열하지 마세요. "
+            "R5 절에서는 조건 후보에 강염기가 들어 있는지와 중성 알코올의 친핵성 부가를 쓰고 분류별 개수는 표로 넘기세요. 결론에서 세 관찰은 독립적인 속도 측정이 아니라는 이유를 쓰세요. "
+            "공개 특허 원자료에서 구조가 일치했는지와 특정 정책이 그것을 학습했는지를 구분하세요. 검색 건수는 표로 넘기고, 본문에 쓰는 값은 원자료 그대로 씁니다. "
+            "위치선택성 대조에서는 글리세롤과 다이올이 사전에 정한 1위 기준을 충족했는지를 결론으로 쓰고 순위는 표로 넘기세요. "
             "결론 절에서 뒤 절(추가 분석)의 그림이나 수치를 끌어올 때는 '8절 추가 분석에서 확인한'처럼 어느 절의 근거인지 밝히세요. "
             "물성표의 DB 열은 추정 모듈 출력이 아니므로 '유추값'이라고만 쓰지 말고, 근거에 적힌 수록 출처를 그대로 전하세요. "
-            "물성 절은 네 문장으로 쓰고,추천 온도와 용매 끓는점 비교 외에 (1) 표의 EPI 추정치가 DB 실측값과 크게 어긋난 행과 그 추정 한계, "
+            "물성 절은 네 문장으로 쓰고, 추천 온도와 용매 끓는점 비교 외에 (1) 표의 EPI 추정치가 DB 수록값과 크게 어긋난 물질의 이름과 그 추정 한계(두 열의 값은 표로 넘김), "
             "(2) 추천 온도에서 순물질로는 고체인 시약·기질이 있어 용매 용해가 전제된다는 점을 각각 한 문장으로 쓰세요. "
-            "검증기 절에서는 10/20, 12/20, 20/20이 각각 무엇을 검출하는지 밝히세요. DRFP 그림의 상관과 거리 범위를 설명하고 "
+            "검증기 절에서는 대조 범위를 넓힐수록 무엇을 더 잡고 무엇을 여전히 놓치는지를 쓰고 대조 방법별 검출 수는 표로 넘기세요. "
+            "DRFP 그림에서는 학습 반응과 멀어질수록 오차가 어떻게 달라지는지를 설명하고 "
             "관측 범위 밖의 표적에 임의의 오차 구간을 붙이지 마세요. 여러 절에 같은 숫자를 반복하지 마세요. "
             "실험이 제안 단계면 그 점을 명시하고 표 제목만으로 충분한 개별 숫자를 본문에서 모두 열거하지 마세요. "
             "반응 좌우가 같아도 원자료 수록과 학습 분할은 별개입니다. 독자가 처음 읽을 때 기호의 뜻을 알 수 있도록 한국어로 씁니다. "
@@ -264,9 +270,9 @@ def solar_request(bundle, provider="upstage"):
             "('stock'을 같은 문장에서 두 번 쓰지 마세요) 이어서 '재고 기준 완결'은 경로의 모든 출발물질이 그 목록에 "
             "등재되었다는 뜻이며 실제 조달이나 실험 성공을 보장하지 않는다고 쓰고 경로 설명으로 넘어가세요. "
             "두 용어의 정의를 서로 바꾸어 쓰지 마세요. "
-            "수율 절 본문에 쓰는 수율 수치는 모두 합쳐 네 개까지입니다. 조건별 두 회귀기 출력을 차례로 옮겨 적지 말고 "
-            "두 회귀기의 최고값과 성분 없는 대조값만 고른 뒤, 그 비교가 조건 선택에 쓸 수 있는 근거인지 판단하세요. "
-            "나머지 조합은 표로 넘깁니다. 한 문장에 비교를 둘 이상 담지 말고 문장을 끊어 쓰세요. "
+            "수율 절 본문에 쓰는 모델 출력 수치는 대표값 하나까지입니다. 조건별 두 회귀기 출력을 차례로 옮겨 적지 말고 "
+            "추천 성분을 더한 출력이 성분 없는 대조와 얼마나 달라졌는지, 그 비교가 조건 선택에 쓸 수 있는 근거인지 판단하세요. "
+            "조합별 값은 표로 넘깁니다. 한 문장에 비교를 둘 이상 담지 말고 문장을 끊어 쓰세요. "
             "인용한 논문·특허 안의 표·그림 번호에는 반드시 저자나 문헌 이름을 앞에 붙입니다. "
             "위치선택성 대조처럼 문헌의 표를 가리키는 문장에서 '표 3의 주생성물', '표 2의 기질'처럼 쓰면 "
             "이 보고서의 표 3·표 2로 읽혀 독자가 엉뚱한 표를 찾습니다. 'Zhang 등의 표 3', 'US4390732A의 실시예 1'처럼 쓰세요. "
@@ -278,7 +284,7 @@ def solar_request(bundle, provider="upstage"):
             "모델·과제·반복 횟수를 밝히고, 시스템 지침 해시가 실행마다 달랐다면 같은 하네스 회차 사이에서도 "
             "달랐는지와 하네스·회차 효과를 분리할 수 없음을 쓰세요. 원자료에 원인이 기록되지 않았으면 "
             "'시스템 지침 변동의 구체적 원인은 원자료에서 확인되지 않았다'를 그대로 쓰세요. 8절 물성표에서 "
-            "EPI 추정치가 DB·NIST와 크게 어긋나는 행(물, 디클로로메탄 등)을 지목하고, "
+            "EPI 추정치가 DB·NIST와 크게 어긋나는 행(물, 디클로로메탄 등)을 값 없이 물질 이름으로 지목하고, "
             "물성 절의 마지막 문장으로 '본문 판단은 DB·NIST 상압 실측값을 기준으로 삼았다.'를 그대로 쓰세요. "
             "5절 마지막 문단은 '남아 있는 근거는 ...까지 선택성을 지지한다'처럼 긍정문으로 맺으세요. "
             "최종 확인: 요약은 4문장 이내이고 검증기·작성 절차를 언급하지 않는다. 5절 마지막은 "
@@ -289,8 +295,8 @@ def solar_request(bundle, provider="upstage"):
     if not highlights:
         request["messages"][1]["content"] += ("\n절 제목은 조판기가 붙입니다. 문단은 화학적 관찰로 시작하세요. "
             "스킬에 든 다른 분자와 작용기 예시는 이 표적의 본문에 옮기지 마세요.")
-    if highlights and provider == "upstage":
-        request["reasoning_effort"] = "low"
+    if reasoning_effort and reasoning_effort != "off":
+        request["reasoning_effort"] = reasoning_effort
     return request
 
 
@@ -299,6 +305,7 @@ def complete_request(out, provider, prefix, request, draft_digest=None):
     token = os.environ.get(key_name)
     if not token:
         raise SystemExit(f"Set {key_name} to use Solar Pro 4 through {provider}.")
+    request.pop("max_tokens", None)
     request_path = out / (prefix+"-request.json")
     save(request_path, request)
     http = Request(endpoint, data=json.dumps(request).encode(),
@@ -310,6 +317,13 @@ def complete_request(out, provider, prefix, request, draft_digest=None):
     receipt = {
         "provider": provider, "endpoint": endpoint, "model": response["model"], "requested_model": MODEL,
         "id": response["id"], "finish_reason": choice["finish_reason"], "usage": response.get("usage", {}),
+        "request_parameters": {
+            "model": request["model"],
+            "provider": provider,
+            "reasoning_effort": request.get("reasoning_effort"),
+            "max_tokens": request.get("max_tokens"),
+            **({"temperature": request["temperature"]} if "temperature" in request else {}),
+        },
         "content": choice["message"]["content"], "request_sha256": digest(request_path),
         "evidence_sha256": digest(out / "evidence-bundle.json"),
     }
@@ -318,15 +332,15 @@ def complete_request(out, provider, prefix, request, draft_digest=None):
     save(out / (prefix+"-response.json"), receipt)
 
 
-def submit(study, out, provider="upstage"):
+def submit(study, out, provider="upstage", reasoning_effort=REASONING_EFFORT):
     if out.exists() and any(out.iterdir()):
         raise FileExistsError("Use a new output directory for each final report.")
     if not os.getenv(SOLAR_PROVIDERS[provider][1]):
         raise SystemExit(f"Set {SOLAR_PROVIDERS[provider][1]} to use Solar Pro 4 through {provider}.")
     bundle = prepare(study, out)
-    complete_request(out, provider, "solar", solar_request(bundle,provider))
+    complete_request(out, provider, "solar", solar_request(bundle, provider, reasoning_effort=reasoning_effort))
     if bundle.get("reader_points"):
-        return edit_saved(out)
+        return edit_saved(out, reasoning_effort=reasoning_effort)
     return render_saved(out)
 
 
@@ -403,14 +417,15 @@ def read_draft(receipt, bundle, join_repeated=True):
     return {**content, "paragraphs_by_section": grouped}
 
 
-def edit_saved(out):
+def edit_saved(out, reasoning_effort=REASONING_EFFORT):
     if not (out/"solar-edit-response.json").exists():
         receipt = verified_receipt(out, "solar")
         bundle = load(out/"evidence-bundle.json")
         if bundle["skill_sha256"] != digest(SKILL):
             raise ValueError("The saved draft was written with a different SKILL.md.")
         draft = read_draft(receipt,bundle)
-        request = edit_request(draft,bundle,SKILL.read_text(encoding="utf-8"),MODEL)
+        request = edit_request(draft, bundle, SKILL.read_text(encoding="utf-8"), MODEL,
+                               reasoning_effort=reasoning_effort)
         complete_request(out,receipt["provider"],"solar-edit",request,digest(out/"solar-response.json"))
     return render_saved(out)
 
@@ -429,17 +444,32 @@ def apply_corrections(out, content, bundle):
             raise ValueError("A text correction must match exactly once: "+fix["from"])
         holder, key = places[0]
         holder[key] = holder[key].replace(fix["from"], fix["to"])
+    for fix in fixes.get("headings", []):
+        places = [part for part in content["sections"] if part["heading"] == fix["from"]]
+        if len(places) != 1:
+            raise ValueError("A heading correction must match exactly one section: "+fix["from"])
+        places[0]["heading"] = fix["to"]
     for fix in fixes.get("captions", []):
         figure = bundle["figures"][fix["figure"]]
         if figure["caption"].count(fix["from"]) != 1:
             raise ValueError("A caption correction must match exactly once: "+fix["from"])
         figure["caption"] = figure["caption"].replace(fix["from"], fix["to"])
+    for fix in fixes.get("headers", []):
+        columns = bundle["tables"][fix["table"]]["columns"]
+        if columns.count(fix["from"]) != 1:
+            raise ValueError("A header correction must match exactly once: "+fix["from"])
+        columns[columns.index(fix["from"])] = fix["to"]
     for fix in fixes.get("cells", []):
         hits = [row for row in bundle["tables"][fix["table"]]["rows"] if row[fix["column"]-1] == fix["from"]]
         if not hits:
             raise ValueError("A cell correction has no match: "+fix["from"])
         for row in hits:
             row[fix["column"]-1] = fix["to"]
+    for fix in fixes.get("notes", []):
+        table = bundle["tables"][fix["table"]]
+        if table.get("note"):
+            raise ValueError("The table already carries a note: "+fix["table"])
+        table["note"] = fix["to"]
 
 
 def saved_content(out):
@@ -548,8 +578,13 @@ if __name__ == "__main__":
         if mode == "solar":
             cmd.add_argument("--provider", choices=SOLAR_PROVIDERS, default="upstage",
                              help="Service that issued the API key (default: upstage).")
+            cmd.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
+                             help="Reasoning effort level (default: max; use 'off' to omit).")
     sub.add_parser("render").add_argument("--out",type=Path,required=True)
-    sub.add_parser("edit").add_argument("--out",type=Path,required=True)
+    edit_cmd = sub.add_parser("edit")
+    edit_cmd.add_argument("--out",type=Path,required=True)
+    edit_cmd.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
+                          help="Reasoning effort level (default: max; use 'off' to omit).")
     sub.add_parser("comments").add_argument("docx",type=Path)
     args = p.parse_args()
     if args.mode == "review":
@@ -558,10 +593,10 @@ if __name__ == "__main__":
             raise SystemExit("The existing review contains Word comments. Select a new --out directory.")
         print("Review PDF pages:",review(prepare(args.study,args.out),args.out))
     elif args.mode == "solar":
-        print("Final PDF pages:",submit(args.study,args.out,args.provider))
+        print("Final PDF pages:",submit(args.study, args.out, args.provider, reasoning_effort=args.reasoning_effort))
     elif args.mode == "render":
         print("Final PDF pages:",render_saved(args.out))
     elif args.mode == "edit":
-        print("Edited PDF pages:",edit_saved(args.out))
+        print("Edited PDF pages:",edit_saved(args.out, reasoning_effort=args.reasoning_effort))
     else:
         print(json.dumps(comments(args.docx),ensure_ascii=False,indent=2))
