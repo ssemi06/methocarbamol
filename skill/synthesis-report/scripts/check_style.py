@@ -30,6 +30,11 @@ ASSET = re.compile(r"(?<![가-힣A-Za-z0-9])(?:그림|표)\s*\d+(?:[–-]\d+(?![
 LABEL = re.compile(r"[A-Za-zβα][A-Za-z]*\d+(?:[/-][A-Za-z]?\d+)*")
 # Position numbers inside a compound name (3-알릴옥시프로판-1,2-다이올) are part of the name.
 LOCANT = re.compile(r"(?<![0-9A-Za-z.,])\d{1,2}(?:,\d{1,2})*(?=-[가-힣A-Za-z(])")
+# A software version names a release: X.Y.Z anywhere, X.Y only right after a software name.
+# Measurements have one point, so neither form takes a value away from the count.
+VERSION = re.compile(
+    r"(?<![\d.])\d+\.\d+\.\d+(?!\.?\d)"
+    r"|(?<![A-Za-z])(?:Python|PyTorch|TensorFlow|NumPy|CUDA|Node\.js)\s*\d+\.\d+(?!\.?\d)")
 # Wording that points at a document the reader does not have, or judges a template instead
 # of naming what it fails to explain (SKILL 3.3).
 BANNED = ("기존 제출 Word 본문", "비현실 템플릿")
@@ -71,7 +76,7 @@ COMPOUND = re.compile(r"\d+(?:[.,]\d+)*\s*(?:/|[–~]|\s-\s|\s?이상\s)\s*\d+(?
 
 def count_numbers(sentence):
     # A figure or table reference is a pointer, not a reported value.
-    text = LOCANT.sub("", LABEL.sub("", ASSET.sub("", sentence)))
+    text = LOCANT.sub("", LABEL.sub("", VERSION.sub("", ASSET.sub("", sentence))))
     # Count the substitutions themselves: a marker letter would also match names such as QUARC.
     text, compounds = COMPOUND.subn(" ", text)
     return len(NUMBER.findall(text)) + compounds

@@ -150,10 +150,23 @@ def ds_redraw(asset, study):
             "inputs": [(folder/name).relative_to(study).as_posix() for name in needed]}
 
 
+# case_notes.json is hashed evidence, so its older wording is replaced on reading, not in the file.
+RETIRED_WORDING = ((r"개별 수율 오차\s막대나", "개별 수율의 예측 오차 범위나"),
+                   (r"오차\s막대를 줄 수 없다", "예측 오차 범위를 제시할 수 없다"),
+                   (r"오차\s막대", "예측 오차 범위"))
+
+
+def read_notes(path):
+    text = path.read_text(encoding="utf-8-sig")
+    for old, new in RETIRED_WORDING:
+        text = re.sub(old, new, text)
+    return json.loads(text)
+
+
 def collect(study):
     raw = study/"raw"
     target = read(study/"input.json")
-    notes = read(study/"case_notes.json") if (study/"case_notes.json").is_file() else {}
+    notes = read_notes(study/"case_notes.json") if (study/"case_notes.json").is_file() else {}
     names = {canonical(smiles):label for smiles,label in notes.get("structure_names",{}).items()}
     sources = ["input.json"] + (["case_notes.json"] if notes else [])
     for rel,expected in notes.get("evidence_sha256",{}).items():

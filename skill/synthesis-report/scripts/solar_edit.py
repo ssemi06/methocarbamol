@@ -86,7 +86,7 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
             "regio-control":[r"글리세롤",r"분리 수율",r"정답 구조|성공 기준",r"다이벤조",r"사전.*(?:기준|1위)|1위.*(?:못|않|아니|적중)",r"후보 순위.*비율"],
             "number-audit":[r"사전 지정",r"하나만",r"놓쳤|놓친|찾아|찾았|검출|잡",r"원본.*경고|깨끗한 원본|원본 한 편",r"전사 오류|저자"],
             "pka-solvent":[r"말단.*가운데.*뺀|(?:Δ|차이).*(?:줄|작|커|달라)",r"적합 오차|단일 자리",r"상관|불확실|통계적|오차 한계",r"정지 경고|종료 경고",r"유전율"],
-            "drfp-neighbours":[r"상관|(?:멀|낮)(?:수록|어질수록).*오차",r"유사도|거리.*범위",r"오차 막대|구간.*추정|관측 범위|외삽"],
+            "drfp-neighbours":[r"상관|(?:멀|낮)(?:수록|어질수록).*오차",r"유사도|거리.*범위",r"오차 범위|구간.*추정|관측 범위|외삽"],
             "stage-decisions":[r"벤질기로 보호",r"독립|셀 수 없",r"열역학적",r"초기 생성 속도|시간별 HPLC"],
             # Three facts must survive as separate sentences: that the system prompts
             # differed, why they differed (or that the raw records do not say), and what a
@@ -126,7 +126,7 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
         if slot["heading"] == "요약":
             # The draft may write "대표 합성 경로"; the summary must keep that sentence either way.
             for pattern in [r"대표 (?:합성 )?경로", r"용매", r"실측 수율|수율.*미확정",
-                            r"분포 밖|오차 막대|같은 템플릿|사전.*기준|1위.*(?:못|않|아니|적중)|기대와",
+                            r"분포 밖|오차 범위|같은 템플릿|사전.*기준|1위.*(?:못|않|아니|적중)|기대와",
                             # The report's own first question is answered in the summary itself.
                             r"정해지는 단계|필요한 근거도 달라|지지된다"]:
                 match = next((i for i,s in available.items() if re.search(pattern,s)),None)

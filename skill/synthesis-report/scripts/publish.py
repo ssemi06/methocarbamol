@@ -1017,8 +1017,8 @@ def bound_numbers(text):
     return [match.group() for match in re.finditer(pattern, ASSET_TAG.sub("", text))]
 
 
-MIN_SENTENCE_CHARS = 20
-FRAGMENT_NOTE = ("20자 미만 토막 문장으로 억지 분할 금지. 표에 이미 실린 수치는 덜어내고 "
+MIN_SENTENCE_CHARS = 16
+FRAGMENT_NOTE = ("16자 미만 토막 문장으로 억지 분할 금지. 표에 이미 실린 수치는 덜어내고 "
                  "결론과 대표값 중심으로 50–90자 자연스러운 문장으로 이어 쓰세요.")
 COMPARISON_NOTE = ("두 물질·두 모델·두 조건 비교를 나눌 때 '이후', '그다음', '이어서' 같은 "
                    "시간 순서 표현을 쓰지 말고, 두 비교 대상을 한 문장에 유지하세요.")
@@ -1068,6 +1068,16 @@ HARNESS = re.compile(r"하네스|OpenCode|Feynman")
 COUNTED_MODELS = re.compile(r"(?:두|세|네|여러|각)\s*모델|그 모델")
 
 
+# A normal ring-opening plate must not end up closing the sentence about the other isomer.
+OTHER_ISOMER = re.compile(r"가상\s*(?:구조|이성질체)|약전\s*(?:β-)?\s*불순물|\[그림:alternatives\]")
+
+
+def step_tag_strayed(before, after):
+    def astray(text):
+        return any("[그림:step-2]" in s and OTHER_ISOMER.search(s) for s in raw_sentences(text))
+    return "[그림:step-2]" in before and astray(after) and not astray(before)
+
+
 def changed_meaning(before, after):
     """Why a rewrite says something else in the few wordings known to slip, or None.
 
@@ -1080,6 +1090,10 @@ def changed_meaning(before, after):
         return "핵심 용어 '하네스' 유지 필수, '모델'로 대체 금지"
     if appears(r"두 형태"):
         return "비교 대상은 '두 형태'가 아니라 '두 표적/약물'"
+    if appears(r"수소\s*결합") or appears(r"접근\s*거리"):
+        return "원문에 없는 용어 추가 금지; 23개·16개·7개는 고립 분자 형태 수"
+    if appears(r"함께\s*쏠려"):
+        return "원문에 없는 '함께 쏠려' 추가 금지 — 글자 수를 채우는 군더더기를 덧붙이지 마세요."
     dates = {re.sub(r"\s+", " ", date) for date in re.findall(r"\d{4}년\s*\d{1,2}월", before)}
     if torn := [date for date in sorted(dates) if date not in re.sub(r"\s+", " ", after)]:
         return "연월 표기를 나누거나 바꿈: " + ", ".join(torn) + " — 원문 그대로 한 번에 쓰세요."
@@ -1120,11 +1134,15 @@ STYLE_FIX_PURPOSE = (
     "당신이 쓴 보고서에서 조판 규칙을 어긴 문장과 문단만 고치는 편집입니다. 아래 [ID] 항목마다 같은 사실로 다시 쓰세요. "
     "원문을 그대로 돌려주면 거부됩니다.\n"
     "\n[문장 규칙]\n"
-    "- 한 문장은 140자 이하(목표 50–90자), 표·그림 번호를 제외한 문장당 수치는 2개 이하입니다. 화합물 이름·버전·등록번호 속 숫자도 수치로 셉니다.\n"
+    "- 한 문장은 140자 이하(목표 50–90자), 표·그림 번호를 제외한 문장당 수치는 2개 이하입니다. 화합물 이름·등록번호 속 숫자도 수치로 셉니다. 소프트웨어 버전은 세지 않습니다.\n"
     "- 수치가 3개 이상이면 먼저 '덜어내도 되는 수치'를 빼고 비교의 결론과 대표값만 남깁니다. 그래도 3개 이상일 때만 문장을 나눕니다.\n"
     f"- {FRAGMENT_NOTE}\n"
     f"- {COMPARISON_NOTE}\n"
-    "- 문장 수나 글자 수를 맞추려고 원문에 없는 새 주장·해석·군더더기('기록되어 있는 자료다' 등)를 지어내지 않습니다.\n"
+    "- 문장 수나 글자 수를 맞추려고 원문에 없는 새 주장·해석·용어·군더더기('함께 쏠려 있는 것으로 기록되어 있다' 등)를 덧붙이지 않습니다.\n"
+    "- `표 19`의 `10/20`·`12/20`·`20/20`이나 EPI의 구아이아콜 실측·DB·추정치처럼 다음 문단의 근거가 되는 비교 수치는 "
+    "'일부/더 많이'로 뭉개거나 통째로 지우지 말고 두 문장으로 자연스럽게 나눕니다.\n"
+    "- 중복 측정치(예: `3.81 Å`)를 생략할 때 한 약물 값만 남은 것처럼 쓰지 말고, "
+    "'두 약물 모두 거의 불변'처럼 두 약물의 비교 결론이 드러나게 씁니다.\n"
     "- 중복 값이나 표 수치를 뺄 때는 비교 대상을 섞지 말고 무엇과 무엇이 비슷한지 주어를 분명히 씁니다. "
     "'두 약물 사이의 차이'와 '말단·가운데 자리 사이의 차이'는 다른 비교입니다.\n"
     "- 비교 문장에서 주체 자신의 값(예: A2의 0.0526)만 지우고 비교군 값(최솟값·중앙값)만 남겨 주체가 바뀐 것처럼 읽히게 쓰지 않습니다. "
@@ -1284,6 +1302,8 @@ def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=fro
         return "단서 표현 삭제: " + ", ".join(silent) + " — 원문의 한계·단서 결론절을 마지막 문장에 유지하세요."
     if changed := changed_meaning(before, plain):
         return changed
+    if step_tag_strayed(before, after):
+        return "[그림:step-2]는 A2 정상 개환 문장에 두세요. 가상 구조·약전 불순물 문장으로 옮기지 않습니다."
     if duplicates and not faults and not values_removed(before, after, duplicates):
         return f"중복 값 {duplicates}를 덜어내지 않음"
     # The number audit shares a unit across 와/과, so a new pairing can change what it reads.
@@ -1333,7 +1353,7 @@ def accept_style_patch(content, items, answers, problems, table_numbers, caption
             if stray := stray_figures(before, after, captions):
                 problem = "그림 기호가 다른 대상의 문장으로 옮겨감: " + " ".join(stray)
         if fragments := new_fragments(before, after):
-            short = f"20자 미만 문장 {fragments}. {FRAGMENT_NOTE} {COMPARISON_NOTE}"
+            short = f"{MIN_SENTENCE_CHARS}자 미만 문장 {fragments}. {FRAGMENT_NOTE} {COMPARISON_NOTE}"
             problem = f"{problem}; {short}" if problem else short
         removed = removals[item["ids"][0]] = values_removed(before, after, item["duplicates"])
         if item["kind"] == "문장":
