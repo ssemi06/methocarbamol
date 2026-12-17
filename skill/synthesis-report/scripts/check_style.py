@@ -6,10 +6,13 @@ scripts that build the sentences, and the report is regenerated.
 """
 import argparse
 from collections import Counter
+import json
 from pathlib import Path
 import re
 
 import docx
+
+from report_text import typography_problems
 
 # Hard ceilings. The recommended band lives in SKILL.md; only the ceilings fail a build.
 MAX_SENTENCE_CHARS = 140
@@ -19,10 +22,34 @@ NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 # A number that carries a measurement, not a label: two or more decimals, or a unit.
 MEASUREMENT = re.compile(r"\d+\.\d{2,}")
 CLAUSE_JOIN = re.compile(r";|\s[—–]\s|\s-\s")
-ASSET = re.compile(r"(?:그림|표)\s*\d+")
+# A plate label starts a word: "화살표 26596" and "대표 1" only end in the same letter.
+# A range (표 14–15) is one pointer, so its last number goes with it.
+ASSET = re.compile(r"(?<![가-힣A-Za-z0-9])(?:그림|표)\s*\d+(?:[–-]\d+(?![\d.]))?")
 # Step, atom and model labels (A1, R5, O14, C7, PM6, Pro 4) name a thing; they are not
 # values the reader has to hold in mind, so they do not count against the sentence.
 LABEL = re.compile(r"[A-Za-zβα][A-Za-z]*\d+(?:[/-][A-Za-z]?\d+)*")
+# Position numbers inside a compound name (3-알릴옥시프로판-1,2-다이올) are part of the name.
+LOCANT = re.compile(r"(?<![0-9A-Za-z.,])\d{1,2}(?:,\d{1,2})*(?=-[가-힣A-Za-z(])")
+# Wording that points at a document the reader does not have, or judges a template instead
+# of naming what it fails to explain (SKILL 3.3).
+BANNED = ("기존 제출 Word 본문", "비현실 템플릿")
+ASSET_CITATION = re.compile(r"(?<![가-힣A-Za-z0-9])(그림|표)\s*(\d+)")
+CAPTION_LABEL = re.compile(r"(그림|표) \d+\.")
+# SKILL 3.3: a plate of a cited paper or patent carries its author or patent number right in
+# front ("Nemala 그림 2", "Zhang 등의 표 3", "US4390732A의 표 1"). It is not a plate of this
+# report. Tool names look like surnames, so they are named here and stay under the rule.
+TOOL_NAMES = r"(?!(?:Parrot|Solar|Feynman|Visualizer|Studio|Discovery|Critic|Suite|Python|Word)\b)"
+LITERATURE = re.compile(
+    r"(?<![A-Za-z0-9-])(?:"
+    r"[A-Z][a-z]+(?:-[A-Z][a-z]+)?\s*(?:등|et al\.)(?:\s*\(\d{4}\))?의?"
+    r"|"+TOOL_NAMES+r"[A-Z][a-z]{2,}(?:-[A-Z][a-z]+)?(?:\s*\(\d{4}\))?의?"
+    r"|(?:US|EP|WO|CN|KR|JP|DE|GB)[ -]?\d[\d,/-]{4,}(?:\s?[A-Z]\d?)?의?"
+    r")\s*(?:그림|표)\s*\d+")
+
+
+def internal_text(text):
+    """The text without plates that belong to a cited paper or patent."""
+    return LITERATURE.sub(" ", text)
 
 
 def body_paragraphs(document):
@@ -44,46 +71,109 @@ COMPOUND = re.compile(r"\d+(?:[.,]\d+)*\s*(?:/|[–~]|\s-\s|\s?이상\s)\s*\d+(?
 
 def count_numbers(sentence):
     # A figure or table reference is a pointer, not a reported value.
-    text = LABEL.sub("", ASSET.sub("", sentence))
+    text = LOCANT.sub("", LABEL.sub("", ASSET.sub("", sentence)))
     # Count the substitutions themselves: a marker letter would also match names such as QUARC.
     text, compounds = COMPOUND.subn(" ", text)
     return len(NUMBER.findall(text)) + compounds
 
 
+def body_blocks(document):
+    """Body paragraphs, captions and table cells, each with the kind of text it is."""
+    blocks = []
+    for paragraph in document.paragraphs:
+        text = paragraph.text.strip()
+        if not text:
+            continue
+        style = paragraph.style.name
+        kind = "caption" if style == "Caption" else "heading" if style.startswith("Heading") or style == "Title" else "body"
+        blocks.append((kind, text))
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                if cell.text.strip():
+                    blocks.append(("table", cell.text.strip()))
+    return blocks
+
+
+def plate_totals(document):
+    """How many figures and tables the report prints, counted from their captions."""
+    labels = (CAPTION_LABEL.match(p.text.strip()) for p in document.paragraphs if p.style.name == "Caption")
+    return Counter(label[1] for label in labels if label)
+
+
+def cited_plates(text, totals):
+    """(kind, number) of this report's own plates; a number past the last plate is not one."""
+    return [(kind, int(number)) for kind, number in ASSET_CITATION.findall(internal_text(text))
+            if 1 <= int(number) <= totals[kind]]
+
+
+def citation_order(paragraphs, totals):
+    """First mention of each plate, in reading order: the numbers must not go backwards."""
+    problems, first = [], {}
+    for text in paragraphs:
+        for kind, number in cited_plates(text, totals):
+            seen = first.setdefault(kind, [])
+            if number in seen:
+                continue
+            if seen and number < max(seen):
+                problems.append({"type": "인용 번호 역전",
+                                 "detail": f"{kind} {number}을 {kind} {max(seen)} 뒤에 처음 인용",
+                                 "text": text[:70]})
+            seen.append(number)
+    return problems
+
+
 def audit(path):
     document = docx.Document(path)
-    paragraphs = body_paragraphs(document)
+    paragraphs, totals = body_paragraphs(document), plate_totals(document)
     failures, sentences = [], []
+    def fail(kind, detail, text):
+        failures.append({"type": kind, "detail": detail, "text": text[:70]})
     for paragraph in paragraphs:
-        assets = Counter(ASSET.findall(paragraph))
+        assets = Counter(f"{kind} {number}" for kind, number in cited_plates(paragraph, totals))
         for asset, hits in assets.items():
             if hits > MAX_SAME_ASSET_PER_PARAGRAPH:
-                failures.append(f"한 문단에서 {asset}을 {hits}회 인용: {paragraph[:60]}…")
+                fail("반복 인용", f"한 문단에서 {asset}을 {hits}회 인용", paragraph)
         for sentence in split_sentences(paragraph):
             sentences.append(sentence)
             if len(sentence) > MAX_SENTENCE_CHARS:
-                failures.append(f"{len(sentence)}자 문장: {sentence[:70]}…")
+                fail("140자 초과", f"{len(sentence)}자 문장", sentence)
             if count_numbers(sentence) > MAX_NUMBERS_PER_SENTENCE:
-                failures.append(f"숫자 {count_numbers(sentence)}개 문장: {sentence[:70]}…")
+                fail("숫자 3개+", f"숫자 {count_numbers(sentence)}개 문장", sentence)
             if CLAUSE_JOIN.search(sentence):
-                failures.append(f"절을 기호로 이음: {sentence[:70]}…")
+                fail("절을 기호로 이음", "절을 기호로 이음", sentence)
+            for word in BANNED:
+                if word in sentence:
+                    fail("금지어", f"금지어 '{word}'", sentence)
     repeated = Counter(value for sentence in sentences for value in set(MEASUREMENT.findall(sentence)))
     for value, hits in sorted(repeated.items()):
         if hits > 1:
-            failures.append(f"고유 측정치 {value}를 본문에서 {hits}회 출력")
+            fail("고유 측정치 중복", f"고유 측정치 {value}를 본문에서 {hits}회 출력", value)
+    # Printing rules hold for the whole report, not only for the sentences.
+    for kind, text in body_blocks(document):
+        for problem in typography_problems(text):
+            fail("표기", f"{problem} ({kind})", text)
+    failures.extend(citation_order(paragraphs, totals))
     lengths = sorted(len(sentence) for sentence in sentences)
     median = lengths[len(lengths)//2] if lengths else 0
-    print(f"본문 문단 {len(paragraphs)}개 · 문장 {len(sentences)}개 · 길이 중앙값 {median}자 "
-          f"· 최대 {lengths[-1] if lengths else 0}자")
+    summary = {"paragraphs": len(paragraphs), "sentences": len(sentences),
+               "median_chars": median, "max_chars": lengths[-1] if lengths else 0,
+               "failures": failures}
+    return summary
+
+
+def report(summary):
+    failures = summary["failures"]
+    print(f"본문 문단 {summary['paragraphs']}개 · 문장 {summary['sentences']}개 · "
+          f"길이 중앙값 {summary['median_chars']}자 · 최대 {summary['max_chars']}자")
     if failures:
         print(f"문체 게이트 위반 {len(failures)}건")
-        for line in failures[:40]:
-            print("  -", line)
+        for item in failures[:40]:
+            print(f"  - {item['detail']}: {item['text']}…")
         if len(failures) > 40:
             print(f"  … 외 {len(failures)-40}건")
     else:
         print("문체 게이트 위반 0건")
-    return failures
 
 
 if __name__ == "__main__":
@@ -91,5 +181,11 @@ if __name__ == "__main__":
     parser.add_argument("--docx", type=Path, required=True)
     parser.add_argument("--max-failures", type=int, default=0,
                         help="허용할 위반 수. 기본 0이며, 밴드를 조정하는 중에만 올린다.")
+    parser.add_argument("--json", action="store_true", help="집계와 위반 목록을 JSON으로 출력한다.")
     args = parser.parse_args()
-    raise SystemExit(1 if len(audit(args.docx)) > args.max_failures else 0)
+    result = audit(args.docx)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        report(result)
+    raise SystemExit(1 if len(result["failures"]) > args.max_failures else 0)

@@ -14,9 +14,10 @@ NUMBER = r"[+−-]?\d+(?:\.\d+)?"
 UNIT = r"%\s*p|%|°\s*C|Å|Da|kcal/mol|K|건|개|쌍|회|단계|턴"
 TOKEN = re.compile(rf"(?<![0-9A-Za-z_.+−-])({NUMBER})(?!\d|\.\d)(?:\s*({UNIT})(?![A-Za-z]))?")
 RANGE = re.compile(rf"({NUMBER})\s*[–~]\s*({NUMBER})\s*({UNIT})(?![A-Za-z])")
-# Two measured values joined by 와/과 share the unit printed once after the pair:
-# "가운데는 3.82와 3.81 Å다". Both values are still checked against the evidence.
-PAIR = re.compile(rf"({NUMBER})\s*(?:와|과)\s*({NUMBER})\s*({UNIT})(?![A-Za-z])")
+# Measured values joined by 와/과/및/· share the unit printed once after the last one:
+# "가운데는 3.82와 3.81 Å다". Every value is still checked against the evidence.
+JOINED = rf"(?<![0-9A-Za-z_.])({NUMBER}(?:\s*(?:와|과|및|·)\s*{NUMBER})+)\s*({{unit}})(?![A-Za-z])"
+PAIR = re.compile(JOINED.format(unit=UNIT))
 # A bracketed range right after a measured value carries that value's unit:
 # "중앙값은 4.96 Å(범위 3.62–5.00)". Both ends are still checked against the evidence.
 BRACKET_RANGE = re.compile(rf"({NUMBER})\s*({UNIT})(?![A-Za-z])\s*[(（]\s*([^()（）0-9]{{0,8}})({NUMBER})\s*[–~]\s*({NUMBER})\s*[)）]")
@@ -39,12 +40,21 @@ def cell_text(value):
     return "\n· ".join(lines) if len(lines) > 1 else lines[0]
 
 
+def share_unit(text, pattern=PAIR):
+    """Print the shared unit after every joined value. A pH has no unit to share."""
+    def spread(match):
+        if re.search(rf"pH\s*(?:{NUMBER}\s*[–~]\s*)?$", text[:match.start()]):
+            return match[0]
+        return " / ".join(f"{value} {match[2]}" for value in re.findall(NUMBER, match[1]))
+    return pattern.sub(spread, text)
+
+
 def quantities(text):
     text = re.sub(r"https?://\S+|\[(?:표|그림):[^\]]+\]", " ", str(text))
     text = re.sub(r"(?<=\d),(?=\d{3}(?:,|[^\d]|$))", "", text)
     text = BRACKET_RANGE.sub(lambda m: f"{m[1]} {m[2]} ({m[3]}{m[4]} {m[2]} – {m[5]} {m[2]})", text)
     text = RANGE.sub(lambda m: f"{m[1]} {m[3]} / {m[2]} {m[3]}", text)
-    text = PAIR.sub(lambda m: f"{m[1]} {m[3]} / {m[2]} {m[3]}", text)
+    text = share_unit(text)
     for match in TOKEN.finditer(text):
         value, unit = match.groups()
         if unit or "." in value:
@@ -104,13 +114,84 @@ def supported(value, candidates):
 
 
 MODEL_PERCENT = re.compile(r"(Yield-BERT|DRFP)(?: 회귀)?\s+("+NUMBER+r")\s*%(?!\s*p)")
-PRINTED_NUMBER = re.compile(rf"({NUMBER})(?:\s*({UNIT}|위|순위|차|M)(?![A-Za-z]))?")
+PRINTED_UNIT = rf"{UNIT}|위|순위|차|M"
+PRINTED_NUMBER = re.compile(rf"({NUMBER})(?:\s*({PRINTED_UNIT})(?![A-Za-z]))?")
+PRINTED_PAIR = re.compile(JOINED.format(unit=PRINTED_UNIT))
+# One reading of a printed number: a ratio, a value with its unit, or digits inside a name.
+PRINTED_TOKEN = re.compile(
+    r"(?<![0-9A-Za-z.,])(?P<locant>\d{1,2}(?:,\d{1,2})*)(?=-[가-힣A-Za-z])|"
+    r"(?<![0-9A-Za-z_.])(?P<ratio>\d+(?:\.\d+)?\s*/\s*\d+(?:\.\d+)?)(?![0-9]|\.\d)"
+    rf"|(?<![0-9A-Za-z_.])(?P<value>{NUMBER})(?!\d|\.\d)(?:\s*(?P<unit>{PRINTED_UNIT})(?![A-Za-z]))?"
+    r"|(?P<name>\d+(?:\.\d+)*)")
 
 
 def printed_signature(text):
     # Include integers inside atom labels, ranks, formulae and denominators.
     return [(Decimal(value.replace("−", "-")), unit.replace(" ", ""))
-            for value, unit in PRINTED_NUMBER.findall(text)]
+            for value, unit in PRINTED_NUMBER.findall(share_unit(text, PRINTED_PAIR))]
+
+
+def printed_tokens(text):
+    """Printed numbers as (kind, value, unit), so a 14 in "14/26" is not the 14 in "14건"."""
+    text = re.sub(r"(?<=\d),(?=\d{3}(?:,|[^\d]|$))", "", str(text))
+    text = RANGE.sub(lambda m: f"{m[1]} {m[3]} / {m[2]} {m[3]}", text)
+    # The hyphen in "프로판-1,2-다이올" joins a name; it is not a minus sign.
+    text = re.sub(r"(?<=[가-힣A-Za-z])-(?=\d{1,2}(?:,\d{1,2})*-[가-힣A-Za-z])", " ", text)
+    tokens = []
+    for match in PRINTED_TOKEN.finditer(share_unit(text, PRINTED_PAIR)):
+        if match["ratio"]:
+            tokens.append(("ratio", re.sub(r"\s", "", match["ratio"]), ""))
+        elif match["value"]:
+            tokens.append(("value", Decimal(match["value"].replace("−", "-")), (match["unit"] or "").replace(" ", "")))
+        else:
+            tokens.append(("name", match["name"] or match["locant"], ""))
+    return tokens
+
+
+# Names that happen to hold digits: compound names, plates and examples of a cited source,
+# registry and template numbers, atom and step labels, version numbers.
+FIXED_NAME = re.compile(
+    r"(?<![0-9A-Za-z.,])\d{1,2}(?:,\d{1,2})*-[가-힣A-Za-z]+(?:-\d{1,2}(?:,\d{1,2})*-[가-힣A-Za-z]{2})*"
+    r"|(?<![가-힣A-Za-z0-9])(?:표|그림)\s*\d+|(?:실시예|CID)\s*\d+|(?<=템플릿 )\d+"
+    r"|(?<![A-Za-z0-9])[A-Za-zβα][A-Za-z]*\d+[A-Za-z]?(?![A-Za-z0-9])|\d+(?:\.\d+){2,}")
+COUNT_UNITS = ("건", "개", "회", "쌍", "위", "순위", "차", "단계", "턴")
+STATISTIC = re.compile(r"McNemar|검정|(?<![A-Za-z])p\s*(?:값|[=<>])")
+
+
+def fixed_names(text):
+    """The names a rewrite has to repeat letter for letter. A single-locant name is compared
+    by its first two letters, because the particle after it may change."""
+    found = [re.sub(r"\s+", " ", match.group()) for match in FIXED_NAME.finditer(text)]
+    return [re.sub(r"^([\d,]+-[가-힣A-Za-z]{2})[가-힣A-Za-z]*$", r"\1", name) for name in found]
+
+
+def may_leave(token):
+    """Whether a number is a measurement a table can stand in for.
+
+    A bare integer is an identifier or a locant, and a single-digit count is too common to
+    tell one fact from another ("1건"), so neither is recognised by its value.
+    """
+    kind, value, unit = token
+    if kind != "value":
+        return kind == "ratio"
+    whole = value.as_tuple().exponent >= 0
+    return not (whole and not unit or whole and unit in COUNT_UNITS and abs(value) < 10)
+
+
+def table_numbers(bundle):
+    """The numbers each evidence table prints in its cells and the prose may leave to it."""
+    printed = {}
+    for key, table in bundle["tables"].items():
+        found = printed[key] = set()
+        for row in table["rows"]:
+            for value, column in zip(row, table["columns"], strict=True):
+                found.update(token for token in printed_tokens(value) if token[0] != "name")
+                found.update(("value", amount, unit) for amount, unit in quantity_cell(value, column))
+        # A decimal is specific enough to recognise where the sentence left its unit out.
+        found.update(("value", amount, "") for kind, amount, _ in list(found)
+                     if kind == "value" and amount.as_tuple().exponent < 0)
+        found.intersection_update([token for token in found if may_leave(token)])
+    return printed
 
 
 def role_evidence(bundle):

@@ -178,7 +178,7 @@ def attach(study, config, use, section, table, tables, plots, observations):
     plot.clear()
     plot.update(type="yield_error_distance", **drfp,
                 points=[[1-r["max_tanimoto"],r["absolute_error_percentage_points"]] for r in domain["test_neighbours"]],
-                caption=f'점은 시험 반응 {drfp["n"]}건의 실측 수율과 예측값 사이의 절대오차다. 마름모와 세로선은 거리 구간의 오차 중앙값과 중간 50%다. 가장 먼 시험 구간은 {drfp["bins"][-1]["n"]}건. 아래 삼각형은 실측 오차가 없는 표적의 가로 위치만 표시했다.')
+                caption=f'점은 시험 반응 {drfp["n"]}건의 실측 수율과 예측값 사이의 절대오차다. 마름모와 세로선은 거리 구간의 오차 중앙값과 중간 50%다. 가장 먼 시험 구간은 {drfp["bins"][-1]["n"]}건. 아래 삼각형은 조건 성분 추가 전 기준으로 실측 오차가 없는 표적의 가로 위치만 표시했다.')
 
     space = next(r for r in tables["hydroxyl"]["rows"] if r[0] == "O14")[3]
     wider, retained = (x.strip() for x in space.split("/"))

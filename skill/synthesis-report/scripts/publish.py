@@ -4,14 +4,18 @@ import hashlib
 import json
 import os
 import re
+import time
 from collections import Counter
+from copy import deepcopy
 from pathlib import Path
 from shutil import copyfile
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 from xml.etree import ElementTree
 
 from report_layout import render
+from report_text import normalize_report
 from solar_edit import apply_selection, edit_request
 from structure_figures import figures, font
 
@@ -40,6 +44,26 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def redraw_attachment(study, destination, recipe, sources):
+    """Rebuild a saved plate from the raw exports it was drawn from.
+
+    The native records keep the hashes the evidence bundle recorded; only the printed
+    plate is drawn again, so the report no longer needs a figure-revisions.json to show
+    the report's own atom numbers beside the tool's scene labels.
+    """
+    folder = (study / recipe["folder"]).resolve()
+    if not folder.is_relative_to(study.resolve()) or not folder.is_dir():
+        raise ValueError(f"Invalid redraw folder: {recipe['folder']}")
+    for rel in recipe.get("inputs", []):
+        if rel not in sources:
+            raise ValueError(f"Redraw input is not part of the evidence: {rel}")
+    if recipe["script"] != "ds_comparison":
+        raise ValueError(f"Unknown redraw script: {recipe['script']}")
+    from ds_comparison import aliases, build
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    build(folder, destination, aliases(recipe.get("alias", [])), tuple(recipe.get("sites", (12, 14))))
+
+
 def prepare(study, out):
     target = load(study / "input.json")
     index = load(study / "evidence.json")
@@ -66,7 +90,9 @@ def prepare(study, out):
         if asset["path"] not in sources or not key.replace("-","").isalnum():
             raise ValueError("Invalid attachment reference")
         rel="figures/"+key+".png"
-        if geometry := asset.get("epoxide_geometry"):
+        if recipe := asset.get("redraw"):
+            redraw_attachment(study, out/rel, recipe, sources)
+        elif geometry := asset.get("epoxide_geometry"):
             from physical_epoxide_3d import draw_saved_figure
             coords, distances = geometry["coordinates"], geometry["distances"]
             if coords not in sources or distances not in sources:
@@ -80,9 +106,13 @@ def prepare(study, out):
     if index.get("tied_forward_routes"):
         bundle["tied_forward_routes"] = index["tied_forward_routes"]
     if index.get("reader_points"):
-        bundle["reader_points"] = index["reader_points"]
+        from collect import shorten_reader_points
+        bundle["reader_points"] = shorten_reader_points(index["reader_points"])
     bundle["section_layout"] = section_layout(bundle)
     check_assets(bundle["section_layout"].values(), bundle)
+    # Spelling rules that hold for every target are applied once, here, so a report folder
+    # no longer needs a corrections.json to print %p and molecular formulae correctly.
+    normalize_report({"sections": []}, bundle)
     save(out/"evidence-bundle.json",bundle)
     return bundle
 
@@ -300,6 +330,10 @@ def solar_request(bundle, provider="upstage", reasoning_effort=REASONING_EFFORT)
     return request
 
 
+# A max-effort reply can stay silent for minutes before the first byte.
+REQUEST_TIMEOUT = 1800
+
+
 def complete_request(out, provider, prefix, request, draft_digest=None):
     endpoint, key_name = SOLAR_PROVIDERS[provider]
     token = os.environ.get(key_name)
@@ -310,7 +344,8 @@ def complete_request(out, provider, prefix, request, draft_digest=None):
     save(request_path, request)
     http = Request(endpoint, data=json.dumps(request).encode(),
                    headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
-    with urlopen(http, timeout=300) as stream:
+    started = time.monotonic()
+    with urlopen(http, timeout=REQUEST_TIMEOUT) as stream:
         response = json.load(stream)
     choice = response["choices"][0]
     # Store visible answer and provenance. Authentication and internal reasoning stay outside artifacts.
@@ -326,22 +361,98 @@ def complete_request(out, provider, prefix, request, draft_digest=None):
         },
         "content": choice["message"]["content"], "request_sha256": digest(request_path),
         "evidence_sha256": digest(out / "evidence-bundle.json"),
+        "elapsed_seconds": round(time.monotonic()-started, 1),
     }
     if draft_digest:
         receipt["draft_sha256"] = draft_digest
     save(out / (prefix+"-response.json"), receipt)
 
 
-def submit(study, out, provider="upstage", reasoning_effort=REASONING_EFFORT):
+BLANK_TRIES = 3
+
+
+def is_blank(receipt):
+    """A reply can stop normally after spending every token on reasoning."""
+    return not (receipt["content"] or "").strip()
+
+
+class MissingSections(ValueError):
+    """A reply that leaves out planned sections; `names` lists their IDs."""
+
+    def __init__(self, names):
+        self.names = list(names)
+        super().__init__("빠진 절: " + ", ".join(self.names))
+
+
+def check_draft(receipt, bundle):
+    """Raise when the draft cannot be typeset: wrong shape, or planned sections left out."""
+    expected = bundle.get("section_layout") or {}
+    content = parse_solar_content(receipt["content"], expected)
+    if not all(isinstance(content.get(key), str) and content[key].strip() for key in ("title", "lead")):
+        raise ValueError("제목 또는 요약이 없습니다.")
+    if missing := [key for key in expected if not content["paragraphs_by_section"].get(key)]:
+        raise MissingSections(missing)
+    read_draft(receipt, bundle)
+
+
+def check_selection(receipt, draft, plan):
+    """Raise when the editorial selection cannot be applied to the draft."""
+    choices = parse_solar_content(receipt["content"])
+    if not isinstance(choices, dict):
+        raise ValueError("편집 응답이 JSON 객체가 아닙니다.")
+    if missing := [key for key in plan if not choices.get(key)]:
+        raise MissingSections(missing)
+    apply_selection(deepcopy(draft), choices, plan)
+
+
+def complete_answer(out, provider, prefix, request, check, draft_digest=None):
+    """complete_request, asked again with the same settings until `check` accepts the answer.
+
+    Every try keeps its own <prefix>-try<n> receipts. The accepted one is copied to the usual
+    names, so a saved folder renders as before. Nothing is filled in on the writer's behalf.
+    """
+    first = 1
+    while (out/f"{prefix}-try{first}-request.json").exists():
+        first += 1
+    hint, reasons = "", []
+    for attempt in range(first, first+BLANK_TRIES):
+        name = f"{prefix}-try{attempt}"
+        asked = deepcopy(request)
+        if hint:
+            # The last line holds the JSON that rendering reads back, so the hint goes above it.
+            message = asked["messages"][-1]
+            head, _, tail = message["content"].rpartition("\n")
+            message["content"] = f"{head}\n{hint}\n{tail}" if head else f"{hint}\n{tail}"
+        complete_request(out, provider, name, asked, draft_digest)
+        try:
+            if is_blank(load(out/f"{name}-response.json")):
+                raise ValueError("빈 응답")
+            check(name)
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            reasons.append(f"{name}: {error if isinstance(error, ValueError) else type(error).__name__+' '+str(error)}")
+            print("WARN: 응답을 쓸 수 없습니다 —", reasons[-1])
+            hint = (f"직전 응답에서 다음 절이 빠졌습니다: {', '.join(error.names)}. 이번에는 모든 절 ID를 빠짐없이 담으세요."
+                    if isinstance(error, MissingSections) else "")
+            continue
+        for part in ("request", "response"):
+            copyfile(out/f"{name}-{part}.json", out/f"{prefix}-{part}.json")
+        return
+    raise SystemExit(f"{prefix} 응답을 {BLANK_TRIES}회 모두 쓸 수 없어 중단합니다.\n" + "\n".join(reasons))
+
+
+def submit(study, out, provider="upstage", reasoning_effort=REASONING_EFFORT,
+           corrections=None, revisions_path=None):
     if out.exists() and any(out.iterdir()):
         raise FileExistsError("Use a new output directory for each final report.")
     if not os.getenv(SOLAR_PROVIDERS[provider][1]):
         raise SystemExit(f"Set {SOLAR_PROVIDERS[provider][1]} to use Solar Pro 4 through {provider}.")
     bundle = prepare(study, out)
-    complete_request(out, provider, "solar", solar_request(bundle, provider, reasoning_effort=reasoning_effort))
+    complete_answer(out, provider, "solar", solar_request(bundle, provider, reasoning_effort=reasoning_effort),
+                    lambda prefix: check_draft(verified_receipt(out, prefix), bundle))
     if bundle.get("reader_points"):
-        return edit_saved(out, reasoning_effort=reasoning_effort)
-    return render_saved(out)
+        return edit_saved(out, reasoning_effort=reasoning_effort,
+                          corrections=corrections, revisions_path=revisions_path)
+    return render_saved(out, corrections=corrections, revisions_path=revisions_path)
 
 
 def parse_solar_content(raw, section_ids=()):
@@ -363,9 +474,9 @@ def parse_solar_content(raw, section_ids=()):
         return fields
 
     hook = combine_paragraph_arrays if section_ids else None
-    body = raw.strip()
-    if body.startswith("```") and body.endswith("```"):
-        body = body.split("\n", 1)[1].rsplit("```", 1)[0]
+    # A code fence can open, close or only trail the object; the stored reply keeps it.
+    body = re.sub(r"^```[A-Za-z]*\s*", "", raw.strip())
+    body = re.sub(r"\s*```$", "", body)
     try:
         return json.loads(body, object_pairs_hook=hook)
     except json.JSONDecodeError as error:
@@ -417,7 +528,7 @@ def read_draft(receipt, bundle, join_repeated=True):
     return {**content, "paragraphs_by_section": grouped}
 
 
-def edit_saved(out, reasoning_effort=REASONING_EFFORT):
+def edit_saved(out, reasoning_effort=REASONING_EFFORT, corrections=None, revisions_path=None):
     if not (out/"solar-edit-response.json").exists():
         receipt = verified_receipt(out, "solar")
         bundle = load(out/"evidence-bundle.json")
@@ -426,53 +537,149 @@ def edit_saved(out, reasoning_effort=REASONING_EFFORT):
         draft = read_draft(receipt,bundle)
         request = edit_request(draft, bundle, SKILL.read_text(encoding="utf-8"), MODEL,
                                reasoning_effort=reasoning_effort)
-        complete_request(out,receipt["provider"],"solar-edit",request,digest(out/"solar-response.json"))
-    return render_saved(out)
+        plan = json.loads(request["messages"][1]["content"].rsplit("\n",1)[-1])
+        complete_answer(out, receipt["provider"], "solar-edit", request,
+                        lambda prefix: check_selection(verified_receipt(out, prefix), draft, plan),
+                        digest(out/"solar-response.json"))
+    return render_saved(out, corrections=corrections, revisions_path=revisions_path)
 
 
-def apply_corrections(out, content, bundle):
-    """Apply the recorded label fixes; the stored Solar replies and evidence stay as received."""
+def corrections_path(out, override=None):
+    """The label fixes to apply: an explicit file, otherwise the one beside the report."""
+    if override is not None:
+        if not override.is_file():
+            raise SystemExit(f"corrections.json을 찾을 수 없습니다: {override}")
+        return override
     path = out/"corrections.json"
-    if not path.is_file():
+    return path if path.is_file() else None
+
+
+def apply_corrections(out, content, bundle, path=None):
+    """Apply the recorded label fixes; the stored Solar replies and evidence stay as received.
+
+    A fix whose wording the scripts now produce by themselves is reported as already
+    applied instead of failing the build, so a folder written before that promotion keeps
+    rendering with the same correction list (SKILL 1.3).
+    """
+    path = corrections_path(out, path)
+    if path is None:
+        print("INFO: corrections.json이 없어 표기 교정을 적용하지 않습니다.")
         return
     fixes = load(path)
+    done = []
     for fix in fixes.get("text", []):
         slots = [(content, "lead")] + [(part["paragraphs"], i) for part in content["sections"]
                                        for i in range(len(part["paragraphs"]))]
         places = [(holder, key) for holder, key in slots if fix["from"] in holder[key]]
+        if not places and any(fix["to"] in holder[key] for holder, key in slots):
+            done.append(fix["from"])
+            continue
         if len(places) != 1 or places[0][0][places[0][1]].count(fix["from"]) != 1:
             raise ValueError("A text correction must match exactly once: "+fix["from"])
         holder, key = places[0]
         holder[key] = holder[key].replace(fix["from"], fix["to"])
     for fix in fixes.get("headings", []):
         places = [part for part in content["sections"] if part["heading"] == fix["from"]]
+        if not places and any(part["heading"] == fix["to"] for part in content["sections"]):
+            done.append(fix["from"])
+            continue
         if len(places) != 1:
             raise ValueError("A heading correction must match exactly one section: "+fix["from"])
         places[0]["heading"] = fix["to"]
     for fix in fixes.get("captions", []):
         figure = bundle["figures"][fix["figure"]]
+        if fix["from"] not in figure["caption"] and fix["to"] in figure["caption"]:
+            done.append(fix["from"])
+            continue
         if figure["caption"].count(fix["from"]) != 1:
             raise ValueError("A caption correction must match exactly once: "+fix["from"])
         figure["caption"] = figure["caption"].replace(fix["from"], fix["to"])
     for fix in fixes.get("headers", []):
         columns = bundle["tables"][fix["table"]]["columns"]
+        if fix["from"] not in columns and fix["to"] in columns:
+            done.append(fix["from"])
+            continue
         if columns.count(fix["from"]) != 1:
             raise ValueError("A header correction must match exactly once: "+fix["from"])
         columns[columns.index(fix["from"])] = fix["to"]
     for fix in fixes.get("cells", []):
-        hits = [row for row in bundle["tables"][fix["table"]]["rows"] if row[fix["column"]-1] == fix["from"]]
+        rows = bundle["tables"][fix["table"]]["rows"]
+        hits = [row for row in rows if row[fix["column"]-1] == fix["from"]]
         if not hits:
+            if any(row[fix["column"]-1] == fix["to"] for row in rows):
+                done.append(fix["from"])
+                continue
             raise ValueError("A cell correction has no match: "+fix["from"])
         for row in hits:
             row[fix["column"]-1] = fix["to"]
     for fix in fixes.get("notes", []):
         table = bundle["tables"][fix["table"]]
         if table.get("note"):
+            if table["note"] == fix["to"]:
+                done.append(fix["table"]+" 표 주석")
+                continue
             raise ValueError("The table already carries a note: "+fix["table"])
         table["note"] = fix["to"]
+    print(f"INFO: {path} 표기 교정 적용" + (f" · 코드에 이미 반영되어 건너뛴 항목 {len(done)}건" if done else ""))
 
 
-def saved_content(out):
+def style_patch_path(out):
+    path = out/"style-fix.json"
+    return path if path.is_file() else None
+
+
+def patch_paragraphs(key, value):
+    """A replacement as a list of paragraphs, whether it was stored as a string or a list."""
+    value = [value] if isinstance(value, str) else value
+    if not isinstance(value, list) or not value or not all(isinstance(v, str) and v.strip() for v in value):
+        raise ValueError("Invalid style patch for "+key)
+    return [v.strip() for v in value]
+
+
+def apply_patch(content, patch):
+    """Replace the paragraphs one round names, in place; the count of replacements."""
+    replaced = 0
+    for part in content["sections"]:
+        rebuilt = []
+        for index, value in enumerate(part["paragraphs"]):
+            key = f"{part['heading']}#{index+1}"
+            if patch.get(key) is None:
+                rebuilt.append(value)
+                continue
+            rebuilt.extend(patch_paragraphs(key, patch[key]))
+            replaced += 1
+        part["paragraphs"] = rebuilt
+    if patch.get("lead") is not None:
+        content["lead"] = " ".join(patch_paragraphs("lead", patch["lead"]))
+        replaced += 1
+    return replaced
+
+
+def patched(content, patch):
+    """The manuscript as it would read with this patch; the original is left alone."""
+    trial = deepcopy(content)
+    apply_patch(trial, patch)
+    return trial
+
+
+def apply_style_patch(out, content):
+    """Replace whole paragraphs with the sentence splits the style pass returned.
+
+    The stored Solar replies are never edited. A patch records the replacement text for a
+    paragraph slot, and the typesetter applies it the way corrections.json is applied.
+    """
+    path = style_patch_path(out)
+    if path is None:
+        return 0
+    saved = load(path)
+    # A round can split a paragraph, so the next round numbers its slots on the result.
+    # Rounds are therefore applied in order, each to the text the previous one left.
+    replaced = sum(apply_patch(content, patch) for patch in saved.get("rounds", [saved.get("paragraphs", {})]))
+    print(f"INFO: style-fix.json 문단 교체 {replaced}건")
+    return replaced
+
+
+def saved_content(out, corrections=None):
     receipt = verified_receipt(out,"solar")
     bundle = load(out/"evidence-bundle.json")
     if (out/"solar-edit-response.json").is_file():
@@ -504,7 +711,9 @@ def saved_content(out):
                 raise ValueError(f"Missing Solar paragraph in {key}.")
             sections.append(dict(slot, paragraphs=body_text))
         content = {"title": content.get("title"), "lead": content.get("lead"), "sections": sections}
-    apply_corrections(out, content, bundle)
+    apply_corrections(out, content, bundle, corrections)
+    apply_style_patch(out, content)
+    normalize_report(content, bundle)
     check_report(content, bundle)
     return content, bundle, receipt
 
@@ -522,10 +731,13 @@ def report_stem(bundle, out):
     return "report"
 
 
-def figure_revisions(out, bundle):
+def figure_revisions(out, bundle, path=None):
     """Redrawn figures recorded in figure-revisions.json; the bundle keeps the digest the writer saw."""
-    path = out/"figure-revisions.json"
+    if path is not None and not path.is_file():
+        raise SystemExit(f"figure-revisions.json을 찾을 수 없습니다: {path}")
+    path = path or out/"figure-revisions.json"
     if not path.is_file():
+        print("INFO: figure-revisions.json이 없어 개정 도판을 적용하지 않습니다(근거 묶음의 그림을 그대로 조판).")
         return {}
     revisions = load(path)["figures"]
     for key, rev in revisions.items():
@@ -536,16 +748,812 @@ def figure_revisions(out, bundle):
     return revisions
 
 
-def render_saved(out, stem=None):
-    content, bundle, receipt = saved_content(out)
+def render_saved(out, stem=None, corrections=None, revisions_path=None):
+    content, bundle, receipt = saved_content(out, corrections)
     if bundle.get("skill_sha256") != digest(SKILL):
-        print("안내: 저장된 응답은 현재와 다른 SKILL.md 판본으로 작성됐습니다(skill_sha256 불일치). 조판은 계속합니다.")
-    revisions = figure_revisions(out, bundle)
+        print("안내: 저장된 응답은 현재와 다른 SKILL.md 판본으로 작성됐습니다(skill_sha256 불일치). "
+              "저장된 응답의 재조판(render)에서만 허용되며, solar 신규 집필은 같은 커밋·같은 해시에서 실행합니다.")
+    revisions = figure_revisions(out, bundle, revisions_path)
     for key, asset in bundle["figures"].items():
         expected = revisions[key]["sha256"] if key in revisions else asset["sha256"]
         if expected != digest(out/asset["file"]):
             raise ValueError("Figure digest mismatch: "+asset["file"])
     return render(content, bundle, out, receipt["model"], stem or report_stem(bundle, out))
+
+
+def paragraph_slots(content):
+    """Every printable paragraph with the key a style patch uses to replace it."""
+    slots = [("lead", content["lead"])]
+    for part in content["sections"]:
+        for index, value in enumerate(part["paragraphs"], 1):
+            slots.append((f"{part['heading']}#{index}", value))
+    return slots
+
+
+ASSET_TAG = re.compile(r"\[(?:그림|표):[^\]]+\]")
+INVERSION = re.compile(r"(그림|표) (\d+)을 (?:그림|표) (\d+) 뒤에 처음 인용")
+# The gate closes a sentence at "다. "; a citation set after that full stop stays with it.
+SENTENCE_END = re.compile(r"다\.(?:\s+\[(?:그림|표):[^\]]+\](?:\s*\[(?:그림|표):[^\]]+\])*(?=\s|$))?(?:\s+|$)")
+# "…였다 [표:x]." says the same as "…였다. [표:x]", but the gate cannot close a sentence there.
+TAG_BEFORE_STOP = re.compile(r"다((?:[\s,·]*\[(?:그림|표):[^\]]+\])+)\s*\.")
+# "…이다(…)." does not close one either, so it runs into the sentence after it.
+OPEN_BRACKET_END = re.compile(r"다\s*\((?:[^()]|\([^()]*\))*\)\.")
+WEAK_START = re.compile(r"^(?:이|그|두|이는|이를|이런|그런|따라서|반면|그러나|하지만|다만|또|또한|즉)\s")
+
+
+def raw_sentences(text):
+    """Sentences of a manuscript paragraph, each keeping the plate tags that follow it."""
+    parts, start = [], 0
+    for match in SENTENCE_END.finditer(text):
+        parts.append(text[start:match.end()])
+        start = match.end()
+    parts.append(text[start:])
+    return [" ".join(part.split()) for part in parts if part.strip()]
+
+
+def stop_before_tags(text):
+    """Move the full stop in front of the plate tags that follow a closing 다."""
+    return TAG_BEFORE_STOP.sub(lambda m: "다. " + " ".join(ASSET_TAG.findall(m[1])), text)
+
+
+def sentence_count(text):
+    return len(raw_sentences(text))
+
+
+def regroup(sentences):
+    """Cut six or more sentences into paragraphs of three to five, text and order untouched."""
+    if len(sentences) <= 5:
+        return [" ".join(sentences)]
+
+    def cuts(left):
+        if not left:
+            yield []
+        for size in (3, 4, 5):
+            if size <= left:
+                yield from ([size]+rest for rest in cuts(left-size))
+
+    def paragraphs(sizes):
+        start, parts = 0, []
+        for size in sizes:
+            parts.append(" ".join(sentences[start:start+size]))
+            start += size
+        return parts
+
+    # Prefer fewer paragraphs, then openings that do not point back, then even lengths.
+    best = min(cuts(len(sentences)), key=lambda sizes: (
+        len(sizes), sum(bool(WEAK_START.match(p)) for p in paragraphs(sizes)[1:]), max(sizes)-min(sizes)))
+    return paragraphs(best)
+
+
+def sentence_faults(printed):
+    """The sentence rules of check_style.audit, for one printed sentence."""
+    import check_style as gate
+    faults = []
+    if len(printed) > gate.MAX_SENTENCE_CHARS:
+        faults.append(("140자 초과", f"{len(printed)}자 문장"))
+    if gate.count_numbers(printed) > gate.MAX_NUMBERS_PER_SENTENCE:
+        faults.append(("숫자 3개+", f"숫자 {gate.count_numbers(printed)}개 문장"))
+    if gate.CLAUSE_JOIN.search(printed):
+        faults.append(("절을 기호로 이음", "절을 기호로 이음"))
+    faults.extend(("금지어", f"금지어 '{word}'") for word in gate.BANNED if word in printed)
+    return faults
+
+
+def printed_sentences(value, numbers):
+    """(manuscript sentence, printed sentence) pairs of one paragraph."""
+    from check_style import split_sentences
+    from report_layout import format_references
+    raw = raw_sentences(value)
+    printed = split_sentences(format_references(value, numbers))
+    # A citation after the last full stop prints as a piece of its own.
+    if len(printed) not in (len(raw), len(raw)+1):
+        printed = [format_references(sentence, numbers) for sentence in raw]
+    return list(zip(raw, printed))
+
+
+def fewest_sentences(key):
+    """The lead under the title is one or two sentences by design; asking for three invents one."""
+    return 1 if key == "lead" else 3
+
+
+def plate_totals(numbers):
+    return Counter(kind for kind, _ in numbers)
+
+
+def paragraph_faults(value, numbers, fewest=3):
+    """Rules that belong to the paragraph as a whole: its length and repeated plates."""
+    import check_style as gate
+    from report_layout import format_references
+    faults = []
+    count = sentence_count(value)
+    if not fewest <= count <= 5:
+        faults.append(("문장 수", f"문단이 {count}문장 (3–5문장 규칙)"))
+    cited = gate.cited_plates(format_references(value, numbers), plate_totals(numbers))
+    for (kind, number), hits in Counter(cited).items():
+        if hits > gate.MAX_SAME_ASSET_PER_PARAGRAPH:
+            faults.append(("반복 인용", f"한 문단에서 {kind} {number}을 {hits}회 인용"))
+    return faults
+
+
+def all_faults(value, numbers, fewest=3):
+    return paragraph_faults(value, numbers, fewest) + [
+        fault for _, printed in printed_sentences(value, numbers) for fault in sentence_faults(printed)]
+
+
+def inversions(content):
+    from check_style import citation_order
+    from report_layout import asset_numbers, manuscript_paragraphs
+    totals = plate_totals(asset_numbers(content))
+    return [problem["detail"] for problem in citation_order(manuscript_paragraphs(content), totals)]
+
+
+def length_faults(content):
+    return sum(not fewest_sentences(key) <= sentence_count(value) <= 5 for key, value in paragraph_slots(content))
+
+
+def style_items(content):
+    """What one round asks for: single sentences, or whole paragraphs when order or length is at fault.
+
+    Paragraphs tied by a citation inversion are merged into connected components, because
+    one paragraph can be out of order with several others and they only settle together.
+    """
+    import check_style as gate
+    from report_layout import asset_numbers, format_references
+    numbers = asset_numbers(content)
+    slots = dict(paragraph_slots(content))
+
+    # A measurement printed in several sentences stays in the first and leaves the others.
+    carriers = {}
+    for key, value in slots.items():
+        for index, (_, printed) in enumerate(printed_sentences(value, numbers)):
+            for number in set(gate.MEASUREMENT.findall(printed)):
+                carriers.setdefault(number, []).append((key, index))
+    repeated = {}
+    for number, places in sorted(carriers.items()):
+        for place in places[1:]:
+            repeated.setdefault(place, []).append(number)
+
+    sections = {part["heading"]: f"s{n:02d}" for n, part in enumerate(content["sections"], 1)}
+
+    def identifier(key, tail):
+        # Not a running count: an answer that skips one entry cannot slide onto the next.
+        if key == "lead":
+            return f"F-lead-{tail}"
+        heading, position = key.rsplit("#", 1)
+        return f"F-{sections[heading]}-p{position}-{tail}"
+
+    parent, tied, droppable = {}, {}, []
+
+    def find(key):
+        parent.setdefault(key, key)
+        while parent[key] != key:
+            key = parent[key]
+        return key
+
+    first = {}
+    for key, value in slots.items():
+        for kind, number in gate.cited_plates(format_references(value, numbers), plate_totals(numbers)):
+            first.setdefault((kind, str(number)), key)
+    for detail in inversions(content):
+        kind, late, early = INVERSION.search(detail).groups()
+        left, right = first[kind, late], first[kind, early]
+        if right == "lead" != left:
+            # The summary ran ahead with a plate the body cites again: only its tag has to go.
+            ahead = [tag for tag in ASSET_TAG.findall(slots["lead"])
+                     if numbers.get(tuple(tag[1:-1].split(":", 1))) == int(early) and tag.startswith("["+kind)
+                     and any(tag in value for key, value in slots.items() if key != "lead")]
+            if ahead:
+                droppable.extend(tag for tag in ahead if tag not in droppable)
+                left = "lead"
+        parent[find(left)] = find(right)
+        tied.setdefault(left, []).append(detail)
+    components = {}
+    for key in slots:
+        if key in parent:
+            components.setdefault(find(key), []).append(key)
+
+    items = []
+
+    def paragraph_item(keys):
+        faults = [(kind, message) for key in keys for kind, message in all_faults(slots[key], numbers, fewest_sentences(key))]
+        order = [detail for key in keys for detail in tied.get(key, [])]
+        faults += [("인용 역전", detail) for detail in order]
+        return {"kind": "문단", "slots": keys, "texts": [slots[key] for key in keys], "faults": faults,
+                "duplicates": [n for (key, _), found in repeated.items() if key in keys for n in found],
+                "droppable": droppable if "lead" in keys else [], "ids": [identifier(key, "all") for key in keys]}
+
+    grouped = {key: keys for keys in components.values() for key in keys}
+    for key, value in slots.items():
+        if key in grouped:
+            if key == grouped[key][0]:
+                items.append(paragraph_item(grouped[key]))
+            continue
+        whole = paragraph_faults(value, numbers, fewest_sentences(key))
+        found = []
+        for index, (sentence, printed) in enumerate(printed_sentences(value, numbers)):
+            faults = sentence_faults(printed)
+            duplicates = repeated.get((key, index), [])
+            if faults or duplicates:
+                found.append({"kind": "문장", "slots": [key], "index": index, "texts": [sentence],
+                              "faults": faults, "duplicates": duplicates, "droppable": [],
+                              "ids": [identifier(key, index)]})
+        if any(kind == "반복 인용" for kind, _ in whole) or (whole and not found):
+            items.append(paragraph_item([key]))
+        else:
+            items.extend(found)
+    return items
+
+
+# Fewer entries a call: a long list is where answers were skipped and slid.
+BATCH_ENTRIES = 10
+# Paragraphs tied by an inversion are taken or refused together; a group past this is suspect.
+LARGE_GROUP = 6
+NO_ANSWER = "응답 없음"
+BANNED_HINTS = {"기존 제출 Word 본문": "검증기 보완 전 기준 Word 원고",
+                "비현실 템플릿": "원자 수지·메커니즘 설명이 부족한 템플릿"}
+
+
+def item_identity(item):
+    # The same sentence can stand in two sections; slot numbers shift, headings do not.
+    return (item["kind"], item["slots"][0].rsplit("#", 1)[0], *(" ".join(text.split()) for text in item["texts"]))
+
+
+def style_batches(items, size=BATCH_ENTRIES):
+    """Consecutive items, about `size` entries a call; paragraphs of one group stay together."""
+    batches, filled = [], 0
+    for item in items:
+        if not batches or filled+len(item["ids"]) > size:
+            batches.append([])
+            filled = 0
+        batches[-1].append(item)
+        filled += len(item["ids"])
+    return batches
+
+
+def bound_numbers(text):
+    """Ranges, ratios and joined ranks that lose their unit when they are taken apart."""
+    from check_numbers import NUMBER, UNIT
+    pattern = rf"{NUMBER}(?:\s*[·–~/]\s*{NUMBER})+(?:\s*(?:{UNIT}|위|순위|차|M)(?![A-Za-z]))?"
+    return [match.group() for match in re.finditer(pattern, ASSET_TAG.sub("", text))]
+
+
+MIN_SENTENCE_CHARS = 20
+FRAGMENT_NOTE = ("20자 미만 토막 문장으로 억지 분할 금지. 표에 이미 실린 수치는 덜어내고 "
+                 "결론과 대표값 중심으로 50–90자 자연스러운 문장으로 이어 쓰세요.")
+COMPARISON_NOTE = ("두 물질·두 모델·두 조건 비교를 나눌 때 '이후', '그다음', '이어서' 같은 "
+                   "시간 순서 표현을 쓰지 말고, 두 비교 대상을 한 문장에 유지하세요.")
+
+
+def new_fragments(before, after):
+    """Sentences under the floor that the source did not have; a bare citation is not one."""
+    def bare(text):
+        return [" ".join(ASSET_TAG.sub("", sentence).split()) for sentence in raw_sentences(text)]
+    return [text for text in (Counter(bare(after))-Counter(bare(before))).elements()
+            if 0 < len(text) < MIN_SENTENCE_CHARS]
+
+
+def item_tables(content, item, table_numbers):
+    """Numbers printed in the tables of the item's own section or cited in its text.
+
+    The same "6건" can stand in an unrelated table, so the whole report is not searched.
+    """
+    headings = {key.rsplit("#", 1)[0] for key in item["slots"]}
+    keys = {key for part in content["sections"] if part["heading"] in headings for key in part.get("tables", [])}
+    keys.update(re.findall(r"\[표:([^\]]+)\]", " ".join(item["texts"])))
+    return set().union(*(table_numbers.get(key, ()) for key in keys))
+
+
+def spare_tokens(text, printed, duplicates):
+    """The numbers of a passage that may be left out, sentence by sentence."""
+    from check_numbers import STATISTIC, printed_tokens
+    spare = []
+    for sentence in raw_sentences(text):
+        sentence = ASSET_TAG.sub("", sentence)
+        tested = STATISTIC.search(sentence)
+        spare.extend(token for token in printed_tokens(sentence)
+                     if str(token[1]) in duplicates or token in printed and not tested)
+    return spare
+
+
+# A caveat may be reworded inside its group, but one that was there has to stay.
+CAVEATS = {"다만": r"다만|(?<![가-힣])단,|그러나|하지만", "한계": r"한계", "유리한": r"유리(?:한|하)",
+           "측정하지 않": r"측정(?:하지|되지) 않|미측정", "미확인": r"미확인|확인(?:하지|되지) 않", "구별": r"구별|구분"}
+
+
+def caveats(text):
+    return [name for name, pattern in CAVEATS.items() if re.search(pattern, text)]
+
+
+HARNESS = re.compile(r"하네스|OpenCode|Feynman")
+COUNTED_MODELS = re.compile(r"(?:두|세|네|여러|각)\s*모델|그 모델")
+
+
+def changed_meaning(before, after):
+    """Why a rewrite says something else in the few wordings known to slip, or None.
+
+    Each rule only asks to keep, or not to introduce, one phrase, so an answer always exists.
+    """
+    def appears(pattern):
+        return re.search(pattern, after) and not re.search(pattern, before)
+
+    if "하네스" in before and "하네스" not in after or HARNESS.search(before) and appears(COUNTED_MODELS):
+        return "핵심 용어 '하네스' 유지 필수, '모델'로 대체 금지"
+    if appears(r"두 형태"):
+        return "비교 대상은 '두 형태'가 아니라 '두 표적/약물'"
+    dates = {re.sub(r"\s+", " ", date) for date in re.findall(r"\d{4}년\s*\d{1,2}월", before)}
+    if torn := [date for date in sorted(dates) if date not in re.sub(r"\s+", " ", after)]:
+        return "연월 표기를 나누거나 바꿈: " + ", ".join(torn) + " — 원문 그대로 한 번에 쓰세요."
+    return None
+
+
+def key_nouns(text):
+    """Content words without their particles, long enough to name something."""
+    words = re.findall(r"[가-힣]+|[A-Za-zβα][A-Za-z0-9]*", ASSET_TAG.sub("", text))
+    stems = (re.sub(r"(?:에서는|에서|으로|이며|이고|이다|에는|은|는|이|가|을|를|의|에|와|과|로|도|만)$", "", word)
+             for word in words)
+    return {stem for stem in stems if len(stem) >= 2}
+
+
+def stray_figures(before, after, captions):
+    """Figure tags that now close a sentence about something else than the figure shows.
+
+    The subject is what the source sentence and the caption both name. A tag is reported only
+    when another new sentence still names it, so there is always a place to put the tag.
+    """
+    stray, rewritten = [], raw_sentences(after)
+    for sentence in raw_sentences(before):
+        for tag in re.findall(r"\[그림:[^\]]+\]", sentence):
+            caption = key_nouns(captions.get(tag[4:-1], ""))
+            subject = {noun for noun in key_nouns(sentence)
+                       if any(noun in word or word in noun for word in caption)} or key_nouns(sentence)
+            naming = [text for text in rewritten if any(noun in ASSET_TAG.sub("", text) for noun in subject)]
+            if naming and not any(tag in text for text in naming):
+                stray.append(tag)
+    return stray
+
+
+def show_tokens(tokens):
+    return ", ".join(f"{value}{unit}" for _, value, unit in tokens) or "없음"
+
+
+STYLE_FIX_PURPOSE = (
+    "당신이 쓴 보고서에서 조판 규칙을 어긴 문장과 문단만 고치는 편집입니다. 아래 [ID] 항목마다 같은 사실로 다시 쓰세요. "
+    "원문을 그대로 돌려주면 거부됩니다.\n"
+    "\n[문장 규칙]\n"
+    "- 한 문장은 140자 이하(목표 50–90자), 표·그림 번호를 제외한 문장당 수치는 2개 이하입니다. 화합물 이름·버전·등록번호 속 숫자도 수치로 셉니다.\n"
+    "- 수치가 3개 이상이면 먼저 '덜어내도 되는 수치'를 빼고 비교의 결론과 대표값만 남깁니다. 그래도 3개 이상일 때만 문장을 나눕니다.\n"
+    f"- {FRAGMENT_NOTE}\n"
+    f"- {COMPARISON_NOTE}\n"
+    "- 문장 수나 글자 수를 맞추려고 원문에 없는 새 주장·해석·군더더기('기록되어 있는 자료다' 등)를 지어내지 않습니다.\n"
+    "- 중복 값이나 표 수치를 뺄 때는 비교 대상을 섞지 말고 무엇과 무엇이 비슷한지 주어를 분명히 씁니다. "
+    "'두 약물 사이의 차이'와 '말단·가운데 자리 사이의 차이'는 다른 비교입니다.\n"
+    "- 비교 문장에서 주체 자신의 값(예: A2의 0.0526)만 지우고 비교군 값(최솟값·중앙값)만 남겨 주체가 바뀐 것처럼 읽히게 쓰지 않습니다. "
+    "표 수치를 덜어낼 때는 비교군 수치부터 덜어내거나 전부 정성 비교로 바꿉니다.\n"
+    "- '동점이었고 점수가 같았다' 같은 동어반복과 '검토한에서', '출력였고' 같은 조사·어미 오류를 남기지 않습니다.\n"
+    "- '하네스'를 '모델'로, '두 약물'이나 '두 표적'을 '두 형태'로 바꾸지 않습니다.\n"
+    "- 모든 문장은 '다.'로 끝내고, '다(…).'처럼 괄호로 끝내지 않습니다.\n"
+    "- '보존할 수치'는 표에 없는 값이므로 값과 단위를 하나도 빼지 않고 원문과 같은 횟수로 씁니다.\n"
+    "- '덜어내도 되는 수치'는 표가 이미 싣는 값입니다. 빼도 되고 남겨도 되지만, 남길 때는 값과 단위를 바꾸지 않습니다.\n"
+    "- 비교 결론이 걸린 핵심 대표값(예: `10/20 → 20/20`, `3/3 → 1/3`)과 템플릿 ID는 "
+    "'일부/더 많이/뒤집혔다'처럼 모호하게 뭉개지 말고 방향이 읽히게 최소 대표값을 남기세요.\n"
+    "- '그대로 둘 이름'은 화합물명·문헌의 표와 실시예 번호·식별 번호이므로 글자 하나도 바꾸거나 빼지 않습니다.\n"
+    "- '다만', '단,', '그러나', '한계'가 든 단서 문장을 나눌 때는 원문의 한계·단서 결론절을 지우지 말고 마지막 문장에 둡니다. "
+    "'보존할 단서 표현'이 사라지면 거부됩니다.\n"
+    "- `[그림:ID]`가 붙은 문장을 나눌 때는 그 그림이 가리키던 대상(앞절 또는 뒤절)을 설명하는 문장에 기호를 둡니다. "
+    "대상이 다른 문장으로 옮기지 않습니다.\n"
+    "- 원문에 없는 '1순위', '2건' 같은 수를 새로 만들지 않습니다.\n"
+    "- '쪼개지 않을 표기'는 글자 그대로 한 문장에 둡니다. 범위의 앞뒤 값이나 분수의 분자·분모를 따로 떼지 않습니다.\n"
+    "- 단위가 다른 두 값을 '와/과'로 잇지 않습니다. 'pH 8.0–10.0과 70 °C'가 아니라 'pH 8.0–10.0이고 온도는 70 °C'처럼 씁니다.\n"
+    "- '보존할 근거 기호'는 그 도표를 원래 설명하던 문장 한 곳에만, 원문과 같은 순서로 남깁니다. 나눈 문장마다 되풀이하지 않습니다.\n"
+    "- '이 값', '두 단계'처럼 앞을 가리키는 말이 가리킬 명사를 각 문장 안에 남깁니다. 세미콜론·대시로 절을 잇지 않습니다.\n"
+    "- '덜어낼 중복 값'이 있으면 그 값만 한 번 덜어냅니다. 두 번 나온 값이 서로 다른 대상이나 다른 측정치인데 숫자만 우연히 같다면, "
+    "앞 절을 가리키지 말고 숫자를 빼서 정성 표현(예: '거의 변하지 않았다')으로 바꾸고 그 값을 싣는 표를 안내합니다. "
+    "같은 물리량을 다시 말하는 경우에만 '앞서 보고한 값'처럼 가리킵니다.\n"
+    "\n[문단 규칙 — 종류가 '문단'인 항목]\n"
+    "- 한 문단은 3~5문장입니다(제목 아래 도입부는 1~2문장이어도 됩니다). 6문장 이상이 되면 빈 줄을 넣어 3~5문장짜리 문단으로 나눕니다.\n"
+    "- 인용 순서가 뒤집혔으면 '처음 인용할 순서'대로 도표가 나오게 문장을 옮깁니다. 근거 기호만 떼지 말고 그 도표를 설명하는 문장째 옮깁니다.\n"
+    "- '함께 고칠 ID'의 문단들은 한 묶음입니다. 문장을 묶음 안의 다른 문단으로 옮겨도 되지만, 보존할 수치와 근거 기호의 종류·개수는 묶음 전체에서 원문과 같아야 합니다.\n"
+    "\n[반환 형식]\n"
+    "JSON이 아니라 평문입니다. 항목의 ID 표식을 그대로 옮긴 줄 다음 줄에 그 항목을 고쳐 쓴 글만 적고, 원문·설명·제목은 적지 마세요. "
+    "첫 항목부터 마지막 항목까지 모든 ID를 한 번씩 쓰고 마지막 줄에 [끝]을 적습니다. 글은 반드시 자기 ID 아래에 둡니다.\n"
+    "[F-x01-p1-0]\n첫 문장이다. 나눈 둘째 문장이다.\n[F-x07-p2-3]\n고친 문장이다.\n[끝]\n"
+    "\n[고칠 항목]\n"
+)
+
+
+def style_fix_request(content, items, skill_text, table_numbers, reasoning_effort=REASONING_EFFORT, feedback=None):
+    from check_numbers import fixed_names, printed_tokens
+    from report_layout import asset_numbers
+    numbers = asset_numbers(content)
+    slots = dict(paragraph_slots(content))
+    blocks = []
+    for item, position in ((item, position) for item in items for position in range(len(item["ids"]))):
+        text = " ".join(item["texts"][position].split())
+        lines = [f"[{item['ids'][position]}]", f"종류: {item['kind']}", f"원문: {text}"]
+        if position == 0:
+            lines.append("고칠 위반: " + "; ".join(
+                [message for _, message in item["faults"]]
+                + [f"고유 측정치 {value}가 본문에서 두 번 이상 인쇄됨" for value in item["duplicates"]]))
+        if OPEN_BRACKET_END.search(ASSET_TAG.sub("", text)):
+            lines.append("괄호 안내: 검사기가 `다.`에서만 문장을 끊어 `다(…).`는 뒤 문장과 하나로 합쳐진다. "
+                         "괄호를 풀어 두 문장 모두 `다.`로 끝나게 고쳐라.")
+        lines.extend(f"대체 표현: '{word}' → '{hint}'" for word, hint in BANNED_HINTS.items() if word in text)
+        tokens, printed = printed_tokens(ASSET_TAG.sub("", text)), item_tables(content, item, table_numbers)
+        spare = spare_tokens(text, printed, item["duplicates"])
+        lines.append("보존할 수치: " + show_tokens((Counter(tokens)-Counter(spare)).elements()))
+        lines.append("덜어내도 되는 수치: " + show_tokens(spare))
+        if names := fixed_names(ASSET_TAG.sub("", text)):
+            lines.append("그대로 둘 이름: " + ", ".join(dict.fromkeys(names)))
+        if kept := caveats(text):
+            lines.append("보존할 단서 표현: " + ", ".join(kept))
+        if bound := bound_numbers(text):
+            lines.append("쪼개지 않을 표기: " + ", ".join(bound))
+        lines.append("보존할 근거 기호: " + (" ".join(ASSET_TAG.findall(text)) or "없음"))
+        if item["duplicates"] and position == 0:
+            lines.append("덜어낼 중복 값: " + ", ".join(item["duplicates"]))
+        if item["kind"] == "문단":
+            if len(item["texts"]) > 1:
+                lines.append("함께 고칠 ID: " + ", ".join(f"[{name}]" for name in item["ids"]))
+            if item["slots"][position] == "lead" and item["droppable"]:
+                lines.append("도입부에서 뺄 근거 기호: " + " ".join(item["droppable"])
+                             + " — 본문에서 다시 인용하므로 문장은 두고 기호만 뺍니다.")
+            if position == 0 and any(kind == "인용 역전" for kind, _ in item["faults"]):
+                cited = {(kind, asset) for t in item["texts"] for kind, asset in re.findall(r"\[(그림|표):([^\]]+)\]", t)
+                         if (kind, asset) in numbers}
+                for kind in ("그림", "표"):
+                    order = sorted((numbers[k, a], a) for k, a in cited if k == kind)
+                    if order:
+                        lines.append(f"처음 인용할 순서({kind}): " + " → ".join(f"[{kind}:{a}]={kind} {n}" for n, a in order))
+        if item["slots"][position] == "lead":
+            others = sentence_count(slots["lead"]) - (1 if item["kind"] == "문장" else sentence_count(text))
+            lines.append(f"도입부는 한 문단 5문장 이하라서 이 항목은 {max(1, 5-others)}문장까지만 쓸 수 있습니다.")
+        if position == 0 and feedback and item_identity(item) in feedback:
+            lines.append("직전 회차 거부 사유: " + feedback[item_identity(item)] + " — 이 사유를 없애고 다시 쓰세요.")
+        blocks.append("\n".join(lines))
+    request = {"model": MODEL, "temperature": 0,
+               "messages": [{"role": "system", "content": skill_text},
+                            {"role": "user", "content": STYLE_FIX_PURPOSE + "\n\n".join(blocks) + "\n"}]}
+    if reasoning_effort and reasoning_effort != "off":
+        request["reasoning_effort"] = reasoning_effort
+    return request
+
+
+def parse_answers(raw, ids):
+    """Plain-text answers by exact ID, and why an ID has no usable answer."""
+    lines = [line for line in raw.replace("\r\n", "\n").split("\n") if not re.match(r"\s*(?:```|[-=*_]{3,}\s*$)", line)]
+    body = "\n".join(lines)
+    end = re.search(r"(?m)^\s*\**\[끝\]", body)
+    if end:
+        body = body[:end.start()]
+    markers = list(re.finditer(r"(?m)^[ \t]*\**\[(F-[^\]\s]+)\]\**:?[ \t]*", body))
+    answers, seen = {}, Counter(marker[1] for marker in markers)
+    for index, marker in enumerate(markers):
+        last = index+1 == len(markers)
+        text = body[marker.end():None if last else markers[index+1].start()]
+        blocks = [" ".join(block.split()) for block in re.split(r"\n\s*\n", text) if block.strip()]
+        blocks = [re.sub(r"^(?:수정문|수정|고친 글|고쳐 쓴 글)\s*[:：]\s*", "", block) for block in blocks]
+        # Without the end mark, anything after a blank line in the last answer may be a remark.
+        answers[marker[1]] = blocks[:1] if last and not end else blocks
+    problems = {}
+    for name in ids:
+        if seen[name] > 1:
+            problems[name] = f"ID 중복: [{name}] {seen[name]}번"
+        elif not answers.get(name):
+            problems[name] = f"ID 누락: [{name}]"
+    return {name: answers[name] for name in ids if name not in problems}, problems
+
+
+def values_removed(before, after, duplicates):
+    """How many of the repeated values the rewrite really prints fewer times."""
+    import check_style as gate
+    old, new = (Counter(gate.MEASUREMENT.findall(ASSET_TAG.sub("", text))) for text in (before, after))
+    return sum(new[value] < old[value] for value in duplicates)
+
+
+def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=frozenset()):
+    """Why a rewrite cannot replace its source, or None. Both sides are joined text.
+
+    `printed` holds the numbers the section's tables already show: only those, and the
+    repeated values the item names, may leave the sentence. Nothing new may enter it.
+    """
+    from check_numbers import fixed_names, printed_signature, printed_tokens, quantities
+
+    def bare(text):
+        return re.sub(r"[\W_]+", "", text)
+
+    # Punctuation alone is no rewrite, except where the punctuation was the fault.
+    if (bare(before) == bare(after) and stop_before_tags(before) == before
+            and not any(kind == "절을 기호로 이음" for kind, _ in faults)):
+        return "원문과 동일"
+    show = lambda counter: "[" + ", ".join(f"{v}{u}" for v, u in counter.elements()) + "]"
+    old, new = (Counter(printed_signature(ASSET_TAG.sub("", text))) for text in (before, after))
+    added, dropped = new-old, old-new
+    old, new = (Counter(printed_tokens(ASSET_TAG.sub("", text))) for text in (before, after))
+    gone = list((old-new).elements())
+    kept_only = list((old-new-Counter(spare_tokens(before, printed, duplicates))).elements())
+    if added:
+        return ("원문에 없는 수치 생성: " + show(added)
+                + (f", 수치 누락: 덜어낼 수 없는 본문 수치 [{show_tokens(kept_only)}]" if kept_only else ""))
+    plain = ASSET_TAG.sub("", after)
+    if renamed := [name for name in dict.fromkeys(fixed_names(ASSET_TAG.sub("", before)))
+                   if not re.search(re.escape(name).replace("\\ ", r"\s*")+r"(?!\d)", plain)]:
+        return "이름·번호 훼손: " + ", ".join(renamed)
+    if dropped and (kept_only or not gone):
+        return "수치 누락: 덜어낼 수 없는 본문 수치 [" + (show_tokens(kept_only) if gone else show(dropped)) + "]"
+    if silent := [name for name in caveats(before) if name not in caveats(after)]:
+        return "단서 표현 삭제: " + ", ".join(silent) + " — 원문의 한계·단서 결론절을 마지막 문장에 유지하세요."
+    if changed := changed_meaning(before, plain):
+        return changed
+    if duplicates and not faults and not values_removed(before, after, duplicates):
+        return f"중복 값 {duplicates}를 덜어내지 않음"
+    # The number audit shares a unit across 와/과, so a new pairing can change what it reads.
+    reread = Counter(quantities(after)) - Counter(quantities(before))
+    if reread:
+        return f"수치 검증기가 단위를 다르게 읽음: {show(reread)} (단위가 다른 값을 와/과로 잇지 말 것)"
+    tags, kept = Counter(ASSET_TAG.findall(before)), Counter(ASSET_TAG.findall(after))
+    if kept-tags or any(tag not in droppable for tag in tags-kept):
+        return "근거 기호가 원문과 다름"
+    if raw_sentences(before)[-1:] and re.search(r"다\.(?:\s*\[[^\]]+\])*$", before) \
+            and not re.search(r"다\.(?:\s*\[[^\]]+\])*$", after):
+        return "마지막 문장이 '다.'로 끝나지 않음"
+    return None
+
+
+def describe(faults):
+    names = {"숫자 3개+": "여전히 숫자 3개 이상", "140자 초과": "여전히 140자 초과", "금지어": "여전히 금지어 사용",
+             "절을 기호로 이음": "여전히 절을 기호로 이음"}
+    return "위반이 줄지 않음: " + ", ".join(dict.fromkeys(names.get(kind, message) for kind, message in faults))
+
+
+def accept_style_patch(content, items, answers, problems, table_numbers, captions):
+    """Keep only rewrites that fix what was asked and print the same evidence.
+
+    A value may leave a sentence only when a table of that section already prints it.
+
+    Returns the patch for this round, the accepted items and the refusals with reasons.
+    """
+    from report_layout import asset_numbers
+    numbers = asset_numbers(content)
+    slots = dict(paragraph_slots(content))
+    patch, accepted, refused = {}, [], []
+    sentence_edits, removals = {}, {}
+    for item in items:
+        own = item["ids"]
+        problem = next((problems[n] for n in own if n in problems), None)
+        if problem:
+            refused.append((item, problem))
+            continue
+        before = "\n".join(item["texts"])
+        replies = [[stop_before_tags(block.strip()) for block in answers[n]] for n in own]
+        after = "\n".join(text for blocks in replies for text in blocks)
+        problem = rewrite_problem(before, after, item["faults"], item["duplicates"], item["droppable"],
+                                  item_tables(content, item, table_numbers))
+        # Paragraphs tied by an inversion move whole sentences, so only plain repairs are checked.
+        if not problem and not any(kind == "인용 역전" for kind, _ in item["faults"]):
+            if stray := stray_figures(before, after, captions):
+                problem = "그림 기호가 다른 대상의 문장으로 옮겨감: " + " ".join(stray)
+        if fragments := new_fragments(before, after):
+            short = f"20자 미만 문장 {fragments}. {FRAGMENT_NOTE} {COMPARISON_NOTE}"
+            problem = f"{problem}; {short}" if problem else short
+        removed = removals[item["ids"][0]] = values_removed(before, after, item["duplicates"])
+        if item["kind"] == "문장":
+            if not problem and ASSET_TAG.findall(before) != ASSET_TAG.findall(after):
+                problem = "근거 기호의 순서가 원문과 다름"
+            if not problem:
+                left = [f for _, printed in printed_sentences(" ".join(after.split()), numbers) for f in sentence_faults(printed)]
+                if left and len(left) >= len(item["faults"]):
+                    problem = describe(left)
+            if problem:
+                refused.append((item, problem))
+            else:
+                sentence_edits.setdefault(item["slots"][0], []).append((item, raw_sentences(after)))
+            continue
+        # A whole paragraph, or several that are only right together.
+        paragraphs = [[" ".join(blocks)] if key == "lead" or sentence_count(" ".join(blocks)) <= 5 else blocks
+                      for key, blocks in zip(item["slots"], replies)]
+        counts = [sentence_count(text) for blocks in paragraphs for text in blocks]
+        if not problem and any(not fewest_sentences(key) <= sentence_count(text) <= 5
+                               for key, blocks in zip(item["slots"], paragraphs) for text in blocks):
+            problem = f"문단 문장 수 위반: {counts}"
+        if not problem and any(hits > 1 for blocks in paragraphs for text in blocks
+                               for hits in Counter(ASSET_TAG.findall(text)).values()):
+            problem = "한 문단에 같은 근거 기호를 두 번 붙임"
+        if not problem:
+            trial = dict(zip(item["slots"], paragraphs))
+            left = [f for key, blocks in trial.items() for text in blocks
+                    for f in all_faults(text, numbers, fewest_sentences(key))]
+            order = [("인용 역전", detail) for detail in inversions(patched(content, trial))]
+            held = [f for key in item["slots"] for f in all_faults(slots[key], numbers, fewest_sentences(key))]
+            held += [("인용 역전", detail) for detail in inversions(content)]
+            if len(left+order) >= len(held)+removed:
+                problem = describe(left+order)
+        if problem:
+            refused.append((item, problem))
+        else:
+            patch.update(trial)
+            accepted.append(item)
+
+    # Sentences go back to their own places; a paragraph that grew past five is cut again.
+    for key, edits in sentence_edits.items():
+        sentences = [[sentence] for sentence in raw_sentences(slots[key])]
+        for item, rewritten in edits:
+            sentences[item["index"]] = rewritten
+        flat = [sentence for group in sentences for sentence in group]
+        paragraphs = [" ".join(flat)] if key == "lead" else regroup(flat)
+        problem = None
+        if key == "lead" and len(flat) > 5:
+            problem = f"도입부가 {len(flat)}문장이 됨 (5문장 이하)"
+        else:
+            left = [f for text in paragraphs for f in all_faults(text, numbers, fewest_sentences(key))]
+            held = all_faults(slots[key], numbers, fewest_sentences(key))
+            removed = sum(removals[item["ids"][0]] for item, _ in edits)
+            if len(left) >= len(held)+removed:
+                problem = describe(left)
+        if problem:
+            refused.extend((item, problem) for item, _ in edits)
+        else:
+            patch[key] = paragraphs
+            accepted.extend(item for item, _ in edits)
+
+    # A repeated value must still be printed once somewhere after the round, in text or table.
+    import check_style as gate
+    trial = patched(content, patch)
+    printed = {value for _, text in paragraph_slots(trial) for value in gate.MEASUREMENT.findall(ASSET_TAG.sub("", text))}
+    lost = [item for item in accepted
+            if set(item["duplicates"]) - printed - {str(token[1]) for token in item_tables(content, item, table_numbers)}]
+    undone = {key for item in lost for key in item["slots"]}
+    for item in [item for item in accepted if undone & set(item["slots"])]:
+        accepted.remove(item)
+        refused.append((item, "중복 값이 문서 전체에서 사라져 되돌림"))
+        for key in item["slots"]:
+            patch.pop(key, None)
+    return patch, accepted, refused
+
+
+def slide_suspected(items, refused, problems):
+    """Why a whole batch deserves a second request, or None."""
+    if problems:
+        return f"ID 누락·중복 {len(problems)}건"
+    numeric = sum(reason.startswith(("원문에 없는 수치", "수치 누락")) for _, reason in refused)
+    if len(items) >= 3 and numeric*2 > len(items):
+        return f"수치 불일치 {numeric}/{len(items)}건"
+    return None
+
+
+def ask_batch(out, provider, content, batch, label, skill_text, table_numbers, captions,
+              reasoning_effort, feedback):
+    """Answers for one batch. Every try leaves its own receipt, and none of them ends the run."""
+    tries = 0
+
+    def ask(notes):
+        nonlocal tries
+        for _ in range(BLANK_TRIES):
+            tries += 1
+            prefix = f"{label}-try{tries}"
+            request = style_fix_request(content, batch, skill_text, table_numbers, reasoning_effort, notes)
+            try:
+                complete_request(out, provider, prefix, request, digest(out/"solar-response.json"))
+            except (URLError, TimeoutError, ConnectionError) as error:
+                if isinstance(error, HTTPError) and error.code < 500 and error.code != 429:
+                    raise
+                print(f"  WARN: {prefix} 전송 실패 ({type(error).__name__})")
+                continue
+            receipt = load(out/(prefix+"-response.json"))
+            if not is_blank(receipt):
+                return receipt["content"]
+            print(f"  WARN: {prefix} 빈 응답")
+        return None
+
+    ids = [name for item in batch for name in item["ids"]]
+    raw = ask(feedback)
+    if raw is None:
+        print(f"  WARN: {label} {BLANK_TRIES}회 모두 응답이 없어 이 배치를 건너뜁니다.")
+        return {}, {name: NO_ANSWER for name in ids}
+    answers, problems = parse_answers(raw, ids)
+    _, _, refused = accept_style_patch(content, batch, answers, problems, table_numbers, captions)
+    if reason := slide_suspected(batch, refused, problems):
+        print(f"  {label} 재요청: {reason}")
+        raw = ask({**feedback, **{item_identity(item): why for item, why in refused}})
+        if raw is not None:
+            # Answers that already passed stay; only the refused ones take the second reply.
+            again, missing = parse_answers(raw, ids)
+            for item, _ in refused:
+                for name in item["ids"]:
+                    answers.pop(name, None)
+                    problems.pop(name, None)
+                    if name in again:
+                        answers[name] = again[name]
+                    else:
+                        problems[name] = missing[name]
+    return answers, problems
+
+
+def style_state(out, docx_path, corrections=None):
+    """(gate failures, paragraphs outside 3–5 sentences) of the report as typeset.
+
+    Raises ValueError when the typeset numbers no longer match the evidence.
+    """
+    from docx import Document
+    from check_numbers import audit_document
+    from check_style import audit
+    from report_layout import manuscript_paragraphs
+    content, bundle, _ = saved_content(out, corrections)
+    audit_document(Document(docx_path), bundle, manuscript_paragraphs(content))
+    return len(audit(docx_path)["failures"]), length_faults(content)
+
+
+def style_fix(out, reasoning_effort=REASONING_EFFORT, rounds=4, corrections=None, revisions_path=None):
+    """Render, measure the style gate, and ask Solar to rewrite what fails — up to `rounds` times.
+
+    Every round keeps the same call settings as the first draft. The stored replies are
+    never edited: an accepted round is appended to style-fix.json, which the typesetter
+    applies in order. A refusal goes back to the model with its reason. A round that breaks
+    the number audit or does not beat the best state so far is undone and ends the loop, and
+    a report that still fails the gate exits non-zero.
+    """
+    from check_numbers import table_numbers
+    patch_path = out/"style-fix.json"
+    receipt = verified_receipt(out, "solar")
+    pages = render_saved(out, corrections=corrections, revisions_path=revisions_path)
+    docx_path = out/(report_stem(load(out/"evidence-bundle.json"), out)+".docx")
+    best = style_state(out, docx_path, corrections)
+    print(f"style-fix 시작 전 위반 {best[0]}건 · 3–5문장 위반 {best[1]}건")
+    feedback = {}
+    for attempt in range(1, rounds+1):
+        if best == (0, 0):
+            return pages
+        content, bundle, _ = saved_content(out, corrections)
+        in_tables = table_numbers(bundle)
+        captions = {key: figure["caption"] for key, figure in bundle["figures"].items()}
+        items = style_items(content)
+        if not items:
+            print("조판된 보고서의 위반이 문단 단위로 매핑되지 않습니다. SKILL·스크립트에서 고칠 항목입니다.")
+            break
+        for item in items:
+            if len(item["ids"]) > LARGE_GROUP:
+                print(f"  WARN: 인용 역전 묶음이 {len(item['ids'])}문단으로 큽니다. 잘못 읽은 도표 번호가 없는지 확인하세요: "
+                      + "; ".join(detail for kind, detail in item["faults"] if kind == "인용 역전")[:300])
+        batches = style_batches(items)
+        answers, problems = {}, {}
+        for number, batch in enumerate(batches, 1):
+            got, missing = ask_batch(out, receipt["provider"], content, batch, f"solar-style-fix-{attempt}-b{number}",
+                                     SKILL.read_text(encoding="utf-8"), in_tables, captions,
+                                     reasoning_effort, feedback)
+            answers.update(got)
+            problems.update(missing)
+        patch, accepted, refused = accept_style_patch(content, items, answers, problems, in_tables, captions)
+        same = sum(reason == "원문과 동일" for _, reason in refused)
+        print(f"style-fix {attempt}회차 요청 {len(items)}건({len(batches)}배치) · 수락 {len(accepted)}건 · 거부 {len(refused)}건 (원문과 동일 {same}건)")
+        for item, reason in refused:
+            print(f"  거부: {' + '.join(item['slots'])} ({item['kind']}): {reason}")
+        feedback = {item_identity(item): reason for item, reason in refused if reason != NO_ANSWER}
+        if not patch:
+            print("  적용할 교정이 없어 거부 사유를 다음 회차에 전달합니다.")
+            continue
+        previous = patch_path.read_text(encoding="utf-8") if patch_path.is_file() else None
+        saved = load(patch_path) if previous else {"rounds": []}
+        save(patch_path, {"note": "조판 단계에서만 적용하는 문체 교정. 저장된 Solar 응답은 그대로 둔다.",
+                          "rounds": saved.get("rounds", [saved.get("paragraphs", {})]) + [patch]})
+        try:
+            pages = render_saved(out, corrections=corrections, revisions_path=revisions_path)
+            state = style_state(out, docx_path, corrections)
+            trouble = None if state < best else f"위반이 줄지 않음 ({best[0]} → {state[0]}건)"
+        except ValueError as error:
+            trouble = f"수치 검증 실패: {error}"
+        if trouble:
+            if previous is None:
+                patch_path.unlink()
+            else:
+                patch_path.write_text(previous, encoding="utf-8", newline="\n")
+            pages = render_saved(out, corrections=corrections, revisions_path=revisions_path)
+            print(f"style-fix {attempt}회차 롤백: {trouble}")
+            break
+        best = state
+        print(f"style-fix {attempt}회차 후 위반 {best[0]}건 · 3–5문장 위반 {best[1]}건")
+    if best[0]:
+        raise SystemExit(f"문체 게이트 위반 {best[0]}건이 남았습니다. "
+                         "SKILL.md 또는 scripts/에서 고친 뒤 새 출력 폴더에서 다시 생성하세요.")
+    return pages
 
 
 def comments(path):
@@ -571,6 +1579,13 @@ def comments(path):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="mode",required=True)
+
+    def typesetting_options(cmd):
+        cmd.add_argument("--corrections", type=Path,
+                         help="표기 교정 파일. 생략하면 --out 폴더의 corrections.json을 쓰고, 없으면 적용하지 않는다.")
+        cmd.add_argument("--figure-revisions", type=Path,
+                         help="개정 도판 기록. 생략하면 --out 폴더의 figure-revisions.json을 쓰고, 없으면 적용하지 않는다.")
+
     for mode in ("review","solar"):
         cmd = sub.add_parser(mode)
         cmd.add_argument("--study",type=Path,required=True)
@@ -580,23 +1595,39 @@ if __name__ == "__main__":
                              help="Service that issued the API key (default: upstage).")
             cmd.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
                              help="Reasoning effort level (default: max; use 'off' to omit).")
-    sub.add_parser("render").add_argument("--out",type=Path,required=True)
+            typesetting_options(cmd)
+    render_cmd = sub.add_parser("render")
+    render_cmd.add_argument("--out",type=Path,required=True)
+    typesetting_options(render_cmd)
     edit_cmd = sub.add_parser("edit")
     edit_cmd.add_argument("--out",type=Path,required=True)
     edit_cmd.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
                           help="Reasoning effort level (default: max; use 'off' to omit).")
+    typesetting_options(edit_cmd)
+    style_cmd = sub.add_parser("style-fix")
+    style_cmd.add_argument("--out",type=Path,required=True)
+    style_cmd.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
+                           help="Reasoning effort level (default: max; use 'off' to omit).")
+    style_cmd.add_argument("--rounds", type=int, default=4, help="최대 교정 왕복 수 (기본 4).")
+    typesetting_options(style_cmd)
     sub.add_parser("comments").add_argument("docx",type=Path)
     args = p.parse_args()
+    paths = {"corrections": getattr(args, "corrections", None),
+             "revisions_path": getattr(args, "figure_revisions", None)}
     if args.mode == "review":
         existing=args.out/"review.docx"
         if existing.exists() and comments(existing):
             raise SystemExit("The existing review contains Word comments. Select a new --out directory.")
         print("Review PDF pages:",review(prepare(args.study,args.out),args.out))
     elif args.mode == "solar":
-        print("Final PDF pages:",submit(args.study, args.out, args.provider, reasoning_effort=args.reasoning_effort))
+        print("Final PDF pages:",submit(args.study, args.out, args.provider,
+                                        reasoning_effort=args.reasoning_effort, **paths))
     elif args.mode == "render":
-        print("Final PDF pages:",render_saved(args.out))
+        print("Final PDF pages:",render_saved(args.out, **paths))
     elif args.mode == "edit":
-        print("Edited PDF pages:",edit_saved(args.out, reasoning_effort=args.reasoning_effort))
+        print("Edited PDF pages:",edit_saved(args.out, reasoning_effort=args.reasoning_effort, **paths))
+    elif args.mode == "style-fix":
+        print("Final PDF pages:",style_fix(args.out, reasoning_effort=args.reasoning_effort,
+                                           rounds=args.rounds, **paths))
     else:
         print(json.dumps(comments(args.docx),ensure_ascii=False,indent=2))

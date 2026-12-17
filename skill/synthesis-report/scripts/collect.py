@@ -61,6 +61,95 @@ def tied_forward_routes(run):
     return checks
 
 
+# A reader point is evidence handed to the writing model, and the writer reuses the breath
+# it is given: a 200-character note with six values comes back as a 200-character sentence.
+# Splitting is done here, where no word is rewritten — only the separators a reader already
+# reads as a full stop become one (SKILL 3.0 호흡).
+FACT_SPLIT = re.compile(r"(?<=[가-힣A-Za-z)\]%])\.\s+(?=[가-힣A-Z(\[])")
+FACT_CHARS = 140
+
+
+def split_fact(text):
+    """One evidence note as single sentences; every word and digit is preserved."""
+    parts = []
+    for piece in FACT_SPLIT.split(str(text).strip()):
+        piece = piece.strip()
+        if not piece:
+            continue
+        if not piece.endswith("."):
+            piece += "."
+        if len(piece) > FACT_CHARS and " · " in piece:
+            parts.extend(item.strip().rstrip(".")+"." for item in piece.split(" · ") if item.strip())
+        else:
+            parts.append(piece)
+    return parts or [str(text)]
+
+
+def shorten_reader_points(points):
+    """Apply the split to every reader point; the rows each point selects stay as they are."""
+    shortened = {}
+    for heading, item in (points or {}).items():
+        if isinstance(item, dict) and isinstance(item.get("facts"), list):
+            item = dict(item, facts=[sentence for fact in item["facts"] for sentence in split_fact(fact)])
+        shortened[heading] = item
+    return shortened
+
+
+def corrected_formula_label(review):
+    """An error the same manuscript fixed later is labelled as corrected, not as a bare error.
+
+    The raw audit records the finding and, when the writer repaired it, a note naming the
+    section where the correction appears. Printing only the finding told the reader the
+    manuscript was wrong about the substance throughout.
+    """
+    label = review["formula"]
+    note = review.get("additional_note", "")
+    fixed = re.search(r"(\d+절)에서[^.]*(?:바로잡|정정|고쳤)", note)
+    if fixed and "오기" in label:
+        return f"첫 설명 오기, {fixed[1]} 정정"
+    return label
+
+
+# A Korean particle agrees with the final sound of the word before it, so replacing a bare
+# symbol with a full name has to carry the particle over with it.
+PARTICLES = {"가": "이", "는": "은", "를": "을", "와": "과", "로": "로"}
+
+
+def name_impurity(text, name="β-불순물"):
+    """Print the impurity's full name where a cell would otherwise show a bare Greek letter."""
+    last = name[-1]
+    closed = "가" <= last <= "힣" and (ord(last) - 0xAC00) % 28
+    liquid = closed and (ord(last) - 0xAC00) % 28 == 8  # a final ㄹ keeps 로 and 와's open forms
+
+    def replace(match):
+        particle = match["particle"]
+        if particle and closed and not (liquid and particle in ("로", "와")):
+            particle = PARTICLES[particle]
+        return name + (particle or "")
+
+    return re.sub(r"β(?![-‑–‒—0-9A-Za-z])(?P<particle>[가는를와로])?", replace, str(text))
+
+
+def ds_redraw(asset, study):
+    """A plate exported from a viewer is redrawn at typesetting time when its raw measurements are kept.
+
+    The caption already tells the reader which scene label belongs to which report number
+    ("말단 O14(DS 번호 O4)"), so the same pairing drives the redrawn table header. The
+    native exports keep their hashes; only the printed plate is drawn again.
+    """
+    folder = (study/asset["path"]).parent
+    needed = ["ds-monitor-distances.csv", "rays.csv"]
+    pairs = re.findall(r"(말단|가운데)\s*O(\d+)\s*\(DS 번호 (O\d+)\)", asset.get("caption", ""))
+    if len(pairs) != 2 or not all((folder/name).is_file() for name in needed):
+        return None
+    sites = {role: int(number) for role, number, _ in pairs}
+    return {"script": "ds_comparison",
+            "folder": folder.relative_to(study).as_posix(),
+            "alias": [f"{scene}=O{number}" for _, number, scene in pairs],
+            "sites": [sites["가운데"], sites["말단"]],
+            "inputs": [(folder/name).relative_to(study).as_posix() for name in needed]}
+
+
 def collect(study):
     raw = study/"raw"
     target = read(study/"input.json")
@@ -732,7 +821,7 @@ def collect(study):
                 rows.append([record["harness"],str(record["repeat"]),record["system_sha256"][:8],
                              str(record["characters"]),
                              f"{sum(record['tests'].values())}/{len(writing['criteria'])}",
-                             str(record.get("tool_count",0)),review["formula"],review["pair_comparison"]])
+                             str(record.get("tool_count",0)),corrected_formula_label(review),review["pair_comparison"]])
             distinct=len({record["system_sha256"] for record in writing["runs"]})
             spread="모두 서로 달랐다" if distinct==len(rows) else f"{distinct}가지였다"
             table("harness-writing",f"Solar Pro 4 요약 원고 {len(rows)}편 · 사전 채점과 구조 대조 · 시스템 지침은 {len(rows)}개 실행에서 {spread}",["하네스","회차","시스템 지침 해시 앞 8자","글자 수 (공백 제외)","항목 충족","도구 정의 수","분자식 비교 대상","경로 쌍의 비교 대상"],rows)
@@ -740,7 +829,10 @@ def collect(study):
             keys.insert(0,"harness-writing")
         section(item["heading"],item["findings"],keys,chapter=item.get("chapter",8),tool=item.get("tool"))
         if "figure" in item:
-            asset=item["figure"]
+            asset=dict(item["figure"])
+            if recipe := ds_redraw(asset, study):
+                asset["redraw"] = recipe
+                sources.extend(recipe["inputs"])
             attachments[asset["id"]]=asset
             observations[-1]["figure_keys"]=[asset["id"]]
             sources.append(asset["path"])
@@ -759,15 +851,16 @@ def collect(study):
             raise ValueError("The primary literature citations must be included in the report.")
         rows, facts = literature_yields(study, spec, use)
         design = spec["proposed_controls"]
-        table("impurity-timing", design["title"], ["비교 시료", "채취·처리", "판별할 관찰값"], design["rows"])
+        table("impurity-timing", name_impurity(design["title"]), ["비교 시료", "채취·처리", "판별할 관찰값"],
+              [[name_impurity(cell) for cell in row] for row in design["rows"]])
         tables["impurity-timing"].update(widths=[.24, .37, .39], keep_together=True)
         for record in spec["impurity_evidence"]:
             facts.append(" · ".join(str(record[k]) for k in ("authors","starting_sample","conditions","observation") if k in record))
-        facts.extend(["최종 시료의 β 검출만으로 합성 중 생성과 생성 후 변화를 구분할 수 없다.",
+        facts.extend(["최종 시료의 β-불순물 검출만으로 합성 중 생성과 생성 후 변화를 구분할 수 없다.",
                       "아직 수행하지 않은 비교 설계. " + " / ".join(row[0] for row in design["rows"])
-                      + ". 순수 표준에서 시간이 지나 β가 증가하면 생성 후 변화가 가능하다는 관측 근거.",
+                      + ". 순수 표준에서 시간이 지나 β-불순물이 증가하면 생성 후 변화가 가능하다는 관측 근거.",
                       "제안한 HPLC 관측 대상: " + design["analytes"] + ". " + design["readout"],
-                      "실제 최종 약물 단계의 수율·자리별 속도·β 생성 시점은 미확정. 후처리에서 β가 증가하면 분리·농축과 화학적 변화를 구별해야 한다."])
+                      "실제 최종 약물 단계의 수율·자리별 속도·β-불순물 생성 시점은 미확정. 후처리에서 β-불순물이 증가하면 분리·농축과 화학적 변화를 구별해야 한다."])
         # Name only the examples drawn in the figure; the source title also covers isolated yields.
         plotted = ", ".join(row[0].split(" · ")[0] for row in rows)
         plots["literature-yields"] = {"type":"literature_yields","rows":rows,
@@ -822,7 +915,7 @@ def collect(study):
     observations.sort(key=lambda item: item["chapter"])
     return {"sources":list(dict.fromkeys(sources)),"observations":observations,"steps":steps,"tables":tables,"plots":plots,
             **({"print_archive_tables":notes["print_archive_tables"]} if notes.get("print_archive_tables") else {}),
-            **({"reader_points":notes["reader_points"]} if notes.get("reader_points") else {}),
+            **({"reader_points":shorten_reader_points(notes["reader_points"])} if notes.get("reader_points") else {}),
             "trees":trees,"attachments":attachments,"tied_forward_routes":tied_checks,"alternatives":notes.get("alternatives",[]),
             "alternative_legend":notes.get("alternative_legend",{})}
 

@@ -26,13 +26,16 @@
 > ```powershell
 > $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
 > python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/methocarbamol --out runs/재현테스트
+> python -X utf8 skill/synthesis-report/scripts/publish.py style-fix --reasoning-effort max --out runs/재현테스트
 > python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/재현테스트/methocarbamol-synthesis-report.docx
 > python -X utf8 skill/synthesis-report/scripts/check_style.py --docx runs/재현테스트/methocarbamol-synthesis-report.docx
 > ```
 >
-> 집필과 조판이 한 번에 끝나므로 `solar` 뒤에 `render`를 다시 부를 필요는 없다. 출력은 `runs/재현테스트/`에 생기고 제출본(`report/final/`)은 덮어쓰지 않는다.
+> `solar`가 새 원고를 쓰고 `style-fix`가 문체 위반 문장만 다시 쓰게 하므로 **두 명령을 모두 실행해야 완료**다. 둘 다 조판까지 하므로 `render`를 다시 부를 필요는 없다. 위반이 남으면 `style-fix`는 0이 아닌 코드로 끝난다. `style-fix`를 거쳐 `check_numbers.py`와 `check_style.py`를 모두 0건으로 통과하더라도, 수치 축약이나 문장 분할 과정에서 의미가 왜곡되지 않았는지 최종 원고를 한 번 육안으로 확인하는 것을 권장한다. 출력은 `runs/재현테스트/`에 생기고 제출본(`report/final/`)은 덮어쓰지 않는다.
 >
-> **제출본과 새 원고를 비교하는 기준.** 표 29개와 그림 19개의 구성, 본문 수치와 그 귀속 단계·모델, `check_numbers.py` 불일치 0건과 `check_style.py` 위반 0건은 **같아야 한다 — 다르면 결함이다.** 반면 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
+> **제출본과 새 원고를 비교하는 기준.** 표 29개와 그림 19개의 구성, 본문에 쓴 수치의 값과 귀속 단계·모델, `check_numbers.py` 불일치 0건은 **같아야 한다 — 다르면 결함이다.** `check_style.py` 위반 0건은 새 원고에 적용하는 기준이며, 제출본에는 25건이 남아 있다. 반면 표에 있는 수치 가운데 본문에 옮겨 쓰는 값, 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
+>
+> **제출본과의 관계.** 새 원고와 제출본은 원자료가 같다(`source_sha256` 147개 일치). 제출본을 쓸 때 출력 폴더에 두었던 `corrections.json`·`figure-revisions.json`의 표기·캡션·도판 규칙과 문체 자동 교정(`style-fix`)은 `scripts/`의 기본 동작으로 옮겼으므로, 새 출력 폴더에 두 파일을 복사하지 않는다. 제출본의 특정 문장만 고친 문구 교정은 `report/final/corrections.json`에 그대로 있고 `render`할 때만 적용된다.
 
 [최종 보고서 PDF · 17쪽](report/final/methocarbamol-synthesis-report.pdf) · [최종 보고서 Word · 18쪽](report/final/methocarbamol-synthesis-report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md) · [아스피린 재현 PDF · 5쪽](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 재현 Word · 6쪽](report/aspirin-reproduction/aspirin-synthesis-report.docx)
 
@@ -76,6 +79,7 @@ Upstage 콘솔 키(`UPSTAGE_API_KEY`)를 설정하면 저장소 루트에서 `so
 ```powershell
 $env:UPSTAGE_API_KEY = "<발급받은_Upstage_API_키>"
 python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/methocarbamol --out runs/methocarbamol-solar
+python -X utf8 skill/synthesis-report/scripts/publish.py style-fix --reasoning-effort max --out runs/methocarbamol-solar
 python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/methocarbamol-solar/methocarbamol-synthesis-report.docx
 ```
 
