@@ -1179,6 +1179,16 @@ STYLE_FIX_PURPOSE = (
 )
 
 
+# Four plates and a two-rank table sentence cannot share one paragraph of five sentences.
+BOND_PLATES = {"tree-synthex", "step-1", "step-2", "alternatives", "tie-baseline"}
+BOND_PLATES_HINT = (
+    "해결 방법: 빈 줄로 나눈 3문장짜리 두 문단, 모두 6문장으로 쓰세요. 첫 문단은 ① SynthEx 후보 경로의 S1이 A2와 같은 단계라는 "
+    "문장 [그림:tree-synthex] ② A1 문장 [그림:step-1] ③ A2 정상 개환의 결합 변화 문장 [그림:step-2]입니다. "
+    "둘째 문단은 ④ 반대쪽 탄소를 고른 가상 구조 문장 [그림:alternatives] ⑤ 1순위와 2순위의 동점 문장 "
+    "⑥ 2순위 첫 화살표 템플릿 문장 [표:tie-baseline]입니다. 순위를 줄이거나 합치지 말고, "
+    "A1·A2·S1은 원문과 같은 횟수로 쓰세요. ④에는 A2를 다시 쓰지 않습니다.")
+
+
 def style_fix_request(content, items, skill_text, table_numbers, reasoning_effort=REASONING_EFFORT, feedback=None):
     from check_numbers import fixed_names, printed_tokens
     from report_layout import asset_numbers
@@ -1222,6 +1232,8 @@ def style_fix_request(content, items, skill_text, table_numbers, reasoning_effor
                     order = sorted((numbers[k, a], a) for k, a in cited if k == kind)
                     if order:
                         lines.append(f"처음 인용할 순서({kind}): " + " → ".join(f"[{kind}:{a}]={kind} {n}" for n, a in order))
+                if BOND_PLATES <= {asset for _, asset in cited}:
+                    lines.append(BOND_PLATES_HINT)
         if item["slots"][position] == "lead":
             others = sentence_count(slots["lead"]) - (1 if item["kind"] == "문장" else sentence_count(text))
             lines.append(f"도입부는 한 문단 5문장 이하라서 이 항목은 {max(1, 5-others)}문장까지만 쓸 수 있습니다.")
@@ -1303,7 +1315,8 @@ def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=fro
     if changed := changed_meaning(before, plain):
         return changed
     if step_tag_strayed(before, after):
-        return "[그림:step-2]는 A2 정상 개환 문장에 두세요. 가상 구조·약전 불순물 문장으로 옮기지 않습니다."
+        return ("[그림:step-2]는 A2 정상 개환 문장에 두세요. 가상 구조·약전 불순물 문장으로 옮기지 않습니다. "
+                "가상 구조 문장에는 [그림:alternatives]만 붙이고, 개환 결합 변화는 그 앞에 별도 문장으로 쓰세요.")
     if duplicates and not faults and not values_removed(before, after, duplicates):
         return f"중복 값 {duplicates}를 덜어내지 않음"
     # The number audit shares a unit across 와/과, so a new pairing can change what it reads.

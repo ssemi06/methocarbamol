@@ -79,7 +79,9 @@ def forward_results(study, spec, use):
         name = spec["product_names"].get(rec["top1"], rec["top1"] or "해석 불가")
         tested = [f"{label['targets'][key]} {display(key)}" for key in ranks]
         rows.append([label["label"], name, "\n".join(tested)])
-        facts.append(f"{label['label']}. 첫 후보 {name}. 구조별 순위: {', '.join(tested)}.")
+        stage = plan["predefined_targets"][rec["id"]]["stage"]
+        subject = f"{stage}에서 " if label["label"].startswith(stage + " ") else ""
+        facts.append(f"{label['label']}. {subject}첫 후보 {name}. 구조별 순위: {', '.join(tested)}.")
     verdicts = {r["id"]: r["target_ranks"] for r in checked["results"]}
     first_products = {r["id"]: r["top1"] for r in checked["results"]}
     panels = []

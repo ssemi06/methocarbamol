@@ -155,13 +155,13 @@ def attach(study, config, use, section, table, tables, plots, observations):
         rows = [[spec_label, f'{data["total"]}건', str(data["evidence_only"]), str(data["evidence_with_solar"])]
                 for spec_label, data in (("시약·물질·원자·모델 이름만 바꾼 오류", by.get("귀속")),
                                          ("비율의 분모만 바꾼 오류", by.get("분모"))) if data]
-        table("attribution-audit","숫자를 그대로 둔 귀속 오류를 같은 검증기로 다시 시험",
+        table("attribution-audit","이름이나 분모만 바꾼 귀속 오류를 같은 검증기로 다시 시험",
               ["주입한 오류 유형","주입","원자료 검사","원자료 + Solar 원문"],rows)
         tables["attribution-audit"].update(widths=[.46,.14,.20,.20],keep_together=True)
         audit_keys.append("attribution-audit")
         caught = attribution["caught"]
         audit_facts = [
-            f'같은 검증기에 숫자를 건드리지 않은 오류 {attribution["total"]}개를 따로 주입했다. 시약·물질·원자·모델 이름만 바꾼 {by["귀속"]["total"]}개 중 원자료 검사는 {by["귀속"]["evidence_only"]}개, Solar 원문까지 대조해도 {by["귀속"]["evidence_with_solar"]}개를 찾았고, 분모를 바꾼 1개는 두 방식 모두 찾았다.',
+            f'같은 검증기에 귀속 오류 {attribution["total"]}건(이름만 바꾼 {by["귀속"]["total"]}건과 분모만 바꾼 {by["분모"]["total"]}건)을 따로 주입했다. 시약·물질·원자·모델 이름만 바꾼 {by["귀속"]["total"]}개 중 원자료 검사는 {by["귀속"]["evidence_only"]}개, Solar 원문까지 대조해도 {by["귀속"]["evidence_with_solar"]}개를 찾았고, 분모를 바꾼 1개는 두 방식 모두 찾았다.',
             f'잡힌 한 건은 원자 번호를 C7에서 C6으로 바꾼 오류로, 이름이 아니라 함께 인쇄된 정수가 달라져 걸렸다. 탄산칼륨을 수산화칼륨으로, 구아이페네신을 구아이아콜로, 추천 모델을 바꾼 오류는 숫자가 그대로여서 {caught["evidence_with_solar"]}/{attribution["total"]}이라는 결과에 들어오지 못했다.',
             '수치 검증기는 값·단위·분모를 지키는 장치이고 화학적 귀속은 그 범위 밖이다. 두 시험을 함께 보면 자동 검증과 사람·모델의 화학 검토가 서로 다른 오류를 맡는다는 뜻이다.',
         ]
