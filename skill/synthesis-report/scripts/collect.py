@@ -151,7 +151,8 @@ def ds_redraw(asset, study):
 
 
 # case_notes.json is hashed evidence, so its older wording is replaced on reading, not in the file.
-RETIRED_WORDING = ((r"개별 수율 오차\s막대나", "개별 수율의 예측 오차 범위나"),
+RETIRED_WORDING = ((r"빔\s*순위", "제안 순위"),
+                   (r"개별 수율 오차\s막대나", "개별 수율의 예측 오차 범위나"),
                    (r"오차\s막대를 줄 수 없다", "예측 오차 범위를 제시할 수 없다"),
                    (r"오차\s막대", "예측 오차 범위"))
 
