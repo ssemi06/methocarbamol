@@ -2,21 +2,21 @@
 
 > ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 >
-> 이 저장소의 제출 산출물은 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/methocarbamol`이다.
->
-> - **재현성 테스트 / 새 보고서 작성 (`UPSTAGE_API_KEY`가 있을 때):** 아래 `publish.py solar` 직후 `publish.py style-fix`까지 두 명령을 이어서 실행해 `solar-pro4`가 새 원고를 생성·교정·조판한다. 출력은 `runs/재현테스트/`에 생기며 제출본(`report/final/`)은 덮어쓰지 않는다.
-> - **기존 제출본 무인증 재조판 (API 키가 없거나 "기존 제출본 검증·재조판"을 명시한 경우):** 아래 두 줄로 저장된 Solar Pro 4 집필 응답을 다시 조판하면 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
+> 이 저장소의 제출 산출물은 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/methocarbamol`이다. 아래 **자동 분기 명령어 한 줄**을 실행하면 환경에 따라 자동으로 동작한다.
 >
 > ```powershell
-> Copy-Item -LiteralPath report/final -Destination runs-final-replay -Recurse
-> python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs-final-replay
+> python -X utf8 skill/synthesis-report/scripts/publish.py auto --study results/methocarbamol
 > ```
 >
-> 근거 묶음을 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·수치·문체 게이트를 거치지 않아 제출본과 비교할 수 없다.
+> - **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있을 때:** 반드시 `solar-pro4`를 호출해 새 타임스탬프 작업 폴더(`runs/auto_YYYYMMDD_HHMMSS/`)에서 `solar` → `style-fix` 클린 런을 한 번에 실행해 `.docx`·`.pdf`를 생성한다.
+> - **(b) API 키가 없는 환경일 때만:** 저장된 Solar Pro 4 집필 응답을 새 작업 폴더로 복사한 뒤 `render`로 자동 전환해 제출본과 **본문이 글자 단위로 같은** `.docx`·`.pdf`를 재조판한다.
+> - API 키 유무와 관계없이 기존 제출본 폴더(`report/final/`)는 **절대 덮어쓰지 않도록** 코드에서 차단돼 있다(`--out`으로 별도 빈 폴더를 지정할 수도 있다).
+>
+> 근거 묶음을 읽고 에이전트가 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·수치·문체 게이트를 거치지 않아 제출본과 비교할 수 없다.
 
 > ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
 >
-> **재현성 테스트는 위의 `render`가 아니라 아래 `solar` → `style-fix`로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
+> **재현성 테스트는 `render`가 아니라 API 키가 설정된 상태의 `auto`(또는 아래 `solar` → `style-fix`)로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
 >
 > | 항목 | 값 | 박혀 있는 자리 |
 > |---|---|---|

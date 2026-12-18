@@ -5,9 +5,19 @@ description: 물질명 또는 SMILES를 받아 약물의 합성 경로·반응�
 
 # 합성 경로와 반응조건 보고서
 
-> **재현성 테스트(새 원고 생성)는 두 명령을 이어서 실행해야 완료다.** `publish.py solar …` 직후 `publish.py style-fix --reasoning-effort max --out <출력 폴더>`까지 실행한다. `solar`에서 멈춘 원고는 미완성이다.
+> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬의 산출물은 `.docx`와 `.pdf`뿐이다. 먼저 아래 자동 분기 명령을 실행한다.
 >
-> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬의 산출물은 `.docx`와 `.pdf`뿐이다. 이미 집필을 마친 표적이라면 저장된 응답을 `publish.py render --out <출력 폴더>`로 다시 조판하는 것이 "보고서 작성"이며, API 키 없이 제출본 본문이 그대로 복원된다. 근거 묶음을 읽고 사람이나 다른 모델이 직접 원고를 쓰거나 Markdown 파일로 대신하지 않는다 — 아래 하드 품질 게이트는 조판된 `.docx`에서만 잴 수 있다. 재현성 테스트의 위 두 명령은 `render`와 달리 API를 새로 호출하며, 출력은 `report/final/`이 아닌 새 폴더에 둔다. 이때의 집필 설정은 **모델 `solar-pro4`(Upstage 응답 ID `solar-pro4-260806`) · `reasoning_effort = max` · `temperature = 0` · `max_tokens` 생략(모델 기본 최대값)**으로 고정돼 있다. `solar-mini-4-5`는 채택 모델이 아니다.
+> ```powershell
+> python -X utf8 skill/synthesis-report/scripts/publish.py auto --study results/<물질>
+> ```
+>
+> - **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있으면:** 반드시 `solar-pro4`를 호출해 새 작업 폴더(`runs/auto_YYYYMMDD_HHMMSS/`)에서 `solar` → `style-fix --reasoning-effort max` 클린 런을 이어서 실행한다. (`solar`에서 멈춘 원고는 미완성이다.)
+> - **(b) API 키가 없는 환경에서만:** 저장된 응답을 새 작업 폴더로 복사한 뒤 `render`로 자동 전환해 제출본 본문을 그대로 재조판한다.
+> - 기존 제출본 폴더(`report/final/`)는 어떤 경우에도 덮어쓰지 않는다.
+>
+> 근거 묶음을 읽고 사람이나 다른 모델이 직접 원고를 쓰거나 Markdown 파일로 대신하지 않는다 — 아래 하드 품질 게이트는 조판된 `.docx`에서만 잴 수 있다.
+>
+> **재현성 테스트(새 원고 생성) — 집필 설정 고정값.** `render`(재조판, API 호출 없음)가 아니라 API 키가 설정된 상태의 `auto` 또는 아래 4단계의 `solar` → `style-fix`를 실행한다. 집필 설정은 **모델 `solar-pro4`(Upstage 응답 ID `solar-pro4-260806`) · `reasoning_effort = max` · `temperature = 0` · `max_tokens` 생략(모델 기본 최대값)**으로 고정돼 있다. `solar-mini-4-5`는 채택 모델이 아니다.
 
 ## 1. 목적, 언어 원칙 및 재현성 아키텍처
 
@@ -284,9 +294,12 @@ python -X utf8 skill/synthesis-report/scripts/publish.py review --study results/
 **4단계 — 집필·조판·검증**
 
 ```powershell
+# 권장: 환경에 따라 자동 분기 (API 키 있음 → 새 폴더에서 solar→style-fix 클린 런 / 없음 → render 재조판)
+python -X utf8 skill/synthesis-report/scripts/publish.py auto --study results/<물질>
+
+# 또는 단계별 명시 실행
 python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/<물질> --out runs/<물질>-report
 python -X utf8 skill/synthesis-report/scripts/publish.py style-fix --out runs/<물질>-report
-python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs/<물질>-report
 python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/<물질>-report/<출력파일명>.docx
 python -X utf8 skill/synthesis-report/scripts/check_style.py --docx runs/<물질>-report/<출력파일명>.docx
 ```

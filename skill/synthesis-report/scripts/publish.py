@@ -8,7 +8,7 @@ import time
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, copytree, ignore_patterns
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
@@ -20,6 +20,8 @@ from solar_edit import apply_selection, edit_request
 from structure_figures import figures, font
 
 SKILL = Path(__file__).resolve().parents[1] / "SKILL.md"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+FINAL_REPORT_DIR = (REPO_ROOT / "report" / "final").resolve()
 SOLAR_PROVIDERS = {
     "aimy": ("https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completions/", "AIMY_API_KEY"),
     "upstage": ("https://api.upstage.ai/v1/chat/completions", "UPSTAGE_API_KEY"),
@@ -334,9 +336,54 @@ def solar_request(bundle, provider="upstage", reasoning_effort=REASONING_EFFORT)
 REQUEST_TIMEOUT = 1800
 
 
+def find_api_key(key_name):
+    value = os.environ.get(key_name)
+    if isinstance(value, str) and value.strip():
+        return value.strip()
+    return None
+
+
+def resolve_auto_provider(provider=None):
+    """Return (provider, key_name) if a non-empty API key is set, else (None, None)."""
+    order = [provider] if provider else ["upstage", "aimy"]
+    for name in order:
+        key_name = SOLAR_PROVIDERS[name][1]
+        if find_api_key(key_name):
+            return name, key_name
+    return None, None
+
+
+def ensure_safe_auto_out(out):
+    resolved = out.resolve()
+    if resolved == FINAL_REPORT_DIR or FINAL_REPORT_DIR in resolved.parents:
+        raise SystemExit("기존 제출본 폴더(report/final)는 덮어쓸 수 없습니다. 별도 --out 경로를 지정하거나 생략하세요.")
+    if out.exists() and any(out.iterdir()):
+        raise FileExistsError(f"출력 폴더가 이미 비어 있지 않습니다: {out}. 새 출력 폴더를 지정하거나 --out을 생략하세요.")
+
+
+def fresh_auto_out():
+    base = REPO_ROOT / "runs" / f"auto_{time.strftime('%Y%m%d_%H%M%S')}"
+    candidate = base
+    suffix = 2
+    while candidate.exists():
+        candidate = base.with_name(f"{base.name}_{suffix}")
+        suffix += 1
+    return candidate
+
+
+def saved_report_source(study):
+    name = study.resolve().name
+    if name == "methocarbamol" and FINAL_REPORT_DIR.is_dir():
+        return FINAL_REPORT_DIR
+    candidate = (REPO_ROOT / "report" / name).resolve()
+    if candidate.is_dir() and (candidate / "solar-response.json").is_file():
+        return candidate
+    return None
+
+
 def complete_request(out, provider, prefix, request, draft_digest=None):
     endpoint, key_name = SOLAR_PROVIDERS[provider]
-    token = os.environ.get(key_name)
+    token = find_api_key(key_name)
     if not token:
         raise SystemExit(f"Set {key_name} to use Solar Pro 4 through {provider}.")
     request.pop("max_tokens", None)
@@ -444,7 +491,7 @@ def submit(study, out, provider="upstage", reasoning_effort=REASONING_EFFORT,
            corrections=None, revisions_path=None):
     if out.exists() and any(out.iterdir()):
         raise FileExistsError("Use a new output directory for each final report.")
-    if not os.getenv(SOLAR_PROVIDERS[provider][1]):
+    if not find_api_key(SOLAR_PROVIDERS[provider][1]):
         raise SystemExit(f"Set {SOLAR_PROVIDERS[provider][1]} to use Solar Pro 4 through {provider}.")
     bundle = prepare(study, out)
     complete_answer(out, provider, "solar", solar_request(bundle, provider, reasoning_effort=reasoning_effort),
@@ -1619,6 +1666,18 @@ if __name__ == "__main__":
         cmd.add_argument("--figure-revisions", type=Path,
                          help="개정 도판 기록. 생략하면 --out 폴더의 figure-revisions.json을 쓰고, 없으면 적용하지 않는다.")
 
+    auto_cmd = sub.add_parser("auto", help="API 키 유무에 따라 solar→style-fix 클린 런 또는 render 재조판으로 자동 분기")
+    auto_cmd.add_argument("--study", type=Path, default=REPO_ROOT / "results" / "methocarbamol",
+                          help="연구 폴더 경로 (기본값: results/methocarbamol).")
+    auto_cmd.add_argument("--out", type=Path, default=None,
+                          help="출력 폴더 (생략 시 runs/auto_YYYYMMDD_HHMMSS 자동 생성, report/final 덮어쓰기 차단).")
+    auto_cmd.add_argument("--provider", choices=SOLAR_PROVIDERS, default=None,
+                          help="API 공급자 (생략 시 UPSTAGE_API_KEY 우선, 다음 AIMY_API_KEY 자동 감지).")
+    auto_cmd.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
+                          help="Reasoning effort level (default: max; use 'off' to omit).")
+    auto_cmd.add_argument("--rounds", type=int, default=4, help="style-fix 최대 교정 왕복 수 (기본 4).")
+    typesetting_options(auto_cmd)
+
     for mode in ("review","solar"):
         cmd = sub.add_parser(mode)
         cmd.add_argument("--study",type=Path,required=True)
@@ -1647,7 +1706,30 @@ if __name__ == "__main__":
     args = p.parse_args()
     paths = {"corrections": getattr(args, "corrections", None),
              "revisions_path": getattr(args, "figure_revisions", None)}
-    if args.mode == "review":
+    if args.mode == "auto":
+        out = args.out if args.out is not None else fresh_auto_out()
+        ensure_safe_auto_out(out)
+        detected_provider, detected_key = resolve_auto_provider(args.provider)
+        if detected_provider:
+            print(f"[auto] API 키({detected_key}) 감지 → {detected_provider} solar-pro4 클린 런 실행 "
+                  f"(solar → style-fix, 출력 폴더: {out})", flush=True)
+            submit(args.study, out, detected_provider,
+                   reasoning_effort=args.reasoning_effort, **paths)
+            print("Final PDF pages:", style_fix(out, reasoning_effort=args.reasoning_effort,
+                                                rounds=args.rounds, **paths))
+        else:
+            checked = SOLAR_PROVIDERS[args.provider][1] if args.provider else "UPSTAGE_API_KEY/AIMY_API_KEY"
+            source_dir = saved_report_source(args.study)
+            if source_dir is None:
+                raise SystemExit(
+                    f"[auto] API 키({checked})가 설정되지 않았고 저장된 재조판 원본({args.study.name})도 없습니다. "
+                    "새 물질은 UPSTAGE_API_KEY(또는 AIMY_API_KEY)를 설정해 실행하세요."
+                )
+            print(f"[auto] API 키({checked}) 미설정 → 저장된 Solar Pro 4 응답 재조판(render)으로 전환 "
+                  f"(원본: {source_dir}, 출력 폴더: {out})", flush=True)
+            copytree(source_dir, out, ignore=ignore_patterns("재현본"))
+            print("Final PDF pages:", render_saved(out, **paths))
+    elif args.mode == "review":
         existing=args.out/"review.docx"
         if existing.exists() and comments(existing):
             raise SystemExit("The existing review contains Word comments. Select a new --out directory.")
