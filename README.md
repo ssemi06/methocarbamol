@@ -2,16 +2,21 @@
 
 > ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 >
-> 여기서 **보고서 작성은 새 원고를 쓰는 일이 아니라, 저장된 Solar Pro 4 집필 응답을 다시 조판하는 일**이다. 아래 두 줄이면 API 키 없이 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
+> 이 저장소의 제출 산출물은 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/methocarbamol`이다.
+>
+> - **재현성 테스트 / 새 보고서 작성 (`UPSTAGE_API_KEY`가 있을 때):** 아래 `publish.py solar` 직후 `publish.py style-fix`까지 두 명령을 이어서 실행해 `solar-pro4`가 새 원고를 생성·교정·조판한다. 출력은 `runs/재현테스트/`에 생기며 제출본(`report/final/`)은 덮어쓰지 않는다.
+> - **기존 제출본 무인증 재조판 (API 키가 없거나 "기존 제출본 검증·재조판"을 명시한 경우):** 아래 두 줄로 저장된 Solar Pro 4 집필 응답을 다시 조판하면 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
 >
 > ```powershell
 > Copy-Item -LiteralPath report/final -Destination runs-final-replay -Recurse
 > python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs-final-replay
 > ```
 >
-> 근거 묶음을 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체 게이트를 거치지 않아 제출본과 다른 문서가 된다. 저장소 주소는 `https://github.com/ssemi06/methocarbamol`이다.
+> 근거 묶음을 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·수치·문체 게이트를 거치지 않아 제출본과 비교할 수 없다.
 
 > ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
+>
+> **재현성 테스트는 위의 `render`가 아니라 아래 `solar` → `style-fix`로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
 >
 > | 항목 | 값 | 박혀 있는 자리 |
 > |---|---|---|
@@ -59,7 +64,7 @@ cd methocarbamol
 
 > **환경 분리 주의:** AiZynthFinder 추론 환경(`.venv-aizynth`, Python 3.11, `numpy==1.26.4`, `pyarrow==17.0.0`)과 보고서 조판·검증 환경(`.venv-report`, `report-requirements.txt`, `rdkit 2025.9.6` / `numpy 2.x`)은 NumPy 버전이 충돌하므로 **반드시 별도 가상환경**으로 분리한다.
 
-### 1단계 · 조판·검증 환경 설치 및 최종 보고서 무인증 재현 (API 키 불필요)
+### 1단계 · 조판·검증 환경 설치 및 최종 보고서 무인증 재조판 (API 키 불필요)
 
 저장된 Solar Pro 4 응답과 근거 묶음의 SHA-256 해시를 검증한 뒤, PDF 17쪽·Word 18쪽을 그대로 다시 조판하고 본문 수치 114회·표 662셀 대조에서 불일치 0건을 확인한다.
 
@@ -72,7 +77,7 @@ python -X utf8 skill/synthesis-report/scripts/publish.py render --out runs-final
 python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs-final-replay/methocarbamol-synthesis-report.docx
 ```
 
-### 2단계 · `UPSTAGE_API_KEY` 설정 및 메토카르바몰 `solar-pro4` 직접 재실행
+### 2단계 · 재현성 테스트 — `UPSTAGE_API_KEY` 설정 및 메토카르바몰 `solar-pro4` 신규 생성
 
 Upstage 콘솔 키(`UPSTAGE_API_KEY`)를 설정하면 저장소 루트에서 `solar-pro4`가 `SKILL.md`와 실행 근거를 읽어 새 폴더에 보고서를 처음부터 작성한다. 덕성여대 AIMY 게이트웨이 키를 쓸 때는 `AIMY_API_KEY`와 `--provider aimy`를 사용한다. [Upstage API](https://console.upstage.ai/api/chat) · [AIMY 키 관리](https://aimy.duksung.ac.kr/dashboard/developers?tab=keys)
 
@@ -202,7 +207,7 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 요청](report/final/solar-edit-request.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
-Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF는 17쪽, Microsoft Word에서 나눈 DOCX는 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9쪽은 학습 거리와 수율 오차, 10쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 11쪽은 검증기 오류 주입 시험(표 19–20), 12–13쪽은 PM6의 공표 오차와 두 자리 차이, 16쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 114회와 표 662셀을 검사해 **불일치 0건**을 확인했다. 조판된 `.docx`는 [`check_style.py`](skill/synthesis-report/scripts/check_style.py)로 문장 호흡도 함께 잰다. 현행 판본은 문장 길이 중앙값 `50`자, 문단은 대부분 3~5문장이며, 게이트 기준인 위반 0건에는 아직 이르지 못했다. 남은 문체 게이트 위반 `25`건은 모두 값을 셋 이상 담았거나 140자를 넘긴 문장이다. Solar 응답 원문과 해시는 그대로 두고, 본문 문구 23건·그림 캡션 2건·표 셀 15건과 절 제목 1건·표 주석 1건을 조판할 때만 [표기 교정 목록](report/final/corrections.json)으로 적용한다(평문 분자식, 띄어 쓴 `%p`, 단계 별칭 `A2(S1)` 병기, 거리 값의 기준 시점 명시 등). 그림 15의 라벨 여백 수정은 근거 묶음을 다시 만들 때 함께 반영돼 해시가 일치하므로 개정 목록에서 빠졌다. 현재 [그림 개정 목록](report/final/figure-revisions.json)에는 단계 별칭을 병기해 다시 그린 **그림 8**(`alternatives.png`)과 본문 기준 원자 번호를 병기한 **그림 19**(`ds-guaifenesin-comparison.png`) 두 개만 들어 있고, 근거 묶음의 해시는 집필 시점 값 그대로 두고 이 목록의 새 해시로 검증해 조판한다. 문헌 표 번호 앞에 저자 이름을 넣던 교정 두 건은 Solar가 이미 `Zhang 등의 표 2·3`으로 썼음을 확인하고 규칙에서 지웠다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
+Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF는 17쪽, Microsoft Word에서 나눈 DOCX는 18쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9쪽은 학습 거리와 수율 오차, 10쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 11쪽은 검증기 오류 주입 시험(표 19–20), 12–13쪽은 PM6의 공표 오차와 두 자리 차이, 16쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 114회와 표 662셀을 검사해 **불일치 0건**을 확인했다. 조판된 `.docx`는 [`check_style.py`](skill/synthesis-report/scripts/check_style.py)로 문장 호흡도 함께 잰다. 현행 판본은 문장 길이 중앙값 `50`자, 문단은 대부분 3~5문장이며, 게이트 기준인 위반 0건에는 아직 이르지 못했다. 남은 문체 게이트 위반 `25`건은 모두 값을 셋 이상 담았거나 140자를 넘긴 문장이다. Solar 응답 원문과 해시는 그대로 두고, 본문 문구 23건·그림 캡션 2건·표 셀 15건과 절 제목 1건·표 주석 1건을 조판할 때만 [표기 교정 목록](report/final/corrections.json)으로 적용한다(평문 분자식, 띄어 쓴 `%p`, 단계 별칭 `A2(S1)` 병기, 거리 값의 기준 시점 명시 등). 그림 15의 라벨 여백 수정은 근거 묶음을 다시 만들 때 함께 반영돼 해시가 일치하므로 개정 목록에서 빠졌다. 현재 [그림 개정 목록](report/final/figure-revisions.json)에는 단계 별칭을 병기해 다시 그린 **그림 8**(`alternatives.png`)과 본문 기준 원자 번호를 병기한 **그림 19**(`ds-guaifenesin-comparison.png`, 도판 재생성 스크립트: [`ds_comparison.py`](skill/synthesis-report/scripts/ds_comparison.py)) 두 개만 들어 있고, 근거 묶음의 해시는 집필 시점 값 그대로 두고 이 목록의 새 해시로 검증해 조판한다. 문헌 표 번호 앞에 저자 이름을 넣던 교정 두 건은 Solar가 이미 `Zhang 등의 표 2·3`으로 썼음을 확인하고 규칙에서 지웠다. `publish.py render`나 `check_numbers.py` 실행 시 출력되는 `Solar 응답 조판 중 마지막 배열의 닫힘 기호 1개를 복원했습니다.` 메시지는 저장된 [solar-response.json](report/final/solar-response.json) 원문을 변조하지 않고 말미 JSON 배열 닫힘 괄호 1개만 파싱 단계에서 보완하는 정상 동작이다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`·`solar-edit-request.json`은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이어서 이후 스킬 개정을 반영하지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
 
 초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 본문을 손으로 고치는 대신 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
 
@@ -338,9 +343,12 @@ DS 장면에서 가운데 2차 알코올 산소는 **주황 O3(SDF O12)**, 말�
 
 DS의 거리 모니터는 원자핵 사이의 거리를 잰다. 배치 1에서 O3(SDF O12)의 3.0 Å 안에는 직접 결합하지 않은 중원자가 **5개** 있다. C10·C8·O4와 더불어 메톡시 산소 O1(SDF O2, 2.897 Å)과 아릴에터 산소 O2(SDF O9, 2.899 Å)도 이 범위에 든다. O4(SDF O14)에서는 C9(2.413 Å)와 O3(2.766 Å) 두 개다. O4에서 그다음 가까운 **탄소** C8은 3.774 Å에 있다. 배치 10에서 O3–O1(메톡시)은 6.096 Å, O3–O2(아릴에터)는 3.663 Å로 늘어난다. 저장한 두 DS 장면에는 거리 모니터가 각각 7개씩 들어 있다. [DS 원자 쌍별 측정 원본](results/methocarbamol/raw/physical/guaifenesin-3d/ds-monitor-distances.csv) · [배치 1 DS 장면](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf01.dsv) · [배치 10 DS 장면](results/methocarbamol/raw/physical/guaifenesin-3d/ds-guaifenesin-conf10.dsv)
 
-**그림 재현.** Windows의 저장소 루트에서 다음 명령을 실행하면 Visualizer가 임시 폴더에서 두 SDF를 열어 다시 측정한다. PNG·DSV 두 쌍과 거리 CSV가 생기고, 비교판은 기존 `rays.csv`의 가상점 거리와 새 측정값을 사용한다. 이미 저장된 DS 그림으로 비교판만 만들 때는 `--render-with`와 실행 파일 경로를 생략한다. [두 SDF와 DS 스크립트](results/methocarbamol/raw/physical/guaifenesin-3d/)
+**그림 재현.** 저장된 DS 출력(`ds-guaifenesin-conf01.png`, `conf10.png`, `ds-monitor-distances.csv`)과 `rays.csv`만으로 본문 원자 번호가 병기된 그림 19 도판만 다시 그릴 때는 [`skill/synthesis-report/scripts/ds_comparison.py`](skill/synthesis-report/scripts/ds_comparison.py)를 사용한다(원본 측정 파일 해시를 유지한다). Discovery Studio Visualizer로 두 SDF를 다시 열어 PNG·DSV·거리 CSV부터 재측정할 때는 Windows 저장소 루트에서 아래 명령을 실행한다. [두 SDF와 DS 스크립트](results/methocarbamol/raw/physical/guaifenesin-3d/)
 
 ```powershell
+# 저장된 DS 출력으로 그림 19 도판만 재생성
+python -X utf8 skill/synthesis-report/scripts/ds_comparison.py --folder results/methocarbamol/raw/physical/guaifenesin-3d --out runs/ds-figures/ds-guaifenesin-comparison.png
+# Discovery Studio 2025로 두 SDF부터 재측정·재렌더링
 python -X utf8 results/methocarbamol/raw/physical/guaifenesin-3d/ds-comparison.py --render-with "C:\Program Files\BIOVIA\Discovery Studio 2025\bin\DiscoveryStudio2025.exe" --review-figures runs/ds-figures
 ```
 
