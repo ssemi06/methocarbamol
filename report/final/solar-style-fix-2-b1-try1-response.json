@@ -1,0 +1,35 @@
+{
+  "provider": "upstage",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "model": "solar-pro4-260806",
+  "requested_model": "solar-pro4",
+  "id": "b706434b-10fd-4240-9f7e-b91d96961abc",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 13089,
+    "completion_tokens": 14329,
+    "total_tokens": 27418,
+    "prompt_tokens_details": {
+      "cached_tokens": 10080,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14012,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "request_parameters": {
+    "model": "solar-pro4",
+    "provider": "upstage",
+    "reasoning_effort": "max",
+    "max_tokens": null,
+    "temperature": 0
+  },
+  "content": "[F-s16-p1-0]\nSynthEx는 후보 경로를 저장했다. Critic이 반려한 사유는 말단 전구체 두 개가 재고에 없고 더 분해하지 않은 말단(원자 수지는 PASS)이라는 것이었다. 편집기는 6턴 제한을 모두 써서 'Editor did not submit within 6 turns'로 종료됐다.\n\n[F-s25-p1-1]\n23개 중 16개는 말단 O14 쪽이었다. 나머지 7개는 가운데 O12 쪽이었다. 형태 수는 용액의 존재 확률이나 실험 생성 비율을 뜻하지 않는다. [그림:hydroxyl-approach] [표:hydroxyl]\n\n[F-s27-p1-3]\n동점 경로는 2개에서 4개로 늘었다. ZINC 재고는 페놀 있음/다이올 없음에서 둘 다 있음으로 바뀌었다. ASKCOS v2 FP 1순위 개환 단계는 아세토나이트릴 + 탄산칼륨 · 63.8 °C에서 80.0 °C로 바뀌었다. QUARC 1순위는 트리에틸아민 + 에탄올 · 20–30 °C에서 디클로로메탄 + 트리메틸아민 · 100–110 °C로 바뀌었다. Parrot 1순위는 에탄올 + 수산화나트륨으로 동일하다.\n\n[F-s27-p2-0]\n산성도에서 PM6 페놀 지표는 10.231–10.320에서 8.793–8.794로 내려갔다.\n\n[끝]",
+  "request_sha256": "0ca746f8ef6ea64e51c1c07ca87bcee701b26dbe11ef0049cff4325185ff6b95",
+  "evidence_sha256": "f99b69cae18c8b67a9d37bbcec919167131af781bf5b4eb051cbbc4f6c7b3586",
+  "elapsed_seconds": 45.1,
+  "draft_sha256": "9c17b0594d08eb4843a98af3d9089ddce55dacf30492d6de631b6cc4db71f773"
+}

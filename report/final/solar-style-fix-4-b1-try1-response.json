@@ -1,0 +1,35 @@
+{
+  "provider": "upstage",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "model": "solar-pro4-260806",
+  "requested_model": "solar-pro4",
+  "id": "ead00942-b2d2-42f7-a05b-605f5c64bf63",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 12553,
+    "completion_tokens": 4598,
+    "total_tokens": 17151,
+    "prompt_tokens_details": {
+      "cached_tokens": 10080,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4558,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "request_parameters": {
+    "model": "solar-pro4",
+    "provider": "upstage",
+    "reasoning_effort": "max",
+    "max_tokens": null,
+    "temperature": 0
+  },
+  "content": "[ F-s27-p3-0 ]\n산성도에서 PM6 페놀 지표는 표 19의 두 범위 사이에서 내려갔고, 그 차이는 6이었다.\n[ 끝 ]",
+  "request_sha256": "f9f86fb3de0316c8661c9dfe5a937ca99a1fad0fe146053d70b9132bc54ecf65",
+  "evidence_sha256": "f99b69cae18c8b67a9d37bbcec919167131af781bf5b4eb051cbbc4f6c7b3586",
+  "elapsed_seconds": 21.4,
+  "draft_sha256": "9c17b0594d08eb4843a98af3d9089ddce55dacf30492d6de631b6cc4db71f773"
+}

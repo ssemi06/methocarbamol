@@ -3,18 +3,18 @@
   "endpoint": "https://api.upstage.ai/v1/chat/completions",
   "model": "solar-pro4-260806",
   "requested_model": "solar-pro4",
-  "id": "ca064301-355a-4388-bbfd-c398315119b3",
+  "id": "dc0ca401-66e1-437d-93dd-e2a9c06b4ba4",
   "finish_reason": "stop",
   "usage": {
-    "prompt_tokens": 18604,
-    "completion_tokens": 21163,
-    "total_tokens": 39767,
+    "prompt_tokens": 20139,
+    "completion_tokens": 23746,
+    "total_tokens": 43885,
     "prompt_tokens_details": {
       "cached_tokens": 0,
       "audio_tokens": 0
     },
     "completion_tokens_details": {
-      "reasoning_tokens": 20046,
+      "reasoning_tokens": 22587,
       "audio_tokens": 0,
       "accepted_prediction_tokens": 0,
       "rejected_prediction_tokens": 0
@@ -27,8 +27,9 @@
     "max_tokens": null,
     "temperature": 0
   },
-  "content": "```json\n{\n  \"s01\": {\"select\": [1, 3, 4, 6], \"cite\": []},\n  \"s02\": {\"select\": [1, 3, 5, 6, 7, 8, 9], \"cite\": [1, \"[표:identity]\"]},\n  \"s03\": {\"select\": [2, 3, 6], \"cite\": [3, \"[그림:tree-baseline]\"]},\n  \"s04\": {\"select\": [1, 2, 3, 5], \"cite\": [3, \"[그림:step-1]\"]},\n  \"s05\": {\"select\": [1, 2, 3, 4, 5, 7], \"cite\": [2, \"[표:retrotargets]\"]},\n  \"s06\": {\"select\": [1, 2, 3, 4, 5, 8, 15], \"cite\": [2, \"[표:forward-blind]\"]},\n  \"s07\": {\"select\": [1, 2, 5], \"cite\": [1, \"[표:condition-main]\"]},\n  \"s08\": {\"select\": [1, 2, 3, 5], \"cite\": [5, \"[표:donor-overlap]\"]},\n  \"s09\": {\"select\": [1, 3, 4, 5, 9, 10], \"cite\": [10, \"[표:condition-yields]\"]},\n  \"s10\": {\"select\": [3, 4, 7, 9], \"cite\": [9, \"[표:stage-decisions]\"]},\n  \"s11\": {\"select\": [1, 2, 4, 8, 10, 13, 15], \"cite\": [4, \"[그림:literature-yields]\"]},\n  \"s12\": {\"select\": [1, 2, 3, 4, 5, 8], \"cite\": [3, \"[표:r5-bases]\"]},\n  \"s13\": {\"select\": [1, 3, 5, 7, 11, 12], \"cite\": [1, \"[표:evidence-independence]\"]},\n  \"s14\": {\"select\": [1, 2, 3, 5, 6, 8], \"cite\": [6, \"[표:r5-degradation]\"]},\n  \"s15\": {\"select\": [1, 2, 3, 4, 5, 6], \"cite\": []},\n  \"s16\": {\"select\": [1, 6, 10, 11, 12, 14, 17, 20], \"cite\": [12, \"[표:drfp-test-mae]\"]},\n  \"s17\": {\"select\": [1, 3, 5, 7, 8, 11], \"cite\": [11, \"[표:regio-control]\"]},\n  \"s18\": {\"select\": [3, 5, 11], \"cite\": [11, \"[표:regio-benchmark]\"]},\n  \"s19\": {\"select\": [1, 3, 4, 9, 11, 13], \"cite\": [3, \"[표:number-audit]\"]},\n  \"s20\": {\"select\": [1, 3, 4], \"cite\": [1, \"[표:model-settings]\"]},\n  \"s21\": {\"select\": [1, 3, 4, 7, 12], \"cite\": [12, \"[표:temperatures]\"]},\n  \"s22\": {\"select\": [1, 2, 4, 6, 10], \"cite\": [2, \"[표:pka-solvent]\"]},\n  \"s23\": {\"select\": [1, 3, 5], \"cite\": [5, \"[표:base-evidence]\"]},\n  \"s24\": {\"select\": [2, 3, 4], \"cite\": [4, \"[그림:approach]\"]},\n  \"s25\": {\"select\": [2, 3, 4], \"cite\": [4, \"[표:hydroxyl]\"]},\n  \"s26\": {\"select\": [1, 3, 5], \"cite\": [3, \"[그림:ds-guaifenesin-comparison]\"]},\n  \"s27\": {\"select\": [3, 9, 19], \"cite\": [19, \"[표:analogue]\"]},\n  \"s28\": {\"select\": [1, 4, 8, 10, 11, 12, 14], \"cite\": [1, \"[표:harness-writing]\"]},\n  \"s29\": {\"select\": [1, 3, 4], \"cite\": [4, \"[표:yields]\"]}\n}\n```",
-  "request_sha256": "c6348c2e377d1da8e2d2dc0e97d8baf3b7e938ec59c8e6398f7462da4ba6c5c8",
-  "evidence_sha256": "69ce360a2def4166fb9f8f4a5118fd3a6c9eb5b025f030db58cc9962c17b7c35",
-  "draft_sha256": "f661b4015ac3c18e6389efbbc0ae369a89c6a2e55942f9da4bc48f5a92458906"
+  "content": "```json\n{\n  \"s01\": {\"select\": [1, 2, 3, 4, 5], \"cite\": [[1, \"[그림:tree-baseline]\"], [2, \"[표:condition-main]\"], [3, \"[표:condition-yields]\"], [4, \"[표:drfp-test-mae]\"], [5, \"[표:tie-baseline]\"]]},\n  \"s02\": {\"select\": [1, 2, 4, 5, 6, 7], \"cite\": [[2, \"[표:identity]\"], [4, \"[그림:structures]\"]]},\n  \"s03\": {\"select\": [1, 4, 5], \"cite\": [[4, \"[그림:tree-baseline]\"], [5, \"[표:route-questions]\"]]},\n  \"s04\": {\"select\": [1, 2, 3, 4], \"cite\": [[2, \"[그림:step-1]\"], [3, \"[그림:step-2]\"], [4, \"[그림:alternatives]\"]]},\n  \"s05\": {\"select\": [2, 3, 4, 6, 7], \"cite\": [[2, \"[표:retrotargets]\"], [4, \"[그림:comparison-route]\"]]},\n  \"s06\": {\"select\": [1, 3, 5, 8, 9], \"cite\": [[1, \"[그림:forward-products]\"], [3, \"[표:forward-blind]\"]]},\n  \"s07\": {\"select\": [1, 2, 4], \"cite\": [[2, \"[표:condition-main]\"]]},\n  \"s08\": {\"select\": [1, 2, 3], \"cite\": [[3, \"[표:donor-overlap]\"]]},\n  \"s09\": {\"select\": [1, 2, 3, 5, 7], \"cite\": [[5, \"[표:condition-yields]\"]]},\n  \"s10\": {\"select\": [3, 4, 6, 8], \"cite\": [[4, \"[그림:hydroxyl-approach]\"], [6, \"[표:pka-solvent]\"]]},\n  \"s11\": {\"select\": [1, 3, 4, 5, 7, 8, 9], \"cite\": [[3, \"[표:impurity-timing]\"], [9, \"[표:impurity-timing]\"]]},\n  \"s12\": {\"select\": [3, 4, 5], \"cite\": [[3, \"[표:r5-bases]\"]]},\n  \"s13\": {\"select\": [2, 5, 6], \"cite\": [[2, \"[표:evidence-independence]\"]]},\n  \"s14\": {\"select\": [2, 4, 5], \"cite\": [[2, \"[표:r5-degradation]\"]]},\n  \"s15\": {\"select\": [1, 2, 3, 4], \"cite\": []},\n  \"s16\": {\"select\": [1, 2, 3, 6, 7, 10, 11], \"cite\": [[10, \"[표:drfp-domain]\"], [11, \"[그림:drfp-neighbours]\"]]},\n  \"s17\": {\"select\": [1, 2, 3, 4, 6], \"cite\": [[2, \"[표:regio-control]\"]]},\n  \"s18\": {\"select\": [2, 7, 8], \"cite\": [[2, \"[표:regio-benchmark]\"]]},\n  \"s19\": {\"select\": [1, 3, 5, 8, 9], \"cite\": [[8, \"[표:number-audit]\"]]},\n  \"s20\": {\"select\": [1, 2, 4], \"cite\": [[4, \"[표:model-settings]\"]]},\n  \"s21\": {\"select\": [1, 2, 3, 4], \"cite\": [[2, \"[표:temperatures]\"], [3, \"[표:states]\"]]},\n  \"s22\": {\"select\": [1, 2, 3, 5], \"cite\": [[2, \"[표:pka-solvent]\"]]},\n  \"s23\": {\"select\": [1, 3], \"cite\": [[1, \"[표:base-evidence]\"]]},\n  \"s24\": {\"select\": [1, 2], \"cite\": [[2, \"[그림:approach]\"]]},\n  \"s25\": {\"select\": [1, 2], \"cite\": [[2, \"[표:hydroxyl]\"]]},\n  \"s26\": {\"select\": [1, 3], \"cite\": [[1, \"[그림:ds-guaifenesin-comparison]\"]]},\n  \"s27\": {\"select\": [2, 4, 6], \"cite\": [[2, \"[표:analogue]\"]]},\n  \"s28\": {\"select\": [2, 3, 4, 5], \"cite\": [[2, \"[표:harness-writing]\"]]},\n  \"s29\": {\"select\": [1, 2, 3], \"cite\": [[2, \"[표:yields]\"]]}\n}\n```",
+  "request_sha256": "49d6a2e1c610b7d74c124f170a1c6d30d1bc2b1fd467be2de07100cad2cede60",
+  "evidence_sha256": "f99b69cae18c8b67a9d37bbcec919167131af781bf5b4eb051cbbc4f6c7b3586",
+  "elapsed_seconds": 109.9,
+  "draft_sha256": "9c17b0594d08eb4843a98af3d9089ddce55dacf30492d6de631b6cc4db71f773"
 }

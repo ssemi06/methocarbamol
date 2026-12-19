@@ -1,0 +1,35 @@
+{
+  "provider": "upstage",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "model": "solar-pro4-260806",
+  "requested_model": "solar-pro4",
+  "id": "af9c88c7-474c-4131-a890-7d6b5bbbaa28",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 13960,
+    "completion_tokens": 16105,
+    "total_tokens": 30065,
+    "prompt_tokens_details": {
+      "cached_tokens": 12320,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15321,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "request_parameters": {
+    "model": "solar-pro4",
+    "provider": "upstage",
+    "reasoning_effort": "max",
+    "max_tokens": null,
+    "temperature": 0
+  },
+  "content": "[F-s02-p2-all]\n제조 공정에서 분리한 β-불순물의 결합 위치는 Nemala 등의 NMR로 확인되었다. USP 완성 원료의약품 규격은 0.05%이다. β 발생 경로는 카바모일화 자리 경쟁 또는 합성 후 염기성 수용액에서의 전환 둘이며, Pouli는 pH 8.0–10.0이고 온도는 70–80 °C인 조건에서 이를 추적했다. 문헌 공정은 포스겐과 암모니아를 사용하며, 이 내용은 Nemala의 그림 2에 제시되어 있다. 쓰인 모델은 규격과 독성을 평가하지 않는다.\n\n[F-s15-p1-1]\nR5가 말단 O14로 간다는 판단을 받치는 근거는 두 가지이다. 하나는 8절 추가 분석에서 확인한 구조 사실이다. 고립 분자 형태 23개 중 16개에서 말단 쪽 공간이 더 넓었다. 다른 하나는 문헌 공정이 메토카르바몰을 주생성물로 내고 β를 분리 가능한 부생성물로 낸다는 관찰이다.\n\n[F-s16-p1-0]\nSynthEx는 후보 경로를 저장했지만 Critic 반려 사유 원문은 말단 전구체 두 개가 재고에 없고 더 분해하지 않은 말단(원자 수지는 PASS)이라는 것이었고, 이어 편집기가 6턴 제한을 모두 써서 'Editor did not submit within 6 turns'로 종료됐다.\n\n[F-s18-p1-3]\n두 자리에서 네 결합 이상 떨어진 탄소에 플루오린 하나를 붙여 기록에 없는 기질로 바꾸어도 판정은 41/41건 그대로였다. 이는 문자열을 통째로 외워 되돌린 것이 아니라 먼 치환기 변화에 흔들리지 않는 국소 불변성을 확인한 결과이며, 분포 밖 일반화와는 구별된다.\n\n[F-s19-p1-0]\n검증기 보완 전 기준 Word 원고에서 서로 다른 오류 20개를 사전 지정했다. 각 문서에 오류 하나만 넣어 재저장한 뒤 세 방식으로 검사했다.\n\n[F-s21-p1-0]\nA2의 ASKCOS v2 FP 추천 온도는 아세토나이트릴 63.8 °C이다. 아세토나이트릴의 상압 끓는점은 NIST 81.65 °C이고 EPI DB 값은 59.6 °C로 압력이 미상이다. [그림:temperature-boiling] [표:temperatures]\n\n[F-s21-p1-1]\nA2의 QUARC 추천 용매는 에탄올이다. 추천 구간은 20 °C 이상 30 °C 미만이다. 순수 구아이아콜 녹는점은 제품 자료 실측 27–29 °C이다. 내장 DB 수록 녹는점 32 °C와 EPI 추정 모듈값 25.1 °C는 출처가 서로 다르며, 이 두 값은 표로 넘긴다.\n\n[F-s21-p1-2]\nEPI 추정치가 DB·NIST와 크게 어긋나는 물질로는 물과 디클로로메탄이 있으며, 이는 그룹 기여법 추정의 한계이다. 두 열의 값은 표로 넘기며, 자세한 수치는 해당 표에서 확인할 수 있다. [표:states]\n\n[F-s21-p1-3]\nA1 추천 26.8 °C는 m-클로로과벤조산 DB 녹는점보다 낮고, R5 추천 8.0 °C는 구아이페네신 DB 녹는점보다 낮아 두 단계는 순물질로는 고체인 시약·기질이 추천 용매에 녹는 것을 전제한다. 본문 판단은 DB·NIST 상압 실측값을 기준으로 삼았다.\n\n[F-s22-p1-3]\n두 자리 오차의 상관을 모르므로 MOPAC 개발 자료의 단일 자리 예측 오차는 Δ의 오차 한계가 아니며 자리 순위의 통계적 유의성을 정하지 못한다. 에탄올 유전율 24.5는 구조 최적화에만 적용했고 PKA 계산은 78.4를 사용했으며, 에탄올 용액에서의 절대 pKa는 미확정이다.\n\n[끝]",
+  "request_sha256": "9f75d63d62f4c826c44f049848974ce8c6d222e2738714ce5f4e3f21dafd18de",
+  "evidence_sha256": "f99b69cae18c8b67a9d37bbcec919167131af781bf5b4eb051cbbc4f6c7b3586",
+  "elapsed_seconds": 56.6,
+  "draft_sha256": "9c17b0594d08eb4843a98af3d9089ddce55dacf30492d6de631b6cc4db71f773"
+}

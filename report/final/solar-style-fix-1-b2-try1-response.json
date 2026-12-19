@@ -1,0 +1,35 @@
+{
+  "provider": "upstage",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "model": "solar-pro4-260806",
+  "requested_model": "solar-pro4",
+  "id": "a01bd4d8-f5b0-43b3-9ad0-96d78687fb1c",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 14240,
+    "completion_tokens": 6953,
+    "total_tokens": 21193,
+    "prompt_tokens_details": {
+      "cached_tokens": 8960,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6114,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "request_parameters": {
+    "model": "solar-pro4",
+    "provider": "upstage",
+    "reasoning_effort": "max",
+    "max_tokens": null,
+    "temperature": 0
+  },
+  "content": "[F-s23-p1-1]\n수산화나트륨·탄산칼륨·트리에틸아민의 짝산은 모두 구아이아콜보다 커서 양성자를 받기에 유리하다. 피리딘의 짝산인 피리디늄은 5.17로 구아이아콜보다 4.8 낮아 불리하다.\n\n[F-s24-p1-all]\nRDKit로 한 거울상 이성질체의 분자 형태 여섯 개를 구했다. 가상점은 탄소에서 고리 산소 반대 방향으로 2.8 Å 떨어진 위치다. 가상점에서 가장 가까운 다른 중원자까지 중앙값은 사슬 끝 C7이 3.81 Å, 치환 C6이 1.74 Å이다. 이 거리 비교는 용액에서의 반응 속도를 측정하지 않는다. [그림:approach]\n\n[F-s25-p1-1]\n23개 중 16개는 말단 O14 쪽이고 7개는 가운데 O12 쪽이다. 형태 수는 용액의 존재 확률이나 실험 생성 비율을 뜻하지 않는다. [그림:hydroxyl-approach] [표:hydroxyl]\n\n[F-s26-p1-all]\nDiscovery Studio의 파랑 O4는 기준 골격 말단 O14이고 주황 O3는 가운데 O12이다. 두 공간채움 그림의 시선·배율은 같다. DS가 직접 잰 두 산소의 핵 사이 거리는 형태 1에서 2.766 Å, 형태 10에서 2.736 Å이다. 이 값은 가상점 거리와 별개의 측정이다. [그림:ds-guaifenesin-comparison]\n\n[F-s27-p1-1]\n경로는 같은 템플릿 31849가 1순위이고 이 템플릿의 정책 확률은 올라갔다. 원자 수지·메커니즘 설명이 부족한 템플릿 26596은 두 표적 모두 동점으로 재등장하고 이 템플릿의 확률은 같다.\n\n[F-s27-p1-2]\n동점 경로는 2개에서 4개로 늘었고 ZINC 재고는 페놀 있음/다이올 없음에서 둘 다 있음으로 바뀌었다. ASKCOS v2 FP 1순위 개환 단계는 아세토나이트릴 + 탄산칼륨에서 80.0 °C로 바뀌었다. QUARC 1순위는 트리에틸아민 + 에탄올 · 20–30 °C에서 디클로로메탄 + 트리메틸아민으로 바뀌었다. QUARC 1순위는 디클로로메탄 + 트리메틸아민 · 100–110 °C로 바뀌었다. Parrot 1순위는 에탄올 + 수산화나트륨으로 동일하다.\n\n[F-s27-p2-0]\n산성도에서 PM6 페놀 지표는 10.231–10.320에서 8.793–8.794로 내려갔다. Williams 자료집 치환 페놀 표의 수용액 pKa도 9.93에서 9.38로 같은 방향으로 움직였다. 계산 지표의 차이가 문헌 pKa의 차이보다 커 방향 일치, 크기 과장이다. 8절 염기 비교에서 쓴 구아이아콜 10.0은 다른 자료집 값이므로 두 수치를 같은 출처로 읽지 않는다.\n\n[F-s27-p2-1]\n다이올 자리 순위는 가운데가 더 산성인 형태가 3/3에서 1/3으로 뒤집혔다. 기하는 거의 불변이며 말단 중앙값 4.96 Å, 가운데 중앙값 3.82 Å이다. 말단이 넓은 형태는 16/23과 14/26이다.\n\n[F-s27-p2-2]\n정방향 모델에서 약물이 나온 순위는 개환에서 상위 5위 밖에서 1위로 바뀌었다. 카바모일화는 3위에서 2위로 바뀌었다.\n\n[F-s28-p1-0]\nOpenCode와 Pi는 도구 정의를 모두 끈 상태로 실행할 수 있었다. Feynman은 연구용 시스템 지침과 도구 21개를 명령줄에서 끌 수 없었다. 같은 질문인데도 입력 토큰이 9,395까지 늘었다. 하네스를 바꾸면 모델에 도달하는 입력 자체가 달라진다.\n\n[끝]",
+  "request_sha256": "d8aecc78b54f87203d4af89783470891b95f8a6a934d01398d5f8e48c41418df",
+  "evidence_sha256": "f99b69cae18c8b67a9d37bbcec919167131af781bf5b4eb051cbbc4f6c7b3586",
+  "elapsed_seconds": 22.7,
+  "draft_sha256": "9c17b0594d08eb4843a98af3d9089ddce55dacf30492d6de631b6cc4db71f773"
+}

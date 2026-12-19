@@ -1,0 +1,35 @@
+{
+  "provider": "upstage",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "model": "solar-pro4-260806",
+  "requested_model": "solar-pro4",
+  "id": "c482b6ba-cef0-4a78-9158-2be0f3d4290f",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 12543,
+    "completion_tokens": 2710,
+    "total_tokens": 15253,
+    "prompt_tokens_details": {
+      "cached_tokens": 11200,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2684,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "request_parameters": {
+    "model": "solar-pro4",
+    "provider": "upstage",
+    "reasoning_effort": "max",
+    "max_tokens": null,
+    "temperature": 0
+  },
+  "content": "[F-s27-p3-0]\nPM6 페놀 지표는 산성도에서 높은 구간에서 낮은 구간으로 내려갔다.",
+  "request_sha256": "f4d92e46f436a52bbb562561125329b5007c35312e4b09afafec29575321dbfe",
+  "evidence_sha256": "f99b69cae18c8b67a9d37bbcec919167131af781bf5b4eb051cbbc4f6c7b3586",
+  "elapsed_seconds": 10.2,
+  "draft_sha256": "9c17b0594d08eb4843a98af3d9089ddce55dacf30492d6de631b6cc4db71f773"
+}

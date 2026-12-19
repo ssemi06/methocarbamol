@@ -1,0 +1,35 @@
+{
+  "provider": "upstage",
+  "endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "model": "solar-pro4-260806",
+  "requested_model": "solar-pro4",
+  "id": "73ce4b41-13fd-45e8-9602-f2342f512826",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 12436,
+    "completion_tokens": 731,
+    "total_tokens": 13167,
+    "prompt_tokens_details": {
+      "cached_tokens": 10080,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 674,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "request_parameters": {
+    "model": "solar-pro4",
+    "provider": "upstage",
+    "reasoning_effort": "max",
+    "max_tokens": null,
+    "temperature": 0
+  },
+  "content": "[F-s28-p1-1]\n여섯 실행의 시스템 지침 해시가 모두 다르고 출력 길이도 공백을 뺀 1,761자에서 5,518자까지 벌어졌다. 시스템 지침 변동의 구체적 원인은 원자료에서 확인되지 않았다.\n[끝]",
+  "request_sha256": "ec3e469173060c583befca5189dc5b285de1d63f294dc0af4fa7b12727bcfc33",
+  "evidence_sha256": "f99b69cae18c8b67a9d37bbcec919167131af781bf5b4eb051cbbc4f6c7b3586",
+  "elapsed_seconds": 4.3,
+  "draft_sha256": "9c17b0594d08eb4843a98af3d9089ddce55dacf30492d6de631b6cc4db71f773"
+}
