@@ -1104,6 +1104,11 @@ def bound_numbers(text):
 MIN_SENTENCE_CHARS = 16
 FRAGMENT_NOTE = ("16자 미만 토막 문장으로 억지 분할 금지. 표에 이미 실린 수치는 덜어내고 "
                  "결론과 대표값 중심으로 50–90자 자연스러운 문장으로 이어 쓰세요.")
+PADDING_TAIL = re.compile(r"(?:확인되어\s*있는|되어\s*있는)\s*상태였다|차지하는\s*수준이었다")
+PADDING_NOTE = ("`~되어 있는 상태였다`·`~확인되어 있는 상태였다`·`~차지하는 수준이었다` 같은 말꼬리로 "
+                "길이를 늘리지 말고, 앞 문장의 주어·맥락을 살려 자연스러운 두 문장으로 나누세요.")
+
+
 COMPARISON_NOTE = ("두 물질·두 모델·두 조건 비교를 나눌 때 '이후', '그다음', '이어서' 같은 "
                    "시간 순서 표현을 쓰지 말고, 두 비교 대상을 한 문장에 유지하세요.")
 
@@ -1522,6 +1527,9 @@ def accept_style_patch(content, items, answers, problems, table_numbers, caption
         if fragments := new_fragments(before, after):
             short = f"{MIN_SENTENCE_CHARS}자 미만 문장 {fragments}. {FRAGMENT_NOTE} {COMPARISON_NOTE}"
             problem = f"{problem}; {short}" if problem else short
+        if (padded := PADDING_TAIL.findall(after)) and len(padded) > len(PADDING_TAIL.findall(before)):
+            pad = f"상투적 늘림 표현 {padded[0]}. {PADDING_NOTE}"
+            problem = f"{problem}; {pad}" if problem else pad
         if stubs := short_burst(before, after):
             stub = f"{MIN_SENTENCE_CHARS}–{SHORT_SENTENCE_CHARS-1}자 토막 문장 {len(stubs)}개. {STUB_NOTE}"
             problem = f"{problem}; {stub}" if problem else stub
