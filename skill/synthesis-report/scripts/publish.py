@@ -920,6 +920,7 @@ def sentence_faults(printed):
     if gate.CLAUSE_JOIN.search(printed):
         faults.append(("절을 기호로 이음", "절을 기호로 이음"))
     faults.extend(("금지어", f"금지어 '{word}'") for word in gate.BANNED if word in printed)
+    faults.extend(gate.guard_faults(printed))
     return faults
 
 
@@ -1320,6 +1321,9 @@ STYLE_FIX_PURPOSE = (
     "- `[그림:ID]`가 붙은 문장을 나눌 때는 그 그림이 가리키던 대상(앞절 또는 뒤절)을 설명하는 문장에 기호를 둡니다. "
     "대상이 다른 문장으로 옮기지 않습니다.\n"
     "- 원문에 없는 '1순위', '2건' 같은 수를 새로 만들지 않습니다.\n"
+    "- 작성 지시 말투를 옮기지 않습니다. 원시 필드명은 풀어 씁니다(`in_stock=false`는 '재고에 없음', `is_leaf=true`는 '더 분해하지 않은 말단').\n"
+    "- 하네스 원고를 길이 순위('가장 긴 두 편')로 쓰지 않고 최솟값·최댓값 범위만 씁니다.\n"
+    "- 피리딘의 pKa 차이값을 쓰는 문장에는 피리디늄 pKa 5.17을 함께 둡니다.\n"
     "- '쪼개지 않을 표기'는 글자 그대로 한 문장에 둡니다. 범위의 앞뒤 값이나 분수의 분자·분모를 따로 떼지 않습니다.\n"
     "- 단위가 다른 두 값을 '와/과'로 잇지 않습니다. 'pH 8.0–10.0과 70 °C'가 아니라 'pH 8.0–10.0이고 온도는 70 °C'처럼 씁니다.\n"
     "- '보존할 근거 기호'는 그 도표를 원래 설명하던 문장 한 곳에만, 원문과 같은 순서로 남깁니다. 나눈 문장마다 되풀이하지 않습니다.\n"
@@ -1488,6 +1492,11 @@ def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=fro
     if any(re.search(BASE_ALL, sentence) for sentence in raw_sentences(plain)) \
             and not any(re.search(BASE_ALL, sentence) for sentence in raw_sentences(before)):
         return "염기 pKa 문장에 '모두'를 쓰지 마세요 — 피리딘(5.17)은 구아이아콜보다 낮습니다. 유리한 염기와 불리한 염기를 나누어 쓰세요."
+    import check_style as gate
+    held, got = ({kind for s in raw_sentences(ASSET_TAG.sub("", text)) for kind, _ in gate.guard_faults(s)}
+                 for text in (before, after))
+    if got - held:
+        return "금지 표현이 새로 생김: " + ", ".join(sorted(got - held))
     # A tag that opens the answer or a clause prints as a bare "그림 13" inside the sentence.
     if leading_references(after):
         return ("근거 기호 " + ", ".join(leading_references(after))

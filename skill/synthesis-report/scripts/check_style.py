@@ -38,6 +38,27 @@ VERSION = re.compile(
 # Wording that points at a document the reader does not have, or judges a template instead
 # of naming what it fails to explain (SKILL 3.3).
 BANNED = ("기존 제출 Word 본문", "비현실 템플릿")
+# SKILL 3.2: wording of the writing instructions that must not reach the report.
+PROMPT_LEAK = re.compile(
+    r"한 문장으로\s*(?:잇|쓴|쓰|맺|요약|정리|밝|결론)|(?:작성|집필|편집)\s*(?:지침|지시|규칙)"
+    r"|(?:하세요|쓰세요|마세요|넣으세요|두세요|밝히세요)|설명해야 하며|구분해 적어야"
+    r"|앞서 지시|지시한 대로|이 절에서는|필수 문장|본문에 (?:쓰지|옮기지) (?:않는다|말)")
+# SKILL 3.2: raw field names of the source files.
+RAW_FIELD = re.compile(
+    r"(?<![A-Za-z0-9_])(?:(?:in_stock|is_leaf)(?![A-Za-z0-9_])"
+    r"|[A-Za-z]+(?:_[A-Za-z0-9]+)+\s*=\s*(?:true|false)(?![A-Za-z]))", re.IGNORECASE)
+# SKILL 4.2 checkpoint 4: harness manuscripts are not ranked by length.
+HARNESS_RANK = re.compile(r"가장\s*(?:긴|짧은)\s*(?:(?:두|세|네|\d+)\s*)?(?:편|원고)")
+# SKILL 4.2 checkpoint 2: a pKa difference means nothing once pyridine's own value (5.17) is gone.
+PKA_GAP = r"(?<![\d.])\d+\.\d+\s*(?:단위\s*)?(?:(?:만큼|가량|정도)\s*)?(?:더\s*)?(?:낮|작)"
+PKA_SHORTHAND = re.compile(
+    r"^(?!.*(?<![\d.])5\.17(?!\d))(?:(?=.*(?:피리딘|피리디늄)).*" + PKA_GAP
+    + r"|.*(?<![\d.])4\.8\s*(?:단위\s*)?(?:(?:만큼|가량|정도)\s*)?(?:더\s*)?(?:낮|작))")
+# "모두 달랐다" about the hashes cannot stand beside a sentence that calls that very difference
+# unconfirmed. Saying that only its cause is unconfirmed is the wording the harness section needs.
+ALL_DIFFERED = re.compile(r"모두\s*(?:서로\s*)?(?:달랐|다르|다른|달라)")
+DIFFERENCE_UNCONFIRMED = re.compile(
+    r"^(?!.*(?:원인|이유|왜|까닭))(?=.*(?:해시|시스템 지침)).*확인(?:되지|하지)\s*(?:않|못)")
 ASSET_CITATION = re.compile(r"(?<![가-힣A-Za-z0-9])(그림|표)\s*(\d+)")
 CAPTION_LABEL = re.compile(r"(그림|표) \d+\.")
 # SKILL 3.3: a plate of a cited paper or patent carries its author or patent number right in
@@ -55,6 +76,34 @@ LITERATURE = re.compile(
 def internal_text(text):
     """The text without plates that belong to a cited paper or patent."""
     return LITERATURE.sub(" ", text)
+
+
+def leak_faults(text):
+    """Leaked instructions and raw field names; these hold for captions and cells too."""
+    faults = []
+    if found := PROMPT_LEAK.search(text):
+        faults.append(("지시문 누수", f"작성 지시문 누수 '{found[0]}'"))
+    if found := RAW_FIELD.search(text):
+        faults.append(("원시 필드명", f"원시 필드명 '{found[0]}' 노출 (풀어 쓸 것)"))
+    return faults
+
+
+def guard_faults(sentence):
+    """Wording one body sentence may never carry; style-fix asks for these to be rewritten."""
+    faults = leak_faults(sentence)
+    if HARNESS_RANK.search(sentence):
+        faults.append(("하네스 순위", "하네스 원고 길이 순위 서술 (최솟값·최댓값 범위만 쓸 것)"))
+    if PKA_SHORTHAND.search(sentence):
+        faults.append(("pKa 기준값 누락", "피리디늄 pKa 5.17 없이 차이값만 씀"))
+    return faults
+
+
+def contradictions(sentences):
+    """Sentences that deny the difference another sentence of the report states."""
+    if not any(ALL_DIFFERED.search(s) and re.search(r"해시|시스템 지침", s) for s in sentences):
+        return []
+    return [{"type": "앞뒤 모순", "detail": "'모두 달랐다'고 쓴 차이를 확인되지 않았다고 서술",
+             "text": s[:70]} for s in sentences if DIFFERENCE_UNCONFIRMED.search(s)]
 
 
 def body_paragraphs(document):
@@ -156,6 +205,8 @@ def audit(path):
             for word in BANNED:
                 if word in sentence:
                     fail("금지어", f"금지어 '{word}'", sentence)
+            for guard, detail in guard_faults(sentence):
+                fail(guard, detail, sentence)
     repeated = Counter(value for sentence in sentences for value in set(MEASUREMENT.findall(sentence)))
     for value, hits in sorted(repeated.items()):
         if hits > 1:
@@ -164,6 +215,11 @@ def audit(path):
     for kind, text in body_blocks(document):
         for problem in typography_problems(text):
             fail("표기", f"{problem} ({kind})", text)
+        if kind != "body":
+            for guard, detail in leak_faults(text):
+                fail(guard, f"{detail} ({kind})", text)
+    captions = [text for kind, text in body_blocks(document) if kind == "caption"]
+    failures.extend(contradictions(sentences + captions))
     failures.extend(citation_order(paragraphs, totals))
     lengths = sorted(len(sentence) for sentence in sentences)
     median = lengths[len(lengths)//2] if lengths else 0
