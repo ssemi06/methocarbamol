@@ -107,10 +107,25 @@ def word_link(paragraph, title, url, size=None):
     paragraph._p.append(link)
 
 
+def ordered_figures(part):
+    """A section's figures in the order its text first cites them.
+
+    Figures are numbered and printed in this order, so a figure the prose mentions first can
+    never carry a higher number than one it mentions later. Figures the text never cites keep
+    their original relative order after the cited ones.
+    """
+    listed = list(part["figures"])
+    cited = [asset for paragraph in part["paragraphs"] for kind, asset in REFERENCE.findall(paragraph)
+             if kind == "그림" and asset in listed]
+    first = list(dict.fromkeys(cited))
+    return first + [asset for asset in listed if asset not in first]
+
+
 def asset_numbers(content):
     numbers = {}
     for field, kind in (("figures", "그림"), ("tables", "표")):
-        ordered_ids = (asset_id for part in content["sections"] for asset_id in part[field])
+        ordered_ids = (asset_id for part in content["sections"]
+                       for asset_id in (ordered_figures(part) if field == "figures" else part[field]))
         for number, asset_id in enumerate(ordered_ids, start=1):
             numbers[kind, asset_id] = number
     return numbers
@@ -241,7 +256,7 @@ def render(content, bundle, out, author, stem):
         if not evidence_first and not figure_first:
             for value in part["paragraphs"]:
                 paragraph(value)
-        for key in part["figures"]:
+        for key in ordered_figures(part):
             asset = bundle["figures"][key]
             path = out / asset["file"]
             caption = f"그림 {numbers['그림', key]}. {asset['caption']}"

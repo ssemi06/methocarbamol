@@ -74,9 +74,15 @@ def split_sentences(paragraph):
 COMPOUND = re.compile(r"\d+(?:[.,]\d+)*\s*(?:/|[–~]|\s-\s|\s?이상\s)\s*\d+(?:[.,]\d+)*")
 
 
+# A rank, a step, a class or a numbered item names something; it does not report a value.
+# Counts and measurements (30건, 4.97 Å) stay numbers.
+IDENTIFIER = re.compile(r"(?:(?:형태|템플릿|실시예|시드|회차)\s?\d+(?:[.,]\d+)*|\d+\s?(?:순위|단계|차(?![이원례])|회차))")
+
+
 def count_numbers(sentence):
     # A figure or table reference is a pointer, not a reported value.
     text = LOCANT.sub("", LABEL.sub("", VERSION.sub("", ASSET.sub("", sentence))))
+    text = IDENTIFIER.sub(" ", text)
     # Count the substitutions themselves: a marker letter would also match names such as QUARC.
     text, compounds = COMPOUND.subn(" ", text)
     return len(NUMBER.findall(text)) + compounds
@@ -122,7 +128,7 @@ def citation_order(paragraphs, totals):
                 continue
             if seen and number < max(seen):
                 problems.append({"type": "인용 번호 역전",
-                                 "detail": f"{kind} {number}을 {kind} {max(seen)} 뒤에 처음 인용",
+                                 "detail": f"{kind} {number}를 {kind} {max(seen)} 뒤에 처음 인용",
                                  "text": text[:70]})
             seen.append(number)
     return problems

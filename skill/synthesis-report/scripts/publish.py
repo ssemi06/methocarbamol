@@ -855,7 +855,7 @@ def paragraph_slots(content):
 
 
 ASSET_TAG = re.compile(r"\[(?:그림|표):[^\]]+\]")
-INVERSION = re.compile(r"(그림|표) (\d+)을 (?:그림|표) (\d+) 뒤에 처음 인용")
+INVERSION = re.compile(r"(그림|표) (\d+)[을를] (?:그림|표) (\d+) 뒤에 처음 인용")
 # The gate closes a sentence at "다. "; a citation set after that full stop stays with it.
 SENTENCE_END = re.compile(r"다\.(?:\s+\[(?:그림|표):[^\]]+\](?:\s*\[(?:그림|표):[^\]]+\])*(?=\s|$))?(?:\s+|$)")
 # "…였다 [표:x]." says the same as "…였다. [표:x]", but the gate cannot close a sentence there.
