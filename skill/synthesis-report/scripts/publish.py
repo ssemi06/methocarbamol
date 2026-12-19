@@ -8,7 +8,7 @@ import time
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
-from shutil import copyfile, copytree, ignore_patterns
+from shutil import copyfile
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
@@ -369,16 +369,6 @@ def fresh_auto_out():
         candidate = base.with_name(f"{base.name}_{suffix}")
         suffix += 1
     return candidate
-
-
-def saved_report_source(study):
-    name = study.resolve().name
-    if name == "methocarbamol" and FINAL_REPORT_DIR.is_dir():
-        return FINAL_REPORT_DIR
-    candidate = (REPO_ROOT / "report" / name).resolve()
-    if candidate.is_dir() and (candidate / "solar-response.json").is_file():
-        return candidate
-    return None
 
 
 def complete_request(out, provider, prefix, request, draft_digest=None):
@@ -766,16 +756,18 @@ def saved_content(out, corrections=None):
 
 
 def report_stem(bundle, out):
+    # An auto clean run carries its timestamp, so it never shares a file name with the submission.
+    run = "-" + out.name[5:] if out.name.startswith("auto_") else ""
     target = bundle.get("target", {})
     for candidate in (target.get("english_name"), target.get("name")):
         if isinstance(candidate, str) and candidate.isascii():
             slug = re.sub(r"[^a-z0-9]+", "-", candidate.strip().lower()).strip("-")
             if slug:
-                return f"{slug}-synthesis-report"
+                return f"{slug}-synthesis-report{run}"
     existing = sorted(out.glob("*-synthesis-report.docx"))
     if len(existing) == 1:
         return existing[0].stem
-    return "report"
+    return "report" + run
 
 
 def figure_revisions(out, bundle, path=None):
@@ -806,6 +798,46 @@ def render_saved(out, stem=None, corrections=None, revisions_path=None):
         if expected != digest(out/asset["file"]):
             raise ValueError("Figure digest mismatch: "+asset["file"])
     return render(content, bundle, out, receipt["model"], stem or report_stem(bundle, out))
+
+
+def assemble(out, manuscript, author):
+    """Typeset a manuscript the running agent wrote itself; no Solar receipt is read or made."""
+    from check_numbers import audit_document
+    from check_style import audit
+    from docx import Document
+    from report_layout import manuscript_paragraphs
+    if out.resolve().is_relative_to(REPO_ROOT / "report"):
+        raise SystemExit("제출본 폴더(report/)에는 조판할 수 없습니다. evidence로 만든 새 폴더를 지정하세요.")
+    bundle = load(out/"evidence-bundle.json")
+    if bundle["skill_sha256"] != digest(SKILL):
+        raise SystemExit("SKILL.md가 근거 묶음을 만든 뒤 바뀌었습니다. 새 폴더에서 evidence부터 다시 실행하세요.")
+    for asset in bundle["figures"].values():
+        if asset["sha256"] != digest(out/asset["file"]):
+            raise SystemExit("Figure digest mismatch: "+asset["file"])
+    draft = load(manuscript)
+    layout = bundle["section_layout"]
+    paragraphs = draft.get("paragraphs_by_section")
+    if not isinstance(paragraphs, dict) or paragraphs.keys() != layout.keys():
+        raise SystemExit("원고의 paragraphs_by_section은 절 ID를 빠짐없이, 더함 없이 담아야 합니다: " + ", ".join(layout))
+    for key, value in paragraphs.items():
+        if not isinstance(value, list) or not value or not all(isinstance(p, str) and p.strip() for p in value):
+            raise SystemExit(f"{key}: 비어 있지 않은 문단 문자열 배열이어야 합니다.")
+    content = {"title": draft.get("title"), "lead": draft.get("lead"),
+               "sections": [dict(slot, paragraphs=paragraphs[key]) for key, slot in layout.items()]}
+    normalize_report(content, bundle)
+    check_report(content, bundle)
+    stem = report_stem(bundle, out) + "-agent"
+    pages = render(content, bundle, out, author, stem)
+    docx_path = out/(stem+".docx")
+    audit_document(Document(docx_path), bundle, manuscript_paragraphs(content))
+    failures = audit(docx_path)["failures"]
+    for failure in failures:
+        print(f"  문체 위반 [{failure['type']}] {failure['detail']}: {failure['text']}")
+    if failures or pages > 20:
+        raise SystemExit(f"게이트 미통과: PDF {pages}쪽 (20쪽 이하), 문체 위반 {len(failures)}건. "
+                         "원고를 고친 뒤 assemble을 다시 실행하세요.")
+    print("수치 불일치 0건 · 문체 위반 0건")
+    return pages
 
 
 def paragraph_slots(content):
@@ -1666,7 +1698,7 @@ if __name__ == "__main__":
         cmd.add_argument("--figure-revisions", type=Path,
                          help="개정 도판 기록. 생략하면 --out 폴더의 figure-revisions.json을 쓰고, 없으면 적용하지 않는다.")
 
-    auto_cmd = sub.add_parser("auto", help="API 키 유무에 따라 solar→style-fix 클린 런 또는 render 재조판으로 자동 분기")
+    auto_cmd = sub.add_parser("auto", help="API 키로 새 폴더에서 solar→style-fix 클린 런 (키가 없으면 안내 후 종료)")
     auto_cmd.add_argument("--study", type=Path, default=REPO_ROOT / "results" / "methocarbamol",
                           help="연구 폴더 경로 (기본값: results/methocarbamol).")
     auto_cmd.add_argument("--out", type=Path, default=None,
@@ -1678,7 +1710,7 @@ if __name__ == "__main__":
     auto_cmd.add_argument("--rounds", type=int, default=4, help="style-fix 최대 교정 왕복 수 (기본 4).")
     typesetting_options(auto_cmd)
 
-    for mode in ("review","solar"):
+    for mode in ("review","solar","evidence"):
         cmd = sub.add_parser(mode)
         cmd.add_argument("--study",type=Path,required=True)
         cmd.add_argument("--out",type=Path,required=True)
@@ -1688,7 +1720,11 @@ if __name__ == "__main__":
             cmd.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
                              help="Reasoning effort level (default: max; use 'off' to omit).")
             typesetting_options(cmd)
-    render_cmd = sub.add_parser("render")
+    assemble_cmd = sub.add_parser("assemble", help="에이전트가 직접 쓴 원고를 조판·검증 (API 호출 없음)")
+    assemble_cmd.add_argument("--out",type=Path,required=True, help="evidence 명령으로 만든 폴더.")
+    assemble_cmd.add_argument("--manuscript",type=Path,required=True)
+    assemble_cmd.add_argument("--author",required=True, help="원고를 실제로 쓴 모델 이름.")
+    render_cmd = sub.add_parser("render", help="저장된 Solar 응답 재조판 (명시적으로 요청받았을 때만)")
     render_cmd.add_argument("--out",type=Path,required=True)
     typesetting_options(render_cmd)
     edit_cmd = sub.add_parser("edit")
@@ -1707,28 +1743,30 @@ if __name__ == "__main__":
     paths = {"corrections": getattr(args, "corrections", None),
              "revisions_path": getattr(args, "figure_revisions", None)}
     if args.mode == "auto":
+        detected_provider, detected_key = resolve_auto_provider(args.provider)
+        if not detected_provider:
+            checked = SOLAR_PROVIDERS[args.provider][1] if args.provider else "UPSTAGE_API_KEY/AIMY_API_KEY"
+            raise SystemExit(
+                f"[auto] API 키({checked})가 설정되지 않았습니다. 저장된 원고는 재조판하지 않습니다.\n"
+                "에이전트 직접 집필: SKILL.md 첫머리 (b)의 evidence → 원고 작성 → assemble 절차를 따르세요.\n"
+                "기존 제출본 검증/재조판을 명시적으로 요청받은 경우에만 render를 사용하세요."
+            )
         out = args.out if args.out is not None else fresh_auto_out()
         ensure_safe_auto_out(out)
-        detected_provider, detected_key = resolve_auto_provider(args.provider)
-        if detected_provider:
-            print(f"[auto] API 키({detected_key}) 감지 → {detected_provider} solar-pro4 클린 런 실행 "
-                  f"(solar → style-fix, 출력 폴더: {out})", flush=True)
-            submit(args.study, out, detected_provider,
-                   reasoning_effort=args.reasoning_effort, **paths)
-            print("Final PDF pages:", style_fix(out, reasoning_effort=args.reasoning_effort,
-                                                rounds=args.rounds, **paths))
-        else:
-            checked = SOLAR_PROVIDERS[args.provider][1] if args.provider else "UPSTAGE_API_KEY/AIMY_API_KEY"
-            source_dir = saved_report_source(args.study)
-            if source_dir is None:
-                raise SystemExit(
-                    f"[auto] API 키({checked})가 설정되지 않았고 저장된 재조판 원본({args.study.name})도 없습니다. "
-                    "새 물질은 UPSTAGE_API_KEY(또는 AIMY_API_KEY)를 설정해 실행하세요."
-                )
-            print(f"[auto] API 키({checked}) 미설정 → 저장된 Solar Pro 4 응답 재조판(render)으로 전환 "
-                  f"(원본: {source_dir}, 출력 폴더: {out})", flush=True)
-            copytree(source_dir, out, ignore=ignore_patterns("재현본"))
-            print("Final PDF pages:", render_saved(out, **paths))
+        print(f"[auto] API 키({detected_key}) 감지 → {detected_provider} solar-pro4 클린 런 실행 "
+              f"(solar → style-fix, 출력 폴더: {out})", flush=True)
+        submit(args.study, out, detected_provider,
+               reasoning_effort=args.reasoning_effort, **paths)
+        print("Final PDF pages:", style_fix(out, reasoning_effort=args.reasoning_effort,
+                                            rounds=args.rounds, **paths))
+    elif args.mode == "evidence":
+        ensure_safe_auto_out(args.out)
+        bundle = prepare(args.study, args.out)
+        request = solar_request(bundle, reasoning_effort="off")
+        (args.out/"writing-brief.txt").write_text(request["messages"][1]["content"]+"\n", encoding="utf-8", newline="\n")
+        print(f"근거 묶음과 집필 지시: {args.out/'evidence-bundle.json'}, {args.out/'writing-brief.txt'}")
+    elif args.mode == "assemble":
+        print("Final PDF pages:", assemble(args.out, args.manuscript, args.author))
     elif args.mode == "review":
         existing=args.out/"review.docx"
         if existing.exists() and comments(existing):

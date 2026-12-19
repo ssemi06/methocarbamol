@@ -2,17 +2,25 @@
 
 > ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 >
-> 이 저장소의 제출 산출물은 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/methocarbamol`이다. 아래 **자동 분기 명령어 한 줄**을 실행하면 환경에 따라 자동으로 동작한다.
+> 이 저장소의 제출 산출물은 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/methocarbamol`이다. 어느 갈래든 **새 원고를 처음부터** 만든다.
+>
+> **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있을 때:** `solar-pro4`를 호출해 새 타임스탬프 폴더(`runs/auto_YYYYMMDD_HHMMSS/`)에서 `solar` → `style-fix` 클린 런을 실행한다.
 >
 > ```powershell
 > python -X utf8 skill/synthesis-report/scripts/publish.py auto --study results/methocarbamol
 > ```
 >
-> - **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있을 때:** 반드시 `solar-pro4`를 호출해 새 타임스탬프 작업 폴더(`runs/auto_YYYYMMDD_HHMMSS/`)에서 `solar` → `style-fix` 클린 런을 한 번에 실행해 `.docx`·`.pdf`를 생성한다.
-> - **(b) API 키가 없는 환경일 때만:** 저장된 Solar Pro 4 집필 응답을 새 작업 폴더로 복사한 뒤 `render`로 자동 전환해 제출본과 **본문이 글자 단위로 같은** `.docx`·`.pdf`를 재조판한다.
-> - API 키 유무와 관계없이 기존 제출본 폴더(`report/final/`)는 **절대 덮어쓰지 않도록** 코드에서 차단돼 있다(`--out`으로 별도 빈 폴더를 지정할 수도 있다).
+> **(b) API 키가 없을 때:** 저장본을 재조판하지 않는다. 실행 중인 AI 에이전트가 기존 제출 원고를 읽거나 복사하지 않고, [`SKILL.md`](skill/synthesis-report/SKILL.md)와 실험 원자료를 읽어 새 원고를 쓴 뒤 조판·검증한다. 원고 형식과 읽지 않을 파일은 `SKILL.md` 첫머리에 있다.
 >
-> 근거 묶음을 읽고 에이전트가 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·수치·문체 게이트를 거치지 않아 제출본과 비교할 수 없다.
+> ```powershell
+> python -X utf8 skill/synthesis-report/scripts/publish.py evidence --study results/methocarbamol --out runs/agent
+> # 에이전트가 runs/agent/manuscript.json 작성
+> python -X utf8 skill/synthesis-report/scripts/publish.py assemble --out runs/agent --manuscript runs/agent/manuscript.json --author "<실제 집필 모델명>"
+> ```
+>
+> **기존 제출본 검증/재조판**은 명시적으로 요청받았을 때만 아래 [1단계](#교수자-빠른-재현-3단계)처럼 `report/final/`의 복사본에 `render`한다. `report/final/`은 덮어쓰지 않는다.
+>
+> Markdown 파일로 보고서를 대신하지 않는다. 조판을 거치지 않은 글은 쪽수·도표 번호·수치·문체 게이트를 적용할 수 없다.
 
 > ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
 >
@@ -65,6 +73,8 @@ cd methocarbamol
 > **환경 분리 주의:** AiZynthFinder 추론 환경(`.venv-aizynth`, Python 3.11, `numpy==1.26.4`, `pyarrow==17.0.0`)과 보고서 조판·검증 환경(`.venv-report`, `report-requirements.txt`, `rdkit 2025.9.6` / `numpy 2.x`)은 NumPy 버전이 충돌하므로 **반드시 별도 가상환경**으로 분리한다.
 
 ### 1단계 · 조판·검증 환경 설치 및 최종 보고서 무인증 재조판 (API 키 불필요)
+
+이 단계는 "보고서 작성"이 아니라 **기존 제출본 검증/재조판**이다.
 
 저장된 Solar Pro 4 응답과 근거 묶음의 SHA-256 해시를 검증한 뒤, PDF 17쪽·Word 18쪽을 그대로 다시 조판하고 본문 수치 114회·표 662셀 대조에서 불일치 0건을 확인한다.
 

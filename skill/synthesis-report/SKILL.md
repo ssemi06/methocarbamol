@@ -5,19 +5,31 @@ description: 물질명 또는 SMILES를 받아 약물의 합성 경로·반응�
 
 # 합성 경로와 반응조건 보고서
 
-> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬의 산출물은 `.docx`와 `.pdf`뿐이다. 먼저 아래 자동 분기 명령을 실행한다.
+> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬의 산출물은 `.docx`와 `.pdf`뿐이다. 어느 갈래든 **새 원고를 처음부터** 만든다.
+>
+> **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있으면** `solar-pro4` 클린 런을 실행한다. 새 폴더(`runs/auto_YYYYMMDD_HHMMSS/`)에서 `solar` → `style-fix --reasoning-effort max`를 이어서 실행한다. (`solar`에서 멈춘 원고는 미완성이다.)
 >
 > ```powershell
 > python -X utf8 skill/synthesis-report/scripts/publish.py auto --study results/<물질>
 > ```
 >
-> - **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있으면:** 반드시 `solar-pro4`를 호출해 새 작업 폴더(`runs/auto_YYYYMMDD_HHMMSS/`)에서 `solar` → `style-fix --reasoning-effort max` 클린 런을 이어서 실행한다. (`solar`에서 멈춘 원고는 미완성이다.)
-> - **(b) API 키가 없는 환경에서만:** 저장된 응답을 새 작업 폴더로 복사한 뒤 `render`로 자동 전환해 제출본 본문을 그대로 재조판한다.
-> - 기존 제출본 폴더(`report/final/`)는 어떤 경우에도 덮어쓰지 않는다.
+> **(b) API 키가 없으면** 실행 중인 AI 에이전트가 직접 새 원고를 쓴다. 저장된 응답을 `render`하지 않는다.
 >
-> 근거 묶음을 읽고 사람이나 다른 모델이 직접 원고를 쓰거나 Markdown 파일로 대신하지 않는다 — 아래 하드 품질 게이트는 조판된 `.docx`에서만 잴 수 있다.
+> ```powershell
+> python -X utf8 skill/synthesis-report/scripts/publish.py evidence --study results/<물질> --out runs/<새 폴더>
+> # 에이전트가 runs/<새 폴더>/manuscript.json 작성
+> python -X utf8 skill/synthesis-report/scripts/publish.py assemble --out runs/<새 폴더> --manuscript runs/<새 폴더>/manuscript.json --author "<실제 집필 모델명>"
+> ```
 >
-> **재현성 테스트(새 원고 생성) — 집필 설정 고정값.** `render`(재조판, API 호출 없음)가 아니라 API 키가 설정된 상태의 `auto` 또는 아래 4단계의 `solar` → `style-fix`를 실행한다. 집필 설정은 **모델 `solar-pro4`(Upstage 응답 ID `solar-pro4-260806`) · `reasoning_effort = max` · `temperature = 0` · `max_tokens` 생략(모델 기본 최대값)**으로 고정돼 있다. `solar-mini-4-5`는 채택 모델이 아니다.
+> - 읽을 것: 이 파일 전문, `results/<물질>/`의 실험 원자료, 새 폴더의 `evidence-bundle.json`과 `writing-brief.txt`(절 ID·도표 ID·집필 지시).
+> - 읽거나 복사하지 않을 것: `report/`, 이전 `runs/`, `results/<물질>/raw/harness/`의 원고(`*.md`와 응답 `*.json`).
+> - 원고 형식(UTF-8 JSON): `{"title": "...", "lead": "...", "paragraphs_by_section": {"s01": ["문단", "..."], "s02": ["..."]}}`. 절 ID는 `writing-brief.txt`의 `paragraphs_by_section` 형식에 적힌 목록을 빠짐없이 그대로 쓰고, 도표는 `[그림:ID]`·`[표:ID]`로 가리킨다.
+> - `assemble`은 수치 대조, 문체 게이트, 20쪽 제한 중 하나라도 어기면 0이 아닌 코드로 끝난다. 원고를 고쳐 다시 실행한다. 도표 인용 누락처럼 명령이 세지 않는 2절의 게이트는 에이전트가 확인한다.
+> - 완료 안내에는 Solar Pro 4가 아니라 실제 집필 모델을 밝힌다. `solar-*.json` 영수증을 만들거나 복사하지 않는다.
+>
+> **기존 제출본 검증/재조판은 따로 명시적으로 요청받았을 때만** 한다. `report/final/`을 새 폴더로 복사한 뒤 그 복사본에 `publish.py render --out <복사본>`을 실행한다. `report/final/`은 어떤 경우에도 덮어쓰지 않는다.
+
+> **재현성 테스트(새 원고 생성) — 집필 설정 고정값.** Solar Pro 4의 재현성 확인은 `render`(재조판, API 호출 없음)가 아니라 API 키가 설정된 상태의 `auto` 또는 아래 4단계의 `solar` → `style-fix`를 실행한다. 집필 설정은 **모델 `solar-pro4`(Upstage 응답 ID `solar-pro4-260806`) · `reasoning_effort = max` · `temperature = 0` · `max_tokens` 생략(모델 기본 최대값)**으로 고정돼 있다. `solar-mini-4-5`는 채택 모델이 아니다.
 
 ## 1. 목적, 언어 원칙 및 재현성 아키텍처
 
@@ -50,7 +62,7 @@ description: 물질명 또는 SMILES를 받아 약물의 합성 경로·반응�
 
 ### 1.4 집필 모델과 근거 보존
 
-본문은 Upstage **Solar Pro 4**(`solar-pro4` → 응답 `solar-pro4-260806`)가 이 파일 전문과 해당 물질의 `evidence-bundle.json`을 읽고 작성하며, 같은 모델이 편집 단계를 수행한다. 기본 호출 설정은 `reasoning_effort = max`, `max_tokens` 생략(모델 기본 최대값), `temperature = 0`이며, `upstage`·`aimy` 모두 동일하게 적용한다(`--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`, `off` 지정 시 생략). 모든 호출에서 **요청 원문과 응답 원문을 그대로 저장**하고, 응답 영수증(`solar-response.json`·`solar-edit-response.json`)의 `request_parameters`에 실제 적용된 `model`·`provider`·`reasoning_effort`·`max_tokens`(`null`)과 `usage`·`finish_reason`을 함께 남긴다.
+API 키가 있는 갈래 (a)와 제출본의 본문은 Upstage **Solar Pro 4**(`solar-pro4` → 응답 `solar-pro4-260806`)가 이 파일 전문과 해당 물질의 `evidence-bundle.json`을 읽고 작성하며, 같은 모델이 편집 단계를 수행한다. 기본 호출 설정은 `reasoning_effort = max`, `max_tokens` 생략(모델 기본 최대값), `temperature = 0`이며, `upstage`·`aimy` 모두 동일하게 적용한다(`--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`, `off` 지정 시 생략). 모든 호출에서 **요청 원문과 응답 원문을 그대로 저장**하고, 응답 영수증(`solar-response.json`·`solar-edit-response.json`)의 `request_parameters`에 실제 적용된 `model`·`provider`·`reasoning_effort`·`max_tokens`(`null`)과 `usage`·`finish_reason`을 함께 남긴다.
 
 `evidence-bundle.json`은 보고서가 참조하는 모든 원자료의 **SHA-256**을 `source_sha256`에, 집필 시점 `SKILL.md`의 SHA-256을 `skill_sha256`에 담는다. 저장된 응답으로 `publish.py render` 재조판을 할 때 `evidence_sha256`이나 `request_sha256`이 저장 파일과 어긋나면 조판을 중단한다. 반면 `skill_sha256`이 현재 `SKILL.md`와 다르면 불일치 안내만 출력하고 조판은 그대로 진행한다(집필 이후 이 파일의 문구를 보완해도 저장된 응답을 다시 조판할 수 있게 하기 위함이다). **이 허용은 저장된 응답의 재조판(`publish.py render`)에만 적용된다.** `publish.py solar`로 원고를 새로 집필하는 재현 실행은 같은 커밋에서 돌리고, 생성된 근거 묶음의 `skill_sha256`이 그 커밋의 `SKILL.md` 해시와 같아야 한다. 따라서 **본문이 어느 판본의 이 파일로부터 나왔는지는 근거 묶음의 `skill_sha256`으로 확인한다.** 집필 이후 그림만 다시 그렸다면 근거 묶음은 그대로 두고 보고서 폴더의 `figure-revisions.json`에 원래 해시(`bundle_sha256`)와 새 해시(`sha256`), 사유를 적는다. 재조판은 목록에 있는 그림만 새 해시로 검증한다.
 
@@ -62,13 +74,13 @@ description: 물질명 또는 SMILES를 받아 약물의 합성 경로·반응�
 
 | 역할 | 담당 | 산출 |
 |---|---|---|
-| 산문(본문 문장·절 구성) | Solar Pro 4 | 절별 문단 배열을 담은 JSON 반환 |
+| 산문(본문 문장·절 구성) | Solar Pro 4 (키가 없으면 실행 중인 에이전트) | 절별 문단 배열을 담은 JSON 반환 |
 | 시각자료(구조식·그래프) | `structure_figures.py`, `report_tables.py` | `figures/` PNG, 표 데이터 |
 | 조판(Word·PDF 레이아웃) | `publish.py`, `report_layout.py` | `.docx`, `.pdf` |
 
 Solar Pro 4는 **문장만** 반환한다. 표의 행·열, 그림, 번호 매기기, 페이지 배치는 조판 코드가 결정한다. 집필 모델이 표를 직접 그리거나 그림 번호를 창작하지 않는다.
 
-**보고서 파일은 `publish.py`가 만드는 `.docx`와 `.pdf` 둘뿐이다.** Markdown이나 텍스트로 쓴 원고는 그 자리를 대신하지 못한다. 번호·표·그림·쪽 배치가 조판을 거치지 않으면 아래 품질 게이트를 적용할 수 없고, `check_numbers.py`와 `check_style.py`는 조판된 `.docx`에서만 센다. 조판 없이 작성한 원고를 산출물로 내놓는 대신, 문장을 `solar-response.json` 형식의 절별 문단으로 저장하고 `publish.py render`를 돌린다.
+**보고서 파일은 `publish.py`가 만드는 `.docx`와 `.pdf` 둘뿐이다.** Markdown이나 텍스트로 쓴 원고는 그 자리를 대신하지 못한다. 번호·표·그림·쪽 배치가 조판을 거치지 않으면 아래 품질 게이트를 적용할 수 없고, `check_numbers.py`와 `check_style.py`는 조판된 `.docx`에서만 센다. 에이전트가 직접 쓴 원고는 첫머리 (b)의 `manuscript.json` 형식으로 저장하고 `publish.py assemble`로 조판한다.
 
 경로 트리 그림(`structure_figures.py`)을 생성할 때는 `evidence["steps"]`와 매칭되는 정방향 단계 기호(A1, A2, R5, `S1 (= A2)` 등)를 화살표 위에 배지로 표시하고, 최종 표적을 생성하는 마지막 단계는 강조색으로 구분한다. 말단 전구체 상자에는 재고 상태를 `재고 확인`(접힌 경로 그림은 `재고 등재`)과 `재고 미등재`(`in_stock=false`)로 구분해 표시한다.
 
@@ -122,8 +134,10 @@ Solar Pro 4는 **문장만** 반환한다. 표의 행·열, 그림, 번호 매�
 아래는 해당 근거(표·그림·결과)가 있는 표적에서 초안 단계부터 지키는 순서와 정합성 점검이다.
 
 - **2절 `어느 결합이 생기는가`**: ① SynthEx 후보 경로(`S1 = A2`, `[그림:tree-synthex]`) → ② `A1` 에폭시화(`[그림:step-1]`) → ③ `A2` 정상 개환(`[그림:step-2]`) → ④ `A2`가 반대쪽 탄소를 공격할 때 생기는 가상 이성질체와 약전 β-불순물의 구별(`[그림:alternatives]`) → ⑤ `1순위`와 `2순위`의 동점 → ⑥ 2순위 첫 단계 템플릿 `26596`(`[표:tie-baseline]`) 순서로 쓴다. ①–③과 ④–⑥을 3문장씩 두 문단으로 나누고, `그림 5`와 `그림 7`은 서로 다른 문장에 둔다. 그림 5→6→7→8이 오름차순이 되고 지시어가 바로 앞 문장을 가리켜야 한다.
-- **2절 `합성 경로`**: `재고`(구입 가능한 출발물질 목록)의 정의와 `재고 기준 완결`(모든 출발물질이 그 목록에 등재된 상태)의 정의를 한 문장으로 뭉치지 않는다.\n- **2절 `β-이성질체 비교`·`생성물 가림`**: 총 2개로 읽히는 `이 두 완결 경로` 대신 `두 표적의 완결 경로(6개·2개)를 교차한 12쌍`으로 쓴다. `A2`와 `R5`의 정방향 첫 후보 문장마다 단계 주어를 밝힌다.
-- **5절 `문헌 실험`·`최종 시료 β`**: 문장의 주어인 `US4390732A`(구아이페네신 중간체 단계)와 `염기 촉매 가수분해`라는 선행 설명을 생략하지 않는다.\n- **6절 `모델의 성능과 한계`**: `MAE`를 첫 등장 전에 정의하고 `표 14`(Yield-BERT 대조와 DRFP 전체 MAE) → `표 15`(지문 일치 여부별 MAE) → `표 16`(A1·A2·R5 유사도) 순서로 쓴다.
+- **2절 `합성 경로`**: `재고`(구입 가능한 출발물질 목록)의 정의와 `재고 기준 완결`(모든 출발물질이 그 목록에 등재된 상태)의 정의를 한 문장으로 뭉치지 않는다.
+- **2절 `β-이성질체 비교`·`생성물 가림`**: 총 2개로 읽히는 `이 두 완결 경로` 대신 `두 표적의 완결 경로(6개·2개)를 교차한 12쌍`으로 쓴다. `A2`와 `R5`의 정방향 첫 후보 문장마다 단계 주어를 밝힌다.
+- **5절 `문헌 실험`·`최종 시료 β`**: 문장의 주어인 `US4390732A`(구아이페네신 중간체 단계)와 `염기 촉매 가수분해`라는 선행 설명을 생략하지 않는다.
+- **6절 `모델의 성능과 한계`**: `MAE`를 첫 등장 전에 정의하고 `표 14`(Yield-BERT 대조와 DRFP 전체 MAE) → `표 15`(지문 일치 여부별 MAE) → `표 16`(A1·A2·R5 유사도) 순서로 쓴다.
 - **6절 `숫자가 틀린 원고…`(표 20)**: 오류는 총 7건이다. 이름만 바꿔 숫자가 그대로인 오류 6건(원자료 대조 0건, Solar 원문 대조 1건 탐지: C7→C6)과 분모만 바꾼 오류 1건(양쪽 모두 1건 탐지)을 구분한다. 7건 전체를 숫자 미변경으로 적지 않는다.
 - **8절 `EPI Web Suite`**: 구아이아콜의 실측(27–29 °C)·DB(32 °C)·EPI 추정(25.1 °C) 차이를 남겨 다음 문단의 EPI 추정치 오차와 잇는다. DB의 32 °C는 내장 DB 수록값이므로 그룹 기여법 추정치로 묶지 않는다.
 - **8절 `MOPAC PM6`**: 오차 한계를 말할 때는 `이 값` 대신 `MOPAC 개발 자료의 단일 자리 예측 오차는 Δ의 오차 한계가 아니며`처럼 대상을 풀어 쓴다.
@@ -294,7 +308,7 @@ python -X utf8 skill/synthesis-report/scripts/publish.py review --study results/
 **4단계 — 집필·조판·검증**
 
 ```powershell
-# 권장: 환경에 따라 자동 분기 (API 키 있음 → 새 폴더에서 solar→style-fix 클린 런 / 없음 → render 재조판)
+# API 키가 있을 때: 새 폴더에서 solar→style-fix 클린 런 (키가 없으면 종료하므로 첫머리 (b)를 따른다)
 python -X utf8 skill/synthesis-report/scripts/publish.py auto --study results/<물질>
 
 # 또는 단계별 명시 실행
