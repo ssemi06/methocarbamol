@@ -26,6 +26,8 @@ ELEMENT_RUN = re.compile(r"[A-Z][a-z]?\d*")
 FORMULA = re.compile(r"(?<![0-9A-Za-z_@/.:\-−–=\[\]()+#$])((?:[A-Z][a-z]?\d*){2,})"
                      r"(?![0-9A-Za-z_@/.:\-−–=\[\]()+#$])")
 PERCENT_POINT = re.compile(r"(\d)\s+(%\s*p\b)")
+# "4/7" is read ending in a vowel or ㄹ either way round, so it takes 로, never 으로 (SKILL 3.1).
+FRACTION_PARTICLE = re.compile(r"(\d*[1245789]/\d*[1245789])으로")
 # A line that names a location is left alone from the first such token onwards.
 IDENTIFIER_CONTEXT = re.compile(r"https?://|www\.|doi\.org|SMILES|\.(?:json|png|csv|docx|pdf|md|py)\b",
                                 re.IGNORECASE)
@@ -62,7 +64,7 @@ def normalize_typography(value):
     if not isinstance(value, str) or not value:
         return value
     text = PERCENT_POINT.sub(lambda m: m[1] + re.sub(r"\s+", "", m[2]), value)
-    return subscript_formulas(text)
+    return subscript_formulas(FRACTION_PARTICLE.sub(r"\1로", text))
 
 
 def normalize_bundle(bundle):

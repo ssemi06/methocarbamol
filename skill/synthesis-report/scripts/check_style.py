@@ -88,6 +88,10 @@ def leak_faults(text):
     return faults
 
 
+# A summary that stops at "R5와 β 도입은 같은 템플릿을 쓴다." never says what that changes.
+BARE_TEMPLATE = re.compile(r"^R5[^,.]*β[^,.]*같은 템플릿을 (?:쓴|사용한)다\.")
+
+
 def guard_faults(sentence):
     """Wording one body sentence may never carry; style-fix asks for these to be rewritten."""
     faults = leak_faults(sentence)
@@ -95,6 +99,8 @@ def guard_faults(sentence):
         faults.append(("하네스 순위", "하네스 원고 길이 순위 서술 (최솟값·최댓값 범위만 쓸 것)"))
     if PKA_SHORTHAND.search(sentence):
         faults.append(("pKa 기준값 누락", "피리디늄 pKa 5.17 없이 차이값만 씀"))
+    if BARE_TEMPLATE.search(sentence):
+        faults.append(("급종결", "같은 템플릿이라는 사실만 쓰고 끝남 (두 단계가 서로 독립 근거가 아니라는 뜻까지 이어 쓸 것)"))
     return faults
 
 

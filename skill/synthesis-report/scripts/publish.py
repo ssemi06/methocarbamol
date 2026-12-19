@@ -468,8 +468,12 @@ def complete_answer(out, provider, prefix, request, check, draft_digest=None):
         except (ValueError, KeyError, TypeError, AttributeError) as error:
             reasons.append(f"{name}: {error if isinstance(error, ValueError) else type(error).__name__+' '+str(error)}")
             print("WARN: 응답을 쓸 수 없습니다 —", reasons[-1])
-            hint = (f"직전 응답에서 다음 절이 빠졌습니다: {', '.join(error.names)}. 이번에는 모든 절 ID를 빠짐없이 담으세요."
-                    if isinstance(error, MissingSections) else "")
+            if isinstance(error, MissingSections):
+                hint = f"직전 응답에서 다음 절이 빠졌습니다: {', '.join(error.names)}. 이번에는 모든 절 ID를 빠짐없이 담으세요."
+            elif isinstance(error, ValueError) and "ineligible" in str(error):
+                hint = "직전 응답이 거절되었습니다: " + " ".join(str(error).split()) + " 후보 번호 안에서만 다시 고르세요."
+            else:
+                hint = ""
             continue
         for part in ("request", "response"):
             copyfile(out/f"{name}-{part}.json", out/f"{prefix}-{part}.json")
@@ -1488,7 +1492,9 @@ def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=fro
     reread = Counter(quantities(after)) - Counter(quantities(before))
     if reread:
         return f"수치 검증기가 단위를 다르게 읽음: {show(reread)} (단위가 다른 값을 와/과로 잇지 말 것)"
-    from solar_edit import BASE_ALL
+    from solar_edit import BASE_ALL, lost_anchors
+    if lost := lost_anchors(ASSET_TAG.sub("", before), plain, duplicates):
+        return "절의 핵심 앵커 소실: " + ", ".join(lost) + " — 문장을 나눠서라도 그대로 남기세요."
     if any(re.search(BASE_ALL, sentence) for sentence in raw_sentences(plain)) \
             and not any(re.search(BASE_ALL, sentence) for sentence in raw_sentences(before)):
         return "염기 pKa 문장에 '모두'를 쓰지 마세요 — 피리딘(5.17)은 구아이아콜보다 낮습니다. 유리한 염기와 불리한 염기를 나누어 쓰세요."

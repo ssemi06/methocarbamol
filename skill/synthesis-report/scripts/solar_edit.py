@@ -14,10 +14,49 @@ PYRIDINE_CONCLUSION = r"피리딘.*(?:낮|불리|약)|피리디늄"
 BASE_ALL = r"^(?=.*(?:짝산|pKa|염기))(?=.*(?:구아이아콜|피리딘|기질)).*(?:모두|전부)"
 
 
+# Section anchors: what a rewrite may not lose, because the rest of the section reads from it.
+# ATTRIBUTION_HIT is also the sentence the editor must keep.
+ATTRIBUTION_HIT = r"Solar[^.]*(?<![\d/])1(?:개|건)"
+ANCHORS = (
+    ("분해 경로의 선행 설명(가수분해)", r"가수분해"),
+    ("분해 관찰 온도(70 °C)", r"(?<![\d.])70(?:\s*[–~-]\s*80)?\s*°\s*C"),
+    ("검증기 탐지율 10/20", r"(?<![\d/])10/20(?!\d)"),
+    ("검증기 탐지율 12/20", r"(?<![\d/])12/20(?!\d)"),
+    ("검증기 탐지율 20/20", r"(?<![\d/])20/20(?!\d)"),
+    ("귀속 시험군(이름만 바꾼 오류)", r"이름(?:만)?[^.]{0,20}바꾼"),
+    ("귀속 탐지 결과(Solar 대조 1개)", ATTRIBUTION_HIT),
+    ("기준 지표(PM6 페놀 지표)", r"PM6 페놀 지표"),
+    ("피리디늄 pKa 5.17", r"(?<![\d.])5\.17(?!\d)"),
+    ("공유 템플릿 22404", r"(?<!\d)22404(?!\d)"),
+)
+
+
+def lost_anchors(before, after, duplicates=()):
+    """Names of the anchors `before` states and `after` no longer does.
+
+    A value the gate asks to print only once (`duplicates`) may leave its second place.
+    """
+    lost = []
+    for name, pattern in ANCHORS:
+        found = re.search(pattern, before)
+        if found and not re.search(pattern, after) and not any(value in found[0] for value in duplicates):
+            lost.append(name)
+    return lost
+
+
 def dense_numbers(sentence):
     """Numbers a sentence reports, counted as the style gate counts them."""
     from check_style import count_numbers
     return count_numbers(re.sub(r"\[(?:그림|표):[^\]]+\]", "", sentence))
+
+
+def barred_reason(sentence):
+    """Why the editor was not offered this sentence."""
+    if re.search(BASE_ALL, sentence):
+        return "염기 pKa 비교에 '모두'를 쓴 문장"
+    if dense_numbers(sentence) > 2:
+        return "수치가 3개 이상인 문장"
+    return "편집 지시·도표 소개처럼 결과를 말하지 않는 문장"
 
 
 def sentences(paragraphs):
@@ -84,7 +123,7 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
         # The appendix must say where the candidates it no longer prints can still be read.
         "yields": [r"수율 회귀|적용 판정", r"evidence\.json|저장소"],
         # A near analogue is reported so the reader sees which model moved and which did not.
-        "analogue": [r"근연|치환기(?:만|를) (?:바꾸|하나)", r"같은 템플릿|정책 확률",
+        "analogue": [r"PM6 페놀 지표", r"근연|치환기(?:만|를) (?:바꾸|하나)", r"같은 템플릿|정책 확률",
                      r"동점|비현실|재등장|다시 나왔", r"조건 모델|QUARC",
                      r"PM6|산성도|문헌 pKa", r"기하|접근 거리|거의 (?:같|움직)", r"정방향"],
         "regio-benchmark": [r"사전 규칙|가렸|가려 뽑|골랐", r"자유 수산기가 둘|겹치지 않도록",
@@ -92,7 +131,7 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
                             r"R5에서 약물|고리형 카바메이트", r"단순 규칙도|무작위",
                             r"McNemar|모델이 (?:단순 )?규칙을 앞", r"쏠려|유리한 세트", r"플루오린",
                             r"국소 불변성|문자열을 통째로", r"코퍼스 밖"],
-        "attribution-audit": [r"숫자를 (?:그대로|건드리지)|귀속 오류", r"이름이 아니라|정수가 달라",
+        "attribution-audit": [ATTRIBUTION_HIT, r"숫자를 (?:그대로|건드리지)|귀속 오류", r"이름이 아니라|정수가 달라",
                               r"화학적 귀속은 그 범위 밖|화학 검토가 서로 다른"],
     }
     if "regio-control" in bundle["tables"]:
@@ -100,7 +139,7 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
             "r5-bases":[r"강염기",r"친핵성|중성 알코올",r"속도|양성자"],
             "evidence-independence":[r"같은 템플릿|템플릿.*(?:공유|독립)",r"포스겐",r"특허.*건|건.*특허",r"양성 대조",r"특허 ID|학습 여부|학습.*(?:확인|구분)",r"암기"],
             "regio-control":[r"글리세롤",r"분리 수율",r"정답 구조|성공 기준",r"다이벤조",r"사전.*(?:기준|1위)|1위.*(?:못|않|아니|적중)",r"후보 순위.*비율"],
-            "number-audit":[r"사전 지정",r"하나만",r"놓쳤|놓친|찾아|찾았|검출|잡",r"원본.*경고|깨끗한 원본|원본 한 편",r"전사 오류|저자"],
+            "number-audit":[r"20/20",r"사전 지정",r"하나만",r"놓쳤|놓친|찾아|찾았|검출|잡",r"원본.*경고|깨끗한 원본|원본 한 편",r"전사 오류|저자"],
             "pka-solvent":[r"말단.*가운데.*뺀|(?:Δ|차이).*(?:줄|작|커|달라)",r"적합 오차|단일 자리",r"상관|불확실|통계적|오차 한계",r"정지 경고|종료 경고",r"유전율"],
             "drfp-neighbours":[r"상관|(?:멀|낮)(?:수록|어질수록).*오차",r"유사도|거리.*범위",r"오차 범위|구간.*추정|관측 범위|외삽"],
             "stage-decisions":[r"벤질기로 보호",r"독립|셀 수 없",r"열역학적",r"초기 생성 속도|시간별 HPLC"],
@@ -113,7 +152,7 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
                                r"분리할 수 없|가를 수 없|구분할 수 없|우열",
                                r"미확인|확인되지 않|자동으로 넣는|타임스탬프|세션",
                                r"미실행|실행하지 않"],
-            "r5-degradation":[r"Pouli|완충 수용액",r"이미 있어야|카바모일화 단계와 그 이후",r"수성 매질|수산화물",r"(?:온도|분해).*(?:낮|하한|뜨겁)",r"속도.*측정하지|후처리.*들어 있지"],
+            "r5-degradation":[r"가수분해",r"Pouli|완충 수용액",r"이미 있어야|카바모일화 단계와 그 이후",r"수성 매질|수산화물",r"(?:온도|분해).*(?:낮|하한|뜨겁)",r"속도.*측정하지|후처리.*들어 있지"],
         })
     manuscript = {}
     for section_id, slot in bundle["section_layout"].items():
@@ -245,8 +284,11 @@ def apply_selection(draft, choices, plan=None):
             raise ValueError(f"Invalid selected sentences for {key}.")
         ids = list(ids)
         if "필수" in spec:
-            if any(str(i) not in spec["문장"] for i in ids):
-                raise ValueError(f"Editorial selection used an ineligible sentence in {key}.")
+            if barred := [i for i in ids if str(i) not in spec["문장"]]:
+                why = "; ".join(f"{i}번은 {barred_reason(source[i-1][1])}" for i in barred)
+                allowed = ", ".join(sorted(spec["문장"], key=int))
+                raise ValueError(f"Editorial selection used an ineligible sentence in {key}. "
+                                 f"{why}. {key}에서 고를 수 있는 번호: {allowed}")
             required = set(spec["필수"])
             if "한도" in spec:
                 extra = [i for i in ids if i not in required][:max(0,spec["한도"]-len(required))]
