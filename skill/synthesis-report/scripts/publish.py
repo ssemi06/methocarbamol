@@ -1484,6 +1484,10 @@ def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=fro
     reread = Counter(quantities(after)) - Counter(quantities(before))
     if reread:
         return f"수치 검증기가 단위를 다르게 읽음: {show(reread)} (단위가 다른 값을 와/과로 잇지 말 것)"
+    from solar_edit import BASE_ALL
+    if any(re.search(BASE_ALL, sentence) for sentence in raw_sentences(plain)) \
+            and not any(re.search(BASE_ALL, sentence) for sentence in raw_sentences(before)):
+        return "염기 pKa 문장에 '모두'를 쓰지 마세요 — 피리딘(5.17)은 구아이아콜보다 낮습니다. 유리한 염기와 불리한 염기를 나누어 쓰세요."
     # A tag that opens the answer or a clause prints as a bare "그림 13" inside the sentence.
     if leading_references(after):
         return ("근거 기호 " + ", ".join(leading_references(after))

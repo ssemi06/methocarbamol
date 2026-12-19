@@ -9,6 +9,17 @@ CAPTION_COPY = r"^\[(?:그림|표):[^\]]+\](?:은|는)\s"
 PYRIDINE_CONCLUSION = r"피리딘.*(?:낮|불리|약)|피리디늄"
 
 
+# "모두" in a base/pKa sentence claims every base is stronger than the substrate, which pyridine
+# (conjugate-acid pKa 5.17) contradicts; SKILL 4.2 checkpoint 2 forbids it.
+BASE_ALL = r"^(?=.*(?:짝산|pKa|염기))(?=.*(?:구아이아콜|피리딘|기질)).*(?:모두|전부)"
+
+
+def dense_numbers(sentence):
+    """Numbers a sentence reports, counted as the style gate counts them."""
+    from check_style import count_numbers
+    return count_numbers(re.sub(r"\[(?:그림|표):[^\]]+\]", "", sentence))
+
+
 def sentences(paragraphs):
     result = []
     for paragraph_index, paragraph in enumerate(paragraphs):
@@ -120,6 +131,11 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
                        r"|^(?:그림|표) \d+(?:은|는)\s"
                        r"|(?:그림|표) \d+에 (?:함께 )?(?:실린다|실었다|정리했다)[.]$")
         available = {i:s for i,(_,s) in enumerate(candidates,1) if not re.search(boilerplate,s)}
+        # Never offer the editor a sentence the style gate would fail (over two numbers, or the
+        # base/pKa "모두" claim) while another sentence is left to carry the section.
+        clean = {i:s for i,s in available.items() if not re.search(BASE_ALL,s) and dense_numbers(s) <= 2}
+        if len(clean) >= 2:
+            available = clean
         if not available:
             available = {i:s for i,(_,s) in enumerate(candidates,1)}
         required = []
