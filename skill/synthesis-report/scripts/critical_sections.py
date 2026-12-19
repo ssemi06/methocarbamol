@@ -135,7 +135,7 @@ def attach(study, config, use, section, table, tables, plots, observations):
             f'다만 기록된 자리가 {" · ".join(f"{k} {v}건" for k, v in bench["site_counts"].items())}으로 쏠려 있어, 규칙이 쉬운 쪽에 유리한 세트다.',
             f'두 자리에서 네 결합 이상 떨어진 탄소에 플루오린 하나를 붙여 기록에 없는 기질로 바꾸어도 판정은 {moved["kept"]}/{moved["comparable"]}건 그대로였다. '
             f'이는 문자열을 통째로 외워 되돌린 것이 아니라 먼 치환기 변화에 흔들리지 않는 국소 불변성을 확인한 결과이고, 분포 밖 일반화와는 구별된다. '
-            f'코퍼스 밖 문헌 반응 2건에서는 한 건의 자리까지 틀렸기 때문이다.',
+            f'코퍼스 밖 문헌 반응 2건에서는 한 건의 자리까지 틀렸으므로, 이 결과를 분포 밖 반응으로 일반화할 수 없다.',
         ],["regio-benchmark"],chapter=6)
     test = analysis["mutations"]
     c = test["caught"]

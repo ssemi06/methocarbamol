@@ -5,6 +5,8 @@ import re
 
 # A sentence that opens with its own plate number only restates the caption.
 CAPTION_COPY = r"^\[(?:그림|표):[^\]]+\](?:은|는)\s"
+# The base comparison ends on the one base whose conjugate acid is weaker than the substrate.
+PYRIDINE_CONCLUSION = r"피리딘.*(?:낮|불리|약)|피리디늄"
 
 
 def sentences(paragraphs):
@@ -47,7 +49,10 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
         # over one that re-reads every cell of the condition table.
         "condition-yields": [r"미확정|미채택", r"성분 없는|추가하기 전|원래 반응식", r"온도.*(?:입력|제외)",r"QUARC.*최고|최고.*QUARC",r"C[–−-]N"],
         "condition-main": [r"ASKCOS.*Parrot|Parrot.*ASKCOS", r"수소 결합"],
-        "base-evidence": [r"짝산|수용액.*pKa",r"용매|에탄올"],
+        "base-evidence": [r"짝산|수용액.*pKa",r"용매|에탄올",
+                          # The unfavourable base (pyridine, conjugate-acid pKa below the substrate's) is the
+                          # conclusion of SKILL 4.2 checkpoint 2; it must not lose its place to the favourable three.
+                          r"피리딘.*(?:낮|불리|약)|피리디늄"],
         "harness-writing": [r"스킬.*모델.*(?:고정|동일)|OpenCode와 Pi가 각각",r"항목|원고.*충족",r"분자식|Pi 첫",r"두 표적|두 모델",r"시스템 지침",r"회차.*(?:구분|분리|돌릴|가를|귀속)|우열",r"미실행|실행하지 않"],
         "drfp-domain": [r"SynthEx.*(?:검토|반려)|편집기.*턴", r"지문은.*구조", r"유사도는.*시험군"],
         "drfp-test-mae": [r"실측 수율.*계산|실제 오차.*실측", r"지문.*(?:오차|MAE)|(?:오차|MAE).*지문",r"MAE는 실측", r"pyarrow|설치 문서만|재현을 시험"],
@@ -163,6 +168,8 @@ def edit_request(draft, bundle, skill_text, model, reasoning_effort=None):
             limit = 8
         if set(assets) & {"impurity-timing", "forward-blind"}:
             limit = 7
+        if "base-evidence" in assets:
+            limit = max(limit, 4)  # the favourable bases and the pyridine conclusion each keep a sentence
         if set(assets) & {"r5-bases","evidence-independence","regio-control","number-audit","r5-degradation"}:
             limit = 6
         if "retrotargets" in assets:
@@ -250,6 +257,12 @@ def apply_selection(draft, choices, plan=None):
         kept = [i for i in ids if not re.search(CAPTION_COPY, source[i-1][1])]
         if len(kept) >= 2:
             ids = kept
+        # SKILL 4.2 checkpoint 2: the base comparison names the unfavourable base (pyridine) as well.
+        # `source` is numbered like the plan (1-based, tag-only sentences merged), so compare by index.
+        if "[표:base-evidence]" in spec.get("근거",[]):
+            pyridine = [i for i in range(1,len(source)+1) if re.search(PYRIDINE_CONCLUSION, source[i-1][1])]
+            if pyridine and not any(i in ids for i in pyridine):
+                ids = sorted(ids+pyridine[:1])
         cite = entry.get("cite",[]) if isinstance(entry,dict) else []
         if not isinstance(cite,list):
             raise ValueError(f"Invalid editorial references in {key}.")

@@ -1316,6 +1316,7 @@ STYLE_FIX_PURPOSE = (
     "- '그대로 둘 이름'은 화합물명·문헌의 표와 실시예 번호·식별 번호이므로 글자 하나도 바꾸거나 빼지 않습니다.\n"
     "- '다만', '단,', '그러나', '한계'가 든 단서 문장을 나눌 때는 원문의 한계·단서 결론절을 지우지 말고 마지막 문장에 둡니다. "
     "'보존할 단서 표현'이 사라지면 거부됩니다.\n"
+    "- `[그림:ID]`·`[표:ID]`는 문단 맨 앞이나 쉼표(`,`) 바로 뒤에 두지 않습니다. 그 기호가 설명하는 문장의 끝(`다.` 뒤)에 둡니다.\n"
     "- `[그림:ID]`가 붙은 문장을 나눌 때는 그 그림이 가리키던 대상(앞절 또는 뒤절)을 설명하는 문장에 기호를 둡니다. "
     "대상이 다른 문장으로 옮기지 않습니다.\n"
     "- 원문에 없는 '1순위', '2건' 같은 수를 새로 만들지 않습니다.\n"
@@ -1446,6 +1447,7 @@ def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=fro
     repeated values the item names, may leave the sentence. Nothing new may enter it.
     """
     from check_numbers import fixed_names, printed_signature, printed_tokens, quantities
+    from report_layout import leading_references
 
     def bare(text):
         return re.sub(r"[\W_]+", "", text)
@@ -1482,6 +1484,10 @@ def rewrite_problem(before, after, faults, duplicates, droppable=(), printed=fro
     reread = Counter(quantities(after)) - Counter(quantities(before))
     if reread:
         return f"수치 검증기가 단위를 다르게 읽음: {show(reread)} (단위가 다른 값을 와/과로 잇지 말 것)"
+    # A tag that opens the answer or a clause prints as a bare "그림 13" inside the sentence.
+    if leading_references(after):
+        return ("근거 기호 " + ", ".join(leading_references(after))
+                + "가 문장 맨 앞이나 쉼표 바로 뒤에 있음 — 기호는 그것이 설명하는 문장의 끝(다. 뒤)에 두세요.")
     tags, kept = Counter(ASSET_TAG.findall(before)), Counter(ASSET_TAG.findall(after))
     if kept-tags or any(tag not in droppable for tag in tags-kept):
         return "근거 기호가 원문과 다름"

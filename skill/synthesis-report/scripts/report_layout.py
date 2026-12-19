@@ -38,7 +38,30 @@ REFERENCE = re.compile(r"\[(그림|표):([^\]\n]+)\]")
 REFERENCE_GROUP = re.compile(r"\[(?:그림|표):[^\]\n]+\](?:[ \t]+\[(?:그림|표):[^\]\n]+\])*(?P<particle>으로|이(?![다고며라었겠거지든])|[은는가을를과와로])?")
 
 
+# A plate tag that opens a paragraph or a clause ("…였고, [표:x] 이 시험에서") would print as a bare
+# "표 15" inside the sentence. Such a tag belongs after the sentence it opens, where a citation reads
+# as a closing note. A tag after "다. " is already a closing note of the previous sentence.
+LEADING_REFERENCE = re.compile(
+    r"(?P<before>\A\s*|,[ \t]+|\n[ \t]*)(?P<tags>\[(?:그림|표):[^\]\n]+\](?:[ \t]+\[(?:그림|표):[^\]\n]+\])*)[ \t]+(?=[^\s\[.,;:)\]])")
+
+
+def leading_references(text):
+    """The plate tags of `text` that open a paragraph or follow a comma and are followed by prose."""
+    return [m["tags"] for m in LEADING_REFERENCE.finditer(text)]
+
+
+def move_leading_references(text):
+    """Move each such tag group behind the sentence it opens."""
+    while match := LEADING_REFERENCE.search(text):
+        rest = text[match.end():]
+        stop = re.search(r"[.!?](?=\s|$)", rest)
+        cut = match.end()+stop.end() if stop else len(text)
+        text = text[:match.start()]+match["before"]+text[match.end():cut]+" "+match["tags"]+text[cut:]
+    return text
+
+
 def format_references(text, numbers):
+    text = move_leading_references(text)
     # Some authors put multiple typed citations inside one bracket.
     def expand(match):
         refs = re.split(r"\s*[,;·]\s*(?=(?:그림|표):)", match[0][1:-1])
