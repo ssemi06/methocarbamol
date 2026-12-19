@@ -48,7 +48,7 @@
 >
 > **제출본과 새 원고를 비교하는 기준.** 표 29개와 그림 19개의 구성, 본문에 쓴 수치의 값과 귀속 단계·모델, `check_numbers.py` 불일치 0건은 **같아야 한다 — 다르면 결함이다.** `check_style.py` 위반 0건도 같아야 하며, 현재 제출본과 아스피린 재현본은 둘 다 0건이다. 반면 표에 있는 수치 가운데 본문에 옮겨 쓰는 값, 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
 >
-> **제출본과의 관계.** 현재 제출본은 `auto`와 같은 `solar` → `style-fix` 흐름으로 만든 실행 폴더를 그대로 옮긴 것이다. `corrections.json`·`figure-revisions.json`은 없으며, 표기·캡션·도판 규칙은 `scripts/`의 기본 동작이다. 문체 교정은 `report/final/style-fix.json`에 있고 `render`할 때 적용된다. 이 파일은 해당 원고의 문단 번호에 묶이므로 새 출력 폴더에 복사하지 않는다. 교체 전 제출본은 [`archive/prev_final_20261220/`](archive/prev_final_20261220)에 보관했다(제출 대상 아님).
+> **제출본과의 관계.** 현재 제출본은 `auto`와 같은 `solar` → `style-fix` 흐름으로 만든 실행 폴더를 그대로 옮긴 것이다. `corrections.json`·`figure-revisions.json`은 없으며, 표기·캡션·도판 규칙은 `scripts/`의 기본 동작이다. 문체 교정은 `report/final/style-fix.json`에 있고 `render`할 때 적용된다. 이 파일은 해당 원고의 문단 번호에 묶이므로 새 출력 폴더에 복사하지 않는다. 교체 전 제출본은 커밋 `7b15e39`의 `report/final/`에서 볼 수 있다(제출 대상 아님).
 
 [최종 보고서 PDF · 17쪽](report/final/methocarbamol-synthesis-report.pdf) · [최종 보고서 Word · 17쪽](report/final/methocarbamol-synthesis-report.docx) · [보고서 작성 스킬](skill/synthesis-report/SKILL.md) · [아스피린 재현 PDF · 5쪽](report/aspirin-reproduction/aspirin-synthesis-report.pdf) · [아스피린 재현 Word · 6쪽](report/aspirin-reproduction/aspirin-synthesis-report.docx)
 
