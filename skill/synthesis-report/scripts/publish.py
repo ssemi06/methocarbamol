@@ -676,16 +676,21 @@ def patch_paragraphs(key, value):
 def apply_patch(content, patch):
     """Replace the paragraphs one round names, in place; the count of replacements."""
     replaced = 0
+    known = {"lead"}
     for part in content["sections"]:
         rebuilt = []
         for index, value in enumerate(part["paragraphs"]):
             key = f"{part['heading']}#{index+1}"
+            known.add(key)
             if patch.get(key) is None:
                 rebuilt.append(value)
                 continue
             rebuilt.extend(patch_paragraphs(key, patch[key]))
             replaced += 1
         part["paragraphs"] = rebuilt
+    # A slot the manuscript no longer has would silently keep its old text beside the new one.
+    if stray := [key for key, value in patch.items() if value is not None and key not in known]:
+        raise ValueError("Style patch names paragraphs the manuscript does not have: "+", ".join(stray))
     if patch.get("lead") is not None:
         content["lead"] = " ".join(patch_paragraphs("lead", patch["lead"]))
         replaced += 1
@@ -1111,6 +1116,76 @@ def new_fragments(before, after):
             if 0 < len(text) < MIN_SENTENCE_CHARS]
 
 
+# Stubs of 16–25 characters pass the floor above but read as a list cut into one-line sentences.
+SHORT_SENTENCE_CHARS = 26
+STUB_RUN = 3
+STUB_NOTE = ("조건·값을 항목마다 한 문장씩 쪼개지 말고, 대상과 값을 한 문장에 두고 그 값이 뜻하는 바를 붙여 "
+             "50–90자 문장으로 쓰세요.")
+SIMILAR_SENTENCE = 0.85
+# A rewrite may grow by splitting sentences, not by taking in what a neighbour already says.
+MAX_GROWTH = 1.3
+MERGE_SHARED_TOKENS = 5
+MERGE_SHARED_SHARE = 0.4
+CONTENT_WORD = re.compile(r"[가-힣]{2,}|[A-Za-z][A-Za-z0-9]+|\d+(?:\.\d+)?")
+
+
+def short_burst(before, after):
+    """Three or more new sentences under SHORT_SENTENCE_CHARS: a split into stubs, not a rewrite."""
+    def plain(text):
+        return [" ".join(ASSET_TAG.sub("", sentence).split()) for sentence in raw_sentences(text)]
+    fresh = [text for text in (Counter(plain(after))-Counter(plain(before))).elements()
+             if MIN_SENTENCE_CHARS <= len(text) < SHORT_SENTENCE_CHARS]
+    return fresh if len(fresh) >= STUB_RUN else []
+
+
+def sentence_key(sentence):
+    return re.sub(r"[\W_]+", "", ASSET_TAG.sub("", sentence))
+
+
+def same_sentence(left, right):
+    from difflib import SequenceMatcher
+    if left == right:
+        return True
+    matcher = SequenceMatcher(None, left, right)
+    return matcher.real_quick_ratio() >= SIMILAR_SENTENCE and matcher.quick_ratio() >= SIMILAR_SENTENCE \
+        and matcher.ratio() >= SIMILAR_SENTENCE
+
+
+def content_tokens(text):
+    """Words of a passage, Korean ones cut to their first three syllables so a particle does not split them."""
+    return {word[:3] if "가" <= word[0] <= "힣" else word for word in CONTENT_WORD.findall(ASSET_TAG.sub("", text))}
+
+
+def neighbor_problem(before, after, outside):
+    """Why an answer reaches past its own paragraph, or None.
+
+    `before` and `after` are the joined texts of the slots the answer replaces; `outside` is
+    the text of every other paragraph the same slot range leaves in place. Whatever the answer
+    says that its source did not has to be new to the report: a sentence the neighbour already
+    prints, or a neighbour's content folded into the answer, would print twice.
+    """
+    old = [key for key in map(sentence_key, raw_sentences(before)) if len(key) >= 12]
+    mine = [(sentence, sentence_key(sentence)) for sentence in raw_sentences(after)]
+    mine = [(sentence, key) for sentence, key in mine if len(key) >= 12]
+    for index, (sentence, key) in enumerate(mine):
+        if any(same_sentence(key, other) for _, other in mine[:index]):
+            return f"답 안에서 같은 문장이 반복됨: '{sentence[:30]}…'"
+    fresh = [(sentence, key) for sentence, key in mine if not any(same_sentence(key, other) for other in old)]
+    for sentence, key in fresh:
+        for text in outside:
+            if any(len(other) >= 12 and same_sentence(key, other) for other in map(sentence_key, raw_sentences(text))):
+                return f"이웃 문단에 이미 있는 문장: '{sentence[:30]}…' — 지정한 문단 안의 내용만 쓰세요."
+    if len(sentence_key(after)) > len(sentence_key(before))*MAX_GROWTH+60:
+        return "원문보다 분량이 크게 늘어남(이웃 문단 내용을 끌어온 것으로 의심) — 지정한 문단 안의 내용만 쓰세요."
+    gained = content_tokens(after)-content_tokens(before)
+    for text in outside:
+        theirs = content_tokens(text)
+        shared = gained & theirs
+        if len(theirs) >= 8 and len(shared) >= MERGE_SHARED_TOKENS and len(shared) >= MERGE_SHARED_SHARE*len(theirs):
+            return f"이웃 문단 내용을 끌어와 합침: '{' '.join(text.split())[:30]}…' — 이웃 문단은 그대로 두고 지정한 문단만 고치세요."
+    return None
+
+
 def item_tables(content, item, table_numbers):
     """Numbers printed in the tables of the item's own section or cited in its text.
 
@@ -1447,6 +1522,17 @@ def accept_style_patch(content, items, answers, problems, table_numbers, caption
         if fragments := new_fragments(before, after):
             short = f"{MIN_SENTENCE_CHARS}자 미만 문장 {fragments}. {FRAGMENT_NOTE} {COMPARISON_NOTE}"
             problem = f"{problem}; {short}" if problem else short
+        if stubs := short_burst(before, after):
+            stub = f"{MIN_SENTENCE_CHARS}–{SHORT_SENTENCE_CHARS-1}자 토막 문장 {len(stubs)}개. {STUB_NOTE}"
+            problem = f"{problem}; {stub}" if problem else stub
+        # Only what the item names may change: its neighbours stay as the manuscript has them.
+        own = set(item["slots"])
+        outside = [" ".join(patch[key]) if key in patch else value for key, value in slots.items() if key not in own]
+        if item["kind"] == "문장":
+            outside += [sentence for number, sentence in enumerate(raw_sentences(slots[item["slots"][0]]))
+                        if number != item["index"]]
+        if reach := neighbor_problem(before, after, outside):
+            problem = f"{problem}; {reach}" if problem else reach
         removed = removals[item["ids"][0]] = values_removed(before, after, item["duplicates"])
         if item["kind"] == "문장":
             if not problem and ASSET_TAG.findall(before) != ASSET_TAG.findall(after):
