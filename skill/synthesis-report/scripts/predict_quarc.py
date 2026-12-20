@@ -1,13 +1,24 @@
-"""Call the publicly documented MIT ASKCOS QUARC service, preserving service output per reaction."""
+"""Call an ASKCOS QUARC call-sync endpoint (set ASKCOS_URL), preserving service output per reaction."""
 
 import argparse
 import datetime
 import json
+import os
 from pathlib import Path
 
 import requests
 
-ENDPOINT = "https://askcos.mit.edu/api/context/quarc/call-sync"
+# The public MIT endpoint used for the archived runs (2026-11-23) now returns 404.
+# Kept only so --reuse can still match archived results recorded against it.
+LEGACY_ENDPOINT = "https://askcos.mit.edu/api/context/quarc/call-sync"
+# Full call-sync URL of a reachable ASKCOS deployment, e.g. a local askcos2_core
+# (https://gitlab.com/mlpds_mit/askcosv2/askcos2_core). No default: the public API is gone.
+ENDPOINT = os.environ.get("ASKCOS_URL", "").strip() or None
+MISSING_ENDPOINT = (
+    "ASKCOS_URL is not set. The public endpoint " + LEGACY_ENDPOINT + " has returned 404 "
+    "since 2026-11-23. Deploy ASKCOS locally (https://gitlab.com/mlpds_mit/askcosv2/askcos2_core) "
+    "and set ASKCOS_URL to its QUARC call-sync URL, or rerun with --reuse on an archived output."
+)
 
 
 def main():
@@ -21,10 +32,13 @@ def main():
     )
     args = parser.parse_args()
     rows = json.loads(args.input.read_text(encoding="utf-8-sig"))["reactions"]
+    endpoint = ENDPOINT or LEGACY_ENDPOINT
     out = {
         "model": "ASKCOS hosted QUARC",
-        "endpoint": ENDPOINT,
-        "openapi": "https://askcos.mit.edu/openapi.json",
+        "endpoint": endpoint,
+        # Source code reference. The original https://askcos.mit.edu/openapi.json was the
+        # public API as called on 2026-11-23 (2026-11-23 호출 당시 공개 API); it now returns 404.
+        "openapi": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "parameters": {"top_k": 3},
         "interpretation": "Hosted version, distinct from the local FP checkpoint. Temperature bins are in °C; agent roles unspecified.",
@@ -34,7 +48,7 @@ def main():
     previous = {}
     if args.reuse and args.out.is_file():
         archive = json.loads(args.out.read_text(encoding="utf-8"))
-        if archive.get("endpoint") == ENDPOINT:
+        if archive.get("endpoint") == endpoint:
             for entry in archive["results"]:
                 if entry.get("status") == "completed":
                     copy = dict(entry)
@@ -48,6 +62,8 @@ def main():
             record = dict(previous[signature], id=row["id"])
             out["results"].append(record)
             continue
+        if ENDPOINT is None:
+            raise SystemExit(MISSING_ENDPOINT)
         record = {
             "id": row["id"],
             "request": request,
@@ -56,7 +72,7 @@ def main():
             ).isoformat(),
         }
         try:
-            r = requests.post(ENDPOINT, json=request, timeout=(20, 150))
+            r = requests.post(endpoint, json=request, timeout=(20, 150))
             record["http_status"] = r.status_code
             record["raw"] = r.json()
             r.raise_for_status()

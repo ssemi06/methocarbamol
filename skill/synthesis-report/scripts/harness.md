@@ -20,7 +20,7 @@ python -X utf8 skill/synthesis-report/scripts/harness_writing.py --opencode <ope
 
 ## 준비
 
-1. Node.js와 Python 3.11 이상, Python 패키지 `requests`를 준비한다. 예제에서는 OpenCode 1.2.10, Pi 0.73.1, Feynman 0.5.85를 썼다. 빈 폴더에 `npm install --prefix <폴더> opencode-ai@1.2.10 @mariozechner/pi-coding-agent@0.73.1 @companion-ai/feynman@0.5.85`로 설치할 수 있다. Windows에서 `--feynman`에는 `node_modules/@companion-ai/feynman/bin/feynman.js`를 전달한다. [OpenCode CLI](https://opencode.ai/docs/cli/) · [Pi 코딩 에이전트](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) · [Feynman CLI](https://github.com/companion-inc/feynman)
+1. Node.js와 Python 3.11 이상, Python 패키지 `requests`를 준비한다. 예제에서는 OpenCode 1.2.10, Pi 0.73.1, Feynman 0.5.85를 썼다. 빈 폴더에 `npm install --prefix <폴더> opencode-ai@1.2.10 @mariozechner/pi-coding-agent@0.73.1 @companion-ai/feynman@0.5.85`로 설치할 수 있다. Windows에서 `--feynman`에는 `node_modules/@companion-ai/feynman/bin/feynman.js`를 전달한다. [OpenCode CLI](https://opencode.ai/docs/cli/) · [Pi 코딩 에이전트](https://github.com/earendil-works/pi/tree/main/packages/coding-agent) · [Feynman CLI](https://github.com/companion-inc/feynman)
 2. llama.cpp b6500의 CPU 서버와 Qwen2.5-1.5B-Instruct GGUF Q4_K_M을 내려받는다. 모델 리비전은 `91cad51170dc346986eccefdc2dd33a9da36ead9`다. 비교 실행기는 `task.json`의 SHA-256으로 파일을 확인한다. [llama.cpp b6500](https://github.com/ggml-org/llama.cpp/releases/tag/b6500) · [Qwen 모델 파일](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf)
 
 ## 실행

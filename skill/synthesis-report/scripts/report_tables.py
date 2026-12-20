@@ -7,7 +7,8 @@ MODEL_SOURCES = {
     "parrot": ("Parrot", "조건", "https://github.com/wangxr0526/Parrot"),
     "yieldbert": ("Yield-BERT", "수율", "https://github.com/rxn4chemistry/rxn_yields"),
     "drfp": ("DRFP 회귀", "수율", "https://github.com/reymond-group/drfp"),
-    "askcos_quarc": ("ASKCOS 공개 QUARC", "조건", "https://askcos.mit.edu/openapi.json"),
+    # The public https://askcos.mit.edu/openapi.json (as called on 2026-11-23) now returns 404.
+    "askcos_quarc": ("ASKCOS 공개 QUARC", "조건", "https://gitlab.com/mlpds_mit/askcosv2/context_recommender"),
     "forward": ("ReactionT5v2", "생성물", "https://github.com/sagawatatsuya/ReactionT5v2"),
 }
 

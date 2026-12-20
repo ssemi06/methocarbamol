@@ -18,7 +18,7 @@
 > python -X utf8 skill/synthesis-report/scripts/publish.py assemble --out runs/agent --manuscript runs/agent/manuscript.json --author "<실제 집필 모델명>"
 > ```
 >
-> **기존 제출본 검증/재조판**은 명시적으로 요청받았을 때만 아래 [1단계](#교수자-빠른-재현-3단계)처럼 `report/final/`의 복사본에 `render`한다. `report/final/`은 덮어쓰지 않는다.
+> **기존 제출본 검증/재조판**은 명시적으로 요청받았을 때만 아래 [교수자 빠른 재현 (3단계)의 1단계](#교수자-빠른-재현-3단계)처럼 `report/final/`의 복사본에 `render`한다. `report/final/`은 덮어쓰지 않는다.
 >
 > Markdown 파일로 보고서를 대신하지 않는다. 조판을 거치지 않은 글은 쪽수·도표 번호·수치·문체 게이트를 적용할 수 없다.
 
@@ -44,7 +44,7 @@
 > python -X utf8 skill/synthesis-report/scripts/check_style.py --docx runs/재현테스트/methocarbamol-synthesis-report.docx
 > ```
 >
-> `solar`가 새 원고를 쓰고 `style-fix`가 문체 위반 문장만 다시 쓰게 하므로 **두 명령을 모두 실행해야 완료**다. 둘 다 조판까지 하므로 `render`를 다시 부를 필요는 없다. 위반이 남으면 `style-fix`는 0이 아닌 코드로 끝난다. `style-fix`를 거쳐 `check_numbers.py`와 `check_style.py`를 모두 0건으로 통과하더라도, 수치 축약이나 문장 분할 과정에서 의미가 왜곡되지 않았는지 최종 원고를 한 번 육안으로 확인하는 것을 권장한다. 출력은 `runs/재현테스트/`에 생기고 제출본(`report/final/`)은 덮어쓰지 않는다.
+> `solar`가 새 원고를 쓰고 `style-fix`가 문체 위반 문장만 다시 쓰게 하므로 **두 명령을 모두 실행해야 완료**다(`publish.py solar`의 `--provider` 기본값은 `upstage`이며, AIMY 키를 쓸 때만 `--provider aimy`를 지정한다). 둘 다 조판까지 하므로 `render`를 다시 부를 필요는 없다. 위반이 남으면 `style-fix`는 0이 아닌 코드로 끝난다. `style-fix`를 거쳐 `check_numbers.py`와 `check_style.py`를 모두 0건으로 통과하더라도, 수치 축약이나 문장 분할 과정에서 의미가 왜곡되지 않았는지 최종 원고를 한 번 육안으로 확인하는 것을 권장한다. 출력은 `runs/재현테스트/`에 생기고 제출본(`report/final/`)은 덮어쓰지 않는다.
 >
 > **제출본과 새 원고를 비교하는 기준.** 표 29개와 그림 19개의 구성, 본문에 쓴 수치의 값과 귀속 단계·모델, `check_numbers.py` 불일치 0건은 **같아야 한다 — 다르면 결함이다.** `check_style.py` 위반 0건도 같아야 하며, 현재 제출본과 아스피린 재현본은 둘 다 0건이다. 반면 표에 있는 수치 가운데 본문에 옮겨 쓰는 값, 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
 >
@@ -57,11 +57,20 @@
 | 보려는 것 | 위치 |
 |---|---|
 | 제출 보고서 (메토카르바몰) | [`report/final/`](report/final) — `methocarbamol-synthesis-report.pdf` (17쪽) / `.docx` (Word 기준 17쪽) · Solar Pro 4가 아래 스킬을 읽고 작성 |
+| 시도별 API 원본 로그 | [`report/final-logs/`](report/final-logs) — 편집·문체 교정 시도별 요청·응답 아카이브 (조판에는 사용하지 않음) |
 | 교수자가 호출할 스킬 | [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md) — 필수 모델 6종과 추가 정방향 모델의 저장소·실행 지침 |
 | **다른 물질 재현 결과 (아스피린)** | [`report/aspirin-reproduction/`](report/aspirin-reproduction) (`aspirin-synthesis-report.pdf` 5쪽 / `.docx` 6쪽) · [`results/aspirin-reproduction/`](results/aspirin-reproduction) |
 | 모델 원본 출력 (메토카르바몰) | [`results/methocarbamol/raw/`](results/methocarbamol/raw) — 실행한 모든 모델의 입출력, 버전, 실패 기록 |
 
 아스피린 재현에는 경로·조건·수율 모델만 적용했다. MOPAC·EPI Suite·3차원 구조·근연 물질 대조·하네스 비교는 메토카르바몰에만 수행한 추가 분석이다.
+
+## 작성 모델 및 무수정 재현 증빙 확인 경로
+
+생성 모델(`solar-pro4-260806`, `provider=upstage`, `temperature=0`, `reasoning_effort=max`, `max_tokens` 생략)과 응답 원문 보존·조판 분리 보정 내역은 아래 경로에서 직접 확인할 수 있다.
+
+1. **`.docx` 파일 속성 (`core_properties.author`)**: [`report/final/methocarbamol-synthesis-report.docx`](report/final/methocarbamol-synthesis-report.docx)와 [`report/aspirin-reproduction/aspirin-synthesis-report.docx`](report/aspirin-reproduction/aspirin-synthesis-report.docx)의 문서 속성에 `solar-pro4-260806`이 기록되어 있다.
+2. **API 요청·응답 영수증**: [`report/final/solar-response.json`](report/final/solar-response.json)(초안)과 [`report/final/solar-edit-response.json`](report/final/solar-edit-response.json)(편집)에서 응답 모델(`solar-pro4-260806`), `request_parameters`(`temperature=0`, `reasoning_effort=max`, `max_tokens=null`), 요청·근거 SHA-256 해시를 확인할 수 있다.
+3. **조판 계층 분리 보정 기록**: 저장된 응답 원문과 [`report/final/evidence-bundle.json`](report/final/evidence-bundle.json)은 수정하지 않고, 조판 시점에만 적용되는 문체 교정(1–3회차 Solar Pro 4 17건)·사실 정정(4회차 사후 감사 5건)은 [`report/final/style-fix.json`](report/final/style-fix.json)에, `A2(S1)` 배지로 다시 그린 도판 2개(그림 2·6)의 원래·개정 해시와 사유는 [`report/final/figure-revisions.json`](report/final/figure-revisions.json)에 기록했다.
 
 ## 교수자 빠른 재현 (3단계)
 
@@ -76,7 +85,7 @@ cd methocarbamol
 
 이 단계는 "보고서 작성"이 아니라 **기존 제출본 검증/재조판**이다.
 
-저장된 Solar Pro 4 응답과 근거 묶음의 SHA-256 해시를 검증한 뒤, `style-fix.json`의 문체 교정을 적용해 PDF 17쪽·Word 17쪽을 다시 조판한다. 이어서 본문 수치 79회·표 662셀 대조의 불일치 0건과 문체 게이트 위반 0건을 확인한다.
+저장된 Solar Pro 4 응답·근거 묶음과 `figure-revisions.json`(개정 도판 2개)의 SHA-256 해시를 검증한 뒤, `style-fix.json`(1–3회차 문체 교정 17건 + 4회차 사실 정정 5건, 총 22건)을 적용해 PDF 17쪽·Word 17쪽을 다시 조판한다. 이어서 본문 수치 79회·표 662셀 대조의 불일치 0건과 문체 게이트 위반 0건을 확인한다.
 
 ```powershell
 python -m venv .venv-report
@@ -104,12 +113,14 @@ python -X utf8 skill/synthesis-report/scripts/check_style.py --docx runs/methoca
 
 저장된 아스피린 근거로 `solar-pro4` 보고서 생성만 바로 시험할 수도 있고, 임의의 새 물질 SMILES를 처음부터 탐색·예측해 보고서를 만들 수도 있다. (`publish.py`의 표적 가드가 메토카르바몰 전용 지시를 자동 차단한다.)
 
-> **출력 파일명 규칙:** `publish.py`는 연구 폴더 `input.json`에 영문 표적명(`english_name` 또는 ASCII `name`)이 있으면 `<slug>-synthesis-report.{docx,pdf}`로, 한글 이름만 있으면 `report.{docx,pdf}`로 저장한다. 따라서 `english_name`이 있는 메토카르바몰은 `methocarbamol-synthesis-report.docx`, 한글명만 기록된 `results/aspirin-reproduction`이나 아래 이부프로펜 예시는 새 생성 시 `report.docx`가 출력된다.
+> **출력 파일명 규칙:** `publish.py`는 연구 폴더 `input.json`에 영문 표적명(`english_name` 또는 ASCII `name`)이 있으면 `<slug>-synthesis-report.{docx,pdf}`로, 한글 이름만 있으면 `report.{docx,pdf}`로 저장한다. 따라서 `english_name`이 있는 메토카르바몰은 `methocarbamol-synthesis-report.docx`, 한글명만 기록된 `results/aspirin-reproduction`이나 아래 이부프로펜 예시는 새 생성 시 `report.docx`가 출력된다(`auto`로 만든 `auto_YYYYMMDD_HHMMSS` 폴더에는 `-YYYYMMDD_HHMMSS` 접미사가, `assemble` 출력에는 `-agent` 접미사가 붙으며, `render` 대상 폴더에 `*-synthesis-report.docx`가 이미 하나 있으면 그 파일명을 유지한다).
 
 ```powershell
-# (A) [.venv-report] 저장된 아스피린 실행 근거로 solar-pro4 보고서 바로 생성
+# (A) [.venv-report] 저장된 아스피린 실행 근거로 solar-pro4 보고서 바로 생성 (solar → style-fix → 검증)
 python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/aspirin-reproduction --out runs/aspirin-solar
+python -X utf8 skill/synthesis-report/scripts/publish.py style-fix --reasoning-effort max --out runs/aspirin-solar
 python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/aspirin-solar/report.docx
+python -X utf8 skill/synthesis-report/scripts/check_style.py --docx runs/aspirin-solar/report.docx
 
 # (B) 임의의 새 물질을 처음부터 초기화·탐색·조판
 # 1) [.venv-report] 연구 폴더 초기화 (RDKit 사용)
@@ -120,10 +131,12 @@ python -X utf8 skill/synthesis-report/scripts/study.py init --study results/ibup
 python -X utf8 skill/synthesis-report/scripts/study.py steps --study results/ibuprofen --out results/ibuprofen/raw/predictions/inputs.json
 # 4) [각 조건·수율 추론 환경] predict_models.py, condition_yields.py 실행
 #    (세부 명령은 skill/synthesis-report/scripts/predict_usage.md 참조)
-# 5) [.venv-report] 근거 수집 → Solar Pro 4 조판 → 수치 검증
+# 5) [.venv-report] 근거 수집 → Solar Pro 4 집필·문체 교정 → 수치·문체 검증
 python -X utf8 skill/synthesis-report/scripts/collect.py --study results/ibuprofen
 python -X utf8 skill/synthesis-report/scripts/publish.py solar --provider upstage --study results/ibuprofen --out runs/ibuprofen-solar
+python -X utf8 skill/synthesis-report/scripts/publish.py style-fix --reasoning-effort max --out runs/ibuprofen-solar
 python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/ibuprofen-solar/report.docx
+python -X utf8 skill/synthesis-report/scripts/check_style.py --docx runs/ibuprofen-solar/report.docx
 ```
 
 ### 과제 필수 모델 6종 및 주요 도구 공식 저장소
@@ -219,7 +232,11 @@ Zhang 등의 같은 벤조일화 조건에서 문헌 주생성물과 성공 기�
 
 [Solar에 전달한 스킬과 실행 근거](report/final/solar-request.json) · [Solar 집필 응답과 모델 ID](report/final/solar-response.json) · [Solar 편집 요청](report/final/solar-edit-request.json) · [Solar 편집 응답](report/final/solar-edit-response.json) · [문체 교정](report/final/style-fix.json) · [메토카르바몰 예측 원본](results/methocarbamol/raw) · [구조별 물질명](results/methocarbamol/names.json)
 
-Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF는 17쪽, Microsoft Word에서 나눈 DOCX도 17쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9쪽은 학습 거리와 수율 오차, 10쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 10–11쪽은 검증기 오류 주입 시험(표 19–20), 12–13쪽은 PM6의 공표 오차와 두 자리 차이, 16쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 79회와 표 662셀을 검사해 **불일치 0건**을 확인했다. [`check_style.py`](skill/synthesis-report/scripts/check_style.py)의 문체 게이트 위반은 **0건**이며 문장 길이 중앙값은 59자다. Solar 응답 원문과 해시는 그대로 두고, [`style-fix.json`](report/final/style-fix.json)은 조판할 때만 적용한다(1–3회차 17건은 Solar Pro 4 문체 교정, 4회차 5건은 Solar가 아니라 사후 감사에서 작성한 사실 정정으로 `revision_note`에 사유를 명시했다). `A2(S1)` 배지로 다시 그린 도판 2개는 [`figure-revisions.json`](report/final/figure-revisions.json)에 원래·개정 해시와 사유를 기록했다. 이 과정에서 표에도 있는 수치 일부는 본문에서 빠졌다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json) `report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`(제출본은 `solar-edit-request.json` 포함)은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이다. 제출본의 시도별 요청·응답은 [`report/final-logs/`](report/final-logs)에 따로 두었고 조판에는 쓰지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 제출본과 아스피린 재현본은 모두 집필 당시의 `SKILL.md`로 쓰인 응답을 재조판하므로, 그 뒤 스킬 문서와 조판 스크립트를 고친 지금은 `render`할 때 두 폴더 모두 `skill_sha256` 불일치 안내가 나온다. 이 안내는 저장된 응답의 재조판에서만 허용되며 조판은 그대로 진행되고, 쪽수와 두 게이트 결과는 바뀌지 않는다. 아스피린의 `style-fix.json`은 Solar가 아니라 Claude Code가 작성한 문장 분할·중복 값 정리다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
+Upstage **Solar Pro 4**(`solar-pro4-260806`)가 제출 스킬과 근거를 읽어 본문을 작성하고 편집했다. 최종 **PDF는 17쪽, Microsoft Word에서 나눈 DOCX도 17쪽**이다. PDF 7–8쪽에는 R5의 염기 유무, 공정 시료와 순수 표준의 차이, 특허 검색 결과가 있다. 9쪽은 학습 거리와 수율 오차, 10쪽은 문헌 위치선택성 대조(표 17)와 특허 50건 정방향 시험(표 18), 10–11쪽은 검증기 오류 주입 시험(표 19–20), 12–13쪽은 PM6의 공표 오차와 두 자리 차이, 16쪽은 클로르페네신 카바메이트 근연 물질 대조(표 27)와 세 하네스 비교(표 28)를 다룬다. 그림 19개·표 29개를 조판하고, 본문 수치 79회와 표 662셀을 검사해 **불일치 0건**을 확인했다. [`check_style.py`](skill/synthesis-report/scripts/check_style.py)의 문체 게이트 위반은 **0건**이며 문장 길이 중앙값은 59자다.
+
+Solar 응답 원문과 해시는 그대로 두고, [`style-fix.json`](report/final/style-fix.json)은 조판할 때만 적용한다(1–3회차 17건은 Solar Pro 4 문체 교정, 4회차 5건은 Solar가 아니라 사후 감사에서 작성한 사실 정정으로 `revision_note`에 사유를 명시했다). `A2(S1)` 배지로 다시 그린 도판 2개는 [`figure-revisions.json`](report/final/figure-revisions.json)에 원래·개정 해시와 사유를 기록했다. 이 과정에서 표에도 있는 수치 일부는 본문에서 빠졌다. 전체 조건별 표는 저장소의 근거 묶음에서도 확인할 수 있다. [인쇄본의 근거 묶음](report/final/evidence-bundle.json) · [추가 표를 포함한 전체 수집 결과](results/methocarbamol/evidence.json)
+
+`report/final/`과 `report/aspirin-reproduction/`의 `solar-request.json`(제출본은 `solar-edit-request.json` 포함)은 **당시 API 호출 원문을 그대로 보존한 감사 기록**이다. 제출본의 시도별 요청·응답은 [`report/final-logs/`](report/final-logs)에 따로 두었고 조판에는 쓰지 않는다. `evidence-bundle.json`의 해시도 그 호출 시점 값 그대로 두었다. 제출본과 아스피린 재현본은 모두 집필 당시의 `SKILL.md`로 쓰인 응답을 재조판하므로, 그 뒤 스킬 문서와 조판 스크립트를 고친 지금은 `render`할 때 두 폴더 모두 `skill_sha256` 불일치 안내가 나온다. 이 안내는 저장된 응답의 재조판에서만 허용되며 조판은 그대로 진행되고, 쪽수와 두 게이트 결과는 바뀌지 않는다. 아스피린의 `style-fix.json`은 Solar가 아니라 Claude Code가 작성한 문장 분할·중복 값 정리다. 교수자가 `publish.py solar`를 새로 실행하면 그 시점의 현행 [`skill/synthesis-report/SKILL.md`](skill/synthesis-report/SKILL.md)가 전달되므로, 저장된 요청 원문과 내용이 다를 수 있다.
 
 초기 Word 검토 메모와 가독성 점검에서 지적된 구조 그림 배치, 공동 최고 경로의 정방향 타당성, β 경로 2단 배치, 추천 온도·끓는점 비교 축, 실제 추천 성분 수율 입력, 하네스 비교 해석 원칙은 본문을 손으로 고치는 대신 모두 [보고서 작성 스킬](skill/synthesis-report/SKILL.md)과 그림 생성기에 반영한 뒤 Solar Pro 4로 최종본을 재생성했다. (중간 판본·메모 파일은 최종 제출 저장소에서 정리했다.)
 
@@ -266,7 +283,7 @@ python -X utf8 skill/synthesis-report/scripts/check_numbers.py --docx runs/metho
 
 에너지가 가장 낮은 아홉 배치에서는 말단 O14 주변이 더 넓었다. 이 결과와 보호기 설계는 같은 구아이페네신 골격의 영향을 받는다. Nemala 등이 사용한 공정은 별도 시약을 썼다. 가운데 O–H와 메톡시 산소의 분자 내 수소 결합(RDKit 배치 1의 H⋯O 2.00 Å, 150°)은 한 배치에서 관찰한 기하학적 특징이다. PM6와 RDKit에 사용한 배치도 서로 다르다. **보호기 없는 기질에서 두 자리의 초기 생성 속도를 비교한 실험은 이 근거들에 없다.**
 
-**R5에는 알콕사이드를 미리 만들 강염기가 있었는가?** ASKCOS v2 FP·QUARC와 Parrot의 상위 3개씩, 총 9개 조건을 모두 읽었다. 강염기가 든 후보는 **0/9**, 트리에틸아민이나 피리딘이 든 후보는 **4/9**, 용매만 제시한 후보는 **5/9**였다. 세 모델의 1순위는 모두 용매만 담았다. A2에 추천된 수산화나트륨은 다른 반응의 조건이다. R5의 시약에서는 중성 알코올의 산소가 이소시아네이트 탄소에 부가할 수 있다. 문헌은 초기 부가체 생성과 그 뒤의 가수분해를 구분한다. 아민의 촉매 작용도 가능하다. pKa는 O–H의 해리 평형을 설명하지만, 두 중성 산소 중 어느 쪽이 더 빨리 부가하는지를 판정하지 못한다. [9개 후보의 전체 성분](results/methocarbamol/raw/critical/analysis.json) · [Kočovský의 반응 연구](https://doi.org/10.1016/S0040-4039(00)85256-9)
+**R5에는 알콕사이드를 미리 만들 강염기가 있었는가?** ASKCOS v2 FP·QUARC와 Parrot의 상위 3개씩, 총 9개 조건을 모두 읽었다. 강염기가 든 후보는 **0/9**, 트리에틸아민이나 피리딘이 든 후보는 **4/9**, 용매만 제시한 후보는 **5/9**였다. 세 모델의 1순위는 모두 용매만 담았다. A2에 추천된 수산화나트륨은 다른 반응의 조건이다. R5의 시약에서는 중성 알코올의 산소가 이소시아네이트 탄소에 부가할 수 있다. 문헌은 초기 부가체 생성과 그 뒤의 가수분해를 구분한다. 아민의 촉매 작용도 가능하다. pKa는 O–H의 해리 평형을 설명하지만, 두 중성 산소 중 어느 쪽이 더 빨리 부가하는지를 판정하지 못한다. [9개 후보의 전체 성분](results/methocarbamol/raw/critical/analysis.json) · [Kočovský의 반응 연구](https://doi.org/10.1016/S0040-4039%2800%2985256-9)
 
 **에탄올 유전율로 구조를 바꾼 결과.** 같은 세 시작 좌표에 ε=24.5를 적용했다. MOPAC 23.2.5는 `PKA EPS=24.5`를 함께 쓰면 78.4를 사용하므로, 먼저 `PM6 EPS=24.5`로 구조를 완화한 다음 좌표를 고정해 기존과 같은 PKA 식을 적용했다. 기체상 구조에서도 같은 단일점 절차로 기존 여섯 값을 소수 셋째 자리까지 재현했다. R5에서 에탄올은 민감도 시험용 용매다. R5의 1순위 용매는 ASKCOS v2 FP에서 디클로로메탄, Parrot에서 테트라히드로푸란이었다. [MOPAC PKA 설명](https://openmopac.net/Manual/pka.html) · [23.2.5의 유전율 처리](https://github.com/openmopac/mopac/blob/v23.2.5/src/input/wrtkey.F90#L1417-L1432)
 
@@ -332,6 +349,11 @@ python -X utf8 skill/synthesis-report/scripts/forward_check.py score --protocol 
 ```powershell
 python -X utf8 skill/synthesis-report/scripts/patent_overlap.py --study results/methocarbamol --library <템플릿.csv.gz> --corpus-dir <특허_자료_폴더> --out runs/patent-overlap.json
 ```
+
+### 외부 링크 점검 메모 (2026-12-20)
+
+- **ASKCOS 공개 QUARC API:** 2026-11-23에 호출한 공개 API(`https://askcos.mit.edu/api/context/quarc/call-sync`, `https://askcos.mit.edu/openapi.json`)는 그 뒤 404로 바뀌었고, `askcos.mit.edu`는 현재 문서 사이트다. `predict_quarc.py`는 이제 기본 주소 없이 환경변수 `ASKCOS_URL`(로컬 [askcos2_core](https://gitlab.com/mlpds_mit/askcosv2/askcos2_core) 배포의 QUARC call-sync 주소)로만 새 요청을 보낸다. 저장된 결과는 `--reuse`로 그대로 재사용된다. 출처 링크는 [context_recommender](https://gitlab.com/mlpds_mit/askcosv2/context_recommender)로 바꿨다. `results/`의 원자료와 `report/final/`의 제출본·근거 묶음에는 호출 당시 주소를 그대로 둔다.
+- **후속 점검:** Fisher Scientific m-CPBA 안전보건자료(`https://static.fishersci.eu/content/dam/fishersci/en_EU/suppliers/scs/M-CPBA_data_sheet_ES.pdf`)가 HTTP 500을 반환한다. 대체 주소가 확정되지 않아 `results/methocarbamol/input.json`과 제출본은 고치지 않았다.
 
 ## 추가 분석 상세
 
