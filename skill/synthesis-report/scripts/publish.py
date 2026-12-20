@@ -122,16 +122,21 @@ def prepare(study, out):
 def section_layout(bundle):
     sections = []
     first_sections = {}
+    # The plates of the last step belong with the sentences that name that step, so they are
+    # held back from the route section only when the report actually has that section. A target
+    # without it keeps them with the other step and tree plates instead of dropping them.
+    headings = {obs["heading"] for obs in bundle["observations"]}
+    last_step = [k for k in ("tree-baseline-rank-5","step-3") if k in bundle["figures"]] \
+        if "두 경로의 선택성이 정해지는 단계" in headings else []
     for obs in bundle["observations"]:
         heading=obs["heading"]
         if heading=="표적과 문헌 근거":
             assets=["structures"]
         elif heading=="두 경로의 선택성이 정해지는 단계":
-            # The plates of the last step belong with the sentences that name that step.
-            assets=[k for k in ("tree-baseline-rank-5","step-3") if k in bundle["figures"]]
+            assets=list(last_step)
         elif heading in ("어느 결합이 생기는가", "합성 경로"):
             assets=[k for k in bundle["figures"]
-                    if k.startswith(("step-","tree-")) and k not in ("tree-baseline-rank-5","step-3")]
+                    if k.startswith(("step-","tree-")) and k not in last_step]
             if "alternatives" in bundle["figures"]:
                 assets.append("alternatives")
         elif heading=="어느 O–H에서 수소가 더 쉽게 떨어지는가":

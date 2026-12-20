@@ -88,12 +88,15 @@ def step_badges(evidence):
 
     The key is the reaction itself — product name plus the set of reactant names — so a tree
     drawn for any target picks up the same IDs its tables use, with no per-target branch here.
+    A step the tables print under two ids is badged with the same combined form they use.
     """
+    combined = {value.split("(", 1)[0]: value for value in step_aliases(evidence).values()}
     badges = {}
     for step in evidence.get("steps", []):
         marker = step["label"].split("·")[0].strip()
         if not marker:
             continue
+        marker = combined.get(marker, marker)
         for product in step["products"]:
             badges[(product, tuple(sorted(step["reactants"])))] = marker
     return badges

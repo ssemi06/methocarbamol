@@ -1,0 +1,16 @@
+{
+  "figures": {
+    "tree-baseline": {
+      "file": "figures/tree-baseline.png",
+      "bundle_sha256": "cc820d87900d930a853923b350fe6c1220874acf921b4c8fd0673772a5670609",
+      "sha256": "84af7a86128b6f25f1f13fc4f3da6c9ec86ddf7f3517c83a8b0d88d9cd86557e",
+      "reason": "structure_figures.py가 두 이름을 함께 쓰는 단계를 A2(S1) 배지로 그리도록 바뀌어 같은 원자료로 다시 그렸다"
+    },
+    "tree-synthex": {
+      "file": "figures/tree-synthex.png",
+      "bundle_sha256": "3d3da1e8ebcc6d1040931198c773cda4489dd0d1b9934b072339963ab16b65ec",
+      "sha256": "5e7f831223f6b2271ee6a421d77b1dd18b0fd115640fb5e1ff2e279ff94cd168",
+      "reason": "structure_figures.py가 두 이름을 함께 쓰는 단계를 A2(S1) 배지로 그리도록 바뀌어 같은 원자료로 다시 그렸다"
+    }
+  }
+}

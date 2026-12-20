@@ -296,8 +296,8 @@ python -X utf8 skill/synthesis-report/scripts/study.py steps --study results/<�
 각 정방향 단계를 `raw/predictions/inputs.json`의 `reactions`에 넣는다. 각 항목은 `id`, `kind`, `source`, `reaction_smiles`, `reaction_class`, `matches_buchwald_hartwig`, `contains_training_conditions`를 갖는다. `matches_buchwald_hartwig`는 **그 수율 회귀기의 학습 반응군과 대상 단계가 일치하는지**를 뜻하며, 모델마다 다르면 `yield_checks`의 `class_match`를 쓴다.
 
 ```powershell
-python -X utf8 skill/synthesis-report/scripts/condition_yields.py --study results/<물질>
-python -X utf8 skill/synthesis-report/scripts/physical.py --study results/<물질>
+python -X utf8 skill/synthesis-report/scripts/condition_yields.py --predictions results/<물질>/raw/predictions --stages <단계 ID 목록> --models <조건 모델 목록> --out results/<물질>/raw/predictions/condition-yields/inputs.json
+python -X utf8 skill/synthesis-report/scripts/physical.py --input results/<물질>/raw/physical/inputs.json --output results/<물질>/raw/physical
 python -X utf8 skill/synthesis-report/scripts/analogue_compare.py --study results/<물질> --spec <대조 정의> --out <비교 파일>
 ```
 

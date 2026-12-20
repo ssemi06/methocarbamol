@@ -189,16 +189,15 @@ def render(content, bundle, out, author, stem):
     word.core_properties.title = content["title"]
     reading_layout = bundle.get("report_schema_version", 1) >= 4
     compact = bundle.get("report_schema_version", 1) >= 5
-    if compact:
-        from matplotlib import get_data_path
-        companion = Path(get_data_path()) / "fonts/ttf/DejaVuSans.ttf"
-        pdfmetrics.registerFont(TTFont("BodySymbols",str(companion)))
-        main_glyphs = pdfmetrics.getFont("BodyKR").face.charToGlyph
-        other_glyphs = pdfmetrics.getFont("BodySymbols").face.charToGlyph
+    # Subscripts and other symbols the Hangul font omits are drawn from a companion font in
+    # every report, not only the compact ones, so an older bundle does not print empty boxes.
+    from matplotlib import get_data_path
+    companion = Path(get_data_path()) / "fonts/ttf/DejaVuSans.ttf"
+    pdfmetrics.registerFont(TTFont("BodySymbols",str(companion)))
+    main_glyphs = pdfmetrics.getFont("BodyKR").face.charToGlyph
+    other_glyphs = pdfmetrics.getFont("BodySymbols").face.charToGlyph
 
     def pdf_text(value):
-        if not compact:
-            return escape(value)
         chunks = []
         for fallback, group in groupby(value, lambda ch: ord(ch) not in main_glyphs and ord(ch) in other_glyphs):
             segment = escape("".join(group))
